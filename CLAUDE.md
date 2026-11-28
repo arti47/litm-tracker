@@ -1054,7 +1054,9 @@ the shipped app stays single-file / dependency-free. Added: `package.json` (devD
 `github:arti47/play-bots#v1.0.0` + `playwright-core`; scripts `bots`, `bots:quick`), `package-lock.json`, the **starter
 adapter** `bots/adapters/litm/` (a "wanderer" that taps through the app; core reports JS errors, dead ends, sideways
 scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.claude/skills/play-bots/SKILL.md`, and
-`.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓. Report → `bots/reports/latest/index.html`. Update: `npx --yes github:arti47/play-bots init --update && npm install`.
+`.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓. Report → `bots/reports/latest/index.html`.
+**Tracks `main`** (2026-11-28, `init --main`): devDep `github:arti47/play-bots#main`; `pretest`/`prebots`/`prebots:quick` run
+`play-bots latest` (falls back to installed copy offline); `npm run bots:update` reinstalls from `main`. Adapter unchanged; quick run clean.
 
 **Ported (2026-11-28)** — the bots now play real chapters:
 - **Modes** (one device, one player seat; the Narrator has no screen in this app): `solo` (GM-less solo journaling —
