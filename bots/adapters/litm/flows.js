@@ -114,15 +114,28 @@ async function spendPower(ctx, bot) {
     if (!sp || left <= 0 || !r.chance(0.85)) break;
     const sts = await readAny(ctx, "status");
     const mine = own(sts).filter((s) => ref.num(s.tier) > 0 && s.name);
-    const e = r.weighted([["status", 4], ["detail", 2], ["feat", 1], ["bag", left >= 2 ? 2 : 0.5], ["reduce", mine.length ? 3 : 0]])[0];
+    const lessen = sp.lessen === "1";   // a 7–9 reaction may only lessen the Consequences
+    const e = lessen ? r.weighted([["lsin", 4], ["lskeep", 1], ["lstag", left >= 2 ? 1 : 0], ["lsloss", left >= 2 ? 1 : 0]])[0]
+      : r.weighted([["status", 4], ["detail", 2], ["feat", 1], ["bag", left >= 2 ? 2 : 0.5], ["reduce", mine.length ? 3 : 0], ["lsin", sp.reaction === "1" ? 2 : 0]])[0];
+    if (lessen) {
+      const tiles = (await ctx.screen.all("spend-effect")).map((t) => t.e);
+      const bad = tiles.filter((t) => !/^ls/.test(t));
+      if (bad.length) await ctx.find("rules", `A 7–9 reaction offers non-lessen Effects (${bad.join(", ")}) — the rules allow only lessening`, "", bot);
+    }
     const label = `Spend ${e}`;
-    if (e === "detail" || e === "feat") {
+    if (e === "detail" || e === "feat" || e === "lstag" || e === "lsloss") {
       await ctx.need(bot, "spend-effect", { where: { e } }, label);
       await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e), (await ctx.screen.read("spend")).left));
       continue;
     }
     await ctx.need(bot, "spend-effect", { where: { e } }, label);
-    if (e === "status") {
+    if (e === "lsin" || e === "lskeep") {
+      const tier = r.int(1, Math.min(left, 2));
+      await ctx.screen.type("spend-name", r.pick(HARMS));
+      for (let k = 1; k < tier; k++) await ctx.screen.tap("spend-plus");
+      await ctx.need(bot, "spend-apply", null, label);
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left));
+    } else if (e === "status") {
       const name = r.pick(STATUSES), tier = r.int(1, Math.min(left, 3));
       await ctx.screen.type("spend-name", name);
       for (let k = 1; k < tier; k++) await ctx.screen.tap("spend-plus");
@@ -207,18 +220,47 @@ async function camp(ctx, bot, tookConsequences) {
   if (!(await ctx.screen.waitFor("camp"))) return ctx.find("stall", "Ended the chapter but the camp sheet did not open", "", bot);
   if (tookConsequences) await ctx.screen.check("camp-conseq", true);
   const lim = ref.num((await ctx.screen.read("camp")).limit);
-  // Rest
-  const sts = own(await readAny(ctx, "status")).filter((s) => ref.num(s.tier) > 0);
+  // Rest: power tags come back; the player (as Narrator, solo) rules each status expired / partly recovered / persisting.
   await ctx.need(bot, "camp-rest", null, "Camp: Rest");
   const pickTags = (await ctx.screen.all("camp-rest-tag")).map((t) => t.id);
+  const ruled = [];
+  for (const sel of await ctx.screen.all("camp-rest-status")) {
+    const v = bot.rng.weighted([["expire", 5], ["part", 2], ["keep", 1]])[0];
+    await ctx.screen.choose("camp-rest-status", v, { where: { id: sel.id } });
+    ruled.push({ id: sel.id, v, before: (await readAny(ctx, "status")).find((x) => x.id === sel.id) });
+  }
   await ctx.need(bot, "camp-rest-ok", null, "Camp: confirm Rest");
   const after = await readAny(ctx, "status");
-  for (const s of sts) await report(ctx, bot, ref.statusAfter(`Rest lowers ${s.name}-${s.tier} by one tier`, ref.reduceBoxes(s.boxes, 1), after.find((x) => x.id === s.id)));
+  for (const x of ruled) {
+    const now = after.find((s) => s.id === x.id), b = x.before;
+    if (x.v === "expire" && now) await ctx.find("rules", `Rest: ${b.name} was ruled expired but is still there`, "", bot);
+    if (x.v === "keep") await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} persists`, b.boxes, now));
+    if (x.v === "part") { const want = ref.reduceBoxes(b.boxes, 1);
+      if (want === "000000") { if (now) await ctx.find("rules", `Rest: ${b.name} reduced below tier 1 should be removed`, "", bot); }
+      else await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} partly recovers`, want, now)); }
+  }
   bot.mem.recovered = pickTags;   // checked at the next ACT: they must be invocable again
-  // Fill the remaining activities, then try one more: the rules allow only the limit.
+  // Camp Actions without rolling (spend half rounded up), then one tap past the limit.
   for (let k = 1; k <= lim; k++) {
-    await ctx.screen.tap("camp-action", { enabled: false });   // the last tap is one more than the rules allow
-    await wait(ctx, 60);
+    const c = await ctx.screen.read("camp");
+    if (ref.num(c.used) >= ref.num(c.limit)) {
+      const btn = await ctx.screen.read("camp-action");
+      if (btn && !btn.disabled) await ctx.find("rules", "Camp Action is still offered after all activities are used", "", bot);
+      break;
+    }
+    await ctx.need(bot, "camp-action", null, "Camp: Camp Action");
+    await ctx.screen.type("camp-act-text", bot.rng.pick(["mend my cloak", "scout the ridge", "cook a hare stew"]));
+    const pow = bot.rng.int(1, 5);
+    for (let i = 1; i < pow; i++) await ctx.screen.tap("camp-act-plus");
+    const shown = ref.num((await ctx.screen.read("camp-act-power") || {}).power);
+    if (shown !== pow) await ctx.find("consistency", `Camp Action Power shows ${shown} after setting ${pow}`, "", bot);
+    await ctx.need(bot, "camp-act-half", null, "Camp Action: spend half");
+    const sp = await ctx.screen.read("spend");
+    if (!sp) { await ctx.find("stall", "Spent a Camp Action without rolling but no Spend panel opened", "", bot); continue; }
+    if (ref.num(sp.total) !== ref.campHalf(pow)) await ctx.find("rules", `Camp Action with Power ${pow}: the app gives ${sp.total} to spend, the rules give ${ref.campHalf(pow)} (half, rounded up)`, "", bot);
+    await ctx.need(bot, "spend-effect", { where: { e: "detail" } }, "Camp spend");
+    await ctx.need(bot, "spend-done", null, "Camp spend: done");
+    if (!(await ctx.screen.has("camp"))) await ctx.find("stall", "Finishing a camp spend left the camp sheet", "", bot);
     await report(ctx, bot, ref.campActivities(await ctx.screen.read("camp")));
   }
   await ctx.need(bot, "camp-done", null, "Camp: done");

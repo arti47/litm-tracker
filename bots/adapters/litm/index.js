@@ -37,7 +37,8 @@ module.exports = {
     "spend-status": { css: "#sp_sel" }, "spend-amt-plus": { css: "#sp_ap" }, "spend-bag": { css: "#sp_bt" },
     "status-name": { css: "[data-bot=status][data-bot-name=''] input.nm" },
     "camp-conseq": { css: "#camp_conseq" }, "camp-rest": { css: "#camp_rest" }, "camp-rest-ok": { css: "#camp_restok" },
-    "camp-action": { css: "#camp_action" }, "camp-done": { css: "#camp_done" },
+    "camp-action": { css: "#camp_action" }, "camp-act-text": { css: "#camp_atext" }, "camp-act-plus": { css: "#camp_app" },
+    "camp-act-half": { css: "#camp_ahalf" }, "camp-act-roll": { css: "#camp_aroll" }, "camp-done": { css: "#camp_done" },
     toast: { css: "#toast.show" },
   },
 
@@ -106,6 +107,8 @@ module.exports = {
 
   drive: {
     route: "() => document.body.dataset.tab || 'journal'",
+    // After a reload, return to that screen (the ACT flow reopens at step 1; overlays are not restored).
+    goRoute: "(r) => { try { if (r === 'roll') startAct(); else showTab(r); } catch (_) {} }",
     stateLines: "() => { const q=(s)=>[...document.querySelectorAll(s)]; const p=document.querySelector('[data-bot=roll-power]'); return [ 'Power: ' + (p ? p.dataset.botPower : '?'), 'Statuses: ' + (q('[data-bot=status]').map(e=>e.dataset.botName+'-'+e.dataset.botTier).join(', ') || 'none'), ...q('[data-bot=story-entry]').slice(-4).map(e=>'  · ' + e.textContent.replace(/\\s+/g,' ').trim().slice(0,120)) ]; }",
     verbs: { journal: { help: "the whole story", run: async ({ page }) => page.evaluate(() => [...document.querySelectorAll("[data-bot=story-entry]")].map((e) => "· " + e.textContent.replace(/\s+/g, " ").trim()).join("\n") || "(empty)") } },
   },

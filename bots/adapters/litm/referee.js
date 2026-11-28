@@ -10,17 +10,21 @@
    - Roll 2d6 + Power: 10+ Success · 7–9 Success & Consequences · 6− Consequences.
      Double sixes = Success regardless; double ones = Consequences regardless (unless Beyond Luck).
    - Action success: spend Power on Effects; Rule of Minimum One (always at least 1).
-   - Reaction: 10+ spend Power+1 · 7–9 spend Power only to lessen · 6− take the Consequences as-is.
+   - Reaction (p.162): 10+ spend Power+1 on any Effect (minimum 2) · 7–9 spend Power only to lessen
+     (minimum 1) · 6− take the Consequences as-is. Lessen costs: block a new story tag 2, keep a tag 2,
+     avoid an incoming status / keep an existing one 1 per tier.
    - A burned tag is scratched after the roll; single-use tags (Fellowship power tags, relationship
      tags) are scratched once invoked as helpful.
    - Statuses: giving tier t marks box t; if it is already marked, the mark moves right to the next
-     free box. Reducing by n moves every mark n boxes left. Tier = the highest marked box.
+     free box. Reducing by n moves every mark n boxes left; all marks pushed below 1 → the status is
+     removed (p.168). Tier = the highest marked box.
    - Effect costs: status = its tier; reduce = amount; backpack story tag = 2 (1 if single-use with
      1 Power left); recover a scratched tag = 2; a detail or extra feat = 1.
-   - Camping: each Hero takes 2 activities (3 if they took Consequences). Rest recovers scratched
-     personal tags and lowers your statuses by one tier.
-   Oracle supplement (Question · Yes/No): 2d6 — double ones Extreme No, 2–6 No, 7–9 Yes-but/No-but,
-     10+ Yes, double sixes Extreme Yes (bands 0–4).                                                 */
+   - Camping (p.180): each Hero takes 2 activities; a 3rd may be chosen at the expense of Consequences.
+     Rest restores power tags that naturally recover; the Narrator expires statuses (some persist or
+     partly recover). Camp Action without rolling: with 1+ Power, spend half rounded up.
+   Oracle supplement (Question · Yes/No): 2d6 + Power — double ones Extreme No and double sixes Extreme
+     Yes regardless of Power; otherwise 6− No, 7–9 Yes-but/No-but, 10+ Yes (bands 0–4).                                                 */
 const num = (v) => (v === undefined || v === null || v === "" ? null : Number(v));
 const rules = (message, detail) => ({ type: "rules", message, detail: detail || "" });
 
@@ -59,7 +63,7 @@ function outcome(r) {
   else if (d1 === 1 && d2 === 1 && !r.beyondluck) tier = "lose";
   if (r.tier !== tier) out.push(rules(`Rolled ${d1}+${d2} with Power ${pw}: the app says ${r.tier}, the rules say ${tier}`));
   const reaction = !!r.reaction;
-  const spend = reaction ? (tier === "win" ? Math.max(1, pw + 1) : tier === "mixed" ? Math.max(1, pw) : 0)
+  const spend = reaction ? (tier === "win" ? Math.max(2, pw + 1) : tier === "mixed" ? Math.max(1, pw) : 0)
                          : (tier === "lose" ? 0 : Math.max(1, pw));
   if (num(r.spend) !== spend) out.push(rules(`${reaction ? "Reaction" : "Action"} ${tier} with Power ${pw}: the app offers ${r.spend} Power to spend, the rules give ${spend}`));
   return out;
@@ -79,13 +83,14 @@ function reduceBoxes(boxes, n) {
 }
 const tierOf = (boxes) => (boxes || "").lastIndexOf("1") + 1;
 function statusAfter(label, wantBoxes, st) {
+  if (wantBoxes === "000000") return st ? [rules(`${label}: every mark fell below 1, so the status should be removed — it still shows ${st.boxes}`)] : [];
   if (!st) return [rules(`${label}: the status is missing afterwards`)];
   return st.boxes !== wantBoxes ? [rules(`${label}: boxes show ${st.boxes} (tier ${st.tier}), the rules give ${wantBoxes} (tier ${tierOf(wantBoxes)})`)] : [];
 }
 
 // Effect costs (Core Rulebook — Spending Power on Effects).
 function effectCost(e, { tier = 1, amt = 1, left = 0 } = {}) {
-  return { status: tier, foe: tier, reduce: amt, bag: left === 1 ? 1 : 2, recover: 2, detail: 1, feat: 1, progress: amt, other: amt }[e];
+  return { lsin: tier, lskeep: tier, lstag: 2, lsloss: 2, status: tier, foe: tier, reduce: amt, bag: left === 1 ? 1 : 2, recover: 2, detail: 1, feat: 1, progress: amt, other: amt }[e];
 }
 function spendLeft(label, before, cost, after) {
   const want = before - cost;
@@ -93,6 +98,7 @@ function spendLeft(label, before, cost, after) {
 }
 
 // Camping: 2 activities (3 after Consequences).
+const campHalf = (p) => (p >= 1 ? Math.ceil(p / 2) : null);   // null: can't spend without rolling
 function campActivities(c) {
   if (!c) return [];
   const used = num(c.used), lim = num(c.limit);
@@ -102,11 +108,12 @@ function campActivities(c) {
 // Oracle Yes/No: dice from the entry's result "(a+b)".
 function yesNo(e) {
   if (!e) return [];
-  const m = String(e.result || "").match(/\((\d)\+(\d)\)\s*$/);
+  const m = String(e.result || "").match(/\((\d)\+(\d)(?:([+−-])(\d+))?\)\s*$/);
   if (!m) return [rules("A Yes/No answer shows no dice")];
-  const a = +m[1], b = +m[2], s = a + b;
+  const pw = m[3] ? (m[3] === "+" ? 1 : -1) * +m[4] : 0;
+  const a = +m[1], b = +m[2], s = a + b + pw;
   const want = a === 1 && b === 1 ? 0 : a === 6 && b === 6 ? 4 : s <= 6 ? 1 : s <= 9 ? 2 : 3;
-  return num(e.seal) !== want ? [rules(`Yes/No rolled ${a}+${b}: the app answers band ${e.seal}, the Oracle gives band ${want}`)] : [];
+  return num(e.seal) !== want ? [rules(`Yes/No rolled ${a}+${b}${pw ? " Power " + pw : ""}: the app answers band ${e.seal}, the Oracle gives band ${want}`)] : [];
 }
 
-module.exports = { num, expectedPower, power, oneBurn, outcome, giveBoxes, reduceBoxes, tierOf, statusAfter, effectCost, spendLeft, campActivities, yesNo };
+module.exports = { campHalf, num, expectedPower, power, oneBurn, outcome, giveBoxes, reduceBoxes, tierOf, statusAfter, effectCost, spendLeft, campActivities, yesNo };

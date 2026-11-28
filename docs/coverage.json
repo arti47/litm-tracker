@@ -457,15 +457,57 @@
     {
       "id": "camp-rest-natural",
       "source": "Core Book — Camping (Rest)",
-      "summary": "Rest recovers statuses and scratched power tags that would naturally be recovered after a rest; the Narrator may rule some don't (broken gear, harsh camp).",
+      "summary": "Rest restores power tags that would naturally recover; most statuses expire, some persist or partly recover (per-status Expires / −1 tier / Persists); scratched story tags are gone (Core Book p.180, p.154).",
       "marker": "function restCandidates",
       "status": "implemented"
     },
     {
       "id": "camp-activity-limit",
       "source": "Core Book — Camping (activities)",
-      "summary": "Each Hero takes 2 camp activities (3 if they took Consequences); further Rest/Reflect/Camp Action is refused.",
+      "summary": "Each Hero takes 2 camp activities; a 3rd may be chosen at the expense of Consequences (p.180); further activities are refused.",
       "marker": "function campFull",
+      "status": "implemented"
+    },
+    {
+      "id": "reaction-min-two",
+      "source": "Core Book p.162 — Reactions",
+      "summary": "Reaction 10+: spend Power+1 on any Effect, minimum 2 Power; 7–9: lessen only, minimum 1.",
+      "marker": "const sp=Math.max(2,power+1)",
+      "status": "implemented"
+    },
+    {
+      "id": "reaction-lessen-costs",
+      "source": "Core Book p.162 — Lessen Consequences",
+      "summary": "Lessen: prevent a story tag being added 2 · prevent losing a tag 2 · avoid an incoming status 1/tier · avoid losing an existing status 1/tier; a 7–9 reaction offers only these.",
+      "marker": "if(spend.reaction) E = spend.lessenOnly ? LS : LS.concat(E)",
+      "status": "implemented"
+    },
+    {
+      "id": "status-zero-removed",
+      "source": "Core Book p.166, p.168 — Reducing and removing a status",
+      "summary": "All marks pushed below 1 removes the status.",
+      "marker": "all marks pushed below 1 → status removed",
+      "status": "implemented"
+    },
+    {
+      "id": "camp-action-half",
+      "source": "Core Book p.180 — Take a Camp Action",
+      "summary": "Count Power; roll and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.",
+      "marker": "function campActHalf",
+      "status": "implemented"
+    },
+    {
+      "id": "camp-expire-foes",
+      "source": "Core Book Glossary p.240 — Expire",
+      "summary": "Story tags and statuses that no longer make sense expire at the end of a scene or the start of a camp (foes' statuses offered for expiry in camp step 1).",
+      "marker": "camp_expfoe",
+      "status": "implemented"
+    },
+    {
+      "id": "oracle-yesno-power",
+      "source": "Oracle (Core Book Vol. II p.240–241) — Yes or No answer",
+      "summary": "2d6 + Power (tags swaying toward Yes +, No −); double ones Extreme No and double sixes Extreme Yes regardless.",
+      "marker": "tot=a+c2+pw",
       "status": "implemented"
     }
   ]

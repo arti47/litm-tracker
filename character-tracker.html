@@ -1517,6 +1517,8 @@ body:has(.overlay.show) .composer, body.coach-active .composer { display: none !
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .cmp-btns .cmp-act { flex: 1.6; background: var(--btn); color: #fff; border-color: var(--btn); font-family: var(--font-display); letter-spacing: .06em; }
 .cmp-btns .ico { width: 18px; height: 18px; }
+.cmp-btns .cmp-pow { flex: 0 0 auto; width: 62px; border: 1px solid var(--border); border-radius: 12px; padding: 0 4px; font-weight: 700; background: var(--bg-deep); color: var(--teal); }
+body:not(.solo) .cmp-pow { display: none; }
 @media (min-width: 900px) { .composer { left: 50%; transform: translateX(-50%); width: min(880px, 100%); border-radius: 16px 16px 0 0; } }
 
 /* ACT flow: intent banner + back to story */
@@ -1722,7 +1724,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
       <button data-step="2">③ Consequences</button>
     </div>
     <label class="fld"><span>Stakes — what's at risk right now</span><input type="text" id="sb_stakes" placeholder="e.g. reach the ford before nightfall"></label>
-    <label class="fld"><span>Challenges &amp; threats in view</span><textarea id="sb_threats" placeholder="Foes, Challenges, looming Threats the Narrator has shown…"></textarea></label>
+    <label class="fld"><span>Challenges &amp; threats in view</span><textarea id="sb_threats" placeholder="Foes, Challenges and looming Threats in view…"></textarea></label>
     <button class="btn wide" style="margin-top:6px" onclick="openCamp()">🏕️ Camp / Sojourn…</button>
     <button class="btn wide ghost" style="margin-top:6px" onclick="openJourney()">🧭 Journey montage…</button>
   </div>
@@ -1923,9 +1925,11 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <div class="ref-sec">
       <h3>Reactions (defending)</h3>
       <table><tbody>
-        <tr class="ref-row"><td>10+</td><td>Spend Power +1 on any Effect</td></tr>
+        <tr class="ref-row"><td>10+</td><td>Spend Power +1 on any Effect (lessening, or turning things in your favour)</td></tr>
         <tr class="ref-row"><td>7–9</td><td>Spend Power only to lessen the Consequences</td></tr>
         <tr class="ref-row"><td>6−</td><td>Suffer the Consequences as-is</td></tr>
+        <tr class="ref-row"><td>Minimum</td><td>At least 1 Power to spend; at least 2 on a 10+</td></tr>
+        <tr class="ref-row"><td>Lessen</td><td>Prevent a story tag being added · 2 · Prevent losing a power or story tag · 2 · Avoid an incoming status · 1 per tier · Avoid losing an existing status · 1 per tier</td></tr>
       </tbody></table>
     </div>
 
@@ -1955,7 +1959,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
 
     <div class="ref-sec">
       <h3>Camping</h3>
-      <p class="ref-row muted" style="line-height:1.5">Expire story tags → establish the place → each Hero takes 2 activities (3 with Consequences): <b>Rest</b> (recover statuses &amp; scratched power tags), <b>Reflect</b> (mark Improve on a theme), <b>Camp Action</b> (count Power, spend half without rolling, or roll). Then each Hero recovers a Fellowship power tag or renews one relationship tag.</p>
+      <p class="ref-row muted" style="line-height:1.5">Expire story tags → establish the place → each Hero takes 2 activities (a 3rd, played last, at the expense of Consequences): <b>Rest</b> (power tags that would naturally recover come back; most statuses expire, some persist or partly recover; scratched story tags are gone), <b>Reflect</b> (mark Improve on a theme), <b>Camp Action</b> (count Power; roll and risk Consequences, or with 1+ Power spend half, rounded up, without rolling). Foes' statuses and short-lived story tags expire as camp begins. Then each Hero recovers a Fellowship power tag or renews one relationship tag.</p>
     </div>
 
     <div class="ref-sec">
@@ -2166,6 +2170,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <h2>🏕️ Camp / Sojourn</h2>
     <p class="hint" style="margin:-8px 0 4px">Expire the scene's tags, establish your haven, take your activities, then recover one Fellowship part.</p>
     <div id="campBody"></div>
+    <div id="campSpend"></div>
   </div>
 </div>
 
@@ -2238,6 +2243,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
   <div class="cmp-btns">
     <button class="cmp-act" data-bot="cmp-act" onclick="cmpAct()">⚔️ Act</button>
     <button class="cmp-ask solo-only" data-bot="cmp-ask" onclick="cmpAsk()">🔮 Ask</button>
+    <select id="cmpPow" class="cmp-pow solo-only" data-bot="cmp-pow" aria-label="Power swaying the answer (tags toward Yes +, toward No −)" title="Power: tags & statuses swaying the answer toward Yes (+) or No (−)"><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>±0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
     <button class="cmp-note" data-bot="cmp-note" onclick="cmpNote()">✍️ Note</button>
   </div>
 </div>
@@ -3216,8 +3222,9 @@ $('sb_threats').oninput=e=>{ if(!S.sceneBoard)S.sceneBoard={step:-1,stakes:'',th
 
 // ----- Camp / Sojourn wizard -----
 let campCtx = null; // { limit, used, log:[] }
-function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); campCtx={limit:2,used:0,log:[],fel:null}; renderCamp(); $('campOverlay').classList.add('show'); }
-function closeCamp(){ const log=campCtx&&campCtx.log?campCtx.log.slice():[]; $('campOverlay').classList.remove('show'); campCtx=null;
+function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); if(!(_campPaused && campCtx)) campCtx={limit:2,used:0,log:[],fel:null}; _campPaused=false; renderCamp(); $('campOverlay').classList.add('show'); renderStory(); }
+function closeCamp(){ if(spend && spend._camp){ spend=null; $('spendBox').innerHTML=''; spendBoxHome(); } _campPaused=false;
+  const log=campCtx&&campCtx.log?campCtx.log.slice():[]; $('campOverlay').classList.remove('show'); campCtx=null;
   if(log.length) storyAdd({kind:'camp', items:log, text:''}, true);
   if(_endChapter){ _endChapter=false; storyNewChapter(); } else { save(); renderStory(); } }
 
@@ -3341,8 +3348,21 @@ function drawOracle(O){
       setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b><div class="sub">'+esc(line)+'</div><button class="btn sm ghost" style="margin-top:8px" onclick="oracleApplyScene(_orLastApply)">＋ Add as scene tag</button>'); oracleAdd('Challenge Action · '+_or.role, line); };
   } else if(oracleSel==='conseq'){
     b.innerHTML='<button class="btn sm" id="or_cq">🎲 Roll a Consequence (d66 + d6)</button>'+res;
-    $('or_cq').onclick=()=>{ const r=d66(), row=O.consequences[d66g9(r)], sp=row.specific[d6()-1]||row.specific[0]; _orLastApply=sp;
-      setRes('<b>d66 '+r+' — '+esc(row.title)+'</b><div class="sub">'+esc(row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6): '+esc(sp)+'</div><button class="btn sm ghost" style="margin-top:8px" onclick="oracleApplyScene(_orLastApply)">＋ Add as scene tag</button>'); oracleAdd('Consequence', row.title+' — '+sp); };
+    $('or_cq').onclick=()=>{
+      // "Roll again twice" / "Roll again and also …" are resolved here: the extra rolls are made for you (capped), and a
+      // result that is itself an instruction is never offered as a tag.
+      const out=[]; let guard=0;
+      const roll1=(depth)=>{ if(guard++>8) return; const r=d66(), row=O.consequences[d66g9(r)], d=d6(), sp=row.specific[d-1]||row.specific[0];
+        const twice=/^roll again twice/i.test(sp), also=sp.match(/^roll again and also (.+)$/i);
+        out.push({r,row,d,sp,ins:twice||!!also,also:also?also[1]:'',depth});
+        if(depth<3){ if(twice){ roll1(depth+1); roll1(depth+1); } else if(also) roll1(depth+1); } };
+      roll1(0);
+      const real=out.filter(x=>!x.ins).map(x=>x.sp).concat(out.filter(x=>x.also).map(x=>x.also));
+      _orLastApply=real[0]||''; window._orApplyList=real;
+      const rows=out.map(x=>'<div class="cq-row" style="margin-left:'+(x.depth*14)+'px"><b>d66 '+x.r+' — '+esc(x.row.title)+'</b><div class="sub">'+esc(x.row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6 '+x.d+'): '+esc(x.sp)+(x.ins?' <i>(rolled below)</i>':'')+'</div></div>').join('');
+      const btns=real.map((t,i)=>'<button class="btn sm ghost" style="margin:8px 6px 0 0" onclick="oracleApplyScene(window._orApplyList['+i+'])">＋ Add “'+esc(t)+'” as scene tag</button>').join('');
+      setRes(rows+'<div class="sub" style="opacity:.8;margin-top:6px">Turn it into a status or a tag — tap to add it to the scene, or give yourself the status on the Scene tab.</div>'+btns);
+      oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
   } else if(oracleSel==='revel'){
     b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res;
     b.querySelectorAll('#or_act button').forEach(btn=>btn.onclick=()=>{ _or.act=+btn.dataset.a; drawOracle(O); });
@@ -3458,10 +3478,11 @@ function restCandidates(){
   const tags=[];
   S.themes.forEach(th=>{ if(th._titleScr && (th.title||'').trim()) tags.push({id:'tt_'+th.id,label:th.title,src:th.title||th.type});
     th.power.forEach(t=>{ if(t.scratched && (t.text||'').trim()) tags.push({id:t.id,label:t.text,src:th.title||th.type}); }); });
-  S.backpack.forEach(t=>{ if(t.scratched && (t.text||'').trim()) tags.push({id:t.id,label:t.text,src:'Backpack'}); });
+  // scratched story tags are removed, not recovered (p.154) — so the backpack's scratched tags are not offered
+  const neg=S.backpack.filter(t=>t.type==='hindering' && !t.scratched && (t.text||'').trim());   // negative story tags may expire "if relevant"
   S.statuses.forEach(st=>{ if(!st.id) st.id=uid(); });
   const sts=S.statuses.filter(st=>(st.owner||'me')!=='foe' && st.boxes.some(Boolean));
-  return {tags,sts};
+  return {tags,sts,neg};
 }
 function campFull(){ if(campCtx.used>=campCtx.limit){ toast('No activities left — a Hero takes '+campCtx.limit+' at camp'); return true; } return false; }
 function campRest(){ if(campFull()) return; campCtx.restPick=true; renderCamp(); }
@@ -3469,8 +3490,12 @@ function campRestConfirm(){
   if(campFull()){ campCtx.restPick=false; renderCamp(); return; }
   const body=$('campBody'); let n=0, red=0;
   body.querySelectorAll('[data-rtag]:checked').forEach(cb=>{ recoverTagById(cb.dataset.rtag); n++; });
-  body.querySelectorAll('[data-rst]:checked').forEach(cb=>{ const st=S.statuses.find(x=>x.id===cb.dataset.rst); if(st){ for(let i=0;i<6;i++) st.boxes[i]=st.boxes[i+1]||false; red++; } });
-  campCtx.restPick=false; campCtx.used++; campCtx.log.push('Rest — recovered '+n+' scratched tag(s); reduced '+red+' status(es) by 1 tier');
+  let ex=0, part=0, negx=0;
+  body.querySelectorAll('select[data-rst]').forEach(sel=>{ const st=S.statuses.find(x=>x.id===sel.dataset.rst); if(!st) return;
+    if(sel.value==='expire'){ S.statuses.splice(S.statuses.indexOf(st),1); ex++; }
+    else if(sel.value==='part'){ for(let i=0;i<6;i++) st.boxes[i]=st.boxes[i+1]||false; if(!st.boxes.some(Boolean)) S.statuses.splice(S.statuses.indexOf(st),1); part++; } });
+  body.querySelectorAll('[data-rneg]:checked').forEach(cb=>{ const i=S.backpack.findIndex(x=>x.id===cb.dataset.rneg); if(i>=0){ S.backpack.splice(i,1); negx++; } });
+  campCtx.restPick=false; campCtx.used++; campCtx.log.push('Rest — recovered '+n+' power tag(s); '+ex+' status(es) expired'+(part?', '+part+' partly recovered (−1 tier)':'')+(negx?'; '+negx+' negative story tag(s) expired':''));
   save(); renderAll(); renderCamp();
 }
 function campReflect(idx){
@@ -3480,7 +3505,15 @@ function campReflect(idx){
   save(); renderAll(); renderCamp();
   if(th.improve>=3) openDev(th,'improve',()=>{ renderAll(); renderCamp(); });
 }
-function campAction(){ if(campFull()) return; campCtx.used++; campCtx.log.push('Camp Action — count Power, then spend half without rolling, or roll on the Roll tab'); renderCamp(); }
+function campAction(){ if(campFull()) return; campCtx.actPick=!campCtx.actPick; campCtx.apow=1; renderCamp(); }
+function campActText(){ const t=$('camp_atext'); return ((t&&t.value)||'').trim()||'a camp action'; }
+function campActHalf(){ if(campFull()) return; const p=campCtx.apow|0; if(p<1){ toast('Spending without rolling needs 1 Power or more'); return; }
+  const n=Math.ceil(p/2), what=campActText(); campCtx.used++; campCtx.actPick=false; campCtx.log.push('Camp Action — '+what+': Power '+p+', spent '+n+' without rolling'); renderCamp();
+  const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); }
+  openSpend(n,false); spend._camp=true; renderSpend(); try{ b.scrollIntoView({block:'nearest'}); }catch(e){} }
+let _campPaused=false;
+function campActRoll(){ if(campFull()) return; const what=campActText(); campCtx.used++; campCtx.actPick=false; campCtx.log.push('Camp Action — '+what+': rolled'); _campPaused=true;
+  $('campOverlay').classList.remove('show'); _pendingIntent=what; startAct(); toast('Roll your Camp Action — then 🏕️ Back to camp'); }
 function campFelDone(msg){ campCtx.fel=msg; campCtx.log.push(msg); save(); renderAll(); renderCamp(); }
 function campRecoverFellow(id){ if(campCtx.fel) return; if(id==='ft'){ S.fellowship._titleScr=false; campFelDone('Recovered Fellowship title — '+S.fellowship.title); return; }
   const t=S.fellowship.power.find(x=>x.id===id); if(t){ t.scratched=false; campFelDone('Recovered Fellowship power tag — '+t.text); } }
@@ -3497,27 +3530,38 @@ function renderCamp(){
   if(S.fellowship._titleScr && (S.fellowship.title||'').trim()) scratchedF.unshift({id:'ft',text:S.fellowship.title});
   const scratchedR=S.relationships.filter(r=>r.scratched);
   let h='';
-  h+='<div class="camp-meta" data-bot="camp" data-bot-used="'+campCtx.used+'" data-bot-limit="'+campCtx.limit+'" data-bot-fel="'+(campCtx.fel?'1':'')+'"><label class="camp-chk"><input type="checkbox" id="camp_conseq"'+(campCtx.limit===3?' checked':'')+'> Took Consequences (3 activities)</label>'
+  h+='<div class="camp-meta" data-bot="camp" data-bot-used="'+campCtx.used+'" data-bot-limit="'+campCtx.limit+'" data-bot-fel="'+(campCtx.fel?'1':'')+'"><label class="camp-chk"><input type="checkbox" id="camp_conseq" aria-label="Take a third activity at the expense of Consequences"'+(campCtx.limit===3?' checked':'')+'> Take a 3rd activity (accept Consequences)</label>'
     +'<div class="dv-gain" style="margin:0">Activities: '+campCtx.used+' / '+campCtx.limit+'</div></div>';
   // 1 expire
   h+='<h3 class="camp-h">1 · Expire story tags</h3>';
   if(scene.length){
     h+='<p class="hint">The scene\'s temporary tags fade as you make camp.</p><div id="camp_scene">';
-    scene.forEach((t,i)=>{ h+='<label class="dv-trade"><input type="checkbox" data-ei="'+i+'" checked> '+esc((t.text||'').trim()||'(blank)')+'</label>'; });
+    scene.forEach((t,i)=>{ h+='<label class="dv-trade"><input type="checkbox" data-ei="'+i+'" aria-label="Expire '+esc((t.text||'').trim()||'tag')+'" checked> '+esc((t.text||'').trim()||'(blank)')+'</label>'; });
     h+='</div><button class="btn ghost sm" id="camp_expire" style="margin-top:6px">Expire checked tags</button>';
   } else { h+='<p class="muted">No scene tags to expire.</p>'; }
+  const foeSts=S.statuses.filter(st=>(st.owner||'me')==='foe');
+  if(foeSts.length){ h+='<p class="hint" style="margin-top:8px">Foes\' statuses that no longer make sense expire too.</p><div id="camp_foes">'
+    +foeSts.map(st=>'<label class="dv-trade"><input type="checkbox" data-fx="'+esc(st.id)+'" aria-label="Expire '+esc(st.name||'status')+'" checked> 👹 '+esc((st.target?st.target+': ':'')+(st.name||'status'))+'-'+(st.boxes.lastIndexOf(true)+1)+'</label>').join('')
+    +'</div><button class="btn ghost sm" id="camp_expfoe" style="margin-top:6px">Expire checked statuses</button>'; }
   // 2 establish
   h+='<h3 class="camp-h">2 · Establish the place</h3><div class="row" style="align-items:flex-end">'
     +'<label class="fld" style="flex:1;margin:0"><span>A story tag for your camp / haven</span><input id="camp_place" placeholder="e.g. sheltered hollow"></label>'
     +'<button class="btn sm" id="camp_addplace">Add</button></div>';
   // 3 activities
-  h+='<h3 class="camp-h">3 · Activities</h3><p class="hint">Each Hero takes <b>2</b> (3 if they took Consequences): Rest, Reflect, or a Camp Action.</p>';
-  h+='<div class="seg" style="margin-top:4px"><button id="camp_rest"'+(campCtx.restPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>💤 Rest</button><button id="camp_action"'+(campCtx.used>=campCtx.limit?' disabled':'')+'>⚔️ Camp Action</button></div>';
+  h+='<h3 class="camp-h">3 · Activities</h3><p class="hint">Each Hero takes <b>2</b>: Rest, Reflect, or a Camp Action. You may choose a <b>3rd</b>, played last, at the expense of taking Consequences.</p>';
+  h+='<div class="seg" style="margin-top:4px"><button id="camp_rest"'+(campCtx.restPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>💤 Rest</button><button id="camp_action"'+(campCtx.actPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>⚔️ Camp Action</button></div>';
+  if(campCtx.actPick){ const ap=campCtx.apow|0;
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s conditions count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.</p>'
+      +'<label class="fld" style="margin:0 0 6px"><span>What do you do?</span><input id="camp_atext" placeholder="e.g. mend my cloak, scout the ridge"></label>'
+      +'<div class="row" style="align-items:center;gap:10px"><span class="muted">Power</span><div class="stepper"><button id="camp_apm" aria-label="Less Power">−</button><b style="min-width:26px;text-align:center" data-bot="camp-act-power" data-bot-power="'+ap+'">'+ap+'</b><button id="camp_app" aria-label="More Power">+</button></div></div>'
+      +'<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_ahalf"'+(ap<1?' disabled':'')+'>Spend '+(ap<1?'half':Math.ceil(ap/2))+' without rolling</button><button class="btn sm ghost" id="camp_aroll">🎲 Roll it</button></div></div>'; }
   if(campCtx.restPick){ const rc=restCandidates();
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Recover what would naturally recover after a rest. Untick anything that won\'t (e.g. broken gear needing a Camp Action, or a harsh campsite).</p>';
-    if(rc.tags.length) h+='<div class="camp-h2">Scratched tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
-    if(rc.sts.length) h+='<div class="camp-h2">Statuses (−1 tier)</div>'+rc.sts.map(st=>'<label class="camp-chk"><input type="checkbox" data-rst="'+esc(st.id)+'" checked> '+esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1)+'</label>').join('');
-    if(!rc.tags.length && !rc.sts.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. Mark any that persist or only partly recover (a short rest, harsh conditions). Scratched story tags are gone for good.</p>';
+    if(rc.tags.length) h+='<div class="camp-h2">Scratched power tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
+    if(rc.sts.length) h+='<div class="camp-h2">Statuses</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1);
+      return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire" selected>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep">Persists</option></select></label>'; }).join('');
+    if(rc.neg.length) h+='<div class="camp-h2">Negative story tags (expire if relevant)</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
+    if(!rc.tags.length && !rc.sts.length && !rc.neg.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
     h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_restok">Confirm Rest</button><button class="btn sm ghost" id="camp_restx">Cancel</button></div></div>'; }
   h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — mark Improve on…</span><select id="camp_reflsel">'
     +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'</select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit?' disabled':'')+'>Reflect</button></div>';
@@ -3545,16 +3589,21 @@ function renderCamp(){
   h+='<button class="btn wide" id="camp_done" style="margin-top:14px">Done</button>';
   body.innerHTML=h;
   // wire
-  $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; renderCamp(); };
+  $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
   if($('camp_expire')) $('camp_expire').onclick=()=>{
     const keep=[]; body.querySelectorAll('#camp_scene input[type=checkbox]').forEach(cb=>{ if(!cb.checked) keep.push(scene[+cb.dataset.ei]); });
     const removed=scene.length-keep.length; S.scene=keep; if(removed) campCtx.log.push('Expired '+removed+' scene tag(s)'); save(); renderAll(); renderCamp();
   };
+  if($('camp_expfoe')) $('camp_expfoe').onclick=()=>{ let n=0; body.querySelectorAll('#camp_foes [data-fx]:checked').forEach(cb=>{ const i=S.statuses.findIndex(x=>x.id===cb.dataset.fx); if(i>=0){ S.statuses.splice(i,1); n++; } });
+    if(n) campCtx.log.push('Expired '+n+' foe status(es)'); save(); renderAll(); renderCamp(); };
   $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} S.scene.push({id:uid(),text:v,type:'story',scratched:false}); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
   $('camp_rest').onclick=campRest;
   if($('camp_restok')) $('camp_restok').onclick=campRestConfirm;
   if($('camp_restx')) $('camp_restx').onclick=()=>{ campCtx.restPick=false; renderCamp(); };
   $('camp_action').onclick=campAction;
+  if($('camp_apm')){ const keep=()=>{ const t=$('camp_atext'); return t?t.value:''; };
+    const rer=(d)=>{ const v=keep(); campCtx.apow=Math.max(-6,Math.min(12,(campCtx.apow|0)+d)); renderCamp(); if($('camp_atext')) $('camp_atext').value=v; };
+    $('camp_apm').onclick=()=>rer(-1); $('camp_app').onclick=()=>rer(1); $('camp_ahalf').onclick=campActHalf; $('camp_aroll').onclick=campActRoll; }
   $('camp_reflect').onclick=()=>campReflect(+$('camp_reflsel').value);
   if($('camp_frec')) $('camp_frec').onclick=()=>campRecoverFellow($('camp_fsel').value);
   if($('camp_rren')) $('camp_rren').onclick=()=>campRenewRel(+$('camp_rsel').value);
@@ -3809,11 +3858,14 @@ function renderRoller(){
     if(t.foe) chip.title='Foe status — counts only if you tap it (helpful when it works for your action, hindering when against you).';
     chip.dataset.bot='roll-tag'; chip.dataset.botId=t.id; chip.dataset.botKind=t.kind; chip.dataset.botBase=t.base||0; chip.dataset.botTier=t.tier||0;
     chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botLabel=t.label;
+    chip.setAttribute('role','button'); chip.tabIndex=0; chip.setAttribute('aria-pressed', sel?'true':'false');
+    chip.setAttribute('aria-label', t.label+(t.kind==='status'?' (status, tier '+t.tier+')':t.kind==='weak'?' (weakness)':'')+': '+(sel==='help'?(burnId===t.id?'burned, +3':'helpful'):sel==='hind'?'hindering':'not invoked'));
+    chip.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleMod(t); } };
     chip.onclick=()=>{ cycleMod(t); };
     // burn flame for helpful non-status tags
     if(t.kind!=='status' && sel==='help'){
       const fl=document.createElement('button'); fl.className='burn'; fl.style.cssText='border:none;background:transparent;font-size:14px;padding:0 0 0 2px';
-      fl.textContent = burnId===t.id?'🔥':'🪵'; fl.dataset.bot='roll-burn'; fl.dataset.botId=t.id; fl.title='Burn this tag for +3';
+      fl.textContent = burnId===t.id?'🔥':'🪵'; fl.setAttribute('aria-label',(burnId===t.id?'Unburn ':'Burn ')+t.label+' for +3'); fl.dataset.bot='roll-burn'; fl.dataset.botId=t.id; fl.title='Burn this tag for +3';
       fl.onclick=(e)=>{ e.stopPropagation(); burnId = burnId===t.id?null:t.id; renderRoller(); };
       chip.appendChild(fl);
     }
@@ -3915,11 +3967,11 @@ function rollDice(){
 
     let cls=tier,big,sub,detail='';
     if(reaction){
-      if(tier==='win'){ const sp=Math.max(1,power+1); big=(total>=10||dbl6)?'10+ React!':'React!';
+      if(tier==='win'){ const sp=Math.max(2,power+1); /* Core Book p.162: minimum 2 Power on a 10+ reaction */ big=(total>=10||dbl6)?'10+ React!':'React!';
         sub='Spend Power +1 on any Effect — lessen or turn the blow.';
         detail='<div class="sub"><b>'+sp+' Power</b> to spend.</div>'; openSpend(sp,true); }
       else if(tier==='mixed'){ const sp=Math.max(1,power); big='7–9 — Lessen only';
-        sub='Spend Power only to lessen the Consequences.'; detail='<div class="sub"><b>'+sp+' Power</b> to lessen.</div>'; openSpend(sp,true); }
+        sub='Spend Power only to lessen the Consequences.'; detail='<div class="sub"><b>'+sp+' Power</b> to lessen.</div>'; openSpend(sp,true,true); }
       else { big='6− — Take it'; sub='Suffer the Consequences as-is.'; }
     } else {
       if(dbl6){ big='Success!'; sub='Double sixes — Success without Consequences.'; }
@@ -4017,6 +4069,7 @@ function giveStatusTier(name,tier,owner,target){
 }
 function reduceStatusByAmt(st,amt){
   for(let k=0;k<amt;k++){ for(let i=0;i<6;i++) st.boxes[i]=st.boxes[i+1]||false; }
+  if(!st.boxes.some(Boolean)){ const i=S.statuses.indexOf(st); if(i>=0) S.statuses.splice(i,1); }   // all marks pushed below 1 → status removed (p.168)
   renderStatuses(); save();
 }
 // ----- Effect spender -----
@@ -4059,13 +4112,16 @@ function seedEffect(e){
   renderSpend();
   const sf=$('spForm'); if(sf&&sf.scrollIntoView) sf.scrollIntoView({block:'nearest'});
 }
-function openSpend(total,isReaction){ spend={total:total,remaining:total,reaction:isReaction,log:[],_form:null}; renderSpend(); }
-function closeSpend(){ const back=spend && spend._entryId; spend=null; $('spendBox').innerHTML=''; save(); if(back) showTab('journal'); }
+function openSpend(total,isReaction,lessenOnly){ spend={total:total,remaining:total,reaction:isReaction,lessenOnly:!!lessenOnly,log:[],_form:null}; renderSpend(); }
+function spendBoxHome(){ const b=$('spendBox'); if(b && b._home){ b._home.p.insertBefore(b,b._home.n); b._home=null; } }
+function closeSpend(){ const back=spend && spend._entryId, inCamp=spend && spend._camp; spend=null; $('spendBox').innerHTML=''; spendBoxHome(); save();
+  if(inCamp){ if(campCtx) renderCamp(); return; } if(back) showTab('journal'); }
 function doSpend(cost,label,apply){
   if(cost>spend.remaining){ toast('Not enough Power'); return false; }
   spend.remaining-=cost; spend.log.push(label+' (−'+cost+')'); if(apply) apply(); return true;
 }
 function spForm(t){
+  if(t==='lstag'||t==='lsloss'){ doSpend(2, t==='lstag'?'prevented a story tag being added':'prevented losing a tag'); renderSpend(); return; }
   if(t==='detail'||t==='feat'){ doSpend(1, t==='detail'?'discovered a detail':'extra feat'); renderSpend(); return; }
   spend._form = (spend._form&&spend._form.type===t)?null:{type:t,tier:1,amt:1};
   renderSpend();
@@ -4074,13 +4130,16 @@ function renderSpend(){
   const box=$('spendBox'); if(!spend){ box.innerHTML=''; return; }
   if(spend._entryId){ const e=storyFind(spend._entryId); if(e){ e.effects=spend.log.slice(); } }
   const r=spend.remaining;
-  let h='<div class="card" style="margin-top:12px" data-bot="spend" data-bot-left="'+r+'" data-bot-total="'+spend.total+'" data-bot-reaction="'+(spend.reaction?'1':'')+'" data-bot-spent="'+spend.log.length+'">';
+  let h='<div class="card" style="margin-top:12px" data-bot="spend" data-bot-left="'+r+'" data-bot-total="'+spend.total+'" data-bot-reaction="'+(spend.reaction?'1':'')+'" data-bot-spent="'+spend.log.length+'" data-bot-lessen="'+(spend.lessenOnly?'1':'')+'" data-bot-camp="'+(spend._camp?'1':'')+'">';
   h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">';
   h+='<div class="powerbig" style="padding:0"><div class="n" style="font-size:30px">'+r+'</div><div class="l">Power left</div></div>';
-  h+='<div class="muted" style="flex:1">'+(spend.reaction?'Spend to lessen the blow':'Spend on Effects')+'</div>';
+  h+='<div class="muted" style="flex:1">'+(spend._camp?'Camp Action — spend without rolling':spend.lessenOnly?'Spend only to lessen the Consequences':spend.reaction?'Lessen the blow, or any Effect':'Spend on Effects')+'</div>';
   h+='<button class="btn ghost sm" data-bot="spend-done" onclick="closeSpend()">Done</button></div>';
-  const E=[['status','＋ Status'],['foe','👹 Foe status'],['reduce','− Status'],['bag','＋ Backpack'],['recover','Recover'],['progress','▲ Progress'],['detail','Detail · 1'],['feat','Feat · 1'],['other','Other…']];
-  const SPI={status:'shield',foe:'',reduce:'shield',bag:'backpack',recover:'refresh-ccw',progress:'target',detail:'search',feat:'zap',other:'pen-line'};
+  let E=[['status','＋ Status'],['foe','👹 Foe status'],['reduce','− Status'],['bag','＋ Backpack'],['recover','Recover'],['progress','▲ Progress'],['detail','Detail · 1'],['feat','Feat · 1'],['other','Other…']];
+  // Reactions — Lessen Consequences (Core Book p.162); a 7–9 reaction may only lessen, a 10+ may also take any Effect
+  const LS=[['lsin','🛡 Avoid incoming status'],['lskeep','🛡 Keep existing status'],['lstag','🛡 Block a new tag · 2'],['lsloss','🛡 Keep a tag · 2']];
+  if(spend.reaction) E = spend.lessenOnly ? LS : LS.concat(E);
+  const SPI={status:'shield',foe:'',reduce:'shield',bag:'backpack',recover:'refresh-ccw',progress:'target',detail:'search',feat:'zap',other:'pen-line',lsin:'',lskeep:'',lstag:'',lsloss:''};
   h+='<div class="seg sp-tiles">'+E.map(e=>'<button data-e="'+e[0]+'" data-bot="spend-effect" data-bot-e="'+e[0]+'" onclick="spForm(\''+e[0]+'\')"'+(spend._form&&spend._form.type===e[0]?' class="on"':'')+'>'+(SPI[e[0]]?icoSVG(SPI[e[0]]):'')+'<span>'+e[1]+'</span></button>').join('')+'</div>';
   h+='<div id="spForm"></div>';
   let fx=[];
@@ -4108,7 +4167,16 @@ function spSuggChips(w,f,field){
 }
 function drawSpForm(){
   const w=$('spForm'); if(!w||!spend._form) return; const f=spend._form, r=spend.remaining;
-  if(f.type==='status'){
+  if(f.type==='lsin'||f.type==='lskeep'){
+    const inc=f.type==='lsin';
+    w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>'+(inc?'Which incoming status do you avoid?':'Which status do you keep from losing?')+'</span><input id="sp_nm" placeholder="'+(inc?'e.g. wounded':'e.g. hidden')+'" value="'+esc(f.name||'')+'"></label>'
+      +'<div style="flex:0 0 auto"><span style="font-size:11px;color:var(--ink-soft)">Tiers</span><div class="stepper"><button id="sp_tm">−</button><b style="min-width:22px;text-align:center">'+f.tier+'</b><button id="sp_tp">+</button></div></div></div>'
+      +'<button class="btn sm" id="sp_apply" style="margin-top:8px">Apply · −'+f.tier+' Power</button>';
+    $('sp_nm').oninput=e=>f.name=e.target.value;
+    $('sp_tm').onclick=()=>{ f.tier=Math.max(1,f.tier-1); drawSpForm(); };
+    $('sp_tp').onclick=()=>{ f.tier=Math.min(Math.max(1,r),f.tier+1); drawSpForm(); };
+    $('sp_apply').onclick=()=>{ const nm=(f.name||'').trim()||'status'; if(doSpend(f.tier,(inc?'avoided ':'kept ')+f.tier+' tier'+(f.tier>1?'s':'')+' of '+nm)){ spend._form=null; renderSpend(); } };
+  } else if(f.type==='status'){
     w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>Give yourself a status</span><input id="sp_nm" placeholder="e.g. focused" value="'+esc(f.name||'')+'"></label>'
       +'<div style="flex:0 0 auto"><span style="font-size:11px;color:var(--ink-soft)">Tier</span><div class="stepper"><button id="sp_tm">−</button><b style="min-width:22px;text-align:center">'+f.tier+'</b><button id="sp_tp">+</button></div></div></div>'
       +'<button class="btn sm" id="sp_apply" style="margin-top:8px">Apply · −'+f.tier+' Power</button>';
@@ -4187,9 +4255,9 @@ document.querySelectorAll('#modeSeg button').forEach(b=>{
     $('rollHead').textContent = rollMode==='reaction'?'🛡️ Roll a Reaction':'🎲 Roll an Action';
     $('rollBtn').textContent = rollMode==='reaction'?'🛡️ Roll Reaction':'🎲 Roll 2d6 + Power';
     $('rollHint').innerHTML = rollMode==='reaction'
-      ? 'Defending: invoke only <b>reactive/passive</b> tags &amp; statuses (armour, alert, shielded, a counterspell…). <b>10+</b> spend Power+1 · <b>7–9</b> spend Power only to lessen · <b>6−</b> take it as-is.'
+      ? 'Defending: invoke only <b>reactive/passive</b> tags &amp; statuses (armour, alert, shielded, a counterspell…). <b>10+</b> spend Power+1 (min 2) on any Effect · <b>7–9</b> spend Power only to lessen (min 1) · <b>6−</b> take it as-is.'
       : 'Tap a tag to count it: helpful (+1), hindering (−1), off. Tap 🔥 to <b>burn</b> a helpful tag (+3, scratches it). Statuses: only your single highest helpful and hindering count.';
-    spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML='';
+    spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; updateRollDock();
   };
 });
 
@@ -4326,7 +4394,8 @@ function updateNewbieBanner(){ const el=$('newbieBanner'); if(el) el.style.displ
 function renderWcGallery(){ const g=$('wcGallery'); if(!g) return; const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premades)||[];
   g.innerHTML=P.map((c,i)=>'<button class="wc-hero" data-pm="'+i+'" data-bot="wc-hero" data-bot-name="'+esc(c.name)+'">'+heroCrestSVG({heroName:c.name,themes:c.themes},46)+'<span>'+esc(c.name)+'</span></button>').join('')
     +'<button class="wc-hero wc-own" onclick="welcomeGo(\'premade\')"><span class="wc-plus">＋</span><span>Build my own</span></button>';
-  g.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ const c=P[+b.dataset.pm]; const h=heroFromPremade(c); roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }); }
+  g.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ const c=P[+b.dataset.pm]; const h=heroFromPremade(c);
+    if(heroIsUntouched()){ const i=roster.findIndex(x=>x.id===S.id); if(i>=0) roster.splice(i,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }); }
 function maybeWelcome(){
   if(localStorage.getItem(LS_SEEN)==='1') return;
   setTimeout(renderWcGallery,0);   // LITM_DATA is defined later in the script
@@ -4553,11 +4622,13 @@ function storyNextHTML(){
   let h='';
   if(last && last.kind==='turn' && last.tier!=='win' && !last.reaction){
     h='<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
+      +((spend && spend.remaining>0 && !spend._camp)?'<button data-bot="next-spend" onclick="storyGoSpend()">✨ Spend '+spend.remaining+' Power</button>':'')
       +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>'
       +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button></div></div>';
-  } else if(last && last.kind==='turn' && spend && spend.remaining>0){
+  } else if(last && last.kind==='turn' && spend && spend.remaining>0 && !spend._camp){
     h='<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button></div></div>';
   }
+  if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button></div></div>';
   return h;
 }
 function storyGoSpend(){ showTab('roll'); actGo(3); setTimeout(()=>{ const b=$('spendBox'); if(b) try{ b.scrollIntoView({block:'center'}); }catch(e){} },60); }
@@ -4636,12 +4707,13 @@ function cmpPrime(kind){ const t=$('cmpText'); t.dataset.kind=kind; t.placeholde
 function cmpAsk(){
   const q=cmpText(); if(!q){ toast('Write a yes/no question first'); $('cmpText').focus(); return; }
   const O=litmOracle(); if(!O||!O.yesno){ toast('Oracle data not loaded'); return; }
-  const a=d6(), c2=d6(), tot=a+c2, d1=a===1&&c2===1, d6b=a===6&&c2===6;
+  const pw=+(($('cmpPow')||{}).value||0);
+  const a=d6(), c2=d6(), tot=a+c2+pw, d1=a===1&&c2===1, d6b=a===6&&c2===6;
   const band=d1?O.yesno[0]:d6b?O.yesno[4]:tot<=6?O.yesno[1]:tot<=9?O.yesno[2]:O.yesno[3];
   const bi=O.yesno.indexOf(band), seal=String(band.answer).split(/\s+—\s+|\.\s*$/)[0];
   _storyScrollEnd=true;
-  oracleAdd('Question · Yes/No', q+' → '+band.label+': '+band.answer, {seal:bi, sealText:seal, result:q+' → '+band.answer+' ('+a+'+'+c2+')'});
-  cmpClear(); if(bi===4) setTimeout(()=>celebrate($('storyFeed').lastElementChild),80);
+  oracleAdd('Question · Yes/No', q+' → '+band.label+': '+band.answer, {seal:bi, sealText:seal, result:q+' → '+band.answer+' ('+a+'+'+c2+(pw?(pw>0?'+':'−')+Math.abs(pw):'')+')'});
+  cmpClear(); if($('cmpPow')) $('cmpPow').value='0'; if(bi===4) setTimeout(()=>celebrate($('storyFeed').lastElementChild),80);
 }
 (function(){ const t=$('cmpText'); if(t){ t.addEventListener('input',cmpGrow); t.addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); cmpAct(); } }); } })();
 
@@ -4876,7 +4948,7 @@ let _rollBtnVisible=true;
 function updateRollDock(){
   const d=$('rollDock'); if(!d) return;
   const st=+(document.body.dataset.act||3), flow=st<3 && !actWide();
-  const db=$('dockBtn'); if(db) db.innerHTML=flow? 'Next ›' : icoSVG('dices')+' Roll 2d6 + Power';
+  const db=$('dockBtn'); if(db) db.innerHTML=flow? 'Next ›' : (rollMode==='reaction'? icoSVG('shield')+' Roll Reaction' : icoSVG('dices')+' Roll 2d6 + Power');
   const show = document.body.dataset.tab==='roll' && (flow || !_rollBtnVisible);
   d.classList.toggle('show', show); d.setAttribute('aria-hidden', String(!show)); d.inert=!show;
 }
