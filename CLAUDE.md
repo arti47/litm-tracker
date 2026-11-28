@@ -59,7 +59,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v70` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v71` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -1037,7 +1037,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **73 entries** (65 implemented / 3 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **75 entries** (67 implemented / 3 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1132,6 +1132,14 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   → ✍ Write it as a Consequence (`oracleWrite`); "(add a negative tag)" and plain lines → scene tag) — no instruction is
   ever added as a tag; single-use chips show ① before the roll. Rules questions on Conflict "Roll again twice", Mighty
   aspect count, last-weakness removal, 3rd-activity Consequences and Journey "time passes" sent to the owner (NotebookLM).
+- **Rules pass 3 (2026-11-28, owner's NotebookLM answers)**: Profile Builder **Mighty aspects** = Adventure − 1 + Greatness,
+  or with 0 Adventure move 1 Greatness down (total unchanged) (`pbMighty`, shown as "N Adventure · M Greatness"); a Challenge
+  **enters with its own statuses totalling CR** (Step 4 input "armoured-2, alert-1", live sum check `pbStsNote`; Track this
+  Challenge adds them as marked foe statuses, Limit 6, beside the empty Limit tracks). **Not specified by the book → app
+  calls:** Conflict "Roll again twice" rolls the column twice more and shows both; removing a theme's last weakness stays
+  allowed; after a camp with a 3rd activity the Story prompts **"take its Consequences"** (`_campConseq`, cleared by a written
+  Consequence or Done); Journey **time passes** explained as the *time-passes* progress status (warning at tier 4, per the
+  Consequence Oracle). 2 new coverage entries.
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats

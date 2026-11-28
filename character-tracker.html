@@ -3226,7 +3226,9 @@ $('sb_threats').oninput=e=>{ if(!S.sceneBoard)S.sceneBoard={step:-1,stakes:'',th
 // ----- Camp / Sojourn wizard -----
 let campCtx = null; // { limit, used, log:[] }
 function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); if(!(_campPaused && campCtx)) campCtx={limit:2,used:0,log:[],fel:null}; _campPaused=false; renderCamp(); $('campOverlay').classList.add('show'); renderStory(); }
+let _campConseq=false;
 function closeCamp(){ if(spend && spend._camp){ spend=null; $('spendBox').innerHTML=''; spendBoxHome(); } _campPaused=false;
+  if(campCtx && campCtx.limit===3) _campConseq=true;
   const log=campCtx&&campCtx.log?campCtx.log.slice():[]; $('campOverlay').classList.remove('show'); campCtx=null;
   if(log.length) storyAdd({kind:'camp', items:log, text:''}, true);
   if(_endChapter){ _endChapter=false; storyNewChapter(); } else { save(); renderStory(); } }
@@ -3240,7 +3242,7 @@ function renderJourney(){
   let h='<label class="fld"><span>Destination</span><input id="jr_dest" placeholder="e.g. the North Slope, above the treeline" value="'+esc(j.dest||'')+'"></label>';
   h+='<h3 style="margin:12px 0 4px">Legs to arrival</h3><p class="hint" style="margin:0 0 6px">Tap a box to set how far you\'ve come; clearing a vignette also advances one leg.</p><div class="boxes" id="jr_boxes"></div>';
   h+='<div class="status-meta"><span>Legs</span><select id="jr_max"></select>'+(cur>=max?'<span class="lim-warn" style="color:var(--teal)">✓ Arrived at '+esc(j.dest||'your destination')+'!</span>':'')+'</div>';
-  h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — bump it on a Consequence or an ignored road Threat.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>';
+  h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — <i>time-passes</i> is a progress status: bump it when a Consequence (or an ignored road Threat) gives time-passes. At tier 4 the Oracle\'s Consequence gets much worse.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>'+((j.time||0)>=4?'<p class="hint" style="color:var(--hind,#b3261e);margin:4px 0 0">⚠ time-passes-4 — things turn much worse.</p>':'');
   h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
   h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button>';
   w.innerHTML=h;
@@ -3323,7 +3325,10 @@ function drawOracle(O){
   } else if(oracleSel==='conflict'){
     b.innerHTML='<button class="btn sm" id="or_call">🎲 Roll a whole scene</button><p class="hint" style="margin:8px 0 2px">Each column, tap 🎲 to (re)roll just that one:</p><div id="or_cols"></div><button class="btn sm ghost" id="or_toroll" style="margin-top:10px">⚔️ Act — go to Roll</button>';
     $('or_toroll').onclick=()=>showTab('roll');
-    const rollCol=key=>{ let r,g,n=0; do{ r=d66(); g=d66g12(r); }while(g===11 && ++n<24); if(g===11) g=10; return {r,text:O.conflict[key][g]}; };
+    // "Roll again twice" (64–66) isn't explained by the book: the app rolls that column twice more and shows both (re-rolling any further "again")
+    const rollCol=key=>{ const one=()=>{ let r,g,n=0; do{ r=d66(); g=d66g12(r); }while(g===11 && ++n<24); if(g===11) g=10; return {r,text:O.conflict[key][g]}; };
+      const r=d66(), g=d66g12(r); if(g!==11) return {r,text:O.conflict[key][g]};
+      const a=one(), b2=one(); return {r, text:'Roll again twice → '+a.text+' + '+b2.text}; };
     const draw=()=>{ $('or_cols').innerHTML=O.conflictCols.map(([key,label])=>{ const cur=_or.conflict[key];
       return '<div class="orc-row"><div class="orc-l">'+esc(label)+'</div><div class="orc-v">'+(cur?'<b>'+cur.r+'</b> '+esc(cur.text):'<span class="muted">—</span>')+'</div><button class="ic" data-rc="'+key+'" style="flex:none" aria-label="Re-roll '+esc(label)+'" title="Re-roll '+esc(label)+'">🎲</button></div>'; }).join('');
       $('or_cols').querySelectorAll('[data-rc]').forEach(btn=>btn.onclick=()=>{ const key=btn.dataset.rc; _or.conflict[key]=rollCol(key); draw();
@@ -3378,11 +3383,18 @@ function drawOracle(O){
 const PB_ASPECTS=['size','numbers','skill','magic','influence','cunning','riches','speed','ferocity','armor'];
 const PB_LIMITS=['harm','convince','trick','threaten','destroy','subdue','dispel','banish','catch','escape'];
 function pbHelp(t){ return '<details class="howto pb-help"><summary>ℹ️ How this works</summary><div class="howto-body"><p class="sub" style="margin:6px 0">'+esc(t)+'</p></div></details>'; }
-function pbSummary(){ const p=_or.pb, mighty=Math.max(0,(p.adv||0)+(p.great||0)-1), cr=p.cr||0;
+function pbMighty(p){ const a=p.adv||0, g=p.great||0;   // → {adv, great, total} at the Challenge's levels
+  if(a>0) return {adv:a-1, great:g, total:a-1+g};
+  if(g>0) return {adv:1, great:g-1, total:g};
+  return {adv:0, great:0, total:0}; }
+function pbSts(p){ return String(p.sts||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.match(/^(.*?)[-\s]+(\d)$/); return m?{name:m[1].trim(),tier:Math.max(1,Math.min(6,+m[2]))}:{name:x,tier:1}; }).filter(x=>x.name); }
+function pbStsNote(p){ const t=pbSts(p).reduce((a,x)=>a+x.tier,0), cr=p.cr||0; return t? ('Tiers so far: <b>'+t+'</b> of '+cr+(t===cr?' ✓':t>cr?' — too many':'')) : ''; }
+function pbSummary(){ const p=_or.pb, mighty=pbMighty(p).total, cr=p.cr||0;
   const lims=['hard','med','easy'].map(k=>{ if(!p.limits[k]) return null; const cap={hard:cr+1,med:cr,easy:Math.max(0,cr-1)}[k]; return {hard:'Hard',med:'Medium',easy:'Easy'}[k]+' '+p.limits[k]+' ('+cap+')'; }).filter(Boolean);
   let s='CR '+(cr||'—')+(p.might?' (+'+p.might+' Might)':'')+'. Mighty aspects ('+mighty+'): '+(p.aspects.join(', ')||'—')+'. ';
   if(cr) s+='Tags '+cr+', status tiers '+cr+'. ';
   if(lims.length) s+='Limits: '+lims.join('; ')+'. ';
+  const st0=pbSts(p); if(st0.length) s+='Statuses: '+st0.map(x=>x.name+'-'+x.tier).join(', ')+'. ';
   if(cr) s+='Main Consequence tier '+cr+' (lesser '+Math.ceil(cr/2)+'). ';
   s+='Role: '+(p.role||'—')+'.'; return s;
 }
@@ -3402,20 +3414,22 @@ function pbAct(cmd,O){ const p=_or.pb;
       if(!lims.length){ toast('Roll CR and pick its Limits first'); return; }
       lims.forEach(k=>{ const t=p.limits[k]; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===t)) return;
         S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),owner:'foe',target:nm}); });
+      pbSts(p).forEach(x=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;   // its own starting condition (not a Limit)
+        const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
       save(); renderStatuses(); toast(nm+' added — its Limits are tracked on the Scene tab'); return; }
   renderPB(O);
 }
 function renderPB(O){
   const b=$('orBody'); if(!b) return; const p=_or.pb, pb=O.profileBuilder;
   if(!p._seeded && S){ p._seeded=true; p.adv=S.themes.filter(t=>MIGHT_OF[t.type]==='adventure').length; p.great=S.themes.filter(t=>MIGHT_OF[t.type]==='greatness').length; }   // start from this Hero's themes
-  const mighty=Math.max(0,(p.adv||0)+(p.great||0)-1), cr=p.cr||0, caps={hard:cr+1,med:cr,easy:Math.max(0,cr-1)}, roles=Object.keys(O.challengeAction);
+  const MM=pbMighty(p), mighty=MM.total, cr=p.cr||0, caps={hard:cr+1,med:cr,easy:Math.max(0,cr-1)}, roles=Object.keys(O.challengeAction);
   const step=(p.phase==='start'?'start':p.phase==='end'?'end':'mid');
   let h='<p class="hint" style="margin:0 0 10px">'+esc(pb.intro)+' Fill each step — the numbers compute for you.</p>';
   // 1 · Mighty aspects
   h+='<div class="pb-card"><div class="fmt-h">1 · Mighty aspects</div>'
     +'<div class="pb-ln"><span>Adventure themes</span><div class="stepper"><button data-pb="adv-">−</button><b>'+(p.adv||0)+'</b><button data-pb="adv+">＋</button></div></div>'
     +'<div class="pb-ln"><span>Greatness themes</span><div class="stepper"><button data-pb="great-">−</button><b>'+(p.great||0)+'</b><button data-pb="great+">＋</button></div></div>'
-    +'<div class="pb-out">→ <b>'+mighty+'</b> Mighty aspect'+(mighty===1?'':'s')+' <span class="hint">(themes − 1)</span></div>'
+    +'<div class="pb-out">→ <b>'+mighty+'</b> Mighty aspect'+(mighty===1?'':'s')+' <span class="hint">('+MM.adv+' Adventure · '+MM.great+' Greatness — Adventure − 1, or 1 Greatness moved down to Adventure)</span></div>'
     +'<p class="hint" style="margin:6px 0 4px">What are they? Tap to pick:</p><div class="pb-chips">'+PB_ASPECTS.map(a=>'<button class="modchip'+(p.aspects.includes(a)?' help':'')+'" data-pbasp="'+a+'">'+a+'</button>').join('')+'</div>'
     +pbHelp(pb.steps[0].t)+'</div>';
   // 2 · CR
@@ -3432,7 +3446,9 @@ function renderPB(O){
   h+=pbHelp(pb.steps[2].t)+'</div>';
   // 4 · Tags & statuses
   h+='<div class="pb-card"><div class="fmt-h">4 · Tags & statuses</div>'
-    +(cr?('<div class="pb-out">Give it <b>'+cr+'</b> tag'+(cr===1?'':'s')+' and <b>'+cr+'</b> status tier'+(cr===1?'':'s')+' (its defenses & edge).</div>'):'<p class="hint">Roll CR first.</p>')
+    +(cr?('<div class="pb-out">Give it <b>'+cr+'</b> tag'+(cr===1?'':'s')+' and <b>'+cr+'</b> status tier'+(cr===1?'':'s')+' (its defenses & edge — they weaken Hero actions).</div>'
+      +'<label class="fld" style="margin-top:6px"><span>Its starting statuses (tiers add up to '+cr+')</span><input id="pb_sts" placeholder="e.g. armoured-2, alert-1" value="'+esc(p.sts||'')+'"></label>'
+      +'<div class="hint" id="pb_stsum">'+pbStsNote(p)+'</div>'):'<p class="hint">Roll CR first.</p>')
     +pbHelp(pb.steps[3].t)+'</div>';
   // 5 · Threats & consequences
   h+='<div class="pb-card"><div class="fmt-h">5 · Threats & consequences</div>'
@@ -3447,6 +3463,7 @@ function renderPB(O){
   b.innerHTML=h;
   b.querySelectorAll('[data-pb]').forEach(el=>{ el.onclick=()=>pbAct(el.dataset.pb,O); });
   if($('pb_name')) $('pb_name').oninput=e=>{ p.name=e.target.value; };
+  if($('pb_sts')) $('pb_sts').oninput=e=>{ p.sts=e.target.value; const n=$('pb_stsum'); if(n) n.innerHTML=pbStsNote(p); const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
   b.querySelectorAll('[data-pbasp]').forEach(el=>{ el.onclick=()=>{ const a=el.dataset.pbasp, i=p.aspects.indexOf(a); if(i<0)p.aspects.push(a); else p.aspects.splice(i,1); renderPB(O); }; });
   b.querySelectorAll('#pb_phase [data-ph]').forEach(el=>{ el.onclick=()=>{ p.phase=el.dataset.ph; renderPB(O); }; });
   b.querySelectorAll('[data-pblim]').forEach(el=>{ el.onchange=()=>{ p.limits[el.dataset.pblim]=el.value; renderPB(O); }; });
@@ -4690,6 +4707,8 @@ function storyNextHTML(){
   } else if(last && last.kind==='turn' && spend && spend.remaining>0 && !spend._camp){
     h='<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button></div></div>';
   }
+  if(_campConseq) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
+    +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
   if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button></div></div>';
   return h;
@@ -4765,7 +4784,7 @@ function cmpClear(){ const t=$('cmpText'); t.value=''; t.placeholder='What now?'
 function cmpGrow(){ const t=$('cmpText'); if(!t) return; t.style.height='auto'; t.style.height=Math.min(120,t.scrollHeight)+'px'; }
 function cmpAct(){ _pendingIntent=cmpText(); cmpClear(); _storyScrollEnd=true; startAct(); }
 function cmpNote(){ const v=cmpText(); if(!v){ $('cmpText').focus(); return; } const k=$('cmpText').dataset.kind==='conseq'?'conseq':'note';
-  _storyScrollEnd=true; storyAdd({kind:k,text:v}); cmpClear(); }
+  _storyScrollEnd=true; if(k==='conseq') _campConseq=false; storyAdd({kind:k,text:v}); cmpClear(); }
 function cmpPrime(kind){ const t=$('cmpText'); t.dataset.kind=kind; t.placeholder=kind==='conseq'?'What is the Consequence?':'What do you do?'; t.focus(); }
 function cmpAsk(){
   const q=cmpText(); if(!q){ toast('Write a yes/no question first'); $('cmpText').focus(); return; }

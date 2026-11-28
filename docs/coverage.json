@@ -537,6 +537,20 @@
       "summary": "Improve at 3: reset; choose a new power tag, add/remove a weakness, a Special Improvement, reset Abandon/Milestones, or mark Promise.",
       "marker": "dv_rsam",
       "status": "implemented"
+    },
+    {
+      "id": "pb-mighty-aspects",
+      "source": "Core Book Vol. II — The Oracle, Profile Builder Step 1",
+      "summary": "Mighty aspects = Adventure − 1 + Greatness, or (no Adventure) move 1 Greatness down to Adventure — total unchanged.",
+      "marker": "function pbMighty",
+      "status": "implemented"
+    },
+    {
+      "id": "pb-starting-statuses",
+      "source": "Core Book Vol. II — The Oracle, Profile Builder Step 4",
+      "summary": "A Challenge enters with its own statuses totalling CR tiers (defences/edge that weaken Hero actions); its Limits are overcome by stacking statuses.",
+      "marker": "function pbSts",
+      "status": "implemented"
     }
   ]
 }
