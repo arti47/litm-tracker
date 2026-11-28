@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5,661 lines / ~957 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5,684 lines / ~961 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v71` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v72` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -1140,6 +1140,23 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   allowed; after a camp with a 3rd activity the Story prompts **"take its Consequences"** (`_campConseq`, cleared by a written
   Consequence or Done); Journey **time passes** explained as the *time-passes* progress status (warning at tier 4, per the
   Consequence Oracle). 2 new coverage entries.
+- **Bots cover the rest of the game (2026-11-28)** — new `bots/adapters/litm/flows2.js` + `fixtures/fellowship.json`; each
+  session now also: **imports a Fellowship** (☰ Import, `#fellowFile`), and (solo) runs the **Conflict** oracle (whole scene +
+  a column re-roll → 2 story entries, valid d66s), **Consequences** ×4 (valid d66/d6; "Roll again twice" → 2 deeper rolls,
+  "Roll again and also" → 1), a **Revelation** (lands as "Revelation · Act N"), the **Profile Builder** (starts from the Hero's
+  Adventure/Greatness themes; Mighty = Adventure − 1 + Greatness or Greatness moved down; CR 1–5; Limits CR+1/CR/CR−1;
+  **Track this Challenge** → empty Limit tracks at their caps + starting statuses at their tiers); the **Journey** (3 vignettes,
+  each ✓ advances one leg, one "Arrived" card); **development** — weakness invoked → Improve +1 per tag (p.186) and, at 3,
+  the Improve flow (new power tag / weakness / reset A&M / Promise; track resets); **Milestone** → evolve (+1 Promise, track
+  resets); **Abandon** → replace (+1 +extras Promise, nascent title-only theme); **Promise → 5** → **Moment of Fulfillment**
+  (Fulfillments +1, Promise reset with overflow); **camp step 4** (recover a Fellowship tag or update a relationship; locks
+  after one). Quick runs do all slices; full runs rotate them by session. New tags: `theme` (id/title/type/improve/abandon/
+  milestone/power/weak/specials/quest), `theme-pip`, `hero` (promise/fulfillments/quints), `oracle-tool`, `conflict-col`,
+  `conflict-reroll`, `cq-row` (r/d/depth/twice/also), `pb` (hidden readings), `journey`, `jr-vig`, `jr-vig-done`, roll-tag
+  `th`, story-entry `okind`/`text`. **Proven**: planted wrong Mighty count, replace ignoring extras and a non-locking step 4
+  were each caught. **App bugs found & fixed**: the Hero card's Promise stars didn't refresh after a development flow
+  (`markPromise`/`refreshSheet` now re-render `heroIdent`); a milestone card logged after a roll hid the "Take the
+  Consequence" prompt (`storyNextHTML` skips milestone cards).
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats

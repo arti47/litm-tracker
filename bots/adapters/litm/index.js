@@ -5,6 +5,7 @@
    A session = a chapter: scenes of beats (act / react / ask / note), Consequences taken, then camp.
    Flows: flows.js · referee (from the Core Rulebook): referee.js                                    */
 const F = require("./flows");
+const F2 = require("./flows2");
 const ref = require("./referee");
 
 const MODES = ["solo", "table"];
@@ -40,6 +41,20 @@ module.exports = {
     "camp-action": { css: "#camp_action" }, "camp-act-text": { css: "#camp_atext" }, "camp-act-plus": { css: "#camp_app" },
     "camp-act-half": { css: "#camp_ahalf" }, "camp-act-roll": { css: "#camp_aroll" }, "camp-done": { css: "#camp_done" },
     toast: { css: "#toast.show" },
+    // Oracle tools
+    "or-scene": { css: "#or_call" }, "or-conseq": { css: "#or_cq" }, "or-act": { css: "#or_act button" }, "or-reveal": { css: "#or_rev" },
+    "pb-great+": { css: "[data-pb='great+']" }, "pb-adv+": { css: "[data-pb='adv+']" }, "pb-rollcr": { css: "[data-pb='rollcr']" }, "pb-track": { css: "[data-pb='foe']" },
+    "pb-lim-hard": { css: "select[data-pblim=hard]" }, "pb-lim-med": { css: "select[data-pblim=med]" }, "pb-lim-easy": { css: "select[data-pblim=easy]" },
+    "pb-name": { css: "#pb_name" }, "pb-sts": { css: "#pb_sts" },
+    // Journey
+    "open-journey": { css: "#panel-track button[onclick='openJourney()']" }, "jr-dest": { css: "#jr_dest" }, "jr-max": { css: "#jr_max" }, "jr-add": { css: "#jr_addv" },
+    // Development & Moment of Fulfillment
+    "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" },
+    "dv-addpt": { css: "#dv_addpt" }, "dv-pt": { css: "#dv_pt" }, "dv-addwk": { css: "#dv_addwk" }, "dv-wk": { css: "#dv_wk" },
+    "dv-rsam": { css: "#dv_rsam" }, "dv-prom": { css: "#dv_prom" }, "dv-claim": { css: "#dv_claim" }, "mof-quint": { css: ".q-pick:not([disabled])" },
+    "improve-full": { css: "[data-markimp]" }, "promise-5": { css: "#heroIdent [data-pr='5']" },
+    // Camp step 4
+    "camp-frec": { css: "#camp_frec" }, "camp-relset": { css: "#camp_relset" }, "camp-reltag": { css: "#camp_reltag" },
   },
 
   styleHints: {
@@ -49,6 +64,7 @@ module.exports = {
   async setup(ctx) {
     const p = ctx.bots[0];
     await ctx.act(p, "picks a Hero", () => F.pickHero(ctx, p, ctx.mode === "solo"));
+    await ctx.act(p, "shares a Fellowship into the Hero", () => F2.importFellowship(ctx, p));
   },
 
   async playSession(ctx, si) {
@@ -80,6 +96,16 @@ module.exports = {
         });
       }
     }
+    // Beyond the action loop — each session covers a different slice (all of them in a quick run).
+    const quick = ctx.opts.sessions === 1, pick = (k) => quick || si % 3 === k;
+    if (solo && pick(0)) { await ctx.act(p, "builds a scene with the Conflict oracle", () => F2.oracleConflict(ctx, p));
+      await ctx.act(p, "rolls Consequences on the Oracle", () => F2.oracleConsequence(ctx, p)); }
+    if (solo && pick(1)) { await ctx.act(p, "draws a Revelation", () => F2.oracleRevelation(ctx, p));
+      await ctx.act(p, "builds a Challenge with the Profile Builder", () => F2.oracleProfile(ctx, p)); }
+    if (pick(2)) await ctx.act(p, "travels (Journey montage)", () => F2.journey(ctx, p));
+    if (pick(0)) await ctx.act(p, "reaches a Milestone", () => F2.develop(ctx, p, "milestone"));
+    if (pick(1)) await ctx.act(p, "abandons a Quest", () => F2.develop(ctx, p, "abandon"));
+    if (quick || si === ctx.opts.sessions - 1) await ctx.act(p, "earns a Moment of Fulfillment", () => F2.promiseToFive(ctx, p));
     await ctx.act(p, "makes camp (end of chapter)", () => F.camp(ctx, p, tookConsequences));
   },
 

@@ -2937,6 +2937,8 @@ function themeSummary(th, idx, card){
 }
 function themeCard(th, idx, isFellowship){
   const card=document.createElement('div'); card.className='card theme mt-'+(MIGHT_OF[th.type]||'any');
+  Object.assign(card.dataset,{bot:'theme',botId:isFellowship?'fel':th.id,botTitle:th.title||'',botType:th.type||'',botImprove:th.improve||0,botAbandon:th.abandon||0,botMilestone:th.milestone||0,
+    botPower:(th.power||[]).filter(t=>(t.text||'').trim()).length,botWeak:(th.weak||[]).filter(t=>(t.text||'').trim()).length,botSpecials:(th.specials||[]).length,botQuest:th.quest||''});
   const wm=document.createElement('span'); wm.className='theme-wm'; wm.setAttribute('aria-hidden','true'); wm.innerHTML=icoSVG(THEME_ICON[th.type]||'feather'); card.appendChild(wm);
   if(!isFellowship){ if(!themeIsOpen(th, idx) && document.body.classList.contains('hero-edit')) card.classList.add('collapsed'); card.appendChild(themeSummary(th, idx, card)); }
   // header
@@ -2998,7 +3000,7 @@ function themeCard(th, idx, isFellowship){
     const tr=document.createElement('div'); tr.className='track';
     const lbl=document.createElement('span'); lbl.className='track-lbl'; lbl.textContent=tk; tr.appendChild(lbl);
     const pips=document.createElement('div'); pips.className='pips';
-    for(let i=1;i<=3;i++){ const p=document.createElement('button'); p.className='pip'+(i<=th[tk]?' on':''); p.setAttribute('aria-label',tk+' '+i+' of 3'); p.setAttribute('aria-pressed',String(i<=th[tk]));
+    for(let i=1;i<=3;i++){ const p=document.createElement('button'); p.className='pip'+(i<=th[tk]?' on':''); p.setAttribute('aria-label',tk+' '+i+' of 3'); p.setAttribute('aria-pressed',String(i<=th[tk])); Object.assign(p.dataset,{bot:'theme-pip',botTh:isFellowship?'fel':th.id,botTk:tk,botI:i});
       p.onclick=()=>{ const was=th[tk]; th[tk]=(th[tk]===i?i-1:i); renderHost(); if(th[tk]===3 && was!==3) openDev(th,tk,renderHost); }; pips.appendChild(p); }
     tr.appendChild(pips);
     const n=document.createElement('span'); n.className='muted'; n.style.marginLeft='6px'; n.style.fontSize='11px'; n.textContent=TRACK_NOTE[tk]; tr.appendChild(n);
@@ -3246,7 +3248,7 @@ function renderJourney(){
   h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
   h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button>';
   w.innerHTML=h;
-  const bx=$('jr_boxes'); bx.className='jr-trail';
+  const bx=$('jr_boxes'); bx.className='jr-trail'; Object.assign(bx.dataset,{bot:'journey',botCur:j.cur||0,botMax:max,botTime:j.time||0,botVigs:(j.vignettes||[]).length,botDone:(j.vignettes||[]).filter(v=>v.done).length});
   bx.innerHTML=journeyTrailSVG(max,cur);
   bx.querySelectorAll('[data-leg]').forEach(g=>{ const t=+g.dataset.leg;
     const go=()=>{ const was=j.cur||0; j.cur=(cur===t?t-1:t); save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
@@ -3260,10 +3262,10 @@ function renderJourney(){
   if(!(j.vignettes||[]).length) vw.innerHTML=emptyHTML('compass','No vignettes yet.');
   (j.vignettes||[]).forEach((v,i)=>{
     const row=document.createElement('div'); row.className='tagrow';
-    const inp=document.createElement('input'); inp.type='text'; inp.placeholder='the challenge this leg (e.g. an icy ford, bandits, a sudden storm)'; inp.value=v.text||''; if(v.done) inp.style.textDecoration='line-through';
+    const inp=document.createElement('input'); inp.dataset.bot='jr-vig'; inp.dataset.botI=i; inp.type='text'; inp.placeholder='the challenge this leg (e.g. an icy ford, bandits, a sudden storm)'; inp.value=v.text||''; if(v.done) inp.style.textDecoration='line-through';
     inp.oninput=()=>{ v.text=inp.value; save(); };
     const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=(v.text||'').trim()||'face this leg of the journey'; startAct(); };
-    const done=document.createElement('button'); done.className='ic'; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'cleared — advance a leg'; done.style.flex='none';
+    const done=document.createElement('button'); done.className='ic'; done.dataset.bot='jr-vig-done'; done.dataset.botI=i; done.dataset.botDone=v.done?'1':''; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'cleared — advance a leg'; done.style.flex='none';
     done.onclick=()=>{ const was=j.cur||0; if(!v.done){ v.done=true; j.cur=Math.min(max,(j.cur||0)+1); } else v.done=false; save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
     const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none'; del.onclick=()=>{ j.vignettes.splice(i,1); save(); renderJourney(); };
     row.appendChild(inp); row.appendChild(roll); row.appendChild(done); row.appendChild(del); vw.appendChild(row);
@@ -3295,7 +3297,7 @@ function renderOracle(){
   const O=litmOracle(); const w=$('oracleBody'); if(!w) return;
   if(!O){ w.innerHTML='<p class="hint">Oracle data not loaded.</p>'; return; }
   const OR_IC={question:'message-circle-question',conflict:'swords',premade:'users',builder:'clipboard-list',action:'skull',conseq:'triangle-alert',revel:'sparkles'};
-  w.innerHTML='<div class="or-tiles">'+ORACLES.map(o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[1])+'</span></button>').join('')+'</div><div id="orBody"></div>';
+  w.innerHTML='<div class="or-tiles">'+ORACLES.map(o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[1])+'</span></button>').join('')+'</div><div id="orBody"></div>';
   w.querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{ oracleSel=b.dataset.or; renderOracle(); });
   drawOracle(O);
   renderOracleLog();
@@ -3330,7 +3332,7 @@ function drawOracle(O){
       const r=d66(), g=d66g12(r); if(g!==11) return {r,text:O.conflict[key][g]};
       const a=one(), b2=one(); return {r, text:'Roll again twice → '+a.text+' + '+b2.text}; };
     const draw=()=>{ $('or_cols').innerHTML=O.conflictCols.map(([key,label])=>{ const cur=_or.conflict[key];
-      return '<div class="orc-row"><div class="orc-l">'+esc(label)+'</div><div class="orc-v">'+(cur?'<b>'+cur.r+'</b> '+esc(cur.text):'<span class="muted">—</span>')+'</div><button class="ic" data-rc="'+key+'" style="flex:none" aria-label="Re-roll '+esc(label)+'" title="Re-roll '+esc(label)+'">🎲</button></div>'; }).join('');
+      return '<div class="orc-row" data-bot="conflict-col" data-bot-key="'+key+'" data-bot-r="'+(cur?cur.r:'')+'" data-bot-text="'+esc(cur?cur.text:'')+'"><div class="orc-l">'+esc(label)+'</div><div class="orc-v">'+(cur?'<b>'+cur.r+'</b> '+esc(cur.text):'<span class="muted">—</span>')+'</div><button class="ic" data-rc="'+key+'" data-bot="conflict-reroll" data-bot-key="'+key+'" style="flex:none" aria-label="Re-roll '+esc(label)+'" title="Re-roll '+esc(label)+'">🎲</button></div>'; }).join('');
       $('or_cols').querySelectorAll('[data-rc]').forEach(btn=>btn.onclick=()=>{ const key=btn.dataset.rc; _or.conflict[key]=rollCol(key); draw();
         const lb=(O.conflictCols.find(c=>c[0]===key)||[,key])[1]; oracleAdd('Conflict · '+lb, lb+': '+_or.conflict[key].text); }); };
     draw();
@@ -3368,7 +3370,7 @@ function drawOracle(O){
       roll1(0);
       const real=out.filter(x=>!x.ins).map(x=>x.sp).concat(out.filter(x=>x.also).map(x=>x.also));
       _orLastApply=real[0]||''; window._orApplyList=real;
-      const rows=out.map(x=>'<div class="cq-row" style="margin-left:'+(x.depth*14)+'px"><b>d66 '+x.r+' — '+esc(x.row.title)+'</b><div class="sub">'+esc(x.row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6 '+x.d+'): '+esc(x.sp)+(x.ins?' <i>(rolled below)</i>':'')+'</div></div>').join('');
+      const rows=out.map(x=>'<div class="cq-row" data-bot="cq-row" data-bot-r="'+x.r+'" data-bot-d="'+x.d+'" data-bot-depth="'+x.depth+'" data-bot-twice="'+(/^roll again twice/i.test(x.sp)?'1':'')+'" data-bot-also="'+(x.also?'1':'')+'" style="margin-left:'+(x.depth*14)+'px"><b>d66 '+x.r+' — '+esc(x.row.title)+'</b><div class="sub">'+esc(x.row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6 '+x.d+'): '+esc(x.sp)+(x.ins?' <i>(rolled below)</i>':'')+'</div></div>').join('');
       const btns=real.map(t=>'<div class="sub" style="margin-top:6px"><b>'+esc(t)+'</b></div>'+oracleActsHTML(t)).join('');
       setRes(rows+btns);
       oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
@@ -3457,6 +3459,7 @@ function renderPB(O){
     +(cr?('<div class="pb-out">Main Consequence: status tier <b>'+cr+'</b> · lesser: tier <b>'+Math.ceil(cr/2)+'</b>.</div>'):'')
     +pbHelp(pb.steps[4].t)+'</div>';
   // Summary
+  h+='<span data-bot="pb" data-bot-adv="'+(p.adv||0)+'" data-bot-great="'+(p.great||0)+'" data-bot-mighty="'+mighty+'" data-bot-madv="'+MM.adv+'" data-bot-mgreat="'+MM.great+'" data-bot-cr="'+cr+'" data-bot-might="'+(p.might||0)+'" data-bot-hard="'+caps.hard+'" data-bot-med="'+caps.med+'" data-bot-easy="'+caps.easy+'" data-bot-phase="'+step+'" hidden></span>';
   h+='<div class="pb-card" style="background:var(--bg-deep)"><div class="fmt-h">📋 Profile</div><div class="sub" id="pb_sum">'+esc(pbSummary())+'</div>'
     +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-pb="log">📓 Log to journal</button><button class="btn sm ghost" data-pb="foe">👹 Track this Challenge</button></div>'
     +'<label class="fld" style="margin-top:8px"><span>Challenge name</span><input id="pb_name" placeholder="e.g. Ragged Jester" value="'+esc(p.name||'')+'"></label></div>';
@@ -3716,7 +3719,7 @@ function typeOptionsHTML(sel){
   }
   return h;
 }
-function markPromise(n){ S.promise=Math.min(99,(S.promise||0)+n); save(); renderPromise(); }
+function markPromise(n){ S.promise=Math.min(99,(S.promise||0)+n); save(); renderPromise(); if(typeof renderHeroIdent==='function') renderHeroIdent(); }
 function tradeableParts(th){
   const parts=[];
   th.power.forEach((t,i)=>{ if(i>=3 && (t.text||'').trim()) parts.push('Power tag: '+t.text); });
@@ -3733,7 +3736,7 @@ function openDev(th, kind, rerender){
 }
 function devCard(kind,text){ storyAdd({kind:'milestone', icon:kind==='improve'?'arrow-up':kind==='milestone'?'sparkles':kind==='abandon'?'refresh-ccw':'star', text:text}, true); }
 function closeDev(){ $('devOverlay').classList.remove('show'); devCtx=null; }
-function refreshSheet(){ renderPromise(); renderThemes(); renderFellowship(); }
+function refreshSheet(){ renderPromise(); if(typeof renderHeroIdent==='function') renderHeroIdent(); renderThemes(); renderFellowship(); }
 // finish a track flow: refresh the sheet, close, then surface any Moment of Fulfillment
 function endDev(){
   if(devCtx && devCtx.rerender) devCtx.rerender();
@@ -3926,7 +3929,7 @@ function renderRoller(){
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
     if(t.foe) chip.title='Foe status — counts only if you tap it (helpful when it works for your action, hindering when against you).';
     chip.dataset.bot='roll-tag'; chip.dataset.botId=t.id; chip.dataset.botKind=t.kind; chip.dataset.botBase=t.base||0; chip.dataset.botTier=t.tier||0;
-    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botLabel=t.label;
+    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botTh=t.thId||''; chip.dataset.botLabel=t.label;
     chip.setAttribute('role','button'); chip.tabIndex=0; chip.setAttribute('aria-pressed', sel?'true':'false');
     chip.setAttribute('aria-label', t.label+(t.kind==='status'?' (status, tier '+t.tier+')':t.kind==='weak'?' (weakness)':'')+': '+(sel==='help'?(burnId===t.id?'burned, +3':'helpful'):sel==='hind'?'hindering':'not invoked'));
     chip.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleMod(t); } };
@@ -4628,6 +4631,7 @@ function renderHeroIdent(){
   const stars=[1,2,3,4,5].map(i=>{ const a=(-160+ (i-1)*35)*Math.PI/180, x=70+R*Math.cos(a), y=70+R*Math.sin(a);
     return '<button class="hi-star'+(i<=S.promise?' on':'')+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px" data-pr="'+i+'" aria-label="Promise '+i+' of 5" aria-pressed="'+(i<=S.promise)+'">'+icoSVG('star')+'</button>'; }).join('');
   const q=(S.quintessences||'').trim();
+  Object.assign(w.dataset,{bot:'hero',botPromise:S.promise||0,botFulfillments:S.fulfillments||0,botQuints:(S.quintessences||'').split('\n').filter(x=>x.trim()).length});
   w.innerHTML='<div class="hi-ring">'+stars+'<div class="hi-crest">'+heroCrestSVG(S,84)+'</div></div>'
     +'<div class="hi-name">'+(esc(S.heroName)||'<i>Unnamed Hero</i>')+'</div>'
     +((S.playerName||'').trim()?'<div class="hi-player">'+esc(S.playerName)+'</div>':'')
@@ -4697,7 +4701,7 @@ function draftProse(e){
   return act+out;
 }
 function storyNextHTML(){
-  const sc=curScene(); const last=sc && sc.entries[sc.entries.length-1];
+  const sc=curScene(); const ents=sc?sc.entries.filter(e=>e.kind!=='milestone'):[]; const last=ents[ents.length-1];   // milestone cards don't hide the turn's prompt
   let h='';
   if(last && last.kind==='turn' && (last.tier!=='win' || last.pushed) && !last.reaction){
     h='<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
@@ -4715,7 +4719,7 @@ function storyNextHTML(){
 }
 function storyGoSpend(){ showTab('roll'); actGo(3); setTimeout(()=>{ const b=$('spendBox'); if(b) try{ b.scrollIntoView({block:'center'}); }catch(e){} },60); }
 // play-bots readings for a story entry (invisible data-bot-* attributes; no effect on play)
-function botE(e){ const a={id:e.id,kind:e.kind,tier:e.tier||'',total:e.total!=null?e.total:'',power:e.power!=null?e.power:'',dice:(e.dice||[]).join(','),reaction:e.reaction?'1':'',seal:e.seal!=null?e.seal:'',result:e.result||''};
+function botE(e){ const a={id:e.id,kind:e.kind,tier:e.tier||'',total:e.total!=null?e.total:'',power:e.power!=null?e.power:'',dice:(e.dice||[]).join(','),reaction:e.reaction?'1':'',seal:e.seal!=null?e.seal:'',result:e.result||'',okind:e.okind||'',text:e.text||''};
   return 'data-bot="story-entry" '+Object.keys(a).map(k=>'data-bot-'+k+'="'+esc(String(a[k]))+'"').join(' '); }
 function entryHTML(e){
   const del='<button class="se-del" data-sdel="'+e.id+'" aria-label="Delete entry">✕</button>';

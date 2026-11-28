@@ -1,0 +1,17 @@
+{
+  "_litm": "fellowship",
+  "fellowship": {
+    "id": "felbot", "type": "Companion", "title": "The Lantern Company",
+    "power": [
+      { "id": "fpb1", "text": "we watch each other's backs", "scratched": false },
+      { "id": "fpb2", "text": "shared campfire songs", "scratched": false },
+      { "id": "fpb3", "text": "a borrowed cart", "scratched": false }
+    ],
+    "weak": [ { "id": "fwb1", "text": "we bicker over coin" } ],
+    "quest": "See every member home safe", "improve": 0, "abandon": 0, "milestone": 0, "special": "", "specials": []
+  },
+  "relationships": [
+    { "id": "rlb1", "name": "Tatter", "tag": "owes me his freedom", "scratched": false },
+    { "id": "rlb2", "name": "Wren", "tag": "my oldest friend", "scratched": false }
+  ]
+}

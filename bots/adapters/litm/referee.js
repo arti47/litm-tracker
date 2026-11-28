@@ -116,4 +116,55 @@ function yesNo(e) {
   return num(e.seal) !== want ? [rules(`Yes/No rolled ${a}+${b}${pw ? " Power " + pw : ""}: the app answers band ${e.seal}, the Oracle gives band ${want}`)] : [];
 }
 
-module.exports = { campHalf, num, expectedPower, power, oneBurn, outcome, giveBoxes, reduceBoxes, tierOf, statusAfter, effectCost, spendLeft, campActivities, yesNo };
+
+// ---------- Oracle (Core Book Vol. II, The Oracle) ----------
+const d66ok = (r) => /^[1-6][1-6]$/.test(String(r));
+function conflictScene(cols) {
+  const out = [];
+  for (const c of cols) if (!d66ok(c.r)) out.push(rules(`Conflict column ${c.key} shows d66 "${c.r}"`));
+  return out;
+}
+// Consequences: each roll is a valid d66 + d6. "Roll again twice" (book: not specified) — the app's documented call is
+// two more rolls one level deeper; "Roll again and also …" one more.
+function consequenceRows(rows) {
+  const out = [];
+  rows.forEach((x, i) => {
+    if (!d66ok(x.r)) out.push(rules(`Consequence shows d66 "${x.r}"`));
+    if (!(num(x.d) >= 1 && num(x.d) <= 6)) out.push(rules(`Consequence shows d6 "${x.d}"`));
+    const dep = num(x.depth);
+    if ((x.twice || x.also) && dep < 3) {
+      const want = x.twice ? 2 : 1; let n = 0;
+      for (let k = i + 1; k < rows.length && num(rows[k].depth) > dep; k++) if (num(rows[k].depth) === dep + 1) n++;
+      if (n !== want) out.push(rules(`"${x.twice ? "Roll again twice" : "Roll again and also"}" produced ${n} further roll(s), expected ${want}`));
+    }
+  });
+  return out;
+}
+// Profile Builder (Step 1–3): Mighty = Adventure − 1 + Greatness, or with 0 Adventure move 1 Greatness down (total same);
+// CR is a d6 where a 6 adds Might and rerolls (so 1–5); Limits: hard CR+1, medium CR, easy CR−1.
+function profile(pb) {
+  if (!pb) return [];
+  const a = num(pb.adv), g = num(pb.great), out = [];
+  const want = a > 0 ? a - 1 + g : g;
+  if (num(pb.mighty) !== want) out.push(rules(`Profile Builder: ${a} Adventure + ${g} Greatness themes give ${pb.mighty} Mighty aspects, the Oracle gives ${want}`));
+  const cr = num(pb.cr);
+  if (cr) {
+    if (cr < 1 || cr > 5) out.push(rules(`Profile Builder CR ${cr} — a 6 adds Might and rerolls, so CR is 1–5`));
+    if (num(pb.hard) !== cr + 1 || num(pb.med) !== cr || num(pb.easy) !== Math.max(0, cr - 1))
+      out.push(rules(`Profile Builder Limits for CR ${cr}: hard ${pb.hard}/medium ${pb.med}/easy ${pb.easy}, the Oracle gives ${cr + 1}/${cr}/${cr - 1}`));
+  }
+  return out;
+}
+
+// ---------- Development (Core Book p.186–193) ----------
+// Replace: Promise once + one per power tag beyond 3, weakness beyond 1, Special Improvement.
+const replacePromise = (th) => 1 + Math.max(0, num(th.power) - 3) + Math.max(0, num(th.weak) - 1) + num(th.specials);
+// Moment of Fulfillment: Promise resets carrying the overflow; Fulfillments +1.
+function fulfillment(before, after) {
+  const out = [];
+  if (num(after.fulfillments) !== num(before.fulfillments) + 1) out.push(rules(`Moment of Fulfillment: Fulfillments ${before.fulfillments} → ${after.fulfillments}, expected +1`));
+  if (num(after.promise) !== num(before.promise) - 5) out.push(rules(`Moment of Fulfillment: Promise ${before.promise} → ${after.promise}, expected ${num(before.promise) - 5} (reset with overflow)`));
+  return out;
+}
+
+module.exports = { d66ok, conflictScene, consequenceRows, profile, replacePromise, fulfillment, campHalf, num, expectedPower, power, oneBurn, outcome, giveBoxes, reduceBoxes, tierOf, statusAfter, effectCost, spendLeft, campActivities, yesNo };

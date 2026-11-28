@@ -84,6 +84,8 @@ async function act(ctx, bot, intent, opts = {}) {
   const pw = await ctx.screen.read("roll-power");
   await report(ctx, bot, ref.power(chipsAll, pw));
   const singles = chipsAll.filter((c) => c.single === "1" && c.sel === "help").map((c) => c.id);
+  const weakBy = {}; for (const c of chipsAll) if (c.kind === "weak" && c.sel === "hind" && c.th && c.th !== "fel") weakBy[c.th] = (weakBy[c.th] || 0) + 1;
+  const themesBefore = (await readAny(ctx, "theme")).filter((t) => t.id !== "fel");
   if (!(await ctx.need(bot, "roll-go", null, "Act: roll"))) return null;
   if (!(await ctx.screen.waitFor("roll-result", null, 2500))) { await ctx.find("stall", "Pressed Roll but no outcome appeared", "", bot); return null; }
   await wait(ctx, 200);
@@ -102,6 +104,7 @@ async function act(ctx, bot, intent, opts = {}) {
   if (turns.length !== before + 1) await ctx.find("consistency", `The story has ${turns.length} turns after a roll (expected ${before + 1})`, "", bot);
   else if (ref.num(turns[turns.length - 1].total) !== ref.num(res.total)) await ctx.find("consistency", `The story's turn shows total ${turns[turns.length - 1].total}, the roll showed ${res.total}`, "", bot);
 
+  await require("./flows2").checkImprove(ctx, bot, themesBefore, weakBy);
   if (await ctx.screen.has("spend")) await spendPower(ctx, bot);
   else await ctx.need(bot, "back-to-story", null, "After the roll:");
   return res;
@@ -272,6 +275,7 @@ async function camp(ctx, bot, tookConsequences) {
     if (!(await ctx.screen.has("camp"))) await ctx.find("stall", "Finishing a camp spend left the camp sheet", "", bot);
     await report(ctx, bot, ref.campActivities(await ctx.screen.read("camp")));
   }
+  await require("./flows2").campFellowship(ctx, bot);
   await ctx.need(bot, "camp-done", null, "Camp: done");
   await wait(ctx, 150);
   if ((await readAny(ctx, "story-entry", { kind: "camp" })).length < campsBefore + 1) await ctx.find("consistency", "Camp closed but no camp entry was added to the story", "", bot);
