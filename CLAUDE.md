@@ -1048,6 +1048,17 @@ They are deterministic — **do not** wrap them in a retry loop.
   - **Proven to fail** (Step 3): breaking a marker makes coverage name `[outcome-tiers]` and exit 1;
     injecting an unreferenced `__ORPHAN_DEMO__` makes reachability name it under class 1 and exit 1.
 
+## Play bots (`play-bots`, dev-only) — `npm run bots:quick` / `npm run bots`
+Installed 2026-11-28 from `arti47/play-bots` (`npx --yes github:arti47/play-bots init --game litm`). Dev tooling only —
+the shipped app stays single-file / dependency-free. Added: `package.json` (devDeps `play-bots` pinned to
+`github:arti47/play-bots#v1.0.0` + `playwright-core`; scripts `bots`, `bots:quick`), `package-lock.json`, the **starter
+adapter** `bots/adapters/litm/` (a "wanderer" that taps through the app; core reports JS errors, dead ends, sideways
+scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.claude/skills/play-bots/SKILL.md`, and
+`.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓; first quick run: **solo pass,
+13 actions, clean**. Report → `bots/reports/latest/index.html`. **Next (not done):** port the bots to this game
+(`/play-bots:port` or "port the play bots to this game") — tag controls with `data-bot="…"`, write real flows + a rules
+referee in `bots/adapters/litm/`. Update: `npx --yes github:arti47/play-bots init --update && npm install`.
+
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats
   must always reflect the live app. A change isn't done until the docs match (see the
