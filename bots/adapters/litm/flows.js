@@ -61,7 +61,9 @@ async function act(ctx, bot, intent, opts = {}) {
     await ctx.screen.tap("roll-tag", { where: { id: c.id } });
     if (c.kind !== "weak" && r.chance(c.kind === "status" ? 0.3 : 0.12)) await ctx.screen.tap("roll-tag", { where: { id: c.id } });   // hindering
   }
-  const helpful = (await ctx.screen.all("roll-tag")).filter((c) => c.sel === "help" && c.kind !== "status");
+  const helpful = (await ctx.screen.all("roll-tag")).filter((c) => c.sel === "help" && c.kind !== "status" && c.single !== "1");
+  for (const c of (await ctx.screen.all("roll-tag")).filter((x) => x.sel === "help" && x.single === "1"))
+    if (await ctx.screen.has("roll-burn", { id: c.id })) await ctx.find("rules", `Single-use tag "${c.label}" offers a burn — single-use tags can't be burned (p.158, p.165)`, "", bot);
   let burned = null;
   if (helpful.length && r.chance(0.25)) {
     burned = r.pick(helpful).id;
@@ -108,6 +110,7 @@ async function act(ctx, bot, intent, opts = {}) {
 // ---------- spending Power on Effects ----------
 async function spendPower(ctx, bot) {
   const r = bot.rng;
+  let mainSpent = ref.num(((await ctx.screen.read("spend")) || {}).spent) > 0;
   for (let guard = 0; guard < 6; guard++) {
     const sp = await ctx.screen.read("spend");
     const left = ref.num(sp && sp.left);
@@ -123,6 +126,12 @@ async function spendPower(ctx, bot) {
       if (bad.length) await ctx.find("rules", `A 7–9 reaction offers non-lessen Effects (${bad.join(", ")}) — the rules allow only lessening`, "", bot);
     }
     const label = `Spend ${e}`;
+    if (e === "feat" && !mainSpent) {   // an extra feat needs 1+ Power on the main purpose first (p.154)
+      const t = await ctx.screen.read("spend-effect", { e: "feat" });
+      if (t && !t.disabled) await ctx.find("rules", "Extra feat is offered before any Power was spent on the main purpose", "", bot);
+      continue;
+    }
+    if (e !== "feat") mainSpent = true;
     if (e === "detail" || e === "feat" || e === "lstag" || e === "lsloss") {
       await ctx.need(bot, "spend-effect", { where: { e } }, label);
       await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e), (await ctx.screen.read("spend")).left));

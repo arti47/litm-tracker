@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5,598 lines / ~951 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5,620 lines / ~956 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v68` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v69` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -339,17 +339,18 @@ data in `LITM_DATA`. Full-screen stepper with progress bar, Back/Next, light/dar
 ### Theme Development automation (Phase 4) ✅
 A single development overlay (`#devOverlay`, `openDev`/`renderDev`/`endDev`) auto-opens when a
 theme fills a track, and resets the track on completion:
-- **Improve (3 → improvement)** — gain a new **power tag** (inline input) or route into the
-  Special-Improvement picker, or just reset the track.
+- **Improve (3 → improvement, p.187)** — the track resets and you choose one: a new **power tag**, **add or remove a
+  weakness tag**, a **Special Improvement** (picker), **reset Abandon & Milestones**, or **mark Promise** (or reset only).
 - **Milestone (3 → evolve)** — light **transformation editor** (revise title / type+Might /
   Quest; tags & Special Improvements carry over) → **marks Promise**.
-- **Abandon (3 → replace)** — resets the theme to a blank one (keeps its id so roller refs stay
-  valid) → **marks Promise**, plus a **Promise-trading helper**: a checklist of the theme's
-  extra parts (power tags beyond 3, weaknesses beyond 1, each Special Improvement), each worth
-  **+1 Promise**, with a live "+N Promise" preview.
+- **Abandon (3 → replace, p.192–193)** — the theme is replaced by a **nascent** theme with only a new **title tag** (input;
+  keeps its id so roller refs stay valid) → **marks Promise once, plus once for every** power tag beyond 3, weakness beyond 1
+  and Special Improvement (automatic, listed — no longer an optional checklist).
 - **Promise → Moment of Fulfillment** — reaching **5** Promise (via a development flow *or*
   manually tapping the pips) opens the **MoF prompt** (`openMoF`/`renderMoF`): increments
-  Fulfillments, resets Promise carrying over the overflow, and runs a **guided Quintessence
+  Fulfillments, resets Promise carrying over the overflow, and offers the **six choices** of p.193 (`MOF_CHOICES`: Gain a
+  Quintessence · Journey's End · Be Reforged · Shake the Foundations of Magic · Speak Words Eternal · Unearth Lost Truths —
+  non-Quintessence choices are recorded in Notes + the story); **Gain a Quintessence** runs a **guided Quintessence
   picker** (Phase 3 ✅) — a scrollable list of the **18** Core-Book Quintessences (name +
   verbatim effect from `LITM_DATA.quintessences`); tap to choose (already-owned ones show
   "✓ have" and are disabled), plus a custom/notes box. Claiming appends "Name — effect" (and
@@ -480,7 +481,8 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
 - Auto-collects every eligible tag from the sheet (theme titles, power tags, weakness tags,
   fellowship tags, backpack + scene story tags) and all active statuses.
 - Tap a tag to count it: helpful (+1) → hindering (−1) → off. Weakness tags toggle as a −1.
-- **Burn a tag** 🔥 — one helpful tag gives **+3** instead of +1 (and is flagged to scratch).
+- **Burn a tag** 🔥 — one helpful tag gives **+3** instead of +1 (and is flagged to scratch). **Single-use** tags (Fellowship
+  power tags, relationship tags, single-use story tags) can't be burned (p.140, p.158, p.165) — no 🔥 is offered.
 - **Status math** — only the single highest helpful and single highest hindering status count.
   **Foe statuses** (owner `'foe'`) show marked **👹** and count the same way *only when tapped*
   (helpful when a foe's condition works for your action, hindering when it's against you).
@@ -499,7 +501,10 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
   - Double 6 = guaranteed Success; double 1 = guaranteed Consequences (regardless of Power) —
     unless the hero has the **Beyond Luck** Quintessence, which removes the double-ones auto-miss.
   - On success: **Power to spend** with **Rule of Minimum One**; **Push-your-luck** hint on 10+.
-  - **Weakness invoked → mark Improve** reminder.
+  - **Weakness invoked → Improve marked automatically**, once per invoked weakness tag (p.186); a track reaching 3 offers
+    the Improve flow from the outcome.
+  - **🎲 Push your luck** button on a 10+ action (p.158): accept Consequences for **+1 Power** to spend (`spend._pushed`;
+    the turn is flagged `pushed`, so the Story then prompts *Take the Consequence*).
 - **Roll history** (last 20).
 
 ### Play loop (Phase 5) ✅ — closing the loop the roller opens
@@ -516,7 +521,8 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
     the next free box). Cost = tier.
   - **− Status** — reduce one of your statuses by N (shifts marks left). Cost = N.
   - **＋ Backpack** — add a story tag to your backpack (cost 2; **1** as a single-use tag when
-    only 1 Power is left).
+    only 1 Power is left — saved with `single:true`, scratched once invoked, can't be burned).
+  - **Feat · 1** is disabled until at least 1 Power went on the action's main purpose (`spend._main`, p.154).
   - **Recover** — un-scratch one of your scratched tags. Cost 2.
   - **Reactions — Lessen Consequences (p.162):** 🛡 Avoid incoming status (1/tier) · 🛡 Keep existing status (1/tier) ·
     🛡 Block a new tag (2) · 🛡 Keep a tag (2). A **7–9 reaction** offers **only** these (`openSpend(...,lessenOnly)`); a
@@ -1031,7 +1037,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **69 entries** (61 implemented / 3 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **73 entries** (65 implemented / 3 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1109,6 +1115,11 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   Reaction"; neutral threats placeholder; gallery pick replaces a blank Hero. Adapter: `drive.goRoute`, referee updated
   (min 2, lessen costs, zero-removal, camp half, Yes/No Power), flows drive Rest selects + Camp Action spends + lessen. New
   tags: `spend` `lessen`/`camp`, `camp-rest-status`, `camp-act-power`, `cmp-pow`, `back-to-camp`. 6 new coverage entries.
+- **Rules verification pass 2 (2026-11-28, owner's NotebookLM answers, 22 questions)**: confirmed Effect costs, stacking,
+  same-name stacking, Limits, Might ±3/±6, burn-one, 7–9 minimum. Fixed: single-use tags can't be burned; extra feat only
+  after a main spend; Improve auto-marked per invoked weakness; Improve options (weakness add/remove, reset A/M, Promise);
+  Abandon = automatic Promise + nascent title-only theme; MoF six choices; Push your luck +1 Power. Referee/flows: no burn on
+  single-use, feat gating. Tag: `push-luck`. 4 new coverage entries.
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats

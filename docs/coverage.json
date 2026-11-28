@@ -169,7 +169,7 @@
     {
       "id": "moment-of-fulfillment",
       "source": "Core Book — Advancement",
-      "summary": "Reaching 5 Promise triggers a Moment of Fulfillment: reset Promise (carry overflow), gain a reward.",
+      "summary": "Promise 5 → Moment of Fulfillment: reset with overflow; choose one of six (Journey's End, Reforged, Quintessence, New Magic, Enchantment, Discovery) (p.193).",
       "marker": "function openMoF",
       "status": "implemented"
     },
@@ -205,7 +205,7 @@
     {
       "id": "promise-trading",
       "source": "Core Book — Abandon / Quests & Transformations",
-      "summary": "Extra parts of an abandoned/replaced theme can be traded for +1 Promise each.",
+      "summary": "Replacing a theme marks Promise once, plus once per power tag beyond 3, weakness beyond 1 and Special Improvement (p.192–193, automatic); the new theme is nascent (title tag only).",
       "marker": "function tradeableParts",
       "status": "implemented"
     },
@@ -443,8 +443,8 @@
     {
       "id": "weakness-marks-improve",
       "source": "Core Book — Theme development",
-      "summary": "Invoking a weakness tag marks Improve on its theme.",
-      "marker": "data-markimp",
+      "summary": "Mark Improve for every invoked weakness tag (Core Book p.186) — marked automatically on the roll; a full track offers the Improve flow.",
+      "marker": "one Improve per invoked weakness tag",
       "status": "implemented"
     },
     {
@@ -508,6 +508,34 @@
       "source": "Oracle (Core Book Vol. II p.240–241) — Yes or No answer",
       "summary": "2d6 + Power (tags swaying toward Yes +, No −); double ones Extreme No and double sixes Extreme Yes regardless.",
       "marker": "tot=a+c2+pw",
+      "status": "implemented"
+    },
+    {
+      "id": "single-use-no-burn",
+      "source": "Core Book p.140, p.158, p.165",
+      "summary": "Single-use tags (Fellowship power tags, relationship tags, single-use story tags) cannot be burned; a 1-Power backpack tag is single-use.",
+      "marker": "single-use tags can't be burned for Power",
+      "status": "implemented"
+    },
+    {
+      "id": "extra-feat-after-main",
+      "source": "Core Book p.154 — Spending Power on Effects",
+      "summary": "An extra feat costs 1 Power, only after at least 1 Power was spent on the main purpose.",
+      "marker": "An extra feat comes only after at least 1 Power",
+      "status": "implemented"
+    },
+    {
+      "id": "push-your-luck",
+      "source": "Core Book p.158 — Drawing More Power",
+      "summary": "After a 10+ on a Detailed action, accept Consequences for +1 Power to spend.",
+      "marker": "data-bot=\"push-luck\"",
+      "status": "implemented"
+    },
+    {
+      "id": "improve-options",
+      "source": "Core Book p.187 — Improving a theme",
+      "summary": "Improve at 3: reset; choose a new power tag, add/remove a weakness, a Special Improvement, reset Abandon/Milestones, or mark Promise.",
+      "marker": "dv_rsam",
       "status": "implemented"
     }
   ]
