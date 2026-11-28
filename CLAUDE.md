@@ -1158,6 +1158,13 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   (`markPromise`/`refreshSheet` now re-render `heroIdent`); a milestone card logged after a roll hid the "Take the
   Consequence" prompt (`storyNextHTML` skips milestone cards).
 
+## CI (GitHub Actions) — `.github/workflows/bots.yml`
+On every push to `main`, every pull request, and on demand (Actions → *specs + play bots* → Run workflow): Node 22 →
+`npm ci` → `npx playwright-core install --with-deps chromium` → `bash scripts/test.sh` → `cmp character-tracker.html
+index.html` (mirror check) → `npm run bots:quick` (both modes). The bot report (`bots/reports/latest/`) is uploaded as the
+`bot-report` artifact, also on failure. A ✗ on a commit = a spec, mirror or bot finding; open the run to see which. Dev
+tooling only — nothing in the shipped app changes. *(If `arti47/play-bots` is private, `npm ci` needs read access to it.)*
+
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats
   must always reflect the live app. A change isn't done until the docs match (see the
