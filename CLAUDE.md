@@ -44,7 +44,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 Last verified: **2026-10-01** (Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
-searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh). Re-run to refresh:
+searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port). Re-run to refresh:
 
 ```bash
 wc -lc character-tracker.html              # size + line count
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~4,176 lines / ~807 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5,526 lines / ~940 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v66` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v67` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -402,7 +402,7 @@ opened from the Scene card or the ☰ menu. Single scrolling sheet:
 - **1 · Expire story tags** — checklist of scene tags (checked = expire); removes the chosen ones.
 - **2 · Establish the place** — add a haven story tag to the scene.
 - **3 · Activities** — 2 (or **3** via the "Took Consequences" toggle), with a used/limit counter:
-  **Rest** — a **pre-checked picker** (`campRest` → `campCtx.restPick`, `restCandidates`, `campRestConfirm`) of what
+  Activities past the limit are refused (`campFull`, buttons disabled). **Rest** — a **pre-checked picker** (`campRest` → `campCtx.restPick`, `restCandidates`, `campRestConfirm`) of what
   would naturally recover after a rest: the Hero's own scratched theme power tags/titles + backpack tags, and the
   Hero's **own** statuses (−1 tier each; foe statuses excluded). One tap **Confirm Rest** for a normal camp; untick
   anything the Narrator rules doesn't recover (broken gear needing a Camp Action, a harsh campsite). Fellowship
@@ -1016,7 +1016,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **62 entries** (54 implemented / 3 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **63 entries** (55 implemented / 3 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1054,10 +1054,35 @@ the shipped app stays single-file / dependency-free. Added: `package.json` (devD
 `github:arti47/play-bots#v1.0.0` + `playwright-core`; scripts `bots`, `bots:quick`), `package-lock.json`, the **starter
 adapter** `bots/adapters/litm/` (a "wanderer" that taps through the app; core reports JS errors, dead ends, sideways
 scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.claude/skills/play-bots/SKILL.md`, and
-`.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓; first quick run: **solo pass,
-13 actions, clean**. Report → `bots/reports/latest/index.html`. **Next (not done):** port the bots to this game
-(`/play-bots:port` or "port the play bots to this game") — tag controls with `data-bot="…"`, write real flows + a rules
-referee in `bots/adapters/litm/`. Update: `npx --yes github:arti47/play-bots init --update && npm install`.
+`.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓. Report → `bots/reports/latest/index.html`. Update: `npx --yes github:arti47/play-bots init --update && npm install`.
+
+**Ported (2026-11-28)** — the bots now play real chapters:
+- **Modes** (one device, one player seat; the Narrator has no screen in this app): `solo` (GM-less solo journaling —
+  Solo Play on, the bot asks the Oracle) and `table` (player at a Narrator's table — no Oracle; Narrator threats arrive as
+  Reactions and Consequence statuses). Quick = 1 session × 2 scenes × 4 beats; full = 3 × 3 × 8.
+- **Session script** (`bots/adapters/litm/index.js`): pick a ready-made Hero from the Welcome gallery → per beat (play-style
+  intent) **Act** via the composer (step 1 invoke 1–3 tags, sometimes hindering, sometimes burn one · step 2 Might ·
+  situational ± · step 3 roll) → spend Power (status / reduce / backpack / detail / feat) → on 7–9/6− write the
+  Consequence + often suffer a status on the Scene tab · or **React** · **Ask** (solo) · **Note** · **New scene**;
+  chapter end = **End chapter → Camp** (Rest, then camp actions up to and one past the limit).
+- **Referee** (`referee.js`, from the Core Rulebook + Oracle supplement, not app code): Power math (tags ±1, one burn +3,
+  highest helpful − highest hindering status, Might, situational, help), one burn per roll, outcome tiers incl. double 6 /
+  double 1 / Beyond Luck, Power to spend (Rule of Minimum One; Reaction Power+1 / lessen / none), burned + single-use tags
+  scratched, status stacking (spill right) + reduce (shift left), Effect costs vs Power left, Rest −1 tier + recovered tags
+  invocable again, camp activity limit, Oracle Yes/No bands. Consistency: each roll adds exactly one Story turn with the
+  same total; Consequence/camp entries appear. Invariants: no sideways scroll, statuses 6 boxes & tier = highest box,
+  Power finite, Power left ≥ 0.
+- **App tags** (invisible `data-bot`/`data-bot-*`, in `_build/base.html`; no behaviour change): `tab`, `act-step`,
+  `act-next`, `roll-mode`, `might`, `sit-up/down`, `roll-tag` (id/kind/base/tier/sel/burn/single/foe/label), `roll-burn`,
+  `roll-power` (power/might/sit/help/ag/mode), `roll-go`, `roll-result` (d1/d2/power/total/tier/reaction/spend/beyondluck/
+  burned), `spend` (left/total/reaction), `spend-effect`, `spend-done`, `status` (id/name/owner/target/limit/tier/boxes),
+  `status-box`, `status-add`, `story-entry` (`botE(e)`: id/kind/tier/total/power/dice/reaction/seal/result), `cmp-text/act/
+  ask/note`, `story-new-scene`, `story-end-chapter`, `next-write-conseq`, `next-spend`, `back-to-story`, `wc-hero`,
+  `wc-solo`, `camp` (used/limit/fel), `camp-rest-tag`, `open-camp`; reduce-picker `<option data-bot-id>`. Spend-form/camp inputs are mapped by id in `screenMap`.
+- **Proven to fail**: planting a 10+→11+ threshold, a no-spill status stack and a burn worth +2 each produced named
+  `rules` findings. **First finding fixed (app bug):** camp allowed unlimited activities → now `campFull()` refuses
+  Rest/Reflect/Camp Action past 2 (3 after Consequences) and the buttons disable (coverage `camp-activity-limit`).
+- Current: quick + full runs clean (full-run reduce misfire with duplicate-named statuses was a bot mistake → options tagged by id).
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats

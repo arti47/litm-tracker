@@ -460,6 +460,13 @@
       "summary": "Rest recovers statuses and scratched power tags that would naturally be recovered after a rest; the Narrator may rule some don't (broken gear, harsh camp).",
       "marker": "function restCandidates",
       "status": "implemented"
+    },
+    {
+      "id": "camp-activity-limit",
+      "source": "Core Book — Camping (activities)",
+      "summary": "Each Hero takes 2 camp activities (3 if they took Consequences); further Rest/Reflect/Camp Action is refused.",
+      "marker": "function campFull",
+      "status": "implemented"
     }
   ]
 }

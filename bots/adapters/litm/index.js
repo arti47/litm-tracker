@@ -1,70 +1,112 @@
-/* litm adapter for play-bots — everything about this game and this app.
-   Starter version (from `play-bots init`): it already plays — a "wanderer" bot taps through the app
-   and the core reports JS errors, dead ends and sideways scrolling. Grow it into real play:
-     1. Tag your app's controls with data-bot="…" (readings as data-bot-* attributes).
-     2. Write flows.js: how to do each thing (make a character, roll, rest, fight, advance…).
-     3. Write referee.js from the rulebook: work each result out from what is on screen.
-     4. Replace playSession with your game's session: scenes, beats, fights, the end of a session.
-   Porting guide: node_modules/play-bots/README.md. In Claude Code: "port the play bots to this game". */
+/* litm adapter for play-bots — Legend in the Mist Hero Tracker (player companion, one device).
+   Modes: "solo" — a GM-less solo journaling game (Solo Play on: the Oracle answers questions);
+          "table" — a player at a Narrator's table (no Oracle; the Narrator's Consequences arrive as
+          statuses and Reactions). The Narrator has no screen in this app, so both modes seat one player.
+   A session = a chapter: scenes of beats (act / react / ask / note), Consequences taken, then camp.
+   Flows: flows.js · referee (from the Core Rulebook): referee.js                                    */
 const F = require("./flows");
 const ref = require("./referee");
 
-const MODES = ["solo"];   // e.g. "solo", "p2-gm", "p3-co"; add "-tabs" modes with network(mode) for a phone each
+const MODES = ["solo", "table"];
 
 module.exports = {
-  name: "litm-tracker",
-  appRoot: ".",                 // the folder to serve, relative to the project root (e.g. "dist", "public")
-  entry: "/index.html",         // the page to open
+  name: "Legend in the Mist — Hero Tracker",
+  appRoot: ".",
+  entry: "/index.html",
   viewport: { width: 390, height: 844 },
-  blockRoutes: [],              // URL globs to block on one-device runs (e.g. "**/firebasejs/**" for a local-only run)
+  blockRoutes: [],
   modes: MODES,
-  quickModes: MODES,            // what `play-bots run --quick` (and your CI) plays
-  quick: { sessions: 1, scenes: 2, beats: 6 },
-  full: { sessions: 3, scenes: 3, beats: 12 },
-  modeLabel: (m) => ({ solo: "Solo (1 player)" }[m] || m),
-  // Seats: [{ role: "player" | "gm", seat, device? }] — device = index into network(mode).devices.
-  seats: (m) => [{ role: "player", seat: 1 }],
-  // A phone each (optional): return { devices: ["GM's phone", "P1's phone"], rulesFile: "database.rules.json", sdk: "**/firebasejs/**" }
-  network: (m) => null,
+  quickModes: MODES,
+  quick: { sessions: 1, scenes: 2, beats: 4 },
+  full: { sessions: 3, scenes: 3, beats: 8 },
+  modeLabel: (m) => ({ solo: "Solo journaling (Oracle, no GM)", table: "At the table (player + Narrator)" }[m] || m),
+  seats: () => [{ role: "player", seat: 1 }],
+  network: () => null,
 
-  // Device storage before the app boots (first load only): skip tutorials, set modes.
-  initScript(m) {
-    return `(() => { try { if (localStorage.getItem("bots.init")) return; localStorage.setItem("bots.init", "1"); } catch (_) {} })();`;
+  // First load only: no launch splash, reduced motion, Full experience (so situational ± shows). The
+  // welcome sheet is left on — picking a Hero from it is the bot's first move.
+  initScript() {
+    return `(() => { try { sessionStorage.setItem("litm-splashed", "1");
+      if (localStorage.getItem("bots.init")) return; localStorage.setItem("bots.init", "1");
+      localStorage.setItem("litm-ui", JSON.stringify({ size: "m", motion: "reduce", haptics: false, mode: "full" })); } catch (_) {} })();`;
   },
 
-  // The core's names → your tags (identity unless listed). "dialog-close" closes the top dialog.
-  screenMap: { "dialog-close": { css: "[role=dialog] [aria-label*=lose i], dialog[open] [aria-label*=lose i], .modal-close" } },
+  screenMap: {
+    "dialog-close": { css: ".overlay.show" },          // every overlay closes on a backdrop tap
+    "spend-name": { css: "#sp_nm" }, "spend-plus": { css: "#sp_tp" }, "spend-apply": { css: "#sp_apply" },
+    "spend-status": { css: "#sp_sel" }, "spend-amt-plus": { css: "#sp_ap" }, "spend-bag": { css: "#sp_bt" },
+    "status-name": { css: "[data-bot=status][data-bot-name=''] input.nm" },
+    "camp-conseq": { css: "#camp_conseq" }, "camp-rest": { css: "#camp_rest" }, "camp-rest-ok": { css: "#camp_restok" },
+    "camp-action": { css: "#camp_action" }, "camp-done": { css: "#camp_done" },
+    toast: { css: "#toast.show" },
+  },
 
-  // What each play style looks for in this game (classes, stat order…).
-  styleHints: { fighter: {}, caster: {}, cautious: {}, chaos: {} },
+  styleHints: {
+    fighter: { prefer: ["attack"] }, caster: { prefer: ["cast"] }, cautious: { prefer: ["try", "ask"] }, chaos: {},
+  },
 
   async setup(ctx) {
-    const p = ctx.bots.find((b) => b.role === "player");
-    await ctx.act(p, "open the app", async () => { await F.wait(ctx, 300); });
+    const p = ctx.bots[0];
+    await ctx.act(p, "picks a Hero", () => F.pickHero(ctx, p, ctx.mode === "solo"));
   },
 
   async playSession(ctx, si) {
-    const p = ctx.bots.find((b) => b.role === "player");
-    for (let k = 0; k < ctx.opts.beats * ctx.opts.scenes; k++) await ctx.act(p, "wanders", () => F.wander(ctx, p));
+    const p = ctx.bots[0], solo = ctx.mode === "solo";
+    let tookConsequences = false;
+    for (let sc = 0; sc < ctx.opts.scenes; sc++) {
+      if (si > 0 || sc > 0) await ctx.act(p, "starts a new scene", () => F.newScene(ctx, p));
+      for (let b = 0; b < ctx.opts.beats; b++) {
+        const avail = ["attack", "try", "cast", "other", "note", solo ? "ask" : "inspire"];
+        const intent = ctx.intent(p, avail);
+        if (intent === "ask") { await ctx.act(p, "asks the Oracle", () => F.ask(ctx, p)); continue; }
+        if (intent === "note") { await ctx.act(p, "writes in the journal", () => F.note(ctx, p)); continue; }
+        if (intent === "inspire") {
+          // The Narrator makes a threat real: the Hero reacts.
+          await ctx.act(p, "reacts to a threat", async () => {
+            const res = await F.act(ctx, p, "brace against the wolf's lunge", { reaction: true });
+            if (res && res.tier === "lose") { tookConsequences = true; await F.sufferStatus(ctx, p); }
+          });
+          continue;
+        }
+        const words = F.INTENTS[intent] || F.INTENTS.try;
+        await ctx.act(p, `acts (${intent})`, async () => {
+          const res = await F.act(ctx, p, ctx.rng.pick(words));
+          if (res && res.tier !== "win") {
+            tookConsequences = true;
+            await F.writeConsequence(ctx, p);
+            if (ctx.rng.chance(0.6)) await F.sufferStatus(ctx, p);
+          }
+        });
+      }
+    }
+    await ctx.act(p, "makes camp (end of chapter)", () => F.camp(ctx, p, tookConsequences));
   },
 
   async finish(ctx) {},
 
-  // The story the bots wrote, for the report: [{ kind, text }]
-  async story(ctx) { return []; },
+  async story(ctx) {
+    const es = await F.readAny(ctx, "story-entry");
+    return es.map((e) => ({ kind: e.kind, text: e.text.replace(/✕/g, "").trim().slice(0, 400) }));
+  },
 
-  // Checked after every bot action: [{ type?, message, detail? }]
   async invariants(ctx) {
     const out = [];
     const wide = await ctx.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth).catch(() => 0);
     if (wide > 2) out.push({ message: `The page scrolls sideways (${wide}px)` });
+    for (const s of await F.readAny(ctx, "status")) {
+      if (!/^[01]{6}$/.test(s.boxes || "")) out.push({ message: `Status ${s.name} has ${String(s.boxes).length} boxes (rules: 6)` });
+      else if (ref.tierOf(s.boxes) !== ref.num(s.tier)) out.push({ message: `Status ${s.name} shows tier ${s.tier} but its highest marked box is ${ref.tierOf(s.boxes)}` });
+    }
+    const pw = await F.readAny(ctx, "roll-power");
+    if (pw[0] && !Number.isFinite(ref.num(pw[0].power))) out.push({ message: `Power reads "${pw[0].power}"` });
+    const sp = await ctx.screen.read("spend");
+    if (sp && ref.num(sp.left) < 0) out.push({ type: "rules", message: `Power left is ${sp.left}` });
     return out;
   },
 
-  // The AI player's driver (play-bots drive …): optional hooks, see node_modules/play-bots/lib/drive.js.
   drive: {
-    // route: "() => location.hash.slice(1) || 'home'",
-    // stateLines: "() => [ 'HP: ' + (document.querySelector('[data-bot=hp]')?.textContent || '?') ]",
-    // verbs: { journal: { help: "the whole story", run: async ({ page }) => page.evaluate(() => …) } },
+    route: "() => document.body.dataset.tab || 'journal'",
+    stateLines: "() => { const q=(s)=>[...document.querySelectorAll(s)]; const p=document.querySelector('[data-bot=roll-power]'); return [ 'Power: ' + (p ? p.dataset.botPower : '?'), 'Statuses: ' + (q('[data-bot=status]').map(e=>e.dataset.botName+'-'+e.dataset.botTier).join(', ') || 'none'), ...q('[data-bot=story-entry]').slice(-4).map(e=>'  · ' + e.textContent.replace(/\\s+/g,' ').trim().slice(0,120)) ]; }",
+    verbs: { journal: { help: "the whole story", run: async ({ page }) => page.evaluate(() => [...document.querySelectorAll("[data-bot=story-entry]")].map((e) => "· " + e.textContent.replace(/\s+/g, " ").trim()).join("\n") || "(empty)") } },
   },
 };

@@ -1,20 +1,112 @@
-/* litm referee — the rules, worked out again from what the screen shows, written from the
-   RULEBOOK (never copied from the app's code). Each check returns findings: [{ type: "rules", message, detail }].
-   Patterns:
-     d20 roll-under (Dragonbane): success = roll ≤ target; 1 and 20 are special.
-     dice pool (Year Zero):       successes = count of sixes.
-     2d6 bands (PbtA):            10+ / 7–9 / 6−.
-     d20 + modifier (D&D 5e):     total = roll + mod; success = total ≥ DC (or AC).
-     damage:                      after = before − max(0, raw − armor), never below 0.      */
-const num = (v) => (v === undefined || v === null || v === "" ? null : Number(v));
+/* litm referee — Legend in the Mist rules, worked out again from what the screen shows.
+   Written from the Core Rulebook (and the Oracle supplement for the Yes/No question), never from
+   the app's code. Each check returns findings: [{ type: "rules", message, detail }].
 
-// Example: a d20 roll-under check against what the roll dialog shows.
-function roll(r) {
+   Core Rulebook, as refereed here:
+   - Power = +1 per helpful tag invoked (+3 instead for the one burned tag), −1 per hindering tag
+     (a weakness tag is always hindering); statuses: only the single highest helpful tier and the
+     single highest hindering tier count (+help −hinder); plus Might (−6/−3/0/+3/+6), plus any other
+     situational modifiers and tags other Heroes invoke.
+   - Roll 2d6 + Power: 10+ Success · 7–9 Success & Consequences · 6− Consequences.
+     Double sixes = Success regardless; double ones = Consequences regardless (unless Beyond Luck).
+   - Action success: spend Power on Effects; Rule of Minimum One (always at least 1).
+   - Reaction: 10+ spend Power+1 · 7–9 spend Power only to lessen · 6− take the Consequences as-is.
+   - A burned tag is scratched after the roll; single-use tags (Fellowship power tags, relationship
+     tags) are scratched once invoked as helpful.
+   - Statuses: giving tier t marks box t; if it is already marked, the mark moves right to the next
+     free box. Reducing by n moves every mark n boxes left. Tier = the highest marked box.
+   - Effect costs: status = its tier; reduce = amount; backpack story tag = 2 (1 if single-use with
+     1 Power left); recover a scratched tag = 2; a detail or extra feat = 1.
+   - Camping: each Hero takes 2 activities (3 if they took Consequences). Rest recovers scratched
+     personal tags and lowers your statuses by one tier.
+   Oracle supplement (Question · Yes/No): 2d6 — double ones Extreme No, 2–6 No, 7–9 Yes-but/No-but,
+     10+ Yes, double sixes Extreme Yes (bands 0–4).                                                 */
+const num = (v) => (v === undefined || v === null || v === "" ? null : Number(v));
+const rules = (message, detail) => ({ type: "rules", message, detail: detail || "" });
+
+// Expected Power from the tags on screen and the dial readings.
+function expectedPower(chips, r) {
+  let p = 0, hiHelp = 0, hiHind = 0;
+  for (const c of chips) {
+    if (!c.sel) continue;
+    if (c.kind === "status") { const t = num(c.tier) || 0; if (c.sel === "help") hiHelp = Math.max(hiHelp, t); else hiHind = Math.max(hiHind, t); }
+    else if (c.sel === "help") p += c.burn ? 3 : 1;
+    else p -= 1;
+  }
+  return p + hiHelp - hiHind + (num(r.might) || 0) + (num(r.sit) || 0) + (num(r.help) || 0) + (num(r.ag) || 0);
+}
+function power(chips, r) {
   if (!r) return [];
-  const roll = num(r.roll), target = num(r.target);
-  if (roll === null || target === null) return [];
-  const want = roll <= target ? "success" : "failure";
-  return r.outcome && r.outcome !== want ? [{ type: "rules", message: `Rolled ${roll} against ${target}: the app says ${r.outcome}, the rules say ${want}` }] : [];
+  const want = expectedPower(chips, r), got = num(r.power);
+  const sel = chips.filter((c) => c.sel).map((c) => `${c.sel}${c.burn ? "🔥" : ""}:${c.label}${c.kind === "status" ? "-" + c.tier : ""}`).join(", ");
+  return got !== want ? [rules(`Power shows ${got}, the rules give ${want}`, `invoked: ${sel || "none"} · Might ${r.might} · situational ${r.sit} · help ${r.help}`)] : [];
+}
+// Only one tag can be burned for a roll.
+function oneBurn(chips) {
+  const n = chips.filter((c) => c.burn).length;
+  return n > 1 ? [rules(`${n} tags are burning for one roll — only one tag may be burned`)] : [];
 }
 
-module.exports = { num, roll };
+function outcome(r) {
+  if (!r) return [];
+  const out = [];
+  const d1 = num(r.d1), d2 = num(r.d2), pw = num(r.power), total = num(r.total);
+  for (const d of [d1, d2]) if (!(d >= 1 && d <= 6)) out.push(rules(`A d6 showed ${d}`));
+  if (d1 + d2 + pw !== total) out.push(rules(`Total shows ${total}, but ${d1} + ${d2} + ${pw} Power = ${d1 + d2 + pw}`));
+  const sum = d1 + d2 + pw;
+  let tier = sum >= 10 ? "win" : sum >= 7 ? "mixed" : "lose";
+  if (d1 === 6 && d2 === 6) tier = "win";
+  else if (d1 === 1 && d2 === 1 && !r.beyondluck) tier = "lose";
+  if (r.tier !== tier) out.push(rules(`Rolled ${d1}+${d2} with Power ${pw}: the app says ${r.tier}, the rules say ${tier}`));
+  const reaction = !!r.reaction;
+  const spend = reaction ? (tier === "win" ? Math.max(1, pw + 1) : tier === "mixed" ? Math.max(1, pw) : 0)
+                         : (tier === "lose" ? 0 : Math.max(1, pw));
+  if (num(r.spend) !== spend) out.push(rules(`${reaction ? "Reaction" : "Action"} ${tier} with Power ${pw}: the app offers ${r.spend} Power to spend, the rules give ${spend}`));
+  return out;
+}
+
+// Status stacking: give tier t → mark box t, or the next free box to its right.
+function giveBoxes(boxes, t) {
+  const b = (boxes || "000000").split("").map(Number);
+  let i = t - 1; while (i < 6 && b[i]) i++;
+  if (i < 6) b[i] = 1;
+  return b.join("");
+}
+function reduceBoxes(boxes, n) {
+  let b = (boxes || "000000").split("").map(Number);
+  for (let k = 0; k < n; k++) b = b.slice(1).concat([0]);
+  return b.join("");
+}
+const tierOf = (boxes) => (boxes || "").lastIndexOf("1") + 1;
+function statusAfter(label, wantBoxes, st) {
+  if (!st) return [rules(`${label}: the status is missing afterwards`)];
+  return st.boxes !== wantBoxes ? [rules(`${label}: boxes show ${st.boxes} (tier ${st.tier}), the rules give ${wantBoxes} (tier ${tierOf(wantBoxes)})`)] : [];
+}
+
+// Effect costs (Core Rulebook — Spending Power on Effects).
+function effectCost(e, { tier = 1, amt = 1, left = 0 } = {}) {
+  return { status: tier, foe: tier, reduce: amt, bag: left === 1 ? 1 : 2, recover: 2, detail: 1, feat: 1, progress: amt, other: amt }[e];
+}
+function spendLeft(label, before, cost, after) {
+  const want = before - cost;
+  return num(after) !== want ? [rules(`${label}: ${before} Power − ${cost} should leave ${want}, the app shows ${after}`)] : [];
+}
+
+// Camping: 2 activities (3 after Consequences).
+function campActivities(c) {
+  if (!c) return [];
+  const used = num(c.used), lim = num(c.limit);
+  return used > lim ? [rules(`Camp allowed ${used} activities — a Hero takes ${lim} (2, or 3 after Consequences)`)] : [];
+}
+
+// Oracle Yes/No: dice from the entry's result "(a+b)".
+function yesNo(e) {
+  if (!e) return [];
+  const m = String(e.result || "").match(/\((\d)\+(\d)\)\s*$/);
+  if (!m) return [rules("A Yes/No answer shows no dice")];
+  const a = +m[1], b = +m[2], s = a + b;
+  const want = a === 1 && b === 1 ? 0 : a === 6 && b === 6 ? 4 : s <= 6 ? 1 : s <= 9 ? 2 : 3;
+  return num(e.seal) !== want ? [rules(`Yes/No rolled ${a}+${b}: the app answers band ${e.seal}, the Oracle gives band ${want}`)] : [];
+}
+
+module.exports = { num, expectedPower, power, oneBurn, outcome, giveBoxes, reduceBoxes, tierOf, statusAfter, effectCost, spendLeft, campActivities, yesNo };
