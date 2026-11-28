@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5,620 lines / ~956 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5,661 lines / ~957 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v69` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v70` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -1120,6 +1120,18 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   after a main spend; Improve auto-marked per invoked weakness; Improve options (weakness add/remove, reset A/M, Promise);
   Abandon = automatic Promise + nascent title-only theme; MoF six choices; Push your luck +1 Power. Referee/flows: no burn on
   single-use, feat gating. Tag: `push-luck`. 4 new coverage entries.
+- **AI playtest 2 (2026-11-28)** — Oracle tools, Journey, development → MoF, Fellowship camp step, live double 6/1, Camp
+  Action both ways: rules all matched. UI fixes: **Profile Builder → 👹 Track this Challenge** (named; each chosen Limit
+  becomes an empty foe status track with Limit = its cap — was a pre-marked "taken out" status); Adventure/Greatness
+  steppers start from the Hero's themes; camp's own button is **🏕️ Finish camp**, hidden while a Camp Action spend is open;
+  **roll selections, help tags, Might and situational reset after every roll** (`rollDice`); development **milestone cards
+  are logged once on completion, saying what was gained** (`devCard`; MoF card on claim); **Conflict single-column re-rolls
+  are logged** and the 🎲 buttons are labelled; **Journey vignette 🎲** carries the vignette as the intent and the Story
+  offers **🧭 Back to the journey** (`_journeyBack`); Oracle Consequence/Challenge-Action lines get the right action
+  (`oracleActsHTML`: "Hero is X or Y" / "(short-on-coin)" → ＋ status with a tier prompt (`oracleGiveStatus`); instructions
+  → ✍ Write it as a Consequence (`oracleWrite`); "(add a negative tag)" and plain lines → scene tag) — no instruction is
+  ever added as a tag; single-use chips show ① before the roll. Rules questions on Conflict "Roll again twice", Mighty
+  aspect count, last-weakness removal, 3rd-activity Consequences and Journey "time passes" sent to the owner (NotebookLM).
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats
