@@ -44,7 +44,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 Last verified: **2026-10-01** (Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
-searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port). Re-run to refresh:
+searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
 ```bash
 wc -lc character-tracker.html              # size + line count
@@ -53,7 +53,7 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5,526 lines / ~940 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5,598 lines / ~951 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
@@ -401,13 +401,19 @@ A guided overlay (`#campOverlay`, `openCamp`/`renderCamp`) that actually restore
 opened from the Scene card or the ☰ menu. Single scrolling sheet:
 - **1 · Expire story tags** — checklist of scene tags (checked = expire); removes the chosen ones.
 - **2 · Establish the place** — add a haven story tag to the scene.
-- **3 · Activities** — 2 (or **3** via the "Took Consequences" toggle), with a used/limit counter:
-  Activities past the limit are refused (`campFull`, buttons disabled). **Rest** — a **pre-checked picker** (`campRest` → `campCtx.restPick`, `restCandidates`, `campRestConfirm`) of what
-  would naturally recover after a rest: the Hero's own scratched theme power tags/titles + backpack tags, and the
-  Hero's **own** statuses (−1 tier each; foe statuses excluded). One tap **Confirm Rest** for a normal camp; untick
-  anything the Narrator rules doesn't recover (broken gear needing a Camp Action, a harsh campsite). Fellowship
-  parts are *not* restored here, **Reflect** (marks Improve on a chosen theme), **Camp Action**
-  (logged advisory: count Power, spend half without rolling, or roll on the Roll tab).
+- **1 · Expire** also lists **foes' statuses** (pre-checked, `#camp_foes`/`camp_expfoe`) — they expire at the start of a
+  camp when they no longer make sense (Glossary p.240).
+- **3 · Activities** — **2**; a **3rd** may be chosen *at the expense of Consequences* (p.180; toggle "Take a 3rd activity
+  (accept Consequences)", logged). Activities past the limit are refused (`campFull`, buttons disabled).
+  **Rest** (p.180) — a picker (`campRest` → `campCtx.restPick`, `restCandidates`, `campRestConfirm`): scratched **theme power
+  tags/titles** that would naturally recover (pre-checked); each **own status** has a select **Expires** (default) /
+  **Partly recovers (−1 tier)** / **Persists**; hindering backpack story tags can be ticked to expire. Scratched **story**
+  tags are not offered (a scratched story tag is removed, p.154). Fellowship parts are *not* restored here.
+  **Reflect** (marks Improve on a chosen theme). **Camp Action** (p.180, `campAction`/`campActHalf`/`campActRoll`): what you
+  do + a **Power** stepper; **Spend ⌈P/2⌉ without rolling** (needs 1+ Power, no Consequences) opens the real Spend panel
+  inside the camp sheet (`#campSpend`; `#spendBox` is moved in and back by `spendBoxHome`), or **🎲 Roll it** — pauses the
+  camp (`_campPaused`), opens the ACT flow with the action as intent; the Story's next prompt then offers
+  **🏕️ Back to camp** (`openCamp` resumes the same `campCtx`).
 - **4 · Recover one Fellowship part** (Fellowship quality time — **one choice per camp**, `campCtx.fel`
   locks the step once used, `campFelDone`): un-scratch a chosen Fellowship power tag (or its scratched
   title) *or* renew a scratched relationship tag *or* **create / update a relationship tag** with a
@@ -462,7 +468,9 @@ dice and shows the matching line, with a re-roll), driven by `LITM_DATA.oracle`:
   **👹 Add as foe status**. Each step's verbatim rules text is tucked into a collapsible **ℹ️ How
   this works** (`.pb-help`) so it's no longer a wall of text.
 - **Challenge Action** — pick a Role (11) → roll d6 for its Threat/Consequence.
-- **Consequences** — roll d66 → category + a d6 specific consequence.
+- **Consequences** — roll d66 → category + a d6 specific consequence. *"Roll again twice"* / *"Roll again and also …"*
+  are resolved by the app (the book doesn't specify): the extra rolls are made and listed indented (capped), and only real
+  results are offered as **＋ Add “…” as scene tag** buttons — an instruction is never pasted in as a tag.
 - **Revelations** — pick Act I/II/III → roll d66 for the matching revelation.
 Every roll is appended to a per-hero **Oracle log & journal** (`oracleLog`, `renderOracleLog`,
 cap 80) with a free-text note box per entry; entries are deletable. Dice helpers `d6`/`d66` +
@@ -496,8 +504,8 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
 
 ### Play loop (Phase 5) ✅ — closing the loop the roller opens
 - **Action / Reaction toggle** at the top of the Roll tab. Reaction outcome follows the
-  reaction rules: **10+** spend **Power+1** on any Effect · **7–9** spend Power only to lessen
-  · **6−** take the Consequences as-is. (Header/button/hint switch with the mode.)
+  reaction rules (p.162): **10+** spend **Power+1** (min **2**) on any Effect · **7–9** spend Power only to lessen (min 1)
+  · **6−** take the Consequences as-is. (Header/button/hint/dock button switch with the mode.)
 - **Burn actually scratches** — confirming a roll with a burned tag scratches that tag in
   state (power/story tags; theme titles via `_titleScr`; scene tags removed) and notes it in
   the result. The sheet + roller re-render so the tag shows scratched.
@@ -510,6 +518,10 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
   - **＋ Backpack** — add a story tag to your backpack (cost 2; **1** as a single-use tag when
     only 1 Power is left).
   - **Recover** — un-scratch one of your scratched tags. Cost 2.
+  - **Reactions — Lessen Consequences (p.162):** 🛡 Avoid incoming status (1/tier) · 🛡 Keep existing status (1/tier) ·
+    🛡 Block a new tag (2) · 🛡 Keep a tag (2). A **7–9 reaction** offers **only** these (`openSpend(...,lessenOnly)`); a
+    **10+ reaction** offers them plus every Effect, with **minimum 2 Power** (Power+1).
+  - A status reduced so all marks fall below 1 is **removed** (`reduceStatusByAmt`, p.168).
   - **Detail · 1**, **Feat · 1**, **Other…** (give a foe a status, etc. — logged, deducts a
     chosen cost). A running "Spent:" log is shown; "Done" closes the panel.
   - **Grimoire-seeded suggestions (gap #3):** when an action is loaded (Phase B), the panel
@@ -794,6 +806,7 @@ Owner brief: "too cluttered, too wordy, intimidating — be radical". Implemente
 - **Lore tab** = Rules + tiles for Action Grimoire, Tutorial, Run-a-game guide, Play-with-me.
 - **First run**: the Welcome sheet leads with a **hero gallery** (all 20 premade crests + "Build my own"); tapping one
   creates that Hero (`heroFromPremade`) and drops you on Play (`renderWcGallery`, deferred until `LITM_DATA` exists).
+- Picking a gallery Hero **replaces an untouched blank Hero** (no stray blank in the roster).
 - **Header**: 👥 removed — the crest/emblem (`#hdrCrest`) and title open the roster.
 - Verified: specs pass; tour/coach/wizard/camp/rest/cross-link scripted checks pass; axe clean except `meta-viewport`.
 
@@ -808,14 +821,16 @@ slim HUD + milestone cards; old history migrated).
   Camp starts the next chapter — `storyEndChapter`/`_endChapter`/`storyNewChapter`).
 - **Composer** (`#composer`, fixed above the nav on Story): "What do you do?" → **⚔ Act** (`cmpAct`: stores
   `_pendingIntent`, opens the ACT flow with the intent banner `#actIntent`), **🔮 Ask** (solo; `cmpAsk` runs the
-  rulebook Yes/No oracle on the typed question, seal in the feed), **✍ Note** (`cmpNote`; a primed Consequence note is
+  Yes/No oracle on the typed question: 2d6 + the **Power** select `#cmpPow` (−3…+3, tags swaying toward Yes/No; doubles
+  regardless), seal in the feed), **✍ Note** (`cmpNote`; a primed Consequence note is
   kind `conseq`). Ctrl/⌘+Enter = Act.
 - **Turn entries**: `rollDice` captures the invoked tags before scratching and adds a `turn` entry (intent, dice, Power,
   total, tier, tags, crit) with **drafted prose** (`draftProse`: "<Hero> tries to <intent> — it works, but at a cost." etc.,
   `contenteditable`, saved on input). Spending Power fills the entry's `effects` live (`spend._entryId` in
   `renderSpend`); **Done** in the Spend panel and the outcome's **📜 Back to the story** return to the feed.
-- **Next prompt** (`storyNextHTML`): after a 7–9 / 6− action → *Take the Consequence* (🔮 Roll a Consequence [solo] or
-  ✍ Write it); after a success with Power left → *Spend Power*. The composer placeholder becomes "What now?".
+- **Next prompt** (`storyNextHTML`): after a 7–9 / 6− action → *Take the Consequence* (**✨ Spend N Power** while Power is
+  left, 🔮 Roll a Consequence [solo], ✍ Write it); after a success with Power left → *Spend Power*; a paused camp →
+  **🏕️ Back to camp**. The composer placeholder becomes "What now?".
 - **Auto entries**: every Oracle result (`oracleAdd` → `oracle` entry, except roll-log kinds), **milestone cards**
   (`openDev` Improve/Milestone/Abandon, `openMoF`, progress Limit reached, journey arrival), **camp summaries** (`closeCamp`).
 - **Migration** (`storyEnsure`): first open builds a read-only-ish "Before the tale › Earlier" chapter from this hero's
@@ -1016,7 +1031,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **63 entries** (55 implemented / 3 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **69 entries** (61 implemented / 3 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1085,6 +1100,15 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   `rules` findings. **First finding fixed (app bug):** camp allowed unlimited activities → now `campFull()` refuses
   Rest/Reflect/Camp Action past 2 (3 after Consequences) and the buttons disable (coverage `camp-activity-limit`).
 - Current: quick + full runs clean (full-run reduce misfire with duplicate-named statuses was a bot mistake → options tagged by id).
+- **AI playtest + rules pass (2026-11-28)**: the `solo-rpg-playtester` played a full solo chapter; findings checked against
+  the Core Rulebook (owner's NotebookLM answers, cited pages) and fixed: Reaction 10+ **min 2 Power** (was 1); 7–9 reaction
+  **lessen-only** Effects; status at 0 **removed**; Rest per-status **Expires/−1/Persists**, scratched story tags not
+  recovered; 3rd camp activity **at the expense of Consequences**; Camp Action **spend ⌈P/2⌉** (1+ Power) or roll + resume;
+  foes' statuses expire at camp; **Spend N Power** on the 7–9 prompt; "Roll again" Consequences resolved; Yes/No **Power**;
+  roll chips `role=button`/`tabindex`/`aria-pressed`/`aria-label` + Enter/Space; camp checkboxes labelled; dock reads "Roll
+  Reaction"; neutral threats placeholder; gallery pick replaces a blank Hero. Adapter: `drive.goRoute`, referee updated
+  (min 2, lessen costs, zero-removal, camp half, Yes/No Power), flows drive Rest selects + Camp Action spends + lessen. New
+  tags: `spend` `lessen`/`camp`, `camp-rest-status`, `camp-act-power`, `cmp-pow`, `back-to-camp`. 6 new coverage entries.
 
 ## Conventions
 - **Update this `CLAUDE.md` on every change** — features, Roadmap, and "Current state" stats
