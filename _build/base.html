@@ -4493,7 +4493,7 @@ function welcomeGo(what){
   welcomeDismiss();
   if(what==='coach'){ startCoach(); }
   else if(what==='tour'){ if(typeof startTour==='function') startTour(); else if(typeof openTutorial==='function') openTutorial(); }
-  else if(what==='premade'){ if(typeof newHero==='function') newHero(); toast('Tap 📦 Ready-made Hero'); }
+  else if(what==='premade'){ if(typeof startCreator==='function') startCreator(); else if(typeof newHero==='function') newHero(); }   // "Build my own" opens the creation wizard
   else { showTab(soloOn()?'oracle':'hero'); }
 }
 function openPlayGuide(){ if(typeof closeOverlays==='function') closeOverlays(); $('playGuideOverlay').classList.add('show'); }

@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5,684 lines / ~961 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5684 lines / ~961 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v72` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v73` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -1157,6 +1157,27 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
   were each caught. **App bugs found & fixed**: the Hero card's Promise stars didn't refresh after a development flow
   (`markPromise`/`refreshSheet` now re-render `heroIdent`); a milestone card logged after a roll hid the "Take the
   Consequence" prompt (`storyNextHTML` skips milestone cards).
+
+## Walkthrough generator (`npm run walkthrough`) — `bots/walkthrough/`
+A scripted bot plays one **full solo game with Gerrin the Deerstalker** and records it as a step-by-step web page for
+newcomers (published as a claude.ai Artifact). `run.js` (Playwright via `play-bots/core/env`) drives the real UI —
+Part 0 creation wizard (Quickest/Trope/Theme Kit, General Store, Fellowship, Detailed/Themebook, Ready-made) → Gerrin +
+imported Fellowship → Scene 1 (stakes, scene tag, Oracle Yes/No with Power, Conflict, Interpretive) → actions covering
+every Power source (helpful/hindering/weakness tags, burn, Might helper, situational, ally help), all outcome tiers,
+double 6, double 1, Rule of Minimum One, Push your luck, every Effect (status, detail, feat-after-main, backpack, reduce,
+recover, foe status, progress), Action Grimoire → roll, Consequence oracle, status stacking, single-use tags, all three
+Reaction tiers + lessen → Profile Builder / Track this Challenge → Journey → Improve / Milestone / Abandon / Moment of
+Fulfillment (Beyond Luck, then a double-1 under Beyond Luck) → Camp (expire, establish, Rest choices, Camp Action spend
+half, 3rd activity, Reflect, Fellowship step, Finish → Chapter 2) → appendix (Rules search, Tutorial, Run-a-game guide,
+coach, Display settings, dark mode, roster, undo, export/share, print). **Key dice are staged** (`stage(d1,d2)` wraps
+`rollDice`'s timer so only its two dice draws are fixed; labelled "🎲 staged" on the page). Each step = phone screenshot
+(DSF 2, tapped control outlined) + what you do + the rule and Core Book page + story line + the **rulebook referee's
+checks** (`bots/adapters/litm/referee.js`). Output `bots/walkthrough/out/` (git-ignored): `walkthrough.json`,
+`shots/*.jpg`, `run.log`; `build.js` renders `out/index.html` (parts rail, roll strip, rules-checked table, lightbox).
+**App bug found**: the Welcome sheet's "Build my own" created a blank Hero instead of opening the wizard — now
+`welcomeGo('premade')` calls `startCreator()`.
+Published: https://claude.ai/artifact/StBDDsdwMg21La2neyyKnu (70 steps · 94/94 checks · 0 page errors, 2026-12-03). To
+refresh: `npm run walkthrough`, then republish `bots/walkthrough/out/index.html` with `shots/*.jpg` as its files.
 
 ## CI (GitHub Actions) — `.github/workflows/bots.yml`
 On every push to `main`, every pull request, and on demand (Actions → *specs + play bots* → Run workflow): Node 22 →
