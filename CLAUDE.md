@@ -1078,6 +1078,30 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
 `.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓. Report → `bots/reports/latest/index.html`.
 **Tracks `main`** (2026-11-28, `init --main`): devDep `github:arti47/play-bots#main`; `pretest`/`prebots`/`prebots:quick` run
 `play-bots latest` (falls back to installed copy offline); `npm run bots:update` reinstalls from `main`. Adapter unchanged; quick run clean.
+**Pinned to `v1.3.1`** (2026-12-12, `init --update`): devDep `github:arti47/play-bots#v1.3.1` (`play-bots latest` is a no-op on a
+tag pin; `bots:update` still moves to `main` if wanted). Added scripts `bots:ux` / `bots:ux:all` and `.claude/agents/ux-stranger.md`.
+
+### UX bots (`npm run bots:ux` quick 4 personas · `npm run bots:ux:all` all 21) — `bots/adapters/litm/ux.js`
+Personas play newcomer tasks from a **first launch** (`firstLaunch:true` → Welcome sheet) by **visible label**; every tap is
+checked (dead ends, feedback, unnamed controls, jargon, reading level, tap size, thumb reach, contrast, axe…). Report →
+`bots/reports/ux/index.html` (git-ignored). Tasks (budget taps/s): **first-roll** (pick Gerrin → type intent → Act → Stealthy
+step → Next › ×2 → Roll → Back to the story, 9/40) · **ask-oracle** (tick *I'm playing solo* → Ask, 4/25) · **note** (3/20) ·
+**spend-power** (Act → Detail · 1 → Done, 12/50) · **status** (Scene → ＋ Add status → name → box 2, 6/30) · **look-up** (Lore
+search "might", 3/20) · **camp** (End chapter → Rest → Confirm Rest → Finish camp → "Chapter 2", 6/30). **Jargon** 18 words
+(Power, Might, Favored, Imperiled, Promise, Quintessence, Fellowship, Oracle, Consequences, scratch, burn, status, tier, Limit,
+2d6, Milestone, Quest, weakness) with plain words. Selectors: explained `.infodot`/`:has(> .infodot)`/`.ref-sec`/`.howto`/
+`.hint`; result `#outcomeFlash.show`/`#outcomeBox`/`.yn-seal`; nav `#nav`; help `#helpBtn, .infodot`; dialog `.overlay.show`/
+`#tourCard`/`#coachBar`; screen `section.panel.active`; route = `body[data-tab]` + open sheet heading. `level` maps persona
+new→`litm-ui.mode` *beginner*, others → *full*. **Undo** case: delete a backpack tag in Edit sheet → header *Undo*. **Update**:
+`sw.js` → `#updateBanner.show`. **Quiz** (2d6 + Power; 10+ clean success; current Promise). `accept: []` — nothing accepted yet.
+**First baseline (2026-12-12, all 21 personas × 7 tasks):** ease **91/100**, 139/147 runs finish, **11 fail · 890 warn**, 0 budgets
+broken. Quick personas: every task finishes. Fails are app findings awaiting the owner's go-ahead (none fixed yet): a double tap
+on a Welcome-gallery hero / *Finish camp* **taps through** onto the screen behind (opens Camp / switches tab); phone-landscape
+icon-only nav tabs have **no accessible name**; Lore's Might table **overflows at 320px**; an Oracle entry with one very long word
+**overflows** (`.se-res` doesn't wrap); a double tap on a status box clears the tier it just set. Known false warning:
+`no-update-prompt` — the harness's route-based sw.js bump never reaches the SW update fetch (the banner shows when `sw.js` really
+changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* (all steps shown); tap nav tabs by label, not
+`{tag:"tab"}` (that hits the first tab).
 
 **Ported (2026-11-28)** — the bots now play real chapters:
 - **Modes** (one device, one player seat; the Narrator has no screen in this app): `solo` (GM-less solo journaling —

@@ -8,10 +8,13 @@
     "pretest": "(play-bots latest || npm install --no-save --no-audit --no-fund github:arti47/play-bots#main || echo \"[play-bots] using the installed copy\")",
     "prebots": "(play-bots latest || npm install --no-save --no-audit --no-fund github:arti47/play-bots#main || echo \"[play-bots] using the installed copy\")",
     "prebots:quick": "(play-bots latest || npm install --no-save --no-audit --no-fund github:arti47/play-bots#main || echo \"[play-bots] using the installed copy\")",
-    "walkthrough": "node bots/walkthrough/run.js && node bots/walkthrough/build.js"
+    "walkthrough": "node bots/walkthrough/run.js && node bots/walkthrough/build.js",
+    "bots:ux": "play-bots ux",
+    "bots:ux:all": "play-bots ux --personas all",
+    "prebots:ux": "(play-bots latest || npm install --no-save --no-audit --no-fund github:arti47/play-bots#main || echo \"[play-bots] using the installed copy\")"
   },
   "devDependencies": {
-    "play-bots": "github:arti47/play-bots#main",
+    "play-bots": "github:arti47/play-bots#v1.3.1",
     "playwright-core": "^1.49.0"
   }
 }

@@ -23,6 +23,7 @@ module.exports = {
   modeLabel: (m) => ({ solo: "Solo journaling (Oracle, no GM)", table: "At the table (player + Narrator)" }[m] || m),
   seats: () => [{ role: "player", seat: 1 }],
   network: () => null,
+  ux: require("./ux"),
 
   // First load only: no launch splash, reduced motion, Full experience (so situational ± shows). The
   // welcome sheet is left on — picking a Hero from it is the bot's first move.
