@@ -1530,6 +1530,35 @@ body:not(.solo) .cmp-pow { display: none; }
 .back-story { margin-top: 10px; }
 
 body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.dark .ch-title { color: var(--teal-dark); }
+/* ── UX-bots pass (2026-12-12): tap targets ≥44px, contrast, overflow, sticky ACT, plain words ── */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hdr-btn { min-width: 44px; min-height: 44px; }
+.hdr-crest { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.hdr-pair .hdr-btn { width: 44px; min-width: 44px; }
+.hud-crest { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.se-del { width: 44px; height: 44px; top: 0; right: 0; }
+.hi-star { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.boxes .sbox { height: 44px; flex: 1 1 0; min-width: 26px; max-width: 44px; }
+.prog-card .boxes .sbox { height: 30px; flex: none; width: 24px; }
+.status-card { flex-wrap: wrap; } .status-card .nm { flex: 1 1 100%; } .status-card .boxes { flex: 1; }
+.plain { font-size: 13px; color: var(--muted, #56655f); margin: 6px 0 0; line-height: 1.4; }
+.toast.act { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
+.toast-undo { border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #fff; font-weight: 700; border-radius: 16px; padding: 0 14px; min-height: 44px; min-width: 64px; cursor: pointer; }
+/* contrast: mixed outcome / Oracle seals */
+:root { --mixed: #7f560b; }
+.yn-3 { color: #256a29; }
+body:not(.dark) .yn-4 { color: #7a5a0c; }
+body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
+/* long unbroken words never push the page sideways */
+.story-feed, .se, .se-res, .se-text { overflow-wrap: anywhere; }
+/* wide reference tables scroll inside their own box */
+#panel-ref table { display: block; max-width: 100%; overflow-x: auto; }
+/* Scene: the ACT button sits in thumb reach above the tab bar */
+body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
+body[data-tab=track] #actBtn:active { transform: translateY(2px); }
+body[data-tab=track] #rollFab { display: none !important; }
+body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn, body.coach-active[data-tab=track] #actBtn { display: none; }
+#panel-track { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 110px); }
 </style>
 </head>
 <body>
@@ -1548,6 +1577,21 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <button class="hdr-btn" onclick="openMenu()" title="Menu" aria-label="Menu">☰</button>
   </div>
 </header>
+<div id="composer" class="composer">
+  <textarea id="cmpText" data-bot="cmp-text" rows="1" placeholder="What do you do?" aria-label="What do you do?"></textarea>
+  <div class="cmp-btns">
+    <button class="cmp-act" data-bot="cmp-act" onclick="cmpAct()">⚔️ Act</button>
+    <button class="cmp-ask solo-only" data-bot="cmp-ask" onclick="cmpAsk()">🔮 Ask</button>
+    <select id="cmpPow" class="cmp-pow solo-only" data-bot="cmp-pow" aria-label="Power swaying the answer (tags toward Yes +, toward No −)" title="Power: tags & statuses swaying the answer toward Yes (+) or No (−)"><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>±0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
+    <button class="cmp-note" data-bot="cmp-note" onclick="cmpNote()">✍️ Note</button>
+  </div>
+</div>
+<div id="rollDock" class="roll-dock" aria-hidden="true" inert>
+  <div class="rd-pow"><span class="rd-l">Power</span><b id="dockPow">0</b></div>
+  <button class="btn" id="dockBtn" data-bot="act-next" onclick="dockRoll()">🎲 Roll 2d6 + Power</button>
+</div>
+<main id="main">
+<h1 class="sr-only">Legend in the Mist — Hero Tracker</h1>
 
 <!-- HERO -->
 <section class="panel" id="panel-hero">
@@ -1733,6 +1777,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
   </div>
   <div class="card">
     <h2>🟢 Statuses <button type="button" class="infodot" onclick="explain('status')" title="What's this?">ⓘ</button></h2>
+    <p class="plain">A status is a condition like hurt or tired, from tier 1 (mild) to 6 (worst).</p>
     <p class="hint">Tier 1 (mild) → 6 (deadly/transformative). Tap a box to set the current tier; stacking pushes to the next free box. Each status is on <b>🧍 you</b> or <b>👹 a foe</b> — toggle per status. A Hero's <b>Limit is 5</b> (overcome at 5, killed/transformed at 6); a foe's is lower. Foe statuses show on the Roll tab marked 👹 — tap one to count it only when it actually helps or hinders your action.</p>
     <div id="statusList"></div>
     <div class="row" style="gap:8px">
@@ -1809,6 +1854,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
       <button data-m="3" data-bot="might" data-bot-m="3"><b>+3</b><small>Favored</small></button>
       <button data-m="6" data-bot="might" data-bot-m="6"><b>+6</b><small>Extr. Favored</small></button>
     </div>
+    <p class="plain">Favored = you have the upper hand · Imperiled = you're outmatched · Matched = an even task.</p>
     <details class="might-help adv"><summary>⚖️ Might helper — set it for me</summary>
       <p class="hint" style="margin:6px 0">Pick the <b>Might the task demands</b> and the <b>Might you bring</b> (your relevant theme); the app sets the modifier above.</p>
       <div class="mh-row"><span class="mh-lbl">Task needs</span><div class="seg sm" id="mhTask">
@@ -1833,6 +1879,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <div class="powerbig"><div class="n" id="powerNum" data-bot="roll-power" data-bot-power="0" data-bot-might="0" data-bot-sit="0" data-bot-help="0" data-bot-ag="0">0</div><div class="l">Power <button type="button" class="infodot" onclick="explain('power')" title="What's this?">ⓘ</button></div></div>
     <div class="dice"><div class="die" id="die1" aria-label="die 1"></div><div class="die" id="die2" aria-label="die 2"></div></div>
     <button class="btn wide" id="rollBtn" data-bot="roll-go" style="font-size:17px;padding:14px" onclick="rollDice()">🎲 Roll 2d6 + Power</button>
+    <p class="plain" style="text-align:center">2d6 = two six-sided dice. Your Power is added to them.</p>
     <div id="outcomeBox"></div>
     <div id="spendBox"></div>
   </div>
@@ -2043,6 +2090,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <div id="oracleLog"></div>
   </div>
 </section>
+</main>
 
 <!-- MENU OVERLAY -->
 <div class="overlay" id="menuOverlay" onclick="if(event.target===this)closeOverlays()">
@@ -2088,7 +2136,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <button class="btn wide ghost" onclick="welcomeGo('premade')">📦 Start with a ready-made Hero</button>
     <p class="hint" style="margin:3px 0 10px">Pick a pre-built character and play right away.</p>
     <button class="btn wide ghost" onclick="welcomeGo('explore')">✍️ I'll explore on my own</button>
-    <label class="welcome-solo"><input type="checkbox" id="wc_solo" data-bot="wc-solo"> <span><b>I'm playing solo</b> (no GM / game master).<br><span class="hint">Turns on the 🔮 Oracle — it answers your yes/no questions and builds the story, so you can play with no one running the game.</span></span></label>
+    <label class="welcome-solo"><input type="checkbox" id="wc_solo" data-bot="wc-solo" aria-label="I'm playing solo (no GM)"> <span><b>I'm playing solo</b> (no GM / game master).<br><span class="hint">Turns on the 🔮 Oracle — it answers your yes/no questions and builds the story, so you can play with no one running the game.</span></span></label>
     <div class="welcome-loop"><b>How a turn works:</b> set the scene → <i>(solo)</i> ask the Oracle → describe your action → tap the tags that help → <b>Roll</b> → spend your Power → take any Consequences → repeat. Rest at <b>Camp</b>.</div>
     <button class="btn wide ghost" style="margin-top:10px" onclick="openPlayGuide()">🎯 How do I actually run a game? (Start · Sustain · End)</button>
   </div>
@@ -2216,16 +2264,12 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
 </div>
 
 <nav id="nav" class="bottomnav" aria-label="Sections">
-  <button class="tab active" data-tab="journal" data-bot="tab" data-bot-tab="journal" onclick="showTab('journal')"><span class="tab-ic"><svg class="ico"><use href="#i-scroll-text"/></svg></span><span class="tab-lb">Story</span></button>
-  <button class="tab" data-tab="track" data-bot="tab" data-bot-tab="track" onclick="showTab('track')"><span class="tab-ic"><svg class="ico"><use href="#i-clapperboard"/></svg></span><span class="tab-lb">Scene</span></button>
-  <button class="tab" data-tab="hero" data-bot="tab" data-bot-tab="hero" onclick="showTab('hero')"><span class="tab-ic"><svg class="ico"><use href="#i-feather"/></svg></span><span class="tab-lb">Hero</span></button>
-  <button class="tab" data-tab="ref" data-bot="tab" data-bot-tab="ref" onclick="showTab('ref')"><span class="tab-ic"><svg class="ico"><use href="#i-book-open"/></svg></span><span class="tab-lb">Lore</span></button>
-  <button class="tab" data-tab="oracle" data-bot="tab" data-bot-tab="oracle" onclick="showTab('oracle')" id="oracleTab" style="display:none"><span class="tab-ic"><svg class="ico"><use href="#i-orb"/></svg></span><span class="tab-lb">Oracle</span></button>
+  <button class="tab active" data-tab="journal" data-bot="tab" data-bot-tab="journal" aria-label="Story" onclick="showTab('journal')"><span class="tab-ic"><svg class="ico"><use href="#i-scroll-text"/></svg></span><span class="tab-lb">Story</span></button>
+  <button class="tab" data-tab="track" data-bot="tab" data-bot-tab="track" aria-label="Scene" onclick="showTab('track')"><span class="tab-ic"><svg class="ico"><use href="#i-clapperboard"/></svg></span><span class="tab-lb">Scene</span></button>
+  <button class="tab" data-tab="hero" data-bot="tab" data-bot-tab="hero" aria-label="Hero" onclick="showTab('hero')"><span class="tab-ic"><svg class="ico"><use href="#i-feather"/></svg></span><span class="tab-lb">Hero</span></button>
+  <button class="tab" data-tab="ref" data-bot="tab" data-bot-tab="ref" aria-label="Lore" onclick="showTab('ref')"><span class="tab-ic"><svg class="ico"><use href="#i-book-open"/></svg></span><span class="tab-lb">Lore</span></button>
+  <button class="tab" data-tab="oracle" data-bot="tab" data-bot-tab="oracle" aria-label="Oracle" onclick="showTab('oracle')" id="oracleTab" style="display:none"><span class="tab-ic"><svg class="ico"><use href="#i-orb"/></svg></span><span class="tab-lb">Oracle</span></button>
 </nav>
-<div id="rollDock" class="roll-dock" aria-hidden="true" inert>
-  <div class="rd-pow"><span class="rd-l">Power</span><b id="dockPow">0</b></div>
-  <button class="btn" id="dockBtn" data-bot="act-next" onclick="dockRoll()">🎲 Roll 2d6 + Power</button>
-</div>
 <button id="rollFab" class="roll-fab" onclick="startAct()" title="Roll" aria-label="Go to Roll">🎲</button>
 <div class="overlay" id="uiOverlay" onclick="if(event.target===this)closeUISettings()">
   <div class="sheet">
@@ -2239,15 +2283,6 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
     <h2 id="helpTitle">❓ How to use this tab</h2>
     <div id="helpBody"></div>
     <button class="btn wide" style="margin-top:14px" onclick="closeHelp()">Got it</button>
-  </div>
-</div>
-<div id="composer" class="composer">
-  <textarea id="cmpText" data-bot="cmp-text" rows="1" placeholder="What do you do?" aria-label="What do you do?"></textarea>
-  <div class="cmp-btns">
-    <button class="cmp-act" data-bot="cmp-act" onclick="cmpAct()">⚔️ Act</button>
-    <button class="cmp-ask solo-only" data-bot="cmp-ask" onclick="cmpAsk()">🔮 Ask</button>
-    <select id="cmpPow" class="cmp-pow solo-only" data-bot="cmp-pow" aria-label="Power swaying the answer (tags toward Yes +, toward No −)" title="Power: tags & statuses swaying the answer toward Yes (+) or No (−)"><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>±0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
-    <button class="cmp-note" data-bot="cmp-note" onclick="cmpNote()">✍️ Note</button>
   </div>
 </div>
 <div id="outcomeFlash" class="oc-flash" onclick="this.classList.remove('show')" aria-live="polite"></div>
@@ -2389,7 +2424,19 @@ function saveRolls(){ localStorage.setItem(LS_ROLLS, JSON.stringify(rolls.slice(
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
+let _boxTap={k:null,at:0};
+// Tap-through guard: when a sheet closes under a finger, a quick second tap at the same spot would land on
+// whatever was behind it (End chapter, a tab…). Swallow clicks within 48px of that tap for 450 ms.
+let _lastPt=null, _tapGuard=null;
+addEventListener('pointerdown',e=>{ _lastPt={x:e.clientX,y:e.clientY,t:Date.now()}; },true);
+addEventListener('click',e=>{ const g=_tapGuard; if(!g||Date.now()>g.until||(!e.clientX&&!e.clientY)) return;
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<48){ e.stopPropagation(); e.preventDefault(); } },true);
+function armTapGuard(){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,until:Date.now()+450}; }
+new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); return; } } })
+  .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
+// After a delete: say what went, with a one-tap Undo (the header ↶ still works too).
+function toastUndo(msg){ const t=$('toast'); t.textContent=msg+' '; const b=document.createElement('button'); b.className='toast-undo'; b.textContent='Undo'; b.onclick=()=>{ t.classList.remove('show','act'); undo(); }; t.appendChild(b); t.classList.add('show','act'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','act'),5000); }
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 // ---------- Prose formatter: paragraphs + sub-headings + bullets + effect-keyword bolding ----------
@@ -2882,7 +2929,7 @@ function tagRow(tag, kind, onScratchToggle, onFlip, onDel, onText){
     s.title='Scratch / recover'; s.setAttribute('aria-pressed',String(!!tag.scratched)); s.setAttribute('aria-label',(tag.scratched?'Recover ':'Scratch ')+(tag.text||'tag'));
     s.onclick=e=>{ const was=!!tag.scratched, r=row.getBoundingClientRect(); onScratchToggle(e); if(!was) emberAt(r); }; row.appendChild(s);
   }
-  const d=document.createElement('button'); d.className='ic'; d.textContent='✕'; d.title='Delete'; d.setAttribute('aria-label','Delete '+(tag.text||'tag')); d.onclick=onDel;
+  const d=document.createElement('button'); d.className='ic'; d.textContent='✕'; d.title='Delete'; d.setAttribute('aria-label','Delete '+(tag.text||'tag')); d.onclick=(e)=>{ onDel(e); if(tag.text) setTimeout(()=>toastUndo('Deleted “'+tag.text+'”.'),0); };
   row.appendChild(d);
   return row;
 }
@@ -2927,7 +2974,7 @@ function themeSummary(th, idx, card){
   const pw=th.power.filter(t=>(t.text||'').trim()).length, wk=th.weak.filter(t=>(t.text||'').trim()).length;
   const trk=['improve','abandon','milestone'].map(k=>'<span class="ts-trk" title="'+k+'"><i>'+k[0].toUpperCase()+'</i>'
     +[1,2,3].map(i=>'<b class="'+(i<=th[k]?'on':'')+'"></b>').join('')+'</span>').join('');
-  sm.innerHTML='<span class="ts-chev"><svg class="ico"><use href="#i-arrow-up"/></svg></span><span class="ts-num">'+(['I','II','III','IV','V','VI','VII','VIII'][idx]||(idx+1))+'</span>'
+  sm.innerHTML='<span class="ts-chev"><svg class="ico"><use href="#i-arrow-up"/></svg></span><span class="ts-num" aria-hidden="true">'+(['I','II','III','IV','V','VI','VII','VIII'][idx]||(idx+1))+'</span>'
     +'<span class="ts-main"><span class="ts-title">'+(esc(th.title)||'<i>Untitled theme</i>')+'</span>'
     +'<span class="ts-meta">'+esc(th.type)+' · '+pw+' power · '+wk+' weak</span>'+((th.quest||'').trim()?'<span class="ts-quest">'+esc(th.quest)+'</span>':'')+'</span>'
     +'<span class="ts-side"><span class="mightbadge m-'+m+'">'+({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any'})[m]+'</span>'
@@ -3118,7 +3165,8 @@ function statusCard(st){
     b.textContent=t; b.dataset.t=t; b.dataset.bot='status-box'; b.dataset.botT=t;
     if(t===lim) b.title='Limit '+lim+' — reaching this tier takes the target out';
     if(_popKey===st.id+':'+t){ b.classList.add('pop'); _popKey=null; }
-    b.onclick=()=>{ _popKey=st.id+':'+t; toggleStatusBox(st,t); renderStatuses(); save(); };
+    b.onclick=()=>{ const k=st.id+':'+t, now=Date.now(); if(_boxTap.k===k && now-_boxTap.at<350) return; _boxTap={k,at:now};   // a quick double tap must not clear the tier it just set
+      _popKey=k; toggleStatusBox(st,t); renderStatuses(); save(); };
     boxes.appendChild(b);
   }
   const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none';
@@ -3611,7 +3659,7 @@ function renderCamp(){
       return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire" selected>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep">Persists</option></select></label>'; }).join('');
     if(rc.neg.length) h+='<div class="camp-h2">Negative story tags (expire if relevant)</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
     if(!rc.tags.length && !rc.sts.length && !rc.neg.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
-    h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_restok">Confirm Rest</button><button class="btn sm ghost" id="camp_restx">Cancel</button></div></div>'; }
+    h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="camp_restok">Confirm Rest</button><button class="btn ghost" id="camp_restx">Cancel</button></div></div>'; }
   h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — mark Improve on…</span><select id="camp_reflsel">'
     +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'</select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit?' disabled':'')+'>Reflect</button></div>';
   // 4 Fellowship — one choice per camp: recover a Fellowship tag OR create/update/renew a relationship tag
@@ -3936,7 +3984,7 @@ function renderRoller(){
     chip.onclick=()=>{ cycleMod(t); };
     // burn flame for helpful non-status tags
     if(t.kind!=='status' && sel==='help' && !t.single){   // single-use tags can't be burned for Power
-      const fl=document.createElement('button'); fl.className='burn'; fl.style.cssText='border:none;background:transparent;font-size:14px;padding:0 0 0 2px';
+      const fl=document.createElement('button'); fl.className='burn'; fl.style.cssText='border:none;background:transparent;font-size:14px;padding:13px 13px 13px 15px;margin:-13px -13px -13px -13px';
       fl.textContent = burnId===t.id?'🔥':'🪵'; fl.setAttribute('aria-label',(burnId===t.id?'Unburn ':'Burn ')+t.label+' for +3'); fl.dataset.bot='roll-burn'; fl.dataset.botId=t.id; fl.title='Burn this tag for +3';
       fl.onclick=(e)=>{ e.stopPropagation(); burnId = burnId===t.id?null:t.id; renderRoller(); };
       chip.appendChild(fl);
@@ -4216,7 +4264,7 @@ function renderSpend(){
   h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">';
   h+='<div class="powerbig" style="padding:0"><div class="n" style="font-size:30px">'+r+'</div><div class="l">Power left</div></div>';
   h+='<div class="muted" style="flex:1">'+(spend._camp?'Camp Action — spend without rolling':spend.lessenOnly?'Spend only to lessen the Consequences':spend.reaction?'Lessen the blow, or any Effect':'Spend on Effects')+'</div>';
-  h+='<button class="btn ghost sm" data-bot="spend-done" onclick="closeSpend()">Done</button></div>';
+  h+='<button class="btn ghost" data-bot="spend-done" onclick="closeSpend()">Done</button></div>';
   let E=[['status','＋ Status'],['foe','👹 Foe status'],['reduce','− Status'],['bag','＋ Backpack'],['recover','Recover'],['progress','▲ Progress'],['detail','Detail · 1'],['feat','Feat · 1'],['other','Other…']];
   // Reactions — Lessen Consequences (Core Book p.162); a 7–9 reaction may only lessen, a 10+ may also take any Effect
   const LS=[['lsin','🛡 Avoid incoming status'],['lskeep','🛡 Keep existing status'],['lstag','🛡 Block a new tag · 2'],['lsloss','🛡 Keep a tag · 2']];
@@ -4764,7 +4812,7 @@ function renderStory(){
   // edits
   feed.querySelectorAll('[data-sedit]').forEach(d=>d.oninput=()=>{ const e=storyFind(d.dataset.sedit); if(e){ e.text=d.innerText; save(); } });
   feed.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{ if(!confirm('Remove this entry from the story?')) return;
-    for(const ch of st.chapters) for(const sc of ch.scenes){ const i=sc.entries.findIndex(x=>x.id===b.dataset.sdel); if(i>=0){ sc.entries.splice(i,1); } } save(); renderStory(); });
+    for(const ch of st.chapters) for(const sc of ch.scenes){ const i=sc.entries.findIndex(x=>x.id===b.dataset.sdel); if(i>=0){ sc.entries.splice(i,1); } } save(); renderStory(); toastUndo('Entry removed.'); });
   feed.querySelectorAll('[data-chap]').forEach(d=>d.oninput=()=>{ const c=st.chapters.find(x=>x.id===d.dataset.chap); if(c){ c.title=d.innerText.trim()||c.title; save(); } });
   feed.querySelectorAll('[data-scene]').forEach(d=>d.oninput=()=>{ for(const ch of st.chapters){ const sc=ch.scenes.find(x=>x.id===d.dataset.scene); if(sc){ sc.title=d.innerText.trim()||sc.title; save(); } } });
   feed.querySelectorAll('[data-stakes]').forEach(d=>d.oninput=()=>{ for(const ch of st.chapters){ const sc=ch.scenes.find(x=>x.id===d.dataset.stakes); if(sc){ sc.stakes=d.innerText.trim(); if(sc===curScene() && S.sceneBoard){ S.sceneBoard.stakes=sc.stakes; } save(); } } });

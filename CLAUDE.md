@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-10-01** (Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-12** (UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5684 lines / ~961 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5732 lines / ~970 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v73` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v74` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -843,6 +843,29 @@ slim HUD + milestone cards; old history migrated).
   past rolls + Oracle log, then "Chapter 1 › Scene 1". `renderJournal` is now an alias of `renderStory`; the old
   journal filter UI is gone. The iconizer skips `[contenteditable]`.
 
+### UX-bots pass (2026-12-12) ✅ (rules mechanics unchanged)
+Fixes for the first UX-bot baseline (owner: "Fix all"):
+- **Tap-through guard** — when any `.overlay` loses `show` (MutationObserver), clicks within 48px of the closing tap are
+  swallowed for 450 ms (`armTapGuard`/`_tapGuard`, capture-phase click listener; programmatic clicks at 0,0 pass). Stops a
+  double tap on a Welcome-gallery hero / *Finish camp* landing on *End chapter* / a tab behind.
+- **Status box** — a second tap on the same box within 350 ms is ignored (`_boxTap`), so a double tap doesn't clear the tier.
+- **Names & landmarks** — nav tabs `aria-label` (icon-only in phone landscape); Welcome solo checkbox labelled; panels wrapped
+  in `<main id="main">` with a screen-reader-only `<h1>` (`.sr-only`); `#composer` and `#rollDock` moved right after the header
+  in DOM order (fixed position, so no visual change) so *Act* / *Next ›* come early for screen readers; theme numeral seal
+  `aria-hidden`.
+- **≥44px tap targets** — header buttons (incl. the Undo/Redo pair) and crest, Story HUD crest, *Delete entry*, Promise stars (`.hi-star` 44px, same
+  centre), status boxes (44px tall, flex up to 44 wide; the status card wraps — name on its own row), roll-chip *Burn*
+  (padding + negative margin, same look), *Confirm/Cancel Rest* and Spend *Done* no longer `.sm`.
+- **Contrast** — light `--mixed` `#7f560b` (7–9 outcome text, "It's complicated" seal); Yes seal `#256a29`; Extreme Yes seal
+  text `#7a5a0c` (gold glow kept).
+- **Overflow** — Story entries `overflow-wrap:anywhere`; Lore tables scroll inside their box (`#panel-ref table`).
+- **Plain words** (`p.plain`, not folded into ⓘ): under the Might bar (Favored/Imperiled/Matched), under *Roll 2d6 + Power*
+  (2d6 = two six-sided dice), in the Statuses card (what a status is). Same rules, plainer wording.
+- **Scene ACT in thumb reach** — on the Scene tab `#actBtn` is fixed above the tab bar (the 🎲 FAB is hidden there; hidden
+  while typing / a sheet is open / the coach runs).
+- **Undo after a delete** — `toastUndo(msg)`: deleting a tag (`tagRow`) or a Story entry shows "Deleted “…”. **Undo**"
+  (5 s, 44px button → `undo()`).
+
 **Not changed (by design):** all text/rules content, data, state model, storage keys. Emoji remain in the
 source (and in `title`/`placeholder`/`confirm()` text); only rendered text nodes are iconized.
 
@@ -1095,10 +1118,16 @@ search "might", 3/20) · **camp** (End chapter → Rest → Confirm Rest → Fin
 new→`litm-ui.mode` *beginner*, others → *full*. **Undo** case: delete a backpack tag in Edit sheet → header *Undo*. **Update**:
 `sw.js` → `#updateBanner.show`. **Quiz** (2d6 + Power; 10+ clean success; current Promise). `accept: []` — nothing accepted yet.
 **First baseline (2026-12-12, all 21 personas × 7 tasks):** ease **91/100**, 139/147 runs finish, **11 fail · 890 warn**, 0 budgets
-broken. Quick personas: every task finishes. Fails are app findings awaiting the owner's go-ahead (none fixed yet): a double tap
+broken. Quick personas: every task finishes. Fails found: a double tap
 on a Welcome-gallery hero / *Finish camp* **taps through** onto the screen behind (opens Camp / switches tab); phone-landscape
 icon-only nav tabs have **no accessible name**; Lore's Might table **overflows at 320px**; an Oracle entry with one very long word
-**overflows** (`.se-res` doesn't wrap); a double tap on a status box clears the tier it just set. Known false warning:
+**overflows** (`.se-res` doesn't wrap); a double tap on a status box clears the tier it just set. **All fixed 2026-12-12** — see
+*UX-bots pass* under Implemented Features; `.plain` added to `explained`.
+**After the fixes (2026-12-12, all 21 personas):** ease **97/100**, 145/147 runs finish (the 2 left are the parent-child
+persona's own reloads → `lost-place` warnings), **0 fail · 338 warn**, undo check passes. Remaining warnings: jargon in rulebook
+wording, axe `meta-viewport` (owner decision) + overlay `region`, small targets not in the first list (status ✕, Me/Foe toggle,
+Scratch on theme cards, header title on tablet), header title clamped on a 320px phone (`cut-off`, the wider Undo pair), roll
+button above thumb reach on step 3 (accepted), the false `no-update-prompt`. Known false warning:
 `no-update-prompt` — the harness's route-based sw.js bump never reaches the SW update fetch (the banner shows when `sw.js` really
 changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* (all steps shown); tap nav tabs by label, not
 `{tag:"tab"}` (that hits the first tab).

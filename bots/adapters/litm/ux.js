@@ -92,7 +92,7 @@ module.exports = {
     { word: "2d6", plain: "two six-sided dice" }, { word: "Milestone", plain: "a step toward your goal" },
     { word: "Quest", plain: "your hero's goal for this theme" }, { word: "weakness", plain: "a flaw that can work against you" },
   ],
-  explained: ".infodot, :has(> .infodot), .ref-sec, .howto, .pb-help, .hint",
+  explained: ".infodot, :has(> .infodot), .ref-sec, .howto, .pb-help, .hint, .plain",
   result: "#outcomeFlash.show, #outcomeBox, [data-bot=roll-result], .seal, .yn-seal",
   nav: "#nav",
   help: "#helpBtn, .infodot",
