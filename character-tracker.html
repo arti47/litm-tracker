@@ -1559,6 +1559,21 @@ body[data-tab=track] #actBtn:active { transform: translateY(2px); }
 body[data-tab=track] #rollFab { display: none !important; }
 body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn, body.coach-active[data-tab=track] #actBtn { display: none; }
 #panel-track { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 110px); }
+/* UX-bots pass 2: remaining tap targets → 44px hit boxes (visuals unchanged where the drawing is small) */
+.hdr-title { min-height: 44px; -webkit-box-pack: center; }
+/* ≤360px: the title needs the room — Redo moves into the toast that follows every Undo */
+@media (max-width: 360px) { .hdr-title { font-size: 12.5px; -webkit-line-clamp: 3; line-height: 1.1; } #redoBtn { display: none; } }
+.status-card .ic { width: 44px; height: 44px; }
+.owner-seg button { min-height: 44px; padding: 4px 12px; }
+.status-card .boxes { flex-wrap: wrap; } .boxes .sbox { min-width: 44px; }
+.prog-card .boxes { flex-wrap: nowrap; } .prog-card .boxes .sbox { min-width: 0; }
+/* track pips: 44px button, the 26px ring drawn inside it (negative margin keeps the row's spacing) */
+.pip:not(.promise) { width: 44px; height: 44px; margin: -9px; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.pip:not(.promise)::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; border: 2px solid var(--mist); background: transparent; transition: background .15s; }
+.pip:not(.promise).on::before { background: var(--teal); border-color: var(--teal); box-shadow: inset 0 0 0 3px var(--card-bg); }
+.pip.promise { width: 44px; height: 44px; margin: -7px; }
+/* view-mode Scratch on theme cards: 28px drawing, 44px hit box */
+body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 44px; padding: 8px; margin: -8px; background-clip: content-box; }
 </style>
 </head>
 <body>
@@ -2404,7 +2419,7 @@ function _pushUndoFromSave(){
 function updateUndoUI(){ const u=$('undoBtn'), r=$('redoBtn'); if(u) u.disabled=!_undo.length; if(r) r.disabled=!_redo.length; }
 function _restore(json){ const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
   localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); _lastSnap=_snap(); renderAll(); updateUndoUI(); }
-function undo(){ if(!_undo.length) return; _redo.push(_snap()); _restore(_undo.pop()); toast('Undid'); }
+function undo(){ if(!_undo.length) return; _redo.push(_snap()); _restore(_undo.pop()); toastAct('Undone.','Redo',()=>redo()); }
 function redo(){ if(!_redo.length) return; _undo.push(_snap()); _restore(_redo.pop()); toast('Redid'); }
 let _savedT=null;
 function flashSaved(){ const d=$('saveDot'); if(!d) return; d.textContent='✓ Saved'; d.classList.add('show'); clearTimeout(_savedT); _savedT=setTimeout(()=>d.classList.remove('show'),1100); }
@@ -2436,7 +2451,8 @@ new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classLis
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
 // After a delete: say what went, with a one-tap Undo (the header ↶ still works too).
-function toastUndo(msg){ const t=$('toast'); t.textContent=msg+' '; const b=document.createElement('button'); b.className='toast-undo'; b.textContent='Undo'; b.onclick=()=>{ t.classList.remove('show','act'); undo(); }; t.appendChild(b); t.classList.add('show','act'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','act'),5000); }
+function toastUndo(msg){ toastAct(msg,'Undo',()=>undo()); }
+function toastAct(msg,label,fn){ const t=$('toast'); t.textContent=msg+' '; const b=document.createElement('button'); b.className='toast-undo'; b.textContent=label; b.onclick=()=>{ t.classList.remove('show','act'); fn(); }; t.appendChild(b); t.classList.add('show','act'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','act'),5000); }
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 // ---------- Prose formatter: paragraphs + sub-headings + bullets + effect-keyword bolding ----------

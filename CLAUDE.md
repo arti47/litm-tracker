@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5732 lines / ~970 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5750 lines / ~971 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v74` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v75` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -863,6 +863,11 @@ Fixes for the first UX-bot baseline (owner: "Fix all"):
   (2d6 = two six-sided dice), in the Statuses card (what a status is). Same rules, plainer wording.
 - **Scene ACT in thumb reach** — on the Scene tab `#actBtn` is fixed above the tab bar (the 🎲 FAB is hidden there; hidden
   while typing / a sheet is open / the coach runs).
+- **Pass 2** — every remaining tap target ≥44px: header title (`min-height:44px`, vertically centred), status ✕ and Me/Foe
+  toggle, status boxes min 44 wide (the row wraps on small phones), track pips (44px button, the 26px ring drawn by
+  `::before`, negative margin keeps spacing), Promise pips, view-mode Scratch on theme cards (44px box, 28px drawing via
+  `background-clip:content-box`). **≤360px**: title 12.5px / 3 lines and the header **Redo** hides — every Undo now shows a
+  toast with **Redo** (`toastAct(msg,label,fn)`; `toastUndo` uses it).
 - **Undo after a delete** — `toastUndo(msg)`: deleting a tag (`tagRow`) or a Story entry shows "Deleted “…”. **Undo**"
   (5 s, 44px button → `undo()`).
 
@@ -1124,10 +1129,10 @@ icon-only nav tabs have **no accessible name**; Lore's Might table **overflows a
 **overflows** (`.se-res` doesn't wrap); a double tap on a status box clears the tier it just set. **All fixed 2026-12-12** — see
 *UX-bots pass* under Implemented Features; `.plain` added to `explained`.
 **After the fixes (2026-12-12, all 21 personas):** ease **97/100**, 145/147 runs finish (the 2 left are the parent-child
-persona's own reloads → `lost-place` warnings), **0 fail · 338 warn**, undo check passes. Remaining warnings: jargon in rulebook
-wording, axe `meta-viewport` (owner decision) + overlay `region`, small targets not in the first list (status ✕, Me/Foe toggle,
-Scratch on theme cards, header title on tablet), header title clamped on a 320px phone (`cut-off`, the wider Undo pair), roll
-button above thumb reach on step 3 (accepted), the false `no-update-prompt`. Known false warning:
+persona's own reloads → `lost-place` warnings), **0 fail · 338 warn**, undo check passes. **After pass 2:** ease **98/100**, **0 fail · 274 warn**, no small-target or cut-off
+left. Remaining warnings: jargon in rulebook wording, axe `meta-viewport` (owner decision) + overlay `region`, roll button above
+thumb reach on step 3 (accepted), 2 `no-primary` (Hero on tablet/chaos), the parent-child reload `lost-place`, reading level
+for the child persona, the false `no-update-prompt`. Known false warning:
 `no-update-prompt` — the harness's route-based sw.js bump never reaches the SW update fetch (the banner shows when `sw.js` really
 changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* (all steps shown); tap nav tabs by label, not
 `{tag:"tab"}` (that hits the first tab).
