@@ -4,7 +4,9 @@
 const path = require("path");
 const ref = require("./referee");
 const { wait, readAny } = require("./flows");
-const report = async (ctx, bot, fs) => { for (const f of fs) await ctx.find(f.type, f.message, f.detail, bot); };
+const report = (ctx, bot, fs, rule) => ctx.verify(bot, rule, fs);
+const bad = (ctx, bot, rule, type, message, detail) => ctx.verify(bot, rule, [{ type, message, detail: detail || "" }]);
+const ok = (ctx, bot, rule) => ctx.verify(bot, rule, []);
 const hero = async (ctx) => (await readAny(ctx, "hero"))[0] || {};
 const themes = async (ctx) => (await readAny(ctx, "theme")).filter((t) => t.id !== "fel");
 const oracleCount = async (ctx) => (await readAny(ctx, "story-entry", { kind: "oracle" })).length;
@@ -31,20 +33,20 @@ async function oracleConflict(ctx, bot) {
   await oracleTool(ctx, bot, "conflict");
   const n0 = await oracleCount(ctx);
   await ctx.need(bot, "or-scene", null, "Conflict: roll a whole scene");
-  await report(ctx, bot, ref.conflictScene(await ctx.screen.all("conflict-col")));
+  await report(ctx, bot, ref.conflictScene(await ctx.screen.all("conflict-col")), "oracle-conflict");
   const cols = await ctx.screen.all("conflict-col");
   const key = bot.rng.pick(cols).key;
   await ctx.need(bot, "conflict-reroll", { where: { key } }, "Conflict: re-roll a column");
-  await report(ctx, bot, ref.conflictScene(await ctx.screen.all("conflict-col")));
-  if ((await oracleCount(ctx)) !== n0 + 2) await ctx.find("consistency", "Conflict: the scene roll and a column re-roll should each add a story entry", "", bot);
+  await report(ctx, bot, ref.conflictScene(await ctx.screen.all("conflict-col")), "oracle-conflict");
+  if ((await oracleCount(ctx)) !== n0 + 2) { await bad(ctx, bot, "oracle-conflict", "consistency", "Conflict: the scene roll and a column re-roll should each add a story entry", ""); } else await ok(ctx, bot, "oracle-conflict");
 }
 async function oracleConsequence(ctx, bot) {
   await oracleTool(ctx, bot, "conseq");
   for (let k = 0; k < 4; k++) {
     const n0 = await oracleCount(ctx);
     await ctx.need(bot, "or-conseq", null, "Consequences: roll");
-    await report(ctx, bot, ref.consequenceRows(await ctx.screen.all("cq-row")));
-    if ((await oracleCount(ctx)) !== n0 + 1) await ctx.find("consistency", "A Consequence roll should add one story entry", "", bot);
+    await report(ctx, bot, ref.consequenceRows(await ctx.screen.all("cq-row")), "oracle-consequences");
+    if ((await oracleCount(ctx)) !== n0 + 1) { await bad(ctx, bot, "oracle-consequences", "consistency", "A Consequence roll should add one story entry", ""); } else await ok(ctx, bot, "oracle-consequences");
   }
 }
 async function oracleRevelation(ctx, bot) {
@@ -54,7 +56,7 @@ async function oracleRevelation(ctx, bot) {
   await ctx.need(bot, "or-reveal", null, "Revelations: reveal");
   const es = await readAny(ctx, "story-entry", { kind: "oracle" });
   const last = es[es.length - 1];
-  if (!last || last.okind !== `Revelation · Act ${act}`) await ctx.find("consistency", `A Revelation for Act ${act} should land in the story`, last ? last.okind : "none", bot);
+  if (!last || last.okind !== `Revelation · Act ${act}`) { await bad(ctx, bot, "oracle-revelations", "consistency", `A Revelation for Act ${act} should land in the story`, last ? last.okind : "none"); } else await ok(ctx, bot, "oracle-revelations");
 }
 async function oracleProfile(ctx, bot) {
   await oracleTool(ctx, bot, "builder");
@@ -62,12 +64,13 @@ async function oracleProfile(ctx, bot) {
   const pb0 = (await readAny(ctx, "pb"))[0];
   const adv = ths.filter((t) => ADVENTURE.includes(t.type)).length, grt = ths.filter((t) => GREATNESS.includes(t.type)).length;
   if (pb0 && (ref.num(pb0.adv) !== adv || ref.num(pb0.great) !== grt))
-    await ctx.find("consistency", `Profile Builder starts at ${pb0.adv} Adventure / ${pb0.great} Greatness, the Hero has ${adv} / ${grt}`, "", bot);
+    await bad(ctx, bot, "pb-mighty", "consistency", `Profile Builder starts at ${pb0.adv} Adventure / ${pb0.great} Greatness, the Hero has ${adv} / ${grt}`, "");
+  else await ok(ctx, bot, "pb-mighty");
   if (bot.rng.chance(0.5)) await ctx.screen.tap("pb-great+");
   if (bot.rng.chance(0.7)) await ctx.screen.tap("pb-adv+");   // e.g. a fellow Hero's Adventure themes (group average)
   await ctx.need(bot, "pb-rollcr", null, "Profile Builder: roll CR");
   const pb = (await readAny(ctx, "pb"))[0];
-  await report(ctx, bot, ref.profile(pb));
+  await report(ctx, bot, ref.profile(pb), "pb-profile");
   const cr = ref.num(pb.cr), name = bot.rng.pick(["Bog Troll", "Ragged Jester", "Grey Wolf Pack"]);
   const lims = [["hard", "harm"], ["med", "trick"], ["easy", "escape"]].filter(([k]) => ref.num(pb[k]) > 0);
   for (const [k, v] of lims) await ctx.screen.choose(`pb-lim-${k}`, v);
@@ -79,11 +82,11 @@ async function oracleProfile(ctx, bot) {
   for (const [k, v] of lims) {
     const s = mine.find((x) => x.name === v);
     if (!s) await ctx.find("consistency", `Tracked Challenge "${name}" is missing its ${v} Limit`, "", bot);
-    else if (ref.num(s.tier) !== 0 || ref.num(s.limit) !== Math.min(6, ref.num(pb[k]))) await ctx.find("rules", `Challenge Limit ${v}: tier ${s.tier}/Limit ${s.limit}, expected an empty track with Limit ${pb[k]}`, "", bot);
+    else if (ref.num(s.tier) !== 0 || ref.num(s.limit) !== Math.min(6, ref.num(pb[k]))) { await bad(ctx, bot, "pb-track-challenge", "rules", `Challenge Limit ${v}: tier ${s.tier}/Limit ${s.limit}, expected an empty track with Limit ${pb[k]}`, ""); } else await ok(ctx, bot, "pb-track-challenge");
   }
   for (const [n, t] of sts) {
     const s = mine.find((x) => x.name === n);
-    if (!s || ref.num(s.tier) !== t) await ctx.find("rules", `Challenge "${name}" should enter with ${n}-${t} (its statuses total its CR)`, s ? `shows ${n}-${s.tier}` : "missing", bot);
+    if (!s || ref.num(s.tier) !== t) { await bad(ctx, bot, "pb-challenge-statuses", "rules", `Challenge "${name}" should enter with ${n}-${t} (its statuses total its CR)`, s ? `shows ${n}-${s.tier}` : "missing"); } else await ok(ctx, bot, "pb-challenge-statuses");
   }
 }
 
@@ -100,10 +103,10 @@ async function journey(ctx, bot) {
     await ctx.need(bot, "jr-vig-done", { where: { i } }, "Journey: clear a vignette");
     const j1 = await ctx.screen.read("journey");
     const want = Math.min(ref.num(j0.max), ref.num(j0.cur) + 1);
-    if (ref.num(j1.cur) !== want) await ctx.find("consistency", `Clearing a vignette moved the journey ${j0.cur} → ${j1.cur}, expected ${want}`, "", bot);
+    if (ref.num(j1.cur) !== want) { await bad(ctx, bot, "journey-legs", "consistency", `Clearing a vignette moved the journey ${j0.cur} → ${j1.cur}, expected ${want}`, ""); } else await ok(ctx, bot, "journey-legs");
   }
   const arrived = (await readAny(ctx, "story-entry", { kind: "milestone" })).filter((e) => /Arrived/.test(e.text)).length;
-  if (arrived !== arrivedBefore + 1) await ctx.find("consistency", "Reaching the last leg should add one \"Arrived\" card to the story", "", bot);
+  if (arrived !== arrivedBefore + 1) { await bad(ctx, bot, "journey-legs", "consistency", "Reaching the last leg should add one \"Arrived\" card to the story", ""); } else await ok(ctx, bot, "journey-legs");
   await ctx.screen.closeDialogs(2);
 }
 
@@ -114,16 +117,17 @@ async function resolveDev(ctx, bot, th0) {
     await ctx.screen.type("dv-title", (th0.title || "Theme") + " Reborn");
     await ctx.need(bot, "dv-evolve", null, "Milestone: evolve");
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
-    if (ref.num(h.promise) !== ref.num(h0.promise) + 1) await ctx.find("rules", `Evolving a theme marks Promise once (p.190): ${h0.promise} → ${h.promise}`, "", bot);
-    if (t && ref.num(t.milestone) !== 0) await ctx.find("consistency", "Milestone track should reset after evolving", "", bot);
+    if (ref.num(h.promise) !== ref.num(h0.promise) + 1) { await bad(ctx, bot, "milestone-evolve", "rules", `Evolving a theme marks Promise once (p.190): ${h0.promise} → ${h.promise}`, ""); } else await ok(ctx, bot, "milestone-evolve");
+    if (t && ref.num(t.milestone) !== 0) { await bad(ctx, bot, "milestone-evolve", "consistency", "Milestone track should reset after evolving", ""); } else await ok(ctx, bot, "milestone-evolve");
   } else if (await ctx.screen.has("dv-replace")) {
     const want = ref.replacePromise(th0);
     await ctx.screen.type("dv-ntitle", "Unlikely Mercy");
     await ctx.need(bot, "dv-replace", null, "Abandon: replace");
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
     if (ref.num(h.promise) !== ref.num(h0.promise) + want)
-      await ctx.find("rules", `Replacing a theme (${th0.power} power, ${th0.weak} weakness, ${th0.specials} Special) marks ${want} Promise (p.192–193): ${h0.promise} → ${h.promise}`, "", bot);
-    if (t && (ref.num(t.power) !== 0 || t.title !== "Unlikely Mercy")) await ctx.find("rules", "The replacement theme should be nascent — only its new title tag", `power ${t.power}, title ${t.title}`, bot);
+      await bad(ctx, bot, "abandon-replace", "rules", `Replacing a theme (${th0.power} power, ${th0.weak} weakness, ${th0.specials} Special) marks ${want} Promise (p.192–193): ${h0.promise} → ${h.promise}`, "");
+    else await ok(ctx, bot, "abandon-replace");
+    if (t && (ref.num(t.power) !== 0 || t.title !== "Unlikely Mercy")) { await bad(ctx, bot, "abandon-replace", "rules", "The replacement theme should be nascent — only its new title tag", `power ${t.power}, title ${t.title}`); } else await ok(ctx, bot, "abandon-replace");
   } else if (await ctx.screen.has("dv-addpt")) {
     const opt = bot.rng.pick(["addpt", "addwk", "rsam", "prom"]);
     if (opt === "addpt") await ctx.screen.type("dv-pt", "Nose for gold");
@@ -131,12 +135,12 @@ async function resolveDev(ctx, bot, th0) {
     await ctx.need(bot, `dv-${opt}`, null, `Improve: ${opt}`);
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
     if (t) {
-      if (ref.num(t.improve) !== 0) await ctx.find("rules", "Improve resets after gaining an improvement (p.187)", `improve ${t.improve}`, bot);
-      if (opt === "addpt" && ref.num(t.power) !== ref.num(th0.power) + 1) await ctx.find("consistency", "New power tag didn't appear on the theme", "", bot);
-      if (opt === "addwk" && ref.num(t.weak) !== ref.num(th0.weak) + 1) await ctx.find("consistency", "New weakness tag didn't appear on the theme", "", bot);
-      if (opt === "rsam" && (ref.num(t.abandon) || ref.num(t.milestone))) await ctx.find("rules", "Improve → reset Abandon and Milestones left marks", "", bot);
+      if (ref.num(t.improve) !== 0) { await bad(ctx, bot, "improve-options", "rules", "Improve resets after gaining an improvement (p.187)", `improve ${t.improve}`); } else await ok(ctx, bot, "improve-options");
+      if (opt === "addpt" && ref.num(t.power) !== ref.num(th0.power) + 1) { await bad(ctx, bot, "improve-options", "consistency", "New power tag didn't appear on the theme", ""); } else await ok(ctx, bot, "improve-options");
+      if (opt === "addwk" && ref.num(t.weak) !== ref.num(th0.weak) + 1) { await bad(ctx, bot, "improve-options", "consistency", "New weakness tag didn't appear on the theme", ""); } else await ok(ctx, bot, "improve-options");
+      if (opt === "rsam" && (ref.num(t.abandon) || ref.num(t.milestone))) { await bad(ctx, bot, "improve-options", "rules", "Improve → reset Abandon and Milestones left marks", ""); } else await ok(ctx, bot, "improve-options");
     }
-    if (opt === "prom" && ref.num(h.promise) !== ref.num(h0.promise) + 1) await ctx.find("rules", `Improve → Mark Promise: ${h0.promise} → ${h.promise}`, "", bot);
+    if (opt === "prom" && ref.num(h.promise) !== ref.num(h0.promise) + 1) { await bad(ctx, bot, "improve-options", "rules", `Improve → Mark Promise: ${h0.promise} → ${h.promise}`, ""); } else await ok(ctx, bot, "improve-options");
   }
   await wait(ctx, 150);
   await maybeFulfillment(ctx, bot, h0);
@@ -147,7 +151,7 @@ async function maybeFulfillment(ctx, bot, hBefore) {
   if (await ctx.screen.has("mof-quint")) await ctx.screen.tap("mof-quint");
   await ctx.need(bot, "dv-claim", null, "Moment of Fulfillment: claim");
   const h1 = await hero(ctx);
-  await report(ctx, bot, ref.fulfillment(h0, h1));
+  await report(ctx, bot, ref.fulfillment(h0, h1), "moment-of-fulfillment");
   ctx.log(bot, `Moment of Fulfillment (Promise ${h0.promise} → ${h1.promise})`);
 }
 // The Hero achieves a Milestone / abandons a Quest: fill that track to 3 on the Hero tab.
@@ -168,7 +172,7 @@ async function checkImprove(ctx, bot, before, weakBy) {
     const b = before.find((t) => t.id === id), a = after.find((t) => t.id === id);
     if (!b || !a) continue;
     const want = Math.min(3, ref.num(b.improve) + n);
-    if (ref.num(a.improve) !== want) await ctx.find("rules", `Invoking ${n} weakness tag(s) of "${b.title}" should mark Improve ${b.improve} → ${want} (p.186), shows ${a.improve}`, "", bot);
+    if (ref.num(a.improve) !== want) { await bad(ctx, bot, "weakness-marks-improve", "rules", `Invoking ${n} weakness tag(s) of "${b.title}" should mark Improve ${b.improve} → ${want} (p.186), shows ${a.improve}`, ""); } else await ok(ctx, bot, "weakness-marks-improve");
     if (want === 3 && ref.num(b.improve) < 3 && (await ctx.screen.has("improve-full"))) {
       await ctx.need(bot, "improve-full", null, "Improve full: gain an improvement");
       await wait(ctx, 120);
@@ -196,8 +200,8 @@ async function campFellowship(ctx, bot) {
     await ctx.need(bot, "camp-relset", null, "Camp: update a relationship tag");
   } else return;
   const c = await ctx.screen.read("camp");
-  if (c.fel !== "1") await ctx.find("rules", "Camp step 4 should be locked after one Fellowship choice", "", bot);
-  if ((await ctx.screen.has("camp-frec")) || (await ctx.screen.has("camp-relset"))) await ctx.find("rules", "Camp step 4 still offers a second Fellowship choice — only one per camp", "", bot);
+  if (c.fel !== "1") { await bad(ctx, bot, "camp-fellowship-one", "rules", "Camp step 4 should be locked after one Fellowship choice", ""); } else await ok(ctx, bot, "camp-fellowship-one");
+  if ((await ctx.screen.has("camp-frec")) || (await ctx.screen.has("camp-relset"))) { await bad(ctx, bot, "camp-fellowship-one", "rules", "Camp step 4 still offers a second Fellowship choice — only one per camp", ""); } else await ok(ctx, bot, "camp-fellowship-one");
 }
 
 module.exports = { importFellowship, oracleConflict, oracleConsequence, oracleRevelation, oracleProfile, journey, develop, checkImprove, promiseToFive, campFellowship, resolveDev };

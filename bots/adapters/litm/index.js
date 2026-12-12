@@ -24,6 +24,19 @@ module.exports = {
   seats: () => [{ role: "player", seat: 1 }],
   network: () => null,
   ux: require("./ux"),
+  // Rules inventory (what the book defines) → the report's Rules coverage; each check reports via ctx.verify.
+  rules: require("./rules"),
+  // Planted bugs (npx play-bots mutate): each must be caught by the referee. File = what the bots load.
+  mutants: [
+    { id: "ten-plus-is-mixed", rule: "outcome-tiers", file: "index.html", find: "else if(total>=10) tier='win'", replace: "else if(total>=13) tier='win'" },
+    { id: "burn-gives-two", rule: "power-count", file: "index.html", find: "p += (burnId===t.id?3:1)", replace: "p += (burnId===t.id?2:1)" },
+    { id: "status-no-spill", rule: "status-stacking", file: "index.html", find: "let b=tier-1; while(b<6 && st.boxes[b]) b++;", replace: "let b=tier-1;" },
+    { id: "zero-status-stays", rule: "status-zero-removed", file: "index.html", find: "if(!st.boxes.some(Boolean)){ const i=S.statuses.indexOf(st); if(i>=0) S.statuses.splice(i,1); }", replace: "" },
+    { id: "camp-half-rounds-down", rule: "camp-action-half", file: "index.html", find: "const n=Math.ceil(p/2), what=campActText()", replace: "const n=Math.floor(p/2), what=campActText()" },
+    { id: "reaction-no-plus-one", rule: "outcome-tiers", file: "index.html", find: "const sp=Math.max(2,power+1);", replace: "const sp=Math.max(2,power);", modes: ["table"] },
+    { id: "weakness-no-improve", rule: "weakness-marks-improve", file: "index.html", find: "th.improve=Math.min(3,was+1);", replace: "th.improve=Math.min(3,was);" },
+    { id: "evolve-no-promise", rule: "milestone-evolve", file: "index.html", find: "th.milestone=0; markPromise(1);", replace: "th.milestone=0; markPromise(0);" },
+  ],
 
   // First load only: no launch splash, reduced motion, Full experience (so situational ± shows). The
   // welcome sheet is left on — picking a Hero from it is the bot's first move.
@@ -75,7 +88,8 @@ module.exports = {
       if (si > 0 || sc > 0) await ctx.act(p, "starts a new scene", () => F.newScene(ctx, p));
       for (let b = 0; b < ctx.opts.beats; b++) {
         const avail = ["attack", "try", "cast", "other", "note", solo ? "ask" : "inspire"];
-        const intent = ctx.intent(p, avail);
+        // At the table the Narrator opens each scene with a threat: the first two beats are Reactions.
+        const intent = !solo && b < 2 ? "inspire" : ctx.intent(p, avail);
         if (intent === "ask") { await ctx.act(p, "asks the Oracle", () => F.ask(ctx, p)); continue; }
         if (intent === "note") { await ctx.act(p, "writes in the journal", () => F.note(ctx, p)); continue; }
         if (intent === "inspire") {

@@ -14,7 +14,11 @@ function readAny(ctx, name, where) {
     return d;
   })).catch(() => []);
 }
-async function report(ctx, bot, findings) { for (const f of findings) await ctx.find(f.type, f.message, f.detail, bot); }
+// Every referee check reports through ctx.verify(bot, ruleId, findings) so the report's Rules coverage counts it
+// (rule ids: the inventory in rules.js).
+async function report(ctx, bot, findings, rule) { return ctx.verify(bot, rule, findings); }
+const bad = (ctx, bot, rule, type, message, detail) => ctx.verify(bot, rule, [{ type, message, detail: detail || "" }]);
+const ok = (ctx, bot, rule) => ctx.verify(bot, rule, []);
 const own = (sts) => sts.filter((s) => s.owner !== "foe");
 
 const INTENTS = {
@@ -53,24 +57,28 @@ async function act(ctx, bot, intent, opts = {}) {
 
   // Step 1 · invoke tags
   const chips = await ctx.screen.all("roll-tag");
-  for (const id of bot.mem.recovered || []) if (!chips.some((c) => c.id === id)) await ctx.find("rules", "A tag recovered by Rest at camp is still not invocable", id, bot);
+  for (const id of bot.mem.recovered || []) if (!chips.some((c) => c.id === id)) { await bad(ctx, bot, "rest-recovers-tags", "rules", "A tag recovered by Rest at camp is still not invocable", id); } else await ok(ctx, bot, "rest-recovers-tags");
   bot.mem.recovered = null;
   if (!chips.length) await ctx.find("note", "The ACT flow shows no tags to invoke", "", bot);
-  const pool = r.shuffle(chips.filter((c) => c.foe !== "1")).slice(0, r.int(1, Math.min(3, chips.length || 1)));
+  let pool = r.shuffle(chips.filter((c) => c.foe !== "1")).slice(0, r.int(1, Math.min(3, chips.length || 1)));
+  // A hero's own weakness gets in the way now and then (p.186: it marks Improve) — keep that rule exercised.
+  const weak = chips.filter((c) => c.kind === "weak" && c.th && c.th !== "fel" && !pool.includes(c));
+  if (weak.length && r.chance(0.35)) pool = pool.concat([r.pick(weak)]);
   for (const c of pool) {
     await ctx.screen.tap("roll-tag", { where: { id: c.id } });
     if (c.kind !== "weak" && r.chance(c.kind === "status" ? 0.3 : 0.12)) await ctx.screen.tap("roll-tag", { where: { id: c.id } });   // hindering
   }
   const helpful = (await ctx.screen.all("roll-tag")).filter((c) => c.sel === "help" && c.kind !== "status" && c.single !== "1");
   for (const c of (await ctx.screen.all("roll-tag")).filter((x) => x.sel === "help" && x.single === "1"))
-    if (await ctx.screen.has("roll-burn", { id: c.id })) await ctx.find("rules", `Single-use tag "${c.label}" offers a burn — single-use tags can't be burned (p.158, p.165)`, "", bot);
+    if (await ctx.screen.has("roll-burn", { id: c.id })) { await bad(ctx, bot, "single-use-no-burn", "rules", `Single-use tag "${c.label}" offers a burn — single-use tags can't be burned (p.158, p.165)`, ""); } else await ok(ctx, bot, "single-use-no-burn");
   let burned = null;
-  if (helpful.length && r.chance(0.25)) {
+  if (helpful.length && (!bot.mem.didBurn || r.chance(0.3))) {   // every bot burns at least once (p.158)
+    bot.mem.didBurn = true;
     burned = r.pick(helpful).id;
     await ctx.screen.tap("roll-burn", { where: { id: burned } });
   }
-  await report(ctx, bot, ref.oneBurn(await ctx.screen.all("roll-tag")));
-  await report(ctx, bot, ref.power(await ctx.screen.all("roll-tag"), await ctx.screen.read("roll-power")));
+  await report(ctx, bot, ref.oneBurn(await ctx.screen.all("roll-tag")), "burn-one");
+  await report(ctx, bot, ref.power(await ctx.screen.all("roll-tag"), await ctx.screen.read("roll-power")), "power-count");
 
   // Step 2 · Might (and the occasional situational modifier)
   await ctx.need(bot, "act-next", null, "Act: next to Might");
@@ -82,7 +90,7 @@ async function act(ctx, bot, intent, opts = {}) {
   await ctx.need(bot, "act-next", null, "Act: next to Roll");
   const chipsAll = await readAny(ctx, "roll-tag");
   const pw = await ctx.screen.read("roll-power");
-  await report(ctx, bot, ref.power(chipsAll, pw));
+  await report(ctx, bot, ref.power(chipsAll, pw), "power-count");
   const singles = chipsAll.filter((c) => c.single === "1" && c.sel === "help").map((c) => c.id);
   const weakBy = {}; for (const c of chipsAll) if (c.kind === "weak" && c.sel === "hind" && c.th && c.th !== "fel") weakBy[c.th] = (weakBy[c.th] || 0) + 1;
   const themesBefore = (await readAny(ctx, "theme")).filter((t) => t.id !== "fel");
@@ -90,19 +98,20 @@ async function act(ctx, bot, intent, opts = {}) {
   if (!(await ctx.screen.waitFor("roll-result", null, 2500))) { await ctx.find("stall", "Pressed Roll but no outcome appeared", "", bot); return null; }
   await wait(ctx, 200);
   const res = await ctx.screen.read("roll-result");
-  await report(ctx, bot, ref.outcome(res));
+  await report(ctx, bot, ref.outcome(res), "outcome-tiers");
   ctx.log(bot, `rolled ${res.d1}+${res.d2} ${res.power >= 0 ? "+" : "−"}${Math.abs(res.power)} = ${res.total} → ${res.tier}${reaction ? " (reaction)" : ""}`);
   const st = ctx.mem.stats; st.rolls = (st.rolls || 0) + 1; st[res.tier] = (st[res.tier] || 0) + 1;
 
   // Burned and single-use tags are scratched after the roll.
   const after = await readAny(ctx, "roll-tag");
-  if (burned && after.some((c) => c.id === burned)) await ctx.find("rules", "A burned tag is still invocable after the roll — it should be scratched", burned, bot);
-  for (const id of singles) if (id !== burned && after.some((c) => c.id === id)) await ctx.find("rules", "A single-use tag is still invocable after it was invoked", id, bot);
+  if (burned) { if (after.some((c) => c.id === burned)) await bad(ctx, bot, "burn-scratches", "rules", "A burned tag is still invocable after the roll — it should be scratched", burned); else await ok(ctx, bot, "burn-scratches"); }
+  for (const id of singles) if (id !== burned && after.some((c) => c.id === id)) { await bad(ctx, bot, "single-use-scratches", "rules", "A single-use tag is still invocable after it was invoked", id); } else await ok(ctx, bot, "single-use-scratches");
 
   // The roll becomes a turn in the story.
   const turns = await readAny(ctx, "story-entry", { kind: "turn" });
-  if (turns.length !== before + 1) await ctx.find("consistency", `The story has ${turns.length} turns after a roll (expected ${before + 1})`, "", bot);
-  else if (ref.num(turns[turns.length - 1].total) !== ref.num(res.total)) await ctx.find("consistency", `The story's turn shows total ${turns[turns.length - 1].total}, the roll showed ${res.total}`, "", bot);
+  if (turns.length !== before + 1) await bad(ctx, bot, "story-turn", "consistency", `The story has ${turns.length} turns after a roll (expected ${before + 1})`, "");
+  else if (ref.num(turns[turns.length - 1].total) !== ref.num(res.total)) await bad(ctx, bot, "story-turn", "consistency", `The story's turn shows total ${turns[turns.length - 1].total}, the roll showed ${res.total}`, "");
+  else await ok(ctx, bot, "story-turn");
 
   await require("./flows2").checkImprove(ctx, bot, themesBefore, weakBy);
   if (await ctx.screen.has("spend")) await spendPower(ctx, bot);
@@ -126,18 +135,18 @@ async function spendPower(ctx, bot) {
     if (lessen) {
       const tiles = (await ctx.screen.all("spend-effect")).map((t) => t.e);
       const bad = tiles.filter((t) => !/^ls/.test(t));
-      if (bad.length) await ctx.find("rules", `A 7–9 reaction offers non-lessen Effects (${bad.join(", ")}) — the rules allow only lessening`, "", bot);
+      if (bad.length) { await bad(ctx, bot, "reaction-lessen-only", "rules", `A 7–9 reaction offers non-lessen Effects (${bad.join(", ")}) — the rules allow only lessening`, ""); } else await ok(ctx, bot, "reaction-lessen-only");
     }
     const label = `Spend ${e}`;
     if (e === "feat" && !mainSpent) {   // an extra feat needs 1+ Power on the main purpose first (p.154)
       const t = await ctx.screen.read("spend-effect", { e: "feat" });
-      if (t && !t.disabled) await ctx.find("rules", "Extra feat is offered before any Power was spent on the main purpose", "", bot);
+      if (t && !t.disabled) { await bad(ctx, bot, "feat-after-main", "rules", "Extra feat is offered before any Power was spent on the main purpose", ""); } else await ok(ctx, bot, "feat-after-main");
       continue;
     }
     if (e !== "feat") mainSpent = true;
     if (e === "detail" || e === "feat" || e === "lstag" || e === "lsloss") {
       await ctx.need(bot, "spend-effect", { where: { e } }, label);
-      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e), (await ctx.screen.read("spend")).left));
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e), (await ctx.screen.read("spend")).left), "effect-costs");
       continue;
     }
     await ctx.need(bot, "spend-effect", { where: { e } }, label);
@@ -146,36 +155,39 @@ async function spendPower(ctx, bot) {
       await ctx.screen.type("spend-name", r.pick(HARMS));
       for (let k = 1; k < tier; k++) await ctx.screen.tap("spend-plus");
       await ctx.need(bot, "spend-apply", null, label);
-      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left));
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left), "effect-costs");
     } else if (e === "status") {
-      const name = r.pick(STATUSES), tier = r.int(1, Math.min(left, 3));
+      // Half the time stack onto a status the hero already has (same name: spill right, p.168).
+      const onto = mine.length && r.chance(0.5) ? r.pick(mine) : null;   // stacking: a tier at or below the current one spills right
+      const name = onto ? onto.name.trim().toLowerCase() : r.pick(STATUSES), tier = r.int(1, Math.min(left, onto ? Math.max(1, ref.tierOf(onto.boxes)) : 3));
       await ctx.screen.type("spend-name", name);
       for (let k = 1; k < tier; k++) await ctx.screen.tap("spend-plus");
       const prev = own(sts).find((s) => s.name.trim().toLowerCase() === name);
       await ctx.need(bot, "spend-apply", null, label);
-      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left));
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left), "effect-costs");
       const now = own(await readAny(ctx, "status")).find((s) => s.name.trim().toLowerCase() === name);
-      await report(ctx, bot, ref.statusAfter(`Gave yourself ${name}-${tier}`, ref.giveBoxes(prev && prev.boxes, tier), now));
+      await report(ctx, bot, ref.statusAfter(`Gave yourself ${name}-${tier}`, ref.giveBoxes(prev && prev.boxes, tier), now), "status-stacking");
     } else if (e === "reduce") {
       const target = r.pick(mine);
       const sel = await ctx.screen.read("spend-status");
       const opt = sel && sel.options.find((o) => o.id === target.id);
       if (!opt) { await ctx.find("stall", `The reduce picker does not list ${target.name}-${target.tier}`, "", bot); break; }
-      const amt = Math.min(left, r.int(1, 2));
+      // Sometimes clear it completely (below tier 1 the status is removed, p.168).
+      const amt = Math.min(left, r.chance(0.4) ? ref.tierOf(target.boxes) : r.int(1, 2));
       await ctx.screen.choose("spend-status", opt.value);
       for (let k = 1; k < amt; k++) await ctx.screen.tap("spend-amt-plus");
       await ctx.need(bot, "spend-apply", null, label);
-      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { amt }), (await ctx.screen.read("spend")).left));
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { amt }), (await ctx.screen.read("spend")).left), "effect-costs");
       const now = (await readAny(ctx, "status")).find((s) => s.id === target.id);
-      await report(ctx, bot, ref.statusAfter(`Reduced ${target.name} by ${amt}`, ref.reduceBoxes(target.boxes, amt), now));
+      await report(ctx, bot, ref.statusAfter(`Reduced ${target.name} by ${amt}`, ref.reduceBoxes(target.boxes, amt), now), "status-reduce");
     } else if (e === "bag") {
       await ctx.screen.type("spend-bag", r.pick(["rope and hook", "borrowed lantern", "a stolen key", "dried rations"]));
       await ctx.need(bot, "spend-apply", null, label);
-      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { left }), (await ctx.screen.read("spend")).left));
+      await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { left }), (await ctx.screen.read("spend")).left), "effect-costs");
     }
   }
   const sp = await ctx.screen.read("spend");
-  if (sp && ref.num(sp.left) < 0) await ctx.find("rules", `Power left went negative (${sp.left})`, "", bot);
+  if (sp && ref.num(sp.left) < 0) { await bad(ctx, bot, "power-never-negative", "rules", `Power left went negative (${sp.left})`, ""); } else await ok(ctx, bot, "power-never-negative");
   await ctx.need(bot, "spend-done", null, "Spend: done");
   await wait(ctx, 150);
   if (!(await ctx.screen.has("cmp-text"))) await ctx.find("stall", "Done spending, but the story is not back on screen", "", bot);
@@ -188,7 +200,7 @@ async function writeConsequence(ctx, bot) {
   if (!(await ctx.need(bot, "next-write-conseq", null, "Take the Consequence:"))) return;
   await ctx.screen.type("cmp-text", bot.rng.pick(["The rope snaps and I fall hard.", "They spot me and raise the alarm.", "My torch gutters out.", "A blade nicks my arm."]));
   await ctx.need(bot, "cmp-note", null, "Consequence note:");
-  if ((await readAny(ctx, "story-entry", { kind: "conseq" })).length !== n + 1) await ctx.find("consistency", "Wrote a Consequence but no Consequence entry appeared in the story", "", bot);
+  if ((await readAny(ctx, "story-entry", { kind: "conseq" })).length !== n + 1) { await bad(ctx, bot, "story-conseq", "consistency", "Wrote a Consequence but no Consequence entry appeared in the story", ""); } else await ok(ctx, bot, "story-conseq");
 }
 // The Narrator (or the player, solo) gives the Hero a status as a Consequence.
 async function sufferStatus(ctx, bot) {
@@ -212,7 +224,7 @@ async function ask(ctx, bot) {
   await wait(ctx, 120);
   const es = await readAny(ctx, "story-entry", { kind: "oracle" });
   if (es.length !== n + 1) return ctx.find("consistency", "Asked the Oracle but no answer appeared in the story", "", bot);
-  await report(ctx, bot, ref.yesNo(es[es.length - 1]));
+  await report(ctx, bot, ref.yesNo(es[es.length - 1]), "oracle-yes-no");
 }
 async function note(ctx, bot) {
   await ctx.screen.tap("tab", { where: { tab: "journal" } });
@@ -245,11 +257,11 @@ async function camp(ctx, bot, tookConsequences) {
   const after = await readAny(ctx, "status");
   for (const x of ruled) {
     const now = after.find((s) => s.id === x.id), b = x.before;
-    if (x.v === "expire" && now) await ctx.find("rules", `Rest: ${b.name} was ruled expired but is still there`, "", bot);
-    if (x.v === "keep") await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} persists`, b.boxes, now));
+    if (x.v === "expire" && now) { await bad(ctx, bot, "rest-statuses", "rules", `Rest: ${b.name} was ruled expired but is still there`, ""); } else await ok(ctx, bot, "rest-statuses");
+    if (x.v === "keep") await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} persists`, b.boxes, now), "rest-statuses");
     if (x.v === "part") { const want = ref.reduceBoxes(b.boxes, 1);
-      if (want === "000000") { if (now) await ctx.find("rules", `Rest: ${b.name} reduced below tier 1 should be removed`, "", bot); }
-      else await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} partly recovers`, want, now)); }
+      if (want === "000000") { if (now) { await bad(ctx, bot, "status-zero-removed", "rules", `Rest: ${b.name} reduced below tier 1 should be removed`, ""); } else await ok(ctx, bot, "status-zero-removed"); }
+      else await report(ctx, bot, ref.statusAfter(`Rest: ${b.name} partly recovers`, want, now), "rest-statuses"); }
   }
   bot.mem.recovered = pickTags;   // checked at the next ACT: they must be invocable again
   // Camp Actions without rolling (spend half rounded up), then one tap past the limit.
@@ -257,7 +269,7 @@ async function camp(ctx, bot, tookConsequences) {
     const c = await ctx.screen.read("camp");
     if (ref.num(c.used) >= ref.num(c.limit)) {
       const btn = await ctx.screen.read("camp-action");
-      if (btn && !btn.disabled) await ctx.find("rules", "Camp Action is still offered after all activities are used", "", bot);
+      if (btn && !btn.disabled) { await bad(ctx, bot, "camp-activity-limit", "rules", "Camp Action is still offered after all activities are used", ""); } else await ok(ctx, bot, "camp-activity-limit");
       break;
     }
     await ctx.need(bot, "camp-action", null, "Camp: Camp Action");
@@ -265,20 +277,20 @@ async function camp(ctx, bot, tookConsequences) {
     const pow = bot.rng.int(1, 5);
     for (let i = 1; i < pow; i++) await ctx.screen.tap("camp-act-plus");
     const shown = ref.num((await ctx.screen.read("camp-act-power") || {}).power);
-    if (shown !== pow) await ctx.find("consistency", `Camp Action Power shows ${shown} after setting ${pow}`, "", bot);
+    if (shown !== pow) { await bad(ctx, bot, "camp-action-power", "consistency", `Camp Action Power shows ${shown} after setting ${pow}`, ""); } else await ok(ctx, bot, "camp-action-power");
     await ctx.need(bot, "camp-act-half", null, "Camp Action: spend half");
     const sp = await ctx.screen.read("spend");
     if (!sp) { await ctx.find("stall", "Spent a Camp Action without rolling but no Spend panel opened", "", bot); continue; }
-    if (ref.num(sp.total) !== ref.campHalf(pow)) await ctx.find("rules", `Camp Action with Power ${pow}: the app gives ${sp.total} to spend, the rules give ${ref.campHalf(pow)} (half, rounded up)`, "", bot);
+    if (ref.num(sp.total) !== ref.campHalf(pow)) { await bad(ctx, bot, "camp-action-half", "rules", `Camp Action with Power ${pow}: the app gives ${sp.total} to spend, the rules give ${ref.campHalf(pow)} (half, rounded up)`, ""); } else await ok(ctx, bot, "camp-action-half");
     await ctx.need(bot, "spend-effect", { where: { e: "detail" } }, "Camp spend");
     await ctx.need(bot, "spend-done", null, "Camp spend: done");
     if (!(await ctx.screen.has("camp"))) await ctx.find("stall", "Finishing a camp spend left the camp sheet", "", bot);
-    await report(ctx, bot, ref.campActivities(await ctx.screen.read("camp")));
+    await report(ctx, bot, ref.campActivities(await ctx.screen.read("camp")), "camp-activity-limit");
   }
   await require("./flows2").campFellowship(ctx, bot);
   await ctx.need(bot, "camp-done", null, "Camp: done");
   await wait(ctx, 150);
-  if ((await readAny(ctx, "story-entry", { kind: "camp" })).length < campsBefore + 1) await ctx.find("consistency", "Camp closed but no camp entry was added to the story", "", bot);
+  if ((await readAny(ctx, "story-entry", { kind: "camp" })).length < campsBefore + 1) { await bad(ctx, bot, "story-camp", "consistency", "Camp closed but no camp entry was added to the story", ""); } else await ok(ctx, bot, "story-camp");
 }
 
 module.exports = { wait, readAny, INTENTS, pickHero, act, spendPower, writeConsequence, sufferStatus, ask, note, newScene, camp };

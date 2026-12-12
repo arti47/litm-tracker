@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5750 lines / ~971 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5790 lines / ~972 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v75` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v76` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -72,6 +72,8 @@ As of last verification:
   - `litm-ui` — Display settings JSON `{size:'s'|'m'|'l'|'xl', motion:'auto'|'reduce', haptics:bool}`; app-level
   - (`litm-hero` appears only as the default export filename stem, not a storage key)
   - **sessionStorage** `litm-splashed` — `'1'` once the launch splash has shown this browser session (UI only)
+  - **sessionStorage** `litm-resume` — `{hero, tab, camp, spend, out}`: where you were (open camp, a roll outcome still being
+    spent, the tab) so a reload in the same browser tab puts you back (`saveResume`/`restoreResume`); UI only
 
 ### Stack
 - **Pure HTML5 + CSS + vanilla JS** — no frameworks, no runtime dependencies.
@@ -868,6 +870,16 @@ Fixes for the first UX-bot baseline (owner: "Fix all"):
   `::before`, negative margin keeps spacing), Promise pips, view-mode Scratch on theme cards (44px box, 28px drawing via
   `background-clip:content-box`). **≤360px**: title 12.5px / 3 lines and the header **Redo** hides — every Undo now shows a
   toast with **Redo** (`toastAct(msg,label,fn)`; `toastUndo` uses it).
+- **Pass 3** — **Resume after a reload** (`litm-resume`, sessionStorage; written by `save`/`showTab`/overlay changes only after
+  boot has read it — `_resumeReady`): reopens an open **Camp** (same `campCtx`, incl. a Camp Action spend), or the **Roll**
+  step 3 with its outcome + Spend panel (`wirePushLuck` re-wires *Push your luck*), or the tab you were on. **Every sheet is a
+  dialog** (`markDialogs`: `.overlay > .sheet` / `.wz-ov` get `role=dialog`, `aria-modal`, `aria-label` from the heading).
+  Fixed chrome sits in named regions (composer *Your turn*, roll dock *Roll*, toast `role=status` in *Notifications*, update
+  banner *Update*); the floating Roll button (`#rollFab`) sits before `<main>` in reading order. **Roll step 3 on phones**:
+  until the dice are thrown `#rollBtn` is fixed above the tab bar (the dock hides). **After the roll** `#rollBtn` and the dock
+  hide (`:has(#outcomeBox:not(:empty))`) so the outcome / Spend panel / *Back to the story* lead; `startAct` starts every new
+  action clean (outcome + spend cleared, except a camp spend). The **outcome flash** never catches a tap (`pointer-events:none`;
+  any pointerdown dismisses it and the tap lands underneath).
 - **Undo after a delete** — `toastUndo(msg)`: deleting a tag (`tagRow`) or a Story entry shows "Deleted “…”. **Undo**"
   (5 s, 44px button → `undo()`).
 
@@ -1106,6 +1118,13 @@ scroll), `.claude/agents/solo-rpg-playtester.md` (AI playtester subagent), `.cla
 `.gitignore` (`bots/reports/`, `bots/.drive/`, `node_modules/`). `npx play-bots doctor` ✓. Report → `bots/reports/latest/index.html`.
 **Tracks `main`** (2026-11-28, `init --main`): devDep `github:arti47/play-bots#main`; `pretest`/`prebots`/`prebots:quick` run
 `play-bots latest` (falls back to installed copy offline); `npm run bots:update` reinstalls from `main`. Adapter unchanged; quick run clean.
+**Rules inventory + mutants (2026-12-12):** `bots/adapters/litm/rules.js` — **44 rules** (36 checked · 5 manual · 3 gaps, each
+with a Core Book / Oracle cite); every referee check reports via `ctx.verify(bot, ruleId, findings)` (`report`/`bad`/`ok` in
+`flows.js`/`flows2.js`), so each run prints *Rules coverage* (quick: 34 of 44 exercised). **8 mutants** in `index.js`
+(10+→13+, burn +2, no status spill, zero status kept, camp half rounded down, reaction without +1, weakness without Improve,
+evolve without Promise) — `npx play-bots mutate`: **8/8 caught**. To exercise them the bots now: burn at least once per bot,
+stack onto an existing status half the time, sometimes reduce a status to zero, add a weakness tag ~35% of acts, and (table)
+open each scene with two Reactions. Upstream: the false `no-update-prompt` is filed as arti47/play-bots#1.
 **Pinned to `v1.3.1`** (2026-12-12, `init --update`): devDep `github:arti47/play-bots#v1.3.1` (`play-bots latest` is a no-op on a
 tag pin; `bots:update` still moves to `main` if wanted). Added scripts `bots:ux` / `bots:ux:all` and `.claude/agents/ux-stranger.md`.
 
@@ -1122,6 +1141,9 @@ search "might", 3/20) · **camp** (End chapter → Rest → Confirm Rest → Fin
 `#tourCard`/`#coachBar`; screen `section.panel.active`; route = `body[data-tab]` + open sheet heading. `level` maps persona
 new→`litm-ui.mode` *beginner*, others → *full*. **Undo** case: delete a backpack tag in Edit sheet → header *Undo*. **Update**:
 `sw.js` → `#updateBanner.show`. **Quiz** (2d6 + Power; 10+ clean success; current Promise). `accept: []` — nothing accepted yet.
+**After pass 3 (2026-12-12):** ease **98/100**, **147/147** runs finish, **0 fail · 218 warn** (172 rulebook-wording jargon,
+40 axe `meta-viewport`, 3 child reading level in Camp, 2 Hero `no-primary` — now `accept`ed with the reason in `ux.js`, the false
+`no-update-prompt`), 0 lost-place after interruptions.
 **First baseline (2026-12-12, all 21 personas × 7 tasks):** ease **91/100**, 139/147 runs finish, **11 fail · 890 warn**, 0 budgets
 broken. Quick personas: every task finishes. Fails found: a double tap
 on a Welcome-gallery hero / *Finish camp* **taps through** onto the screen behind (opens Camp / switches tab); phone-landscape

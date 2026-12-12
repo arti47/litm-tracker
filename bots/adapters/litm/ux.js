@@ -113,7 +113,11 @@ module.exports = {
   update: { sw: "sw.js", prompt: "#updateBanner.show" },
   screens: ["journal", "roll", "track", "hero", "ref"],
   ends: [],
-  accept: [],
+  accept: [
+    // The Hero tab is the character sheet to read; its action is the floating Roll button. Only the tablet and the rotated
+    // phone (where the sheet shows several theme cards side by side) see several equal cards — that is the sheet itself.
+    { kind: "no-primary", screen: "^hero$" },
+  ],
   quiz: [
     { q: "What do you roll, and what do you add to it?", answer: "() => 'two six-sided dice (2d6) plus Power'" },
     { q: "What total on 2d6 + Power is a clean success (no Consequences)?", answer: "() => '10 or more'" },

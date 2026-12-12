@@ -1557,6 +1557,17 @@ body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
 body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
 body[data-tab=track] #actBtn:active { transform: translateY(2px); }
 body[data-tab=track] #rollFab { display: none !important; }
+body:not(.hero-edit) .hi-edit { min-height: 44px; }
+/* After the dice are thrown the outcome and Spend panel lead; Roll comes back with the next action */
+#outcomeFlash { pointer-events: none !important; }
+.rl-dice:has(#outcomeBox:not(:empty)) #rollBtn, body[data-tab=roll]:has(#outcomeBox:not(:empty)) #rollDock { display: none !important; }
+/* Roll step 3 on phones: the Roll button waits in thumb reach above the tab bar until the dice are thrown */
+@media (max-width: 899px) {
+  body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #rollBtn { position: fixed; left: 16px; right: 16px; width: auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; box-shadow: 0 6px 18px -6px var(--shadow); }
+  body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #rollDock { display: none !important; }
+  body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #panel-roll { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 96px); }
+  body.kb #rollBtn, body:has(.overlay.show) #rollBtn { position: static !important; }
+}
 body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn, body.coach-active[data-tab=track] #actBtn { display: none; }
 #panel-track { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 110px); }
 /* UX-bots pass 2: remaining tap targets → 44px hit boxes (visuals unchanged where the drawing is small) */
@@ -1592,7 +1603,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="hdr-btn" onclick="openMenu()" title="Menu" aria-label="Menu">☰</button>
   </div>
 </header>
-<div id="composer" class="composer">
+<div id="composer" class="composer" role="region" aria-label="Your turn">
   <textarea id="cmpText" data-bot="cmp-text" rows="1" placeholder="What do you do?" aria-label="What do you do?"></textarea>
   <div class="cmp-btns">
     <button class="cmp-act" data-bot="cmp-act" onclick="cmpAct()">⚔️ Act</button>
@@ -1601,10 +1612,11 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="cmp-note" data-bot="cmp-note" onclick="cmpNote()">✍️ Note</button>
   </div>
 </div>
-<div id="rollDock" class="roll-dock" aria-hidden="true" inert>
+<div id="rollDock" class="roll-dock" role="region" aria-label="Roll" aria-hidden="true" inert>
   <div class="rd-pow"><span class="rd-l">Power</span><b id="dockPow">0</b></div>
   <button class="btn" id="dockBtn" data-bot="act-next" onclick="dockRoll()">🎲 Roll 2d6 + Power</button>
 </div>
+<button id="rollFab" class="roll-fab" onclick="startAct()" title="Roll" aria-label="Go to Roll">🎲</button>
 <main id="main">
 <h1 class="sr-only">Legend in the Mist — Hero Tracker</h1>
 
@@ -2285,7 +2297,6 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <button class="tab" data-tab="ref" data-bot="tab" data-bot-tab="ref" aria-label="Lore" onclick="showTab('ref')"><span class="tab-ic"><svg class="ico"><use href="#i-book-open"/></svg></span><span class="tab-lb">Lore</span></button>
   <button class="tab" data-tab="oracle" data-bot="tab" data-bot-tab="oracle" aria-label="Oracle" onclick="showTab('oracle')" id="oracleTab" style="display:none"><span class="tab-ic"><svg class="ico"><use href="#i-orb"/></svg></span><span class="tab-lb">Oracle</span></button>
 </nav>
-<button id="rollFab" class="roll-fab" onclick="startAct()" title="Roll" aria-label="Go to Roll">🎲</button>
 <div class="overlay" id="uiOverlay" onclick="if(event.target===this)closeUISettings()">
   <div class="sheet">
     <h2>⚙️ Display settings</h2>
@@ -2300,8 +2311,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="btn wide" style="margin-top:14px" onclick="closeHelp()">Got it</button>
   </div>
 </div>
-<div id="outcomeFlash" class="oc-flash" onclick="this.classList.remove('show')" aria-live="polite"></div>
-<div class="toast" id="toast"></div>
+<div id="outcomeFlash" class="oc-flash" aria-live="polite"></div>
+<div role="region" aria-label="Notifications"><div class="toast" id="toast" role="status"></div></div>
 
 <!-- "Play with me" coach bar + always-there re-summon button -->
 <div id="coachBar">
@@ -2314,7 +2325,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 </div>
 <button id="coachDot" onclick="coachResume()">❓ What do I do now?</button>
 
-<div class="update-banner" id="updateBanner">
+<div class="update-banner" id="updateBanner" role="region" aria-label="Update">
   <span class="upd-msg"><b>New version ready</b> — tap to update.</span>
   <button class="upd-go" onclick="applyUpdate()">Update</button>
   <button class="upd-x" onclick="dismissUpdate()" aria-label="Dismiss">✕</button>
@@ -2424,6 +2435,7 @@ function redo(){ if(!_redo.length) return; _undo.push(_snap()); _restore(_redo.p
 let _savedT=null;
 function flashSaved(){ const d=$('saveDot'); if(!d) return; d.textContent='✓ Saved'; d.classList.add('show'); clearTimeout(_savedT); _savedT=setTimeout(()=>d.classList.remove('show'),1100); }
 function save() {
+  if(typeof saveResume==='function') saveResume();
   if(typeof updateGlance==='function') try{ updateGlance(); }catch(e){}
   const d=$('saveDot'); if(d){ d.textContent='Saving…'; d.classList.add('show','saving'); }
   clearTimeout(saveTimer);
@@ -2446,8 +2458,27 @@ let _lastPt=null, _tapGuard=null;
 addEventListener('pointerdown',e=>{ _lastPt={x:e.clientX,y:e.clientY,t:Date.now()}; },true);
 addEventListener('click',e=>{ const g=_tapGuard; if(!g||Date.now()>g.until||(!e.clientX&&!e.clientY)) return;
   if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<48){ e.stopPropagation(); e.preventDefault(); } },true);
+// Every sheet is a dialog for assistive tech (named by its heading).
+function markDialogs(){ document.querySelectorAll('.overlay, .wz-ov').forEach(o=>{ const sh=o.querySelector(':scope > .sheet')||o; if(sh.getAttribute('role')==='dialog') return;
+  const h=sh.querySelector('h2, h3'); sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label',(h?h.textContent:'Dialog').replace(/\s+/g,' ').trim().slice(0,60)); }); }
+// Resume after a reload (same browser tab, sessionStorage): the open tab, an open camp, or a roll outcome still being spent.
+const LS_RESUME='litm-resume'; let _resumeReady=false;   // nothing is written until the boot has read it
+function saveResume(){ try{ if(!_resumeReady || !S) return; const camp=$('campOverlay') && $('campOverlay').classList.contains('show');
+  const r={hero:S.id, tab:document.body.dataset.tab, camp:camp?campCtx:null, spend:spend||null,
+    out:(document.body.dataset.tab==='roll' && $('outcomeBox'))?$('outcomeBox').innerHTML:''};
+  sessionStorage.setItem(LS_RESUME,JSON.stringify(r)); }catch(e){} }
+function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){} _resumeReady=true;
+  if(!r || !S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
+  if(r.camp){ campCtx=r.camp; _campPaused=true; openCamp();
+    if(r.spend && r.spend._camp){ const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); } spend=r.spend; renderSpend(); renderCamp(); }
+    return; }
+  if(r.tab==='roll' && r.out){ showTab('roll'); actGo(3); $('outcomeBox').innerHTML=r.out; wirePushLuck(); if(r.spend){ spend=r.spend; renderSpend(); } updateRollDock(); return; }
+  if(r.tab && r.tab!=='roll' && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); }
+// The outcome flash never catches a tap: any tap dismisses it and still lands on what's underneath.
+addEventListener('pointerdown',()=>{ const f=$('outcomeFlash'); if(f && f.classList.contains('show')) f.classList.remove('show'); },true);
 function armTapGuard(){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,until:Date.now()+450}; }
-new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); return; } } })
+new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
+    if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); } } })
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
 // After a delete: say what went, with a one-tap Undo (the header ↶ still works too).
@@ -2508,7 +2539,7 @@ function showTab(name){
   $('panel-'+name).classList.add('active');
   document.body.dataset.tab=name;
   window.scrollTo(0,0);
-  uiTabChanged(name);
+  uiTabChanged(name); saveResume();
   if (name==='roll') renderRoller();
   if (name==='ref') renderRefData();
   if (name==='oracle') renderOracle();
@@ -4156,8 +4187,7 @@ function rollDice(){
     _te.text=draftProse(_te); _pendingIntent=''; if(spend) spend._entryId=_te.id; save();
     rolls=rolls.slice(0,40); saveRolls(); renderRollHist();
     if(burnNote){ save(); renderThemes(); renderFellowship(); renderRel(); renderBackpack(); renderScene(); renderRoller(); }
-    if($('pushLuck')) $('pushLuck').onclick=()=>{ if(!spend || spend._pushed) return; spend._pushed=true; spend.total++; spend.remaining++; spend.log.push('pushed their luck (+1 Power, accepting Consequences)');
-      const e=storyFind(_te.id); if(e){ e.pushed=true; } $('pushLuck').disabled=true; $('pushLuck').textContent='✓ Pushed — +1 Power, Consequences to come'; renderSpend(); save(); };
+    wirePushLuck();
     $('outcomeBox').querySelectorAll('[data-markimp]').forEach(b=>b.onclick=()=>{ const id=b.dataset.markimp, th=id==='fel'?S.fellowship:S.themes.find(x=>x.id===id); if(!th) return;
       if((th.improve||0)>=3){ b.disabled=true; openDev(th,'improve',()=>{ renderThemes(); renderFellowship(); }); } });
     if(navigator.vibrate) navigator.vibrate(tier!=='lose'?20:[10,40,10]);
@@ -4255,6 +4285,8 @@ function seedEffect(e){
   renderSpend();
   const sf=$('spForm'); if(sf&&sf.scrollIntoView) sf.scrollIntoView({block:'nearest'});
 }
+function wirePushLuck(){ const b=$('pushLuck'); if(!b) return; b.onclick=()=>{ if(!spend || spend._pushed) return; spend._pushed=true; spend.total++; spend.remaining++; spend.log.push('pushed their luck (+1 Power, accepting Consequences)');
+  const e=spend._entryId && storyFind(spend._entryId); if(e){ e.pushed=true; } b.disabled=true; b.textContent='✓ Pushed — +1 Power, Consequences to come'; renderSpend(); save(); }; }
 function openSpend(total,isReaction,lessenOnly){ spend={total:total,remaining:total,reaction:isReaction,lessenOnly:!!lessenOnly,log:[],_form:null}; renderSpend(); }
 function spendBoxHome(){ const b=$('spendBox'); if(b && b._home){ b._home.p.insertBefore(b,b._home.n); b._home=null; } }
 function closeSpend(){ const back=spend && spend._entryId, inCamp=spend && spend._camp; spend=null; $('spendBox').innerHTML=''; spendBoxHome(); save();
@@ -4891,7 +4923,8 @@ function focusStakes(){ const i=$('sb_stakes'); if(i){ try{ i.scrollIntoView({bl
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
 function renderJournal(){ if(typeof renderStory==='function') renderStory(); }
-function startAct(){ showTab('roll'); if(typeof actGo==='function') actGo(1); const b=$('actIntent'); if(b){ b.textContent=_pendingIntent?('“'+_pendingIntent+'”'):''; b.style.display=_pendingIntent?'':'none'; } }
+function startAct(){ if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
+  showTab('roll'); if(typeof actGo==='function') actGo(1); const b=$('actIntent'); if(b){ b.textContent=_pendingIntent?('“'+_pendingIntent+'”'):''; b.style.display=_pendingIntent?'':'none'; } }
 
 // ----- UI refresh R7: scratch embers, tag drag-reorder, display settings -----
 function emberAt(r){
@@ -5129,7 +5162,7 @@ maybeWelcome();
 startIconizer();
 setDie($('die1'),0); setDie($('die2'),0);
 document.body.dataset.tab='journal'; document.body.dataset.act='1'; uiTabChanged('journal'); renderStory(); startRollDock(); startFabAutoHide(); startSheetSwipe(); startKeyboardChrome(); startHintClamp(); startHaptics(); startTagSwipe(); startTagDrag(); applyUIPrefs(); hintsToInfo(); syncHeaderH(); window.addEventListener('resize',syncHeaderH); endSplash();
-_lastSnap=_snap(); updateUndoUI();
+_lastSnap=_snap(); updateUndoUI(); markDialogs(); restoreResume();
 
 
 
