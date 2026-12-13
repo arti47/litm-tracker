@@ -6,7 +6,8 @@
 // First launch: (optionally tick "I'm playing solo"), then pick Gerrin from the Welcome gallery.
 async function firstRun(u, { solo = false } = {}) {
   if (solo) await u.tap({ css: "#wc_solo", label: "I'm playing solo" });
-  await u.tap("Gerrin The Deerstalker");
+  await u.tap("Gerrin The Deerstalker");             // the first tap previews the hero
+  if (await u.sees("Play as Gerrin")) await u.tap("Play as Gerrin");   // a quick double tap on the card already plays
 }
 
 // Act: say what you do, invoke a tag, step through Might, roll.
@@ -23,28 +24,28 @@ async function act(u, intent, tag = "Stealthy step") {
 module.exports = {
   firstLaunch: true,
   tasks: [
-    { id: "first-roll", goal: "Open the app for the first time, pick a ready-made Hero, act once and get back to the story", budget: { taps: 9, seconds: 40 },
+    { id: "first-roll", goal: "Open the app for the first time, pick a ready-made Hero, act once and get back to the story", budget: { taps: 10, seconds: 40 },
       async run(u) {
         await firstRun(u);
         await act(u, "sneak past the sleeping boar");
         await u.tap("Back to the story", { why: "After a roll, a newcomer looks for a way to carry on" });
         await u.expect("[data-bot=story-entry][data-bot-kind=turn]", "The roll is written into the story");
       } },
-    { id: "ask-oracle", goal: "Play solo: ask the Oracle a yes/no question", budget: { taps: 4, seconds: 25 },
+    { id: "ask-oracle", goal: "Play solo: ask the Oracle a yes/no question", budget: { taps: 5, seconds: 25 },
       async run(u) {
         await firstRun(u, { solo: true });
         await u.type("What do you do?", "Is the bridge still standing?");
         await u.tap("Ask", { result: true });
         await u.expect("[data-bot=story-entry][data-bot-kind=oracle]", "The Oracle's answer shows in the story");
       } },
-    { id: "note", goal: "Write a line in your story", budget: { taps: 3, seconds: 20 },
+    { id: "note", goal: "Write a line in your story", budget: { taps: 4, seconds: 20 },
       async run(u) {
         await firstRun(u);
         await u.type("What do you do?", "I hide the map in my boot.");
         await u.tap("Note");
         await u.expect("[data-bot=story-entry][data-bot-kind=note]", "The note shows in the story");
       } },
-    { id: "spend-power", goal: "Act, then spend the Power you rolled on an effect", budget: { taps: 12, seconds: 50 },
+    { id: "spend-power", goal: "Act, then spend the Power you rolled on an effect", budget: { taps: 13, seconds: 50 },
       async run(u) {
         await firstRun(u);
         await u.tap("Hero");                        // a newcomer checks the hero first
@@ -54,7 +55,7 @@ module.exports = {
         if (await u.sees("Back to the story")) await u.tap("Back to the story");
         await u.expect("[data-bot=story-entry][data-bot-kind=turn]", "The turn is in the story");
       } },
-    { id: "status", goal: "Give your Hero a status (hurt-2) on the Scene screen", budget: { taps: 6, seconds: 30 },
+    { id: "status", goal: "Give your Hero a status (hurt-2) on the Scene screen", budget: { taps: 7, seconds: 30 },
       async run(u) {
         await firstRun(u);
         await u.tap("Scene");
@@ -63,14 +64,14 @@ module.exports = {
         await u.tap({ css: "[data-bot=status] [data-bot=status-box][data-bot-t='2']", label: "box 2" });
         await u.expect("[data-bot=status][data-bot-tier='2']", "The status shows tier 2");
       } },
-    { id: "look-up", goal: "Look up what Might means in the rules", budget: { taps: 3, seconds: 20 },
+    { id: "look-up", goal: "Look up what Might means in the rules", budget: { taps: 4, seconds: 20 },
       async run(u) {
         await firstRun(u);
         await u.tap("Lore");
         await u.type("e.g. burn, status", "might", { odd: false });
         await u.expect("Favored", "The rules show the Might section");
       } },
-    { id: "camp", goal: "End the chapter and make camp: rest, then finish camp", budget: { taps: 6, seconds: 30 },
+    { id: "camp", goal: "End the chapter and make camp: rest, then finish camp", budget: { taps: 7, seconds: 30 },
       async run(u) {
         await firstRun(u);
         await u.tap("End chapter");
@@ -105,6 +106,7 @@ module.exports = {
   undo: [{ id: "remove-tag", what: "Delete a backpack tag by mistake",
     async mistake(u) {
       await u.tap("Gerrin The Deerstalker");
+      await u.tap("Play as Gerrin");
       await u.tap("Hero");
       await u.tap("Edit sheet");
       await u.eval(() => { const b = document.querySelector("#panel-hero button[aria-label^='Delete Protective charm']") || document.querySelector("#panel-hero button[aria-label^='Delete ']"); if (b) b.click(); });

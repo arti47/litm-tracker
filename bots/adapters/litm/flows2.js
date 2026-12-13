@@ -26,6 +26,7 @@ async function importFellowship(ctx, bot) {
 // ---------- the Oracle tools (solo) ----------
 async function oracleTool(ctx, bot, tool) {
   await ctx.need(bot, "tab", { where: { tab: "oracle" } }, "Oracle tab:");
+  if (tool !== "question") await ctx.page.evaluate(() => document.querySelectorAll(".or-more").forEach((d) => { d.open = true; }));   // "More tools"
   await ctx.need(bot, "oracle-tool", { where: { tool } }, "Oracle tool:");
   await wait(ctx, 80);
 }

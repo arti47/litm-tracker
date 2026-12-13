@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5790 lines / ~972 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5843 lines / ~984 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v76` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v78` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -849,8 +849,9 @@ slim HUD + milestone cards; old history migrated).
 Fixes for the first UX-bot baseline (owner: "Fix all"):
 - **Tap-through guard** — when any `.overlay` loses `show` (MutationObserver), clicks within 48px of the closing tap are
   swallowed for 450 ms (`armTapGuard`/`_tapGuard`, capture-phase click listener; programmatic clicks at 0,0 pass). Stops a
-  double tap on a Welcome-gallery hero / *Finish camp* landing on *End chapter* / a tab behind.
-- **Status box** — a second tap on the same box within 350 ms is ignored (`_boxTap`), so a double tap doesn't clear the tier.
+  double tap on a Welcome-gallery hero / *Finish camp* landing on *End chapter* / a tab behind. `showTab` arms it too (a double
+  tap on *Act* no longer lands on *Next ›*), and a checkbox's second toggle within 350 ms is ignored (`_cbTap`).
+- **Status box** — a second tap on any box of the same status within 350 ms is ignored (`_boxTap`, keyed by status id — a re-render can move the boxes under the finger), so a double tap doesn't clear or stack the tier it just set.
 - **Names & landmarks** — nav tabs `aria-label` (icon-only in phone landscape); Welcome solo checkbox labelled; panels wrapped
   in `<main id="main">` with a screen-reader-only `<h1>` (`.sr-only`); `#composer` and `#rollDock` moved right after the header
   in DOM order (fixed position, so no visual change) so *Act* / *Next ›* come early for screen readers; theme numeral seal
@@ -880,6 +881,25 @@ Fixes for the first UX-bot baseline (owner: "Fix all"):
   hide (`:has(#outcomeBox:not(:empty))`) so the outcome / Spend panel / *Back to the story* lead; `startAct` starts every new
   action clean (outcome + spend cleared, except a camp spend). The **outcome flash** never catches a tap (`pointer-events:none`;
   any pointerdown dismisses it and the tap lands underneath).
+- **AI-stranger pass (2026-12-12)** — fixes from the `ux-stranger` newcomer run: **Oracle status** buttons ("＋ surprised
+  (status)") no longer use `prompt()` — tapping asks *How bad?* with inline tier buttons 1–3 (`oracleGiveStatus(name,el,tier)`,
+  tag `or-tier`), then shows "✓ <Hero> is now surprised-N." and writes it to the Story as a Consequence entry. **Consequence /
+  Challenge Action results** are amber (`mixed`), stay on screen when you come back to the tool (`_or.res`, restored in
+  `renderOracle`), and their action buttons also appear on the Story card (`entryHTML` → `oracleActsHTML`). **Oracle tab**: one
+  big **Ask a question** tile; the other six under **More tools** (`.or-more`, open when one is selected); the Question tool
+  leads with Yes/No and a plain line, Interpretive second; a **No** shows "A No closes that door, not the story…" (Oracle + Story
+  seal). **Camp**: the place tag you just established is not offered for expiry (`campCtx.placed`); step 4 is *Fellowship time —
+  your group's shared theme* with a solo explanation. **Tags step**: plain instruction line (`.act-how`); Beginner mode hides 🔥
+  burn (with a note that Full mode adds it). **After the roll** the big Power number and the 2d6 line hide (the Spend panel's
+  *Power left* is the number). **Spend tiles** carry one-line captions (`CAP`, `.sp-cap`); a locked Feat says "locked: spend on
+  your goal first"; **Detail** spends 1 then asks *What do you discover?* (`detailnote` form → the spend log / Story effects).
+  **Welcome**: the first tap on a gallery Hero previews it (crest, tagline, quote, themes) in a **fixed** bottom panel (so
+  nothing in the gallery moves under a second tap; ✕ closes it, `wcPrevClose`) with **▶ Play as <name>** (`wcPlay`, tag
+  `wc-play`); tapping the previewed Hero again also plays it. The toast on the Story sits above the composer. **After the
+  roll on phones** *Back to the story* is fixed above the tab bar. **Mid-ACT reload** reopens the same step with the intent
+  (`litm-resume` now also keeps `act`/`intent`; `actGo` saves). **New chapter**: toast "Chapter N begins" and a
+  Story card *Chapter N begins — what's at stake now?* → **Set the stakes** (tag `next-stakes`). Bots/walkthrough/ux tasks
+  updated (Play-as tap, *More tools* opened, budgets +1).
 - **Undo after a delete** — `toastUndo(msg)`: deleting a tag (`tagRow`) or a Story entry shows "Deleted “…”. **Undo**"
   (5 s, 44px button → `undo()`).
 
@@ -1141,6 +1161,9 @@ search "might", 3/20) · **camp** (End chapter → Rest → Confirm Rest → Fin
 `#tourCard`/`#coachBar`; screen `section.panel.active`; route = `body[data-tab]` + open sheet heading. `level` maps persona
 new→`litm-ui.mode` *beginner*, others → *full*. **Undo** case: delete a backpack tag in Edit sheet → header *Undo*. **Update**:
 `sw.js` → `#updateBanner.show`. **Quiz** (2d6 + Power; 10+ clean success; current Promise). `accept: []` — nothing accepted yet.
+**After the AI-stranger pass (2026-12-13):** ease **98/100**, **145/147** runs finish, **1 fail** (chaos persona: status box
+after its own back press / reload) · **227 warn** (167 rulebook jargon, 40 `meta-viewport`, 3 child reading level, 2 parent-child
+reload `lost-place`, 1 `no-primary`, the false `no-update-prompt`). `npx play-bots mutate` 8/8; quick bots clean.
 **After pass 3 (2026-12-12):** ease **98/100**, **147/147** runs finish, **0 fail · 218 warn** (172 rulebook-wording jargon,
 40 axe `meta-viewport`, 3 child reading level in Camp, 2 Hero `no-primary` — now `accept`ed with the reason in `ux.js`, the false
 `no-update-prompt`), 0 lost-place after interruptions.

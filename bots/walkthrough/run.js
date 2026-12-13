@@ -144,7 +144,7 @@ async function main() {
     why: "Solo Play turns on the 🔮 Oracle, which answers the questions a Narrator would. Gerrin is the hero of the Core Book’s own tutorial.",
     story: "Gerrin, a young deerstalker of the Dales, has lost the trail of the great white stag his father once hunted." },
     async () => { await page.locator("#wzClose").click(); await sleep(300); await ev(() => { if (!document.getElementById("welcomeOverlay").classList.contains("show")) { localStorage.removeItem("litm-seen"); maybeWelcome(); } }); await sleep(400);
-      await page.locator("#wc_solo").check(); await tap('[data-bot="wc-hero"][data-bot-name="Gerrin The Deerstalker"]'); await sleep(500);
+      await page.locator("#wc_solo").check(); await tap('[data-bot="wc-hero"][data-bot-name="Gerrin The Deerstalker"]'); await tap('[data-bot="wc-play"]'); await sleep(500);
       return [ok("Gerrin is the active Hero", (await ev(() => S.heroName)).includes("Gerrin")), ok("Solo Play on", await ev(() => soloOn()))]; });
   await step({ title: "The Hero card", hl: "#heroIdent",
     do: "Open the Hero tab. The crest is ringed by 5 Promise stars; below are Fulfillments, Quintessences and an ✎ Edit sheet button.",
@@ -180,7 +180,7 @@ async function main() {
   await step({ title: "Build the scene with the Conflict oracle", hl: "#or_cols",
     do: "Open the 🔮 Oracle tab → Conflict / Scene → 🎲 Roll a whole scene. Then re-roll one column with its 🎲.",
     why: "The Conflict oracle rolls d66 on seven columns — central challenge, role, target, location, unfolding, secondary, story tags — to seed a scene. The book doesn’t explain “Roll again twice”; the app rolls that column twice more.", ref: "Core Book Vol. II · The Conflict Oracle (p.245–246)" },
-    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await tap('[data-bot="oracle-tool"][data-bot-tool="conflict"]'); await tap("#or_call"); await tap('[data-bot="conflict-reroll"]');
+    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await ev(() => document.querySelectorAll(".or-more").forEach((d) => { d.open = true; })); await tap('[data-bot="oracle-tool"][data-bot-tool="conflict"]'); await tap("#or_call"); await tap('[data-bot="conflict-reroll"]');
       return fromRef("valid d66 per column", ref.conflictScene(await readAll("conflict-col"))); });
   await step({ title: "Interpretive answer", hl: "#orResult",
     do: "Question → 🎲 Roll a symbol (d66): a symbol and its meaning, plus attitude, magical being, terrain and item cues from the same roll.",
@@ -319,7 +319,7 @@ async function main() {
   await step({ title: "Build the wolf: Profile Builder", hl: '[data-bot="pb"] ~ .pb-card, #orBody',
     do: "Oracle → Profile Builder: the Adventure/Greatness counts start from Gerrin’s themes (0/0 → no Mighty aspects). Roll CR, pick Limits (harm, scare… within the caps), name it “Grey Wolf”, starting statuses “alert-2, hungry-1”, then 👹 Track this Challenge.",
     why: "Challenge Rating sets the Limits (hard CR+1, medium CR, easy CR−1) and the Challenge’s own starting statuses, whose tiers add up to its CR.", ref: "Core Book Vol. II · The Profile Builder (Steps 1–4)" },
-    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await tap('[data-bot="oracle-tool"][data-bot-tool="builder"]'); await tap("[data-pb='rollcr']"); const pb = (await readAll("pb"))[0];
+    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await ev(() => document.querySelectorAll(".or-more").forEach((d) => { d.open = true; })); await tap('[data-bot="oracle-tool"][data-bot-tool="builder"]'); await tap("[data-pb='rollcr']"); const pb = (await readAll("pb"))[0];
       await page.selectOption("select[data-pblim=hard]", "harm"); if (+pb.med > 0) await page.selectOption("select[data-pblim=med]", "escape");
       await fill("#pb_name", "Grey Wolf"); const cr = +pb.cr; await fill("#pb_sts", cr >= 2 ? `alert-${cr - 1}, hungry-1` : "alert-1"); await tap("[data-pb='foe']");
       const foe = (await readAll("status")).filter((s) => s.target === "Grey Wolf"); return [...fromRef("Mighty count, CR 1–5, Limit caps", ref.profile(pb)), ok("Challenge tracked with its Limits + statuses", foe.length >= 2)]; });

@@ -39,6 +39,7 @@ async function pickHero(ctx, bot, solo) {
   const heroes = await ctx.screen.all("wc-hero");
   const h = bot.rng.pick(heroes);
   await ctx.need(bot, "wc-hero", { where: { name: h.name } }, "Pick a Hero:");
+  await ctx.need(bot, "wc-play", null, "Pick a Hero: Play as");   // the first tap previews the Hero
   bot.mem.heroName = h.name; bot.mem.madeBy = "ready-made (welcome gallery)";
   await wait(ctx, 400);
   if (!(await ctx.screen.waitFor("cmp-text", null, 2000))) await ctx.find("stall", "After picking a Hero the story composer is not on screen", "", bot);

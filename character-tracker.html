@@ -1558,6 +1558,33 @@ body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 aut
 body[data-tab=track] #actBtn:active { transform: translateY(2px); }
 body[data-tab=track] #rollFab { display: none !important; }
 body:not(.hero-edit) .hi-edit { min-height: 44px; }
+/* AI-stranger pass: Power readout after the roll, Spend captions, Oracle layout, Welcome preview */
+.rl-dice:has(#outcomeBox:not(:empty)) .powerbig, .rl-dice:has(#outcomeBox:not(:empty)) .rl-dice-plain { display: none; }
+.sp-tiles button { flex-direction: column; }
+.sp-cap { display: block; font-size: 11px; font-weight: 500; opacity: .8; line-height: 1.2; margin-top: 2px; text-align: center; }
+.sp-tiles button[disabled] .sp-cap { opacity: 1; }
+body:not(.beginner) .beg-burn-note { display: none; }
+body.beginner .modchip .burn { display: none; }
+.or-main .or-tile { width: 100%; flex-direction: row; justify-content: center; gap: 10px; }
+.or-more { margin: 8px 0 4px; } .or-more > summary { cursor: pointer; font-weight: 600; color: var(--teal); min-height: 44px; display: flex; align-items: center; }
+.or-ask { font-size: 13px; align-self: center; } .or-done { font-weight: 600; color: var(--good); }
+.wc-hero.on { outline: 2.5px solid var(--teal); outline-offset: 1px; }
+.wc-prev { position: fixed; left: 12px; right: 12px; bottom: calc(var(--safe-bot) + 12px); max-width: 560px; margin: 0 auto; z-index: 5; padding: 12px; border-radius: 14px; border: 1.5px solid var(--teal); background: var(--card-bg); box-shadow: 0 -8px 24px -10px var(--shadow); }
+.wc-prev .btn { min-height: 52px; font-size: 17px; }
+.wc-pv-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 16px; color: var(--muted, #56655f); }
+.wc-prev { position: fixed; }
+.wc-pv-q { max-height: 4.2em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.wc-pv-h { display: flex; gap: 10px; align-items: center; } .wc-pv-t { font-size: 13px; color: var(--muted, #56655f); }
+.wc-pv-q { font-style: italic; font-size: 13.5px; margin: 8px 0; border-left: 3px solid var(--promise); padding-left: 8px; }
+.wc-pv-th { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; } .wc-pv-th span { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: var(--power, #ffe9a6); color: #3d2f00; }
+/* the toast sits above the Story's composer, not on it */
+/* after the roll on phones: "Back to the story" waits in thumb reach */
+@media (max-width: 899px) {
+  body[data-tab=roll] #outcomeBox [data-bot=back-to-story] { position: fixed; left: 16px; right: 16px; width: auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; box-shadow: 0 6px 18px -6px var(--shadow); }
+  body[data-tab=roll]:has(#outcomeBox [data-bot=back-to-story]) #panel-roll { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 96px); }
+  body.kb #outcomeBox [data-bot=back-to-story], body:has(.overlay.show) #outcomeBox [data-bot=back-to-story] { position: static; }
+}
+body[data-tab=journal] .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 128px); }
 /* After the dice are thrown the outcome and Spend panel lead; Roll comes back with the next action */
 #outcomeFlash { pointer-events: none !important; }
 .rl-dice:has(#outcomeBox:not(:empty)) #rollBtn, body[data-tab=roll]:has(#outcomeBox:not(:empty)) #rollDock { display: none !important; }
@@ -1869,6 +1896,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <button data-mode="reaction" data-bot="roll-mode" data-bot-mode="reaction">🛡️ Reaction</button>
     </div>
     <p class="hint" id="rollHint">Tap a tag to count it: once = helpful (+1), twice = hindering (−1), again = off. Tap 🔥 on a helpful tag to <b>burn</b> it (+3 instead of +1, scratches the tag). Statuses: only your single highest helpful and highest hindering count.</p>
+    <p class="plain act-how">Tap what about your hero helps (+1). Tap again if it gets in the way (−1), once more to clear it.<span class="beg-burn-note"> (Full mode adds 🔥 burning a tag for +3 — ☰ → Display settings.)</span></p>
     <div id="agRoll"></div>
     <div id="rollTags"></div>
     </div>
@@ -1906,7 +1934,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <div class="powerbig"><div class="n" id="powerNum" data-bot="roll-power" data-bot-power="0" data-bot-might="0" data-bot-sit="0" data-bot-help="0" data-bot-ag="0">0</div><div class="l">Power <button type="button" class="infodot" onclick="explain('power')" title="What's this?">ⓘ</button></div></div>
     <div class="dice"><div class="die" id="die1" aria-label="die 1"></div><div class="die" id="die2" aria-label="die 2"></div></div>
     <button class="btn wide" id="rollBtn" data-bot="roll-go" style="font-size:17px;padding:14px" onclick="rollDice()">🎲 Roll 2d6 + Power</button>
-    <p class="plain" style="text-align:center">2d6 = two six-sided dice. Your Power is added to them.</p>
+    <p class="plain rl-dice-plain" style="text-align:center">2d6 = two six-sided dice. Your Power is added to them.</p>
     <div id="outcomeBox"></div>
     <div id="spendBox"></div>
   </div>
@@ -2157,6 +2185,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <h2>👋 Welcome</h2>
     <div class="wc-pick-h">Choose your hero</div>
     <div class="wc-gallery" id="wcGallery"></div>
+    <div class="wc-prev" id="wcPrev" style="display:none" aria-live="polite"></div>
     <p class="hint wc-intro" style="margin:-6px 0 12px">This is your <b>Legend in the Mist</b> character sheet and dice roller. It does the maths — you tell the story. New to it? Pick a starting point:</p>
     <button class="btn wide" onclick="welcomeGo('coach')">▶ Play with me — I'll guide every step</button>
     <p class="hint" style="margin:3px 0 10px">No reading. I set up a game and tell you exactly what to tap, turn by turn. Best first stop.</p>
@@ -2464,7 +2493,7 @@ function markDialogs(){ document.querySelectorAll('.overlay, .wz-ov').forEach(o=
 // Resume after a reload (same browser tab, sessionStorage): the open tab, an open camp, or a roll outcome still being spent.
 const LS_RESUME='litm-resume'; let _resumeReady=false;   // nothing is written until the boot has read it
 function saveResume(){ try{ if(!_resumeReady || !S) return; const camp=$('campOverlay') && $('campOverlay').classList.contains('show');
-  const r={hero:S.id, tab:document.body.dataset.tab, camp:camp?campCtx:null, spend:spend||null,
+  const r={hero:S.id, tab:document.body.dataset.tab, act:document.body.dataset.act, intent:_pendingIntent||'', camp:camp?campCtx:null, spend:spend||null,
     out:(document.body.dataset.tab==='roll' && $('outcomeBox'))?$('outcomeBox').innerHTML:''};
   sessionStorage.setItem(LS_RESUME,JSON.stringify(r)); }catch(e){} }
 function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){} _resumeReady=true;
@@ -2473,9 +2502,14 @@ function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(L
     if(r.spend && r.spend._camp){ const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); } spend=r.spend; renderSpend(); renderCamp(); }
     return; }
   if(r.tab==='roll' && r.out){ showTab('roll'); actGo(3); $('outcomeBox').innerHTML=r.out; wirePushLuck(); if(r.spend){ spend=r.spend; renderSpend(); } updateRollDock(); return; }
-  if(r.tab && r.tab!=='roll' && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); }
+  if(r.tab==='roll'){ _pendingIntent=r.intent||''; startAct(); actGo(+r.act||1); return; }   // mid-ACT: back to the same step (tag picks start fresh)
+  if(r.tab && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); }
 // The outcome flash never catches a tap: any tap dismisses it and still lands on what's underneath.
 addEventListener('pointerdown',()=>{ const f=$('outcomeFlash'); if(f && f.classList.contains('show')) f.classList.remove('show'); },true);
+// A quick double tap on a checkbox would undo itself: the second toggle within 350 ms is ignored.
+let _cbTap={el:null,at:0};
+addEventListener('click',e=>{ const c=e.target; if(!(c instanceof HTMLInputElement) || c.type!=='checkbox') return; const now=Date.now();
+  if(_cbTap.el===c && now-_cbTap.at<350){ e.preventDefault(); e.stopPropagation(); return; } _cbTap={el:c,at:now}; },true);
 function armTapGuard(){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,until:Date.now()+450}; }
 new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
     if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); } } })
@@ -2539,7 +2573,7 @@ function showTab(name){
   $('panel-'+name).classList.add('active');
   document.body.dataset.tab=name;
   window.scrollTo(0,0);
-  uiTabChanged(name); saveResume();
+  uiTabChanged(name); saveResume(); if(typeof armTapGuard==='function') armTapGuard();   // a double tap must not land on the new screen
   if (name==='roll') renderRoller();
   if (name==='ref') renderRefData();
   if (name==='oracle') renderOracle();
@@ -3212,7 +3246,7 @@ function statusCard(st){
     b.textContent=t; b.dataset.t=t; b.dataset.bot='status-box'; b.dataset.botT=t;
     if(t===lim) b.title='Limit '+lim+' — reaching this tier takes the target out';
     if(_popKey===st.id+':'+t){ b.classList.add('pop'); _popKey=null; }
-    b.onclick=()=>{ const k=st.id+':'+t, now=Date.now(); if(_boxTap.k===k && now-_boxTap.at<350) return; _boxTap={k,at:now};   // a quick double tap must not clear the tier it just set
+    b.onclick=()=>{ const k=st.id+':'+t, now=Date.now(); if(_boxTap.k===st.id && now-_boxTap.at<350) return; _boxTap={k:st.id,at:now};   // a quick double tap must not clear the tier it just set
       _popKey=k; toggleStatusBox(st,t); renderStatuses(); save(); };
     boxes.appendChild(b);
   }
@@ -3386,25 +3420,29 @@ function inR(rng,n){ const p=String(rng).split('-'); return n>=+p[0] && n<=+(p[1
 let oracleSel='question';
 let _or={ pow:0, role:'Aggressor', act:1, area:null, conflict:{},
   pb:{ adv:1, great:0, aspects:[], phase:'mid', cr:0, might:0, limits:{hard:'',med:'',easy:''}, role:'Aggressor' } };
-function setRes(html, cls){ const r=$('orResult'); if(r) r.innerHTML='<div class="outcome '+(cls||'win')+' or-reveal" style="margin-top:10px">'+html+'</div>'; }
+function setRes(html, cls){ (_or.res=_or.res||{})[oracleSel]={html,cls}; const r=$('orResult'); if(r) r.innerHTML='<div class="outcome '+(cls||'win')+' or-reveal" style="margin-top:10px">'+html+'</div>'; }
 const ORACLES=[['question','Question'],['conflict','Conflict / Scene'],['premade','Premade Profile'],['builder','Profile Builder'],['action','Challenge Action'],['conseq','Consequences'],['revel','Revelations']];
 function renderOracle(){
   const O=litmOracle(); const w=$('oracleBody'); if(!w) return;
   if(!O){ w.innerHTML='<p class="hint">Oracle data not loaded.</p>'; return; }
   const OR_IC={question:'message-circle-question',conflict:'swords',premade:'users',builder:'clipboard-list',action:'skull',conseq:'triangle-alert',revel:'sparkles'};
-  w.innerHTML='<div class="or-tiles">'+ORACLES.map(o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[1])+'</span></button>').join('')+'</div><div id="orBody"></div>';
+  const tile=o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[0]==='question'?'Ask a question':o[1])+'</span></button>';
+  w.innerHTML='<div class="or-tiles or-main">'+tile(ORACLES[0])+'</div>'
+    +'<details class="or-more"'+(oracleSel!=='question'?' open':'')+'><summary>More tools — scenes, consequences, challenges, revelations</summary><div class="or-tiles">'+ORACLES.slice(1).map(tile).join('')+'</div></details><div id="orBody"></div>';
   w.querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{ oracleSel=b.dataset.or; renderOracle(); });
   drawOracle(O);
+  const lr=_or.res && _or.res[oracleSel], rb=$('orResult');   // the last result stays until you roll again
+  if(lr && rb && !rb.innerHTML) rb.innerHTML='<div class="outcome '+(lr.cls||'win')+'" style="margin-top:10px">'+lr.html+'</div>';
   renderOracleLog();
 }
 function drawOracle(O){
   const b=$('orBody'); if(!b) return; const res='<div id="orResult" class="or-result"></div>'; let h='';
   if(oracleSel==='question'){
-    h='<h3>Interpretive answer</h3><button class="btn sm" id="or_interp">🎲 Roll a symbol (d66)</button>'
-      +'<h3 style="margin-top:14px">Yes / No</h3><label class="fld"><span>Question (optional)</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
+    h='<h3>Ask a yes/no question</h3><p class="plain" style="margin-top:0">Type a question about the story; the Oracle answers. Add Power if your hero\'s tags make a Yes likelier (− for No).</p><label class="fld"><span>Question (optional)</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
       +'<div class="row" style="align-items:center;gap:10px"><span class="hint" style="margin:0;flex:1">Power — tags swaying <b>Yes</b> +, <b>No</b> −</span><div class="stepper"><button id="or_pm">−</button><b id="or_pv" style="min-width:28px;text-align:center">'+(_or.pow>0?'+':'')+_or.pow+'</b><button id="or_pp">+</button></div></div>'
       +'<button class="btn sm" id="or_yn" style="margin-top:8px">🎲 Ask (2d6 + Power)</button>'
-      +'<button class="btn sm ghost" id="or_toroll" style="margin-top:8px">⚔️ Act — go to Roll</button>'+res;
+      +'<button class="btn sm ghost" id="or_toroll" style="margin-top:8px">⚔️ Act — go to Roll</button>'+res
+      +'<h3 style="margin-top:16px">Or roll a symbol for inspiration</h3><button class="btn sm ghost" id="or_interp">🎲 Roll a symbol (d66 = two dice read as tens and ones)</button>';
     b.innerHTML=h;
     $('or_toroll').onclick=()=>showTab('roll');
     $('or_interp').onclick=()=>{ const r=d66(), i=d66idx(r), s=O.interpretive[i], c=O.interpretiveCols[i];
@@ -3416,7 +3454,7 @@ function drawOracle(O){
       const band=d1?O.yesno[0]:d6b?O.yesno[4]:tot<=6?O.yesno[1]:tot<=9?O.yesno[2]:O.yesno[3];
       const q=($('or_q').value||'').trim();
       const bi=O.yesno.indexOf(band), seal=String(band.answer).split(/\s+—\s+|\.\s*$/)[0];
-      setRes('<div class="yn-seal yn-'+bi+'">'+esc(seal)+'</div><b>'+a+' + '+c2+(_or.pow?(_or.pow>0?' + '+_or.pow:' − '+Math.abs(_or.pow)):'')+' = '+tot+'</b><div class="sub"><b>'+esc(band.label)+'</b> — '+esc(band.answer)+'</div>', ['lose','lose','mixed','win','win'][bi]||'win');
+      setRes('<div class="yn-seal yn-'+bi+'">'+esc(seal)+'</div><b>'+a+' + '+c2+(_or.pow?(_or.pow>0?' + '+_or.pow:' − '+Math.abs(_or.pow)):'')+' = '+tot+'</b><div class="sub"><b>'+esc(band.label)+'</b> — '+esc(band.answer)+'</div>'+(bi<=1?'<p class="plain">A No closes that door, not the story. Ask about another way in, or ⚔️ Act to change things.</p>':''), ['lose','lose','mixed','win','win'][bi]||'win');
       if(bi===4) setTimeout(()=>celebrate($('orResult')),80);
       oracleAdd('Question · Yes/No',(q?q+' → ':'')+band.label+': '+band.answer); };
   } else if(oracleSel==='conflict'){
@@ -3451,7 +3489,7 @@ function drawOracle(O){
     h='<label class="fld"><span>Challenge Role</span><select id="or_role">'+roles.map(r=>'<option'+(_or.role===r?' selected':'')+'>'+r+'</option>').join('')+'</select></label><button class="btn sm" id="or_ca">🎲 Roll an action (d6)</button>'+res; b.innerHTML=h;
     $('or_role').onchange=e=>_or.role=e.target.value;
     $('or_ca').onclick=()=>{ const list=O.challengeAction[_or.role]; let r=d6(); if(r>list.length) r=1+Math.floor(Math.random()*list.length); const line=list[r-1]; _orLastApply=line;
-      setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b><div class="sub">'+esc(line)+'</div>'+oracleActsHTML(line)); oracleAdd('Challenge Action · '+_or.role, line); };
+      setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b><div class="sub">'+esc(line)+'</div>'+oracleActsHTML(line), 'mixed'); oracleAdd('Challenge Action · '+_or.role, line); };
   } else if(oracleSel==='conseq'){
     b.innerHTML='<button class="btn sm" id="or_cq">🎲 Roll a Consequence (d66 + d6)</button>'+res;
     $('or_cq').onclick=()=>{
@@ -3467,7 +3505,7 @@ function drawOracle(O){
       _orLastApply=real[0]||''; window._orApplyList=real;
       const rows=out.map(x=>'<div class="cq-row" data-bot="cq-row" data-bot-r="'+x.r+'" data-bot-d="'+x.d+'" data-bot-depth="'+x.depth+'" data-bot-twice="'+(/^roll again twice/i.test(x.sp)?'1':'')+'" data-bot-also="'+(x.also?'1':'')+'" style="margin-left:'+(x.depth*14)+'px"><b>d66 '+x.r+' — '+esc(x.row.title)+'</b><div class="sub">'+esc(x.row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6 '+x.d+'): '+esc(x.sp)+(x.ins?' <i>(rolled below)</i>':'')+'</div></div>').join('');
       const btns=real.map(t=>'<div class="sub" style="margin-top:6px"><b>'+esc(t)+'</b></div>'+oracleActsHTML(t)).join('');
-      setRes(rows+btns);
+      setRes(rows+btns, 'mixed');
       oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
   } else if(oracleSel==='revel'){
     b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res;
@@ -3589,16 +3627,22 @@ function oracleActsHTML(line){ line=String(line||'').trim(); if(!line) return ''
   const neg=line.match(/^(.+?)\s*\(add a negative tag\)$/i); if(neg) line=neg[1].trim();
   const k=(window._orActs=window._orActs||[]).push(line)-1;
   const ps=!neg && line.match(/\(([a-z]+(?:-[a-z]+|-\[[a-z]+\])+)\)/i);   // e.g. "Hero must pay (short-on-coin)" → a status
-  if(ps) return '<div class="or-acts"><button class="btn sm ghost" onclick="oracleGiveStatus(\''+esc(ps[1]).replace(/'/g,"\\'")+'\')">＋ '+esc(ps[1])+' (status)</button><button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div>';
+  if(ps) return '<div class="or-acts"><button class="btn sm ghost" onclick="oracleGiveStatus(\''+esc(ps[1]).replace(/'/g,"\\'")+'\',this)">＋ '+esc(ps[1])+' (status)</button><button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div>';
   const m=line.match(/^Hero (?:is|becomes) (.+)$/i);
   if(m){ const names=m[1].split(/\s+or\s+|,\s*/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
-    return '<div class="or-acts">'+names.map(n=>'<button class="btn sm ghost" onclick="oracleGiveStatus(\''+esc(n).replace(/'/g,"\\'")+'\')">＋ '+esc(n)+' (status)</button>').join('')
+    return '<div class="or-acts">'+names.map(n=>'<button class="btn sm ghost" onclick="oracleGiveStatus(\''+esc(n).replace(/'/g,"\\'")+'\',this)">＋ '+esc(n)+' (status)</button>').join('')
       +'<button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div>'; }
   if(/^(scratch|reduce|reroll|lose|block|create|roll|give|remove|mark|an? |ally|the hero's)/i.test(line) || /^[A-Z]{3,}/.test(line) || /^Hero's /i.test(line))
     return '<div class="or-acts"><button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it as a Consequence</button></div>';
   return '<div class="or-acts"><button class="btn sm ghost" onclick="oracleApplyScene(window._orActs['+k+'])">＋ Add “'+esc(line)+'” as scene tag</button><button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div>';
 }
-function oracleGiveStatus(name){ const t=+(prompt('Tier for '+name+'? (the Consequence\'s tier, usually 1–3)','1')||0); if(!(t>=1&&t<=6)) return; giveStatusTier(name,t); toast('You are '+name+'-'+t); }
+// A Consequence status: pick how bad (tier) right in the result, then say plainly what happened.
+function oracleGiveStatus(name, el, tier){
+  const row=el && el.closest ? el.closest('.or-acts') : null; const q=String(name).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  if(!tier){ if(!row){ tier=1; } else { row.innerHTML='<span class="or-ask">How bad? '+esc(name)+'–</span>'+[1,2,3].map(t=>'<button class="btn sm" data-bot="or-tier" data-bot-t="'+t+'" onclick="oracleGiveStatus(\''+q+'\',this,'+t+')">'+t+'</button>').join('')+'<span class="or-ask" style="opacity:.8">(the Consequence\'s tier, usually 1–3)</span>'; return; } }
+  giveStatusTier(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
+  const now=st?st.boxes.lastIndexOf(true)+1:tier, who=(S.heroName||'Your hero').trim(), msg=who+' is now '+name+'-'+now+'.';
+  storyAdd({kind:'conseq',text:msg}); if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
 function oracleWrite(k){ const line=(window._orActs||[])[k]||''; showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
 function oracleApplyScene(text){             // gap #5: add a rolled Consequence as a hindering scene tag
   text=(text||'').trim(); if(!text) return;
@@ -3680,7 +3724,7 @@ function renderCamp(){
   h+='<h3 class="camp-h">1 · Expire story tags</h3>';
   if(scene.length){
     h+='<p class="hint">The scene\'s temporary tags fade as you make camp.</p><div id="camp_scene">';
-    scene.forEach((t,i)=>{ h+='<label class="dv-trade"><input type="checkbox" data-ei="'+i+'" aria-label="Expire '+esc((t.text||'').trim()||'tag')+'" checked> '+esc((t.text||'').trim()||'(blank)')+'</label>'; });
+    scene.forEach((t,i)=>{ if((campCtx.placed||[]).includes(t.id)) return; h+='<label class="dv-trade"><input type="checkbox" data-ei="'+i+'" aria-label="Expire '+esc((t.text||'').trim()||'tag')+'" checked> '+esc((t.text||'').trim()||'(blank)')+'</label>'; });
     h+='</div><button class="btn ghost sm" id="camp_expire" style="margin-top:6px">Expire checked tags</button>';
   } else { h+='<p class="muted">No scene tags to expire.</p>'; }
   const foeSts=S.statuses.filter(st=>(st.owner||'me')==='foe');
@@ -3710,7 +3754,7 @@ function renderCamp(){
   h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — mark Improve on…</span><select id="camp_reflsel">'
     +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'</select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit?' disabled':'')+'>Reflect</button></div>';
   // 4 Fellowship — one choice per camp: recover a Fellowship tag OR create/update/renew a relationship tag
-  h+='<h3 class="camp-h">4 · Recover one Fellowship part</h3><p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
+  h+='<h3 class="camp-h">4 · Fellowship time — your group\'s shared theme</h3>'+(soloOn()?'<p class="plain">Playing alone? Your Fellowship is still your hero\'s bond with companions — recover one of its tags, or write how a relationship has changed.</p>':'')+'<p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
   if(campCtx.fel){ h+='<p class="camp-feldone">✓ '+esc(campCtx.fel)+'</p>'; }
   else {
     if(scratchedF.length){
@@ -3735,12 +3779,12 @@ function renderCamp(){
   // wire
   $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
   if($('camp_expire')) $('camp_expire').onclick=()=>{
-    const keep=[]; body.querySelectorAll('#camp_scene input[type=checkbox]').forEach(cb=>{ if(!cb.checked) keep.push(scene[+cb.dataset.ei]); });
+    const gone=new Set(); body.querySelectorAll('#camp_scene input[type=checkbox]').forEach(cb=>{ if(cb.checked) gone.add(+cb.dataset.ei); }); const keep=scene.filter((t,i)=>!gone.has(i));
     const removed=scene.length-keep.length; S.scene=keep; if(removed) campCtx.log.push('Expired '+removed+' scene tag(s)'); save(); renderAll(); renderCamp();
   };
   if($('camp_expfoe')) $('camp_expfoe').onclick=()=>{ let n=0; body.querySelectorAll('#camp_foes [data-fx]:checked').forEach(cb=>{ const i=S.statuses.findIndex(x=>x.id===cb.dataset.fx); if(i>=0){ S.statuses.splice(i,1); n++; } });
     if(n) campCtx.log.push('Expired '+n+' foe status(es)'); save(); renderAll(); renderCamp(); };
-  $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} S.scene.push({id:uid(),text:v,type:'story',scratched:false}); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
+  $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} const pt={id:uid(),text:v,type:'story',scratched:false}; S.scene.push(pt); (campCtx.placed=campCtx.placed||[]).push(pt.id); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
   $('camp_rest').onclick=campRest;
   if($('camp_restok')) $('camp_restok').onclick=campRestConfirm;
   if($('camp_restx')) $('camp_restx').onclick=()=>{ campCtx.restPick=false; renderCamp(); };
@@ -4300,7 +4344,8 @@ function doSpend(cost,label,apply){
 }
 function spForm(t){
   if(t==='lstag'||t==='lsloss'){ doSpend(2, t==='lstag'?'prevented a story tag being added':'prevented losing a tag'); renderSpend(); return; }
-  if(t==='detail'||t==='feat'){ doSpend(1, t==='detail'?'discovered a detail':'extra feat'); renderSpend(); return; }
+  if(t==='feat'){ doSpend(1,'extra feat'); renderSpend(); return; }
+  if(t==='detail'){ if(doSpend(1,'discovered a detail')) spend._form={type:'detailnote', idx:spend.log.length-1, text:''}; renderSpend(); return; }
   spend._form = (spend._form&&spend._form.type===t)?null:{type:t,tier:1,amt:1};
   renderSpend();
 }
@@ -4317,8 +4362,9 @@ function renderSpend(){
   // Reactions — Lessen Consequences (Core Book p.162); a 7–9 reaction may only lessen, a 10+ may also take any Effect
   const LS=[['lsin','🛡 Avoid incoming status'],['lskeep','🛡 Keep existing status'],['lstag','🛡 Block a new tag · 2'],['lsloss','🛡 Keep a tag · 2']];
   if(spend.reaction) E = spend.lessenOnly ? LS : LS.concat(E);
+  const CAP={status:'a condition on you',foe:'a condition on a foe',reduce:'ease a condition',bag:'gain an item or edge',recover:'un-use a used tag',progress:'fill a progress track',detail:'learn something',feat:spend._main?'one more thing you pull off':'locked: spend on your goal first',other:'anything else, at a cost',lsin:'take less of a new condition',lskeep:'stop a condition getting worse',lstag:'stop a bad tag appearing',lsloss:'keep a tag you\'d lose'};
   const SPI={status:'shield',foe:'',reduce:'shield',bag:'backpack',recover:'refresh-ccw',progress:'target',detail:'search',feat:'zap',other:'pen-line',lsin:'',lskeep:'',lstag:'',lsloss:''};
-  h+='<div class="seg sp-tiles">'+E.map(e=>'<button data-e="'+e[0]+'" data-bot="spend-effect" data-bot-e="'+e[0]+'" onclick="spForm(\''+e[0]+'\')"'+(spend._form&&spend._form.type===e[0]?' class="on"':'')+(e[0]==='feat'&&!spend._main?' disabled title="After at least 1 Power on the main purpose"':'')+'>'+(SPI[e[0]]?icoSVG(SPI[e[0]]):'')+'<span>'+e[1]+'</span></button>').join('')+'</div>';
+  h+='<div class="seg sp-tiles">'+E.map(e=>'<button data-e="'+e[0]+'" data-bot="spend-effect" data-bot-e="'+e[0]+'" onclick="spForm(\''+e[0]+'\')"'+(spend._form&&spend._form.type===e[0]?' class="on"':'')+(e[0]==='feat'&&!spend._main?' disabled title="After at least 1 Power on the main purpose"':'')+'>'+(SPI[e[0]]?icoSVG(SPI[e[0]]):'')+'<span>'+e[1]+'</span>'+(CAP[e[0]]?'<small class="sp-cap">'+CAP[e[0]]+'</small>':'')+'</button>').join('')+'</div>';
   h+='<div id="spForm"></div>';
   let fx=[];
   if(agAction && !spend.reaction){
@@ -4345,6 +4391,11 @@ function spSuggChips(w,f,field){
 }
 function drawSpForm(){
   const w=$('spForm'); if(!w||!spend._form) return; const f=spend._form, r=spend.remaining;
+  if(f.type==='detailnote'){   // the detail is already paid for — say what you found (optional), it goes into the story
+    w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:1;margin:0"><span>What do you discover?</span><input id="sp_dt" placeholder="e.g. fresh tracks lead to the ford" value="'+esc(f.text||'')+'"></label><button class="btn" id="sp_dtok">Add</button></div>';
+    $('sp_dt').oninput=e=>f.text=e.target.value;
+    $('sp_dtok').onclick=()=>{ const t=(f.text||'').trim(); if(!t){ $('sp_dt').focus(); return; } spend.log[f.idx]='discovered: '+t+' (−1)'; spend._form=null; renderSpend(); save(); };
+    return; }
   if(f.type==='lsin'||f.type==='lskeep'){
     const inc=f.type==='lsin';
     w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>'+(inc?'Which incoming status do you avoid?':'Which status do you keep from losing?')+'</span><input id="sp_nm" placeholder="'+(inc?'e.g. wounded':'e.g. hidden')+'" value="'+esc(f.name||'')+'"></label>'
@@ -4572,8 +4623,19 @@ function updateNewbieBanner(){ const el=$('newbieBanner'); if(el) el.style.displ
 function renderWcGallery(){ const g=$('wcGallery'); if(!g) return; const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premades)||[];
   g.innerHTML=P.map((c,i)=>'<button class="wc-hero" data-pm="'+i+'" data-bot="wc-hero" data-bot-name="'+esc(c.name)+'">'+heroCrestSVG({heroName:c.name,themes:c.themes},46)+'<span>'+esc(c.name)+'</span></button>').join('')
     +'<button class="wc-hero wc-own" onclick="welcomeGo(\'premade\')"><span class="wc-plus">＋</span><span>Build my own</span></button>';
-  g.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ const c=P[+b.dataset.pm]; const h=heroFromPremade(c);
-    if(heroIsUntouched()){ const i=roster.findIndex(x=>x.id===S.id); if(i>=0) roster.splice(i,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }); }
+  g.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.pm, c=P[i];
+    if(b.classList.contains('on')) return wcPlay(i);   // tapping the previewed Hero again plays it
+    g.querySelectorAll('.wc-hero.on').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const pv=$('wcPrev'); if(!pv) return wcPlay(i);
+    const first=String(c.name).split(/\s+/)[0];
+    pv.innerHTML='<button class="wc-pv-x" onclick="wcPrevClose()" aria-label="Close preview">✕</button><div class="wc-pv-h">'+heroCrestSVG({heroName:c.name,themes:c.themes},38)+'<div><b>'+esc(c.name)+'</b><div class="wc-pv-t">'+esc(c.tagline||'')+'</div></div></div>'
+      +(c.quote?'<div class="wc-pv-q">'+esc(c.quote)+'</div>':'')
+      +'<div class="wc-pv-th">'+(c.themes||[]).map(t=>'<span>'+esc(t.title||t.type)+'</span>').join('')+'</div>'
+      +'<button class="btn wide" data-bot="wc-play" onclick="wcPlay('+i+')">▶ Play as '+esc(first)+'</button>';
+    pv.style.display='block'; }); }
+function wcPrevClose(){ const pv=$('wcPrev'); if(pv) pv.style.display='none'; document.querySelectorAll('.wc-hero.on').forEach(x=>x.classList.remove('on')); }
+function wcPlay(i){ const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premades)||[]; const c=P[i]; if(!c) return; const h=heroFromPremade(c);
+  if(heroIsUntouched()){ const k=roster.findIndex(x=>x.id===S.id); if(k>=0) roster.splice(k,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }
 function maybeWelcome(){
   if(localStorage.getItem(LS_SEEN)==='1') return;
   setTimeout(renderWcGallery,0);   // LITM_DATA is defined later in the script
@@ -4785,7 +4847,7 @@ function storyNewScene(){ const ch=curChapter(); const n=ch.scenes.length+1;
   setTimeout(()=>{ const h=document.querySelector('#storyFeed .sc-hd:last-of-type .sc-title'); if(h){ h.focus(); try{ document.execCommand('selectAll',false,null); }catch(e){} } },60); }
 function storyNewChapter(){ const st=storyEnsure(); const n=st.chapters.filter(c=>/^Chapter \d+$/.test(c.title)).length+1;
   st.chapters.push({id:uid(),title:'Chapter '+n,t:Date.now(),scenes:[{id:uid(),title:'Scene 1',stakes:'',t:Date.now(),entries:[]}]});
-  if(S.sceneBoard){ S.sceneBoard.stakes=''; S.sceneBoard.step=0; } save(); renderStory(); toast('A new chapter begins'); }
+  if(S.sceneBoard){ S.sceneBoard.stakes=''; S.sceneBoard.step=0; } save(); renderStory(); toast('Chapter '+n+' begins'); }
 function storyEndChapter(){ _endChapter=true; openCamp(); }
 function draftProse(e){
   const who=((S.heroName||'').trim().split(/\s+/)[0])||'The hero';
@@ -4810,6 +4872,9 @@ function storyNextHTML(){
   if(_campConseq) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
     +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
+  { const st=S.story, ch=st&&st.chapters&&st.chapters[st.chapters.length-1];
+    if(ch && /^Chapter ([2-9]|\d\d)/.test(ch.title) && sc && !ents.length && !(sc.stakes||'').trim() && !_campPaused)
+      h+='<div class="nx-card"><div class="nx-h">📖 '+esc(ch.title)+' begins — what\'s at stake now?</div><div class="nx-btns"><button data-bot="next-stakes" onclick="showTab(\'track\');focusStakes()">Set the stakes</button></div></div>'; }
   if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button></div></div>';
   return h;
 }
@@ -4833,8 +4898,9 @@ function entryHTML(e){
   if(e.kind==='oracle'){
     const parts=String(e.result||'').split(' | ');
     return '<article '+botE(e)+' class="se se-oracle">'+del+'<div class="se-k">🔮 '+esc(e.okind||'Oracle')+'</div>'
-      +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>':'')
+      +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>'+(e.seal<=1?'<p class="plain">A No closes that door, not the story — ask about another way in, or Act to change things.</p>':''):'')
       +(parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+esc(e.result)+'</div>')
+      +(/^(Consequence|Challenge Action)/.test(e.okind||'')?parts.map(x=>x.replace(/^[^—]*—\s*/,'').trim()).filter(Boolean).map(x=>oracleActsHTML(x)).join(''):'')
       +prose('se-note','What does it mean?')+'</article>';
   }
   if(e.kind==='milestone') return '<article '+botE(e)+' class="se se-mile">'+del+'<span class="se-mi">'+icoSVG(e.icon||'star')+'</span><div>'+esc(e.text)+'</div></article>';
@@ -4901,7 +4967,7 @@ function cmpAsk(){
 
 // ----- Redesign: ACT flow (one step at a time on phones; all visible ≥900px) -----
 function actWide(){ return window.matchMedia && matchMedia('(min-width: 900px)').matches; }
-function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n;
+function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n; if(typeof saveResume==='function') setTimeout(saveResume,0);
   document.querySelectorAll('#actSteps [data-go]').forEach(b=>{ const g=+b.dataset.go; b.classList.toggle('on',g===n); b.classList.toggle('done',g<n); });
   if(!actWide()) window.scrollTo(0,0); updateRollDock(); }
 document.querySelectorAll('#actSteps [data-go]').forEach(b=>b.onclick=()=>actGo(+b.dataset.go));
