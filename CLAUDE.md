@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5843 lines / ~984 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5850 lines / ~985 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v78` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v79` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -849,9 +849,9 @@ slim HUD + milestone cards; old history migrated).
 Fixes for the first UX-bot baseline (owner: "Fix all"):
 - **Tap-through guard** — when any `.overlay` loses `show` (MutationObserver), clicks within 48px of the closing tap are
   swallowed for 450 ms (`armTapGuard`/`_tapGuard`, capture-phase click listener; programmatic clicks at 0,0 pass). Stops a
-  double tap on a Welcome-gallery hero / *Finish camp* landing on *End chapter* / a tab behind. `showTab` arms it too (a double
-  tap on *Act* no longer lands on *Next ›*), and a checkbox's second toggle within 350 ms is ignored (`_cbTap`).
-- **Status box** — a second tap on any box of the same status within 350 ms is ignored (`_boxTap`, keyed by status id — a re-render can move the boxes under the finger), so a double tap doesn't clear or stack the tier it just set.
+  double tap on a Welcome-gallery hero / *Finish camp* landing on *End chapter* / a tab behind. `showTab` arms it too with a 20px radius (a double
+  tap on *Act* no longer lands on *Next ›*; a quick tap elsewhere, e.g. Story tab → *Act*, still works), and a checkbox's second toggle within 350 ms is ignored (`_cbTap`).
+- **Status box** — a second tap on any box of the same status within 350 ms is ignored (`_boxTap`, keyed by status id — a re-render can move the boxes under the finger), so a double tap doesn't clear or stack the tier it just set. **Add buttons** (*＋ Add status*, *Add foe status*, *＋ Add progress track*) ignore a second tap within 400 ms and arm the tap guard at that spot, since the new row appears under the finger (`addTwice`).
 - **Names & landmarks** — nav tabs `aria-label` (icon-only in phone landscape); Welcome solo checkbox labelled; panels wrapped
   in `<main id="main">` with a screen-reader-only `<h1>` (`.sr-only`); `#composer` and `#rollDock` moved right after the header
   in DOM order (fixed position, so no visual change) so *Act* / *Next ›* come early for screen readers; theme numeral seal
@@ -861,7 +861,7 @@ Fixes for the first UX-bot baseline (owner: "Fix all"):
   (padding + negative margin, same look), *Confirm/Cancel Rest* and Spend *Done* no longer `.sm`.
 - **Contrast** — light `--mixed` `#7f560b` (7–9 outcome text, "It's complicated" seal); Yes seal `#256a29`; Extreme Yes seal
   text `#7a5a0c` (gold glow kept).
-- **Overflow** — Story entries `overflow-wrap:anywhere`; Lore tables scroll inside their box (`#panel-ref table`).
+- **Overflow** — Story entries `overflow-wrap:anywhere`; Yes/No stamps capped to the card width and the feed clips sideways overflow (a rotated *It's complicated* stamp widened 320px phones); Lore tables scroll inside their box (`#panel-ref table`).
 - **Plain words** (`p.plain`, not folded into ⓘ): under the Might bar (Favored/Imperiled/Matched), under *Roll 2d6 + Power*
   (2d6 = two six-sided dice), in the Statuses card (what a status is). Same rules, plainer wording.
 - **Scene ACT in thumb reach** — on the Scene tab `#actBtn` is fixed above the tab bar (the 🎲 FAB is hidden there; hidden
@@ -1161,6 +1161,9 @@ search "might", 3/20) · **camp** (End chapter → Rest → Confirm Rest → Fin
 `#tourCard`/`#coachBar`; screen `section.panel.active`; route = `body[data-tab]` + open sheet heading. `level` maps persona
 new→`litm-ui.mode` *beginner*, others → *full*. **Undo** case: delete a backpack tag in Edit sheet → header *Undo*. **Update**:
 `sw.js` → `#updateBanner.show`. **Quiz** (2d6 + Power; 10+ clean success; current Promise). `accept: []` — nothing accepted yet.
+**Follow-up (2026-12-13):** tap-guard radius for screen changes narrowed to 20px (the 48px version broke the walkthrough's
+quick Story-tab → *Act*), Add-button debounce + guard, Yes/No stamp width cap. Walkthrough **94/94** again; quick UX personas
+**0 fail**; full 21-persona run before the last two fixes: 145/147, 1 fail (320px stamp, now fixed).
 **After the AI-stranger pass (2026-12-13):** ease **98/100**, **145/147** runs finish, **1 fail** (chaos persona: status box
 after its own back press / reload) · **227 warn** (167 rulebook jargon, 40 `meta-viewport`, 3 child reading level, 2 parent-child
 reload `lost-place`, 1 `no-primary`, the false `no-update-prompt`). `npx play-bots mutate` 8/8; quick bots clean.

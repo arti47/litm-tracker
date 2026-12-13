@@ -1551,6 +1551,8 @@ body:not(.dark) .yn-4 { color: #7a5a0c; }
 body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
 /* long unbroken words never push the page sideways */
 .story-feed, .se, .se-res, .se-text { overflow-wrap: anywhere; }
+.se-seal, .or-result .yn-seal { max-width: calc(100% - 24px); white-space: normal; text-align: center; }   /* a rotated stamp never widens a small phone */
+.story-feed { overflow-x: clip; }
 /* wide reference tables scroll inside their own box */
 #panel-ref table { display: block; max-width: 100%; overflow-x: auto; }
 /* Scene: the ACT button sits in thumb reach above the tab bar */
@@ -2486,7 +2488,7 @@ let _boxTap={k:null,at:0};
 let _lastPt=null, _tapGuard=null;
 addEventListener('pointerdown',e=>{ _lastPt={x:e.clientX,y:e.clientY,t:Date.now()}; },true);
 addEventListener('click',e=>{ const g=_tapGuard; if(!g||Date.now()>g.until||(!e.clientX&&!e.clientY)) return;
-  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<48){ e.stopPropagation(); e.preventDefault(); } },true);
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<(g.r||48)){ e.stopPropagation(); e.preventDefault(); } },true);
 // Every sheet is a dialog for assistive tech (named by its heading).
 function markDialogs(){ document.querySelectorAll('.overlay, .wz-ov').forEach(o=>{ const sh=o.querySelector(':scope > .sheet')||o; if(sh.getAttribute('role')==='dialog') return;
   const h=sh.querySelector('h2, h3'); sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label',(h?h.textContent:'Dialog').replace(/\s+/g,' ').trim().slice(0,60)); }); }
@@ -2510,7 +2512,7 @@ addEventListener('pointerdown',()=>{ const f=$('outcomeFlash'); if(f && f.classL
 let _cbTap={el:null,at:0};
 addEventListener('click',e=>{ const c=e.target; if(!(c instanceof HTMLInputElement) || c.type!=='checkbox') return; const now=Date.now();
   if(_cbTap.el===c && now-_cbTap.at<350){ e.preventDefault(); e.stopPropagation(); return; } _cbTap={el:c,at:now}; },true);
-function armTapGuard(){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,until:Date.now()+450}; }
+function armTapGuard(r){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,r:r||48,until:Date.now()+450}; }
 new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
     if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); } } })
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
@@ -2573,7 +2575,7 @@ function showTab(name){
   $('panel-'+name).classList.add('active');
   document.body.dataset.tab=name;
   window.scrollTo(0,0);
-  uiTabChanged(name); saveResume(); if(typeof armTapGuard==='function') armTapGuard();   // a double tap must not land on the new screen
+  uiTabChanged(name); saveResume(); if(typeof armTapGuard==='function') armTapGuard(20);   // a double tap (same spot) must not land on the new screen; a quick tap elsewhere still works
   if (name==='roll') renderRoller();
   if (name==='ref') renderRefData();
   if (name==='oracle') renderOracle();
@@ -3291,8 +3293,10 @@ function toggleStatusBox(st,t){
   if(st.boxes[t-1]){ for(let k=t-1;k<6;k++) st.boxes[k]=false; }
   else { st.boxes[t-1]=true; }
 }
-function addStatus(){ S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:5,owner:'me',target:''}); renderStatuses(); save(); }
-function addFoeStatus(){ S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:4,owner:'foe',target:''}); renderStatuses(); save(); }
+// A quick double tap on an Add button would add two blank rows: the second within 400 ms is ignored.
+let _addAt={}; function addTwice(k){ const n=Date.now(), w=n-(_addAt[k]||0)<400; _addAt[k]=n; if(!w && typeof armTapGuard==='function') armTapGuard(48); return w; }   // the new row appears under the finger: guard that spot too
+function addStatus(){ if(addTwice('addStatus')) return; S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:5,owner:'me',target:''}); renderStatuses(); save(); }
+function addFoeStatus(){ if(addTwice('addFoeStatus')) return; S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:4,owner:'foe',target:''}); renderStatuses(); save(); }
 
 // ----- Progress / Limit tracks (gap #4) -----
 function renderProgress(){
@@ -3319,7 +3323,7 @@ function renderProgress(){
     w.appendChild(g);
   });
 }
-function addProgress(){ if(!S.progress) S.progress=[]; S.progress.push({id:uid(),name:'',goal:'',cur:0,max:4}); renderProgress(); save(); }
+function addProgress(){ if(addTwice('addProgress')) return; if(!S.progress) S.progress=[]; S.progress.push({id:uid(),name:'',goal:'',cur:0,max:4}); renderProgress(); save(); }
 function advanceProgress(idx,amt){ const pr=S.progress[idx]; if(!pr) return; const max=Math.min(10,Math.max(2,pr.max||4)); pr.cur=Math.min(max,Math.max(0,(pr.cur||0)+amt)); renderProgress(); save(); }
 
 function renderScene(){
