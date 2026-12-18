@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-12** (UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5850 lines / ~985 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5880 lines / ~988 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v79` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v80` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -905,6 +905,15 @@ Fixes for the first UX-bot baseline (owner: "Fix all"):
 
 **Not changed (by design):** all text/rules content, data, state model, storage keys. Emoji remain in the
 source (and in `title`/`placeholder`/`confirm()` text); only rendered text nodes are iconized.
+
+### UI-bots pass (2026-12-18) ✅ (styling only, rules mechanics unchanged)
+Fixes from the play-bots 1.7.0 picture check (owner approved): fixed-bottom Roll / *Back to the story* / Scene *Act* only on
+portrait phones (`min-height:501px`; landscape keeps them in flow); Oracle tile grid uses `minmax(0,1fr)` + wrapping labels
+(no sideways scroll at 320px); the wizard hides composer/nav/FAB/dock and makes `#main`/header `inert` (`syncInert`), its
+header/footer stop sticking in phone landscape; track pips no longer overlap (`.pips .pip` margin 0), track notes wrap, theme
+watermark clipped (no 320px sideways scroll); hit-area halos removed where they overlapped neighbours; Welcome gallery names
+get 3 lines. **Long names**: header title clamps inside `#hdrTitleT` (no half-cut 3rd line), Story bar name (`.hud-nm`)
+ellipsizes so the Promise stars always show.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete).

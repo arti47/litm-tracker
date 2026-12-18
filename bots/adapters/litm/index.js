@@ -38,6 +38,10 @@ module.exports = {
   },
   // Rules inventory (what the book defines) → the report's Rules coverage; each check reports via ctx.verify.
   rules: require("./rules"),
+  // Rulebook checks (npx play-bots rules): dice hook, dice odds, worked examples and edges, random heroes, planted data changes.
+  rulebook: require("./rulebook"),
+  // UI checks (npx play-bots ui): every main screen, opened through the screen; pictures approved by a person.
+  ui: require("./ui"),
   // Planted bugs (npx play-bots mutate): each must be caught by the referee. File = what the bots load.
   mutants: [
     { id: "ten-plus-is-mixed", rule: "outcome-tiers", file: "index.html", find: "else if(total>=10) tier='win'", replace: "else if(total>=13) tier='win'" },
@@ -67,6 +71,7 @@ module.exports = {
     "camp-action": { css: "#camp_action" }, "camp-act-text": { css: "#camp_atext" }, "camp-act-plus": { css: "#camp_app" },
     "camp-act-half": { css: "#camp_ahalf" }, "camp-act-roll": { css: "#camp_aroll" }, "camp-done": { css: "#camp_done" },
     toast: { css: "#toast.show" },
+    "sb-stakes": { css: "#sb_stakes" },
     // Oracle tools
     "or-scene": { css: "#or_call" }, "or-conseq": { css: "#or_cq" }, "or-act": { css: "#or_act button" }, "or-reveal": { css: "#or_rev" },
     "pb-great+": { css: "[data-pb='great+']" }, "pb-adv+": { css: "[data-pb='adv+']" }, "pb-rollcr": { css: "[data-pb='rollcr']" }, "pb-track": { css: "[data-pb='foe']" },

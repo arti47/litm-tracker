@@ -1556,9 +1556,9 @@ body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
 /* wide reference tables scroll inside their own box */
 #panel-ref table { display: block; max-width: 100%; overflow-x: auto; }
 /* Scene: the ACT button sits in thumb reach above the tab bar */
-body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
-body[data-tab=track] #actBtn:active { transform: translateY(2px); }
-body[data-tab=track] #rollFab { display: none !important; }
+@media (min-height: 501px) { body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
+body[data-tab=track] #actBtn:active { transform: translateY(2px); } }
+@media (min-height: 501px) { body[data-tab=track] #rollFab { display: none !important; } }
 body:not(.hero-edit) .hi-edit { min-height: 44px; }
 /* AI-stranger pass: Power readout after the roll, Spend captions, Oracle layout, Welcome preview */
 .rl-dice:has(#outcomeBox:not(:empty)) .powerbig, .rl-dice:has(#outcomeBox:not(:empty)) .rl-dice-plain { display: none; }
@@ -1579,9 +1579,26 @@ body.beginner .modchip .burn { display: none; }
 .wc-pv-h { display: flex; gap: 10px; align-items: center; } .wc-pv-t { font-size: 13px; color: var(--muted, #56655f); }
 .wc-pv-q { font-style: italic; font-size: 13.5px; margin: 8px 0; border-left: 3px solid var(--promise); padding-left: 8px; }
 .wc-pv-th { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; } .wc-pv-th span { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: var(--power, #ffe9a6); color: #3d2f00; }
+
+/* ── UI-bots pass (2026-12-18) ── */
+/* Oracle tools: two columns that can shrink on a 320px phone */
+.or-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .or-tile span { overflow-wrap: anywhere; min-width: 0; }
+@media (min-width: 640px) { .or-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { #panel-oracle .or-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* The New Hero wizard covers the whole app: the Story composer, tab bar and floating buttons are gone while it is open */
+body:has(.wz-ov.show) :is(#composer, #nav, #rollFab, #rollDock, #coachDot, #actBtn) { display: none !important; }
+@media (max-height: 500px) { body .wz-ov .wz-hd { position: static; } body .wz-ov .wz-foot { padding-top: 6px; padding-bottom: calc(var(--safe-bot) + 6px); } }
+/* Track pips: 44px tap areas side by side and row by row, never on top of each other (the 26px ring is unchanged) */
+.pips .pip:not(.promise) { margin: 0; } .pips:has(.pip:not(.promise)) { gap: 0; }
+.track { flex-wrap: wrap; row-gap: 0; } .track > .muted { min-width: 0; flex: 1 1 8em; }   /* the "3 → improvement" note wraps instead of widening a 320px phone */
+:is(.card.theme, .theme):has(.theme-wm) { overflow-x: clip; } #fellowshipWrap .theme-wm { right: 0; }
+/* controls that are 44px themselves don't need the invisible tap halo (it reached past a 320px screen) */
+.pips .pip:not(.promise)::after, .boxes .sbox::after, body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic::after { display: none; }   /* the faint theme watermark leans past the card's edge; never past the screen */
+/* Welcome gallery: names wrap to two whole lines */
+.wc-gallery .wc-hero span:last-child { line-height: 1.3; padding-bottom: 1px; -webkit-line-clamp: 3; }
 /* the toast sits above the Story's composer, not on it */
 /* after the roll on phones: "Back to the story" waits in thumb reach */
-@media (max-width: 899px) {
+@media (max-width: 899px) and (min-height: 501px) {
   body[data-tab=roll] #outcomeBox [data-bot=back-to-story] { position: fixed; left: 16px; right: 16px; width: auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; box-shadow: 0 6px 18px -6px var(--shadow); }
   body[data-tab=roll]:has(#outcomeBox [data-bot=back-to-story]) #panel-roll { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 96px); }
   body.kb #outcomeBox [data-bot=back-to-story], body:has(.overlay.show) #outcomeBox [data-bot=back-to-story] { position: static; }
@@ -1591,7 +1608,7 @@ body[data-tab=journal] .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 12
 #outcomeFlash { pointer-events: none !important; }
 .rl-dice:has(#outcomeBox:not(:empty)) #rollBtn, body[data-tab=roll]:has(#outcomeBox:not(:empty)) #rollDock { display: none !important; }
 /* Roll step 3 on phones: the Roll button waits in thumb reach above the tab bar until the dice are thrown */
-@media (max-width: 899px) {
+@media (max-width: 899px) and (min-height: 501px) {
   body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #rollBtn { position: fixed; left: 16px; right: 16px; width: auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; box-shadow: 0 6px 18px -6px var(--shadow); }
   body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #rollDock { display: none !important; }
   body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #panel-roll { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 96px); }
@@ -1614,6 +1631,14 @@ body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn
 .pip.promise { width: 44px; height: 44px; margin: -7px; }
 /* view-mode Scratch on theme cards: 28px drawing, 44px hit box */
 body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 44px; padding: 8px; margin: -8px; background-clip: content-box; }
+
+/* Long names (2026-12-18): header title clamps inside a span so the 44px box never shows a cut 3rd line; Story bar name ellipsizes, stars always show */
+.hdr-title { display: flex !important; align-items: center; overflow: visible; }
+.hdr-title .hdr-tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; min-width: 0; }
+@media (max-width: 360px) { .hdr-title .hdr-tt { -webkit-line-clamp: 3; } }
+@media (max-height: 500px) { .hdr-title .hdr-tt { -webkit-line-clamp: 1; } }
+.hud-name .hud-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-name .hud-stars { flex: none; }
 </style>
 </head>
 <body>
@@ -1624,7 +1649,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <header>
   <div class="hdr-top">
     <span id="hdrCrest" class="hdr-crest" onclick="openRoster()" title="Switch Hero" role="button" tabindex="0"><svg class="hdr-emblem" aria-hidden="true"><use href="#i-antler"/></svg></span>
-    <div class="hdr-title" id="hdrTitle" role="button" tabindex="0" title="Switch Hero" onclick="openRoster()">Legend in the Mist</div>
+    <div class="hdr-title" id="hdrTitle" role="button" tabindex="0" title="Switch Hero" onclick="openRoster()"><span class="hdr-tt" id="hdrTitleT">Legend in the Mist</span></div>
     <span class="save-dot" id="saveDot"></span>
     <span class="hdr-pair"><button class="hdr-btn" id="undoBtn" onclick="undo()" title="Undo" aria-label="Undo" disabled><svg class="ico"><use href="#i-undo-2"/></svg></button>
     <button class="hdr-btn" id="redoBtn" onclick="redo()" title="Redo" aria-label="Redo" disabled><svg class="ico"><use href="#i-redo-2"/></svg></button></span>
@@ -2513,7 +2538,9 @@ let _cbTap={el:null,at:0};
 addEventListener('click',e=>{ const c=e.target; if(!(c instanceof HTMLInputElement) || c.type!=='checkbox') return; const now=Date.now();
   if(_cbTap.el===c && now-_cbTap.at<350){ e.preventDefault(); e.stopPropagation(); return; } _cbTap={el:c,at:now}; },true);
 function armTapGuard(r){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,r:r||48,until:Date.now()+450}; }
-new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
+// While the full-screen New Hero wizard is open, the app behind it can't be reached by keyboard or screen reader.
+function syncInert(){ const on=!!document.querySelector('.wz-ov.show'); ['#main','header'].forEach(q=>{ const e=document.querySelector(q); if(e) e.inert=on; }); }
+new MutationObserver(ms=>{ if(ms.some(m=>m.target.classList && m.target.classList.contains('wz-ov'))) syncInert(); for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
     if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); } } })
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
@@ -2956,7 +2983,7 @@ function renderMightRef(){
 // ============================================================
 function renderAll(){
   updateNewbieBanner();
-  $('hdrTitle').textContent = S.heroName ? S.heroName : 'Legend in the Mist';
+  $('hdrTitleT').textContent = S.heroName ? S.heroName : 'Legend in the Mist';
   const hc=$('heroCrest'); if(hc) hc.innerHTML=heroCrestSVG(S,48);
   const hdc=$('hdrCrest'); if(hdc) hdc.innerHTML=(S.heroName||'').trim()? heroCrestSVG(S,30) : '<svg class="hdr-emblem" aria-hidden="true"><use href="#i-antler"/></svg>';
   renderStage(); renderJournal(); renderHeroIdent(); applyMode(); if(typeof syncHeaderH==='function') requestAnimationFrame(syncHeaderH);
@@ -4511,7 +4538,7 @@ function renderRollHist(){
 //  HERO CARD INPUTS
 // ============================================================
 $('f_playerName').oninput=e=>{ S.playerName=e.target.value; save(); };
-$('f_heroName').oninput=e=>{ S.heroName=e.target.value; $('hdrTitle').textContent=S.heroName||'Legend in the Mist'; save(); };
+$('f_heroName').oninput=e=>{ S.heroName=e.target.value; $('hdrTitleT').textContent=S.heroName||'Legend in the Mist'; save(); };
 $('f_quintessences').oninput=e=>{ S.quintessences=e.target.value; save(); };
 $('f_notes').oninput=e=>{ S.notes=e.target.value; save(); };
 function bump(key,d){ S[key]=Math.max(0,S[key]+d); $('fulfillVal').textContent=S.fulfillments; save(); }
@@ -4944,7 +4971,7 @@ function renderStoryHud(){
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean)).map(x=>{ const t=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe';
     return '<span class="hud-tok'+(foe?' foe':'')+'" title="'+esc(x.name)+'">'+(foe?'👹':'')+esc(x.name)+'<b>'+t+'</b></span>'; }).join('');
   w.innerHTML='<button class="hud-crest" onclick="showTab(\'hero\')" aria-label="Open Hero">'+heroCrestSVG(S,34)+'</button>'
-    +'<div class="hud-mid"><div class="hud-name">'+(esc(S.heroName)||'Your hero')+'<span class="hud-stars">'+[1,2,3,4,5].map(i=>'<svg class="ico'+(i<=S.promise?' on':'')+'"><use href="#i-star"/></svg>').join('')+'</span></div>'
+    +'<div class="hud-mid"><div class="hud-name"><span class="hud-nm">'+(esc(S.heroName)||'Your hero')+'</span><span class="hud-stars">'+[1,2,3,4,5].map(i=>'<svg class="ico'+(i<=S.promise?' on':'')+'"><use href="#i-star"/></svg>').join('')+'</span></div>'
     +'<div class="hud-quest">'+(sc&&sc.stakes?'🎯 '+esc(sc.stakes):'<span class="muted">No stakes set</span>')+'</div>'
     +(toks?'<div class="hud-toks">'+toks+'</div>':'')+'</div>';
 }
