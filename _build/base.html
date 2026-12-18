@@ -1649,6 +1649,10 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .ch-lb { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
 .ch-th { margin: 10px 0 4px; } .ch-con { margin: 0 0 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
 .ch-con .or-acts { margin-top: 4px; }
+.jr-ready{border:1px solid var(--border);border-radius:var(--r-m);padding:8px 10px;margin-bottom:10px;background:var(--card-bg)}
+.jr-ready>summary,.jr-vd>summary{cursor:pointer;font-weight:700}
+.jr-vd{margin:4px 0 8px 6px}
+.jr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -3438,20 +3442,20 @@ function openJourney(){ if(typeof closeOverlays==='function') closeOverlays(); i
 function closeJourney(){ $('journeyOverlay').classList.remove('show'); }
 function renderJourney(){
   const j=S.journey; const w=$('journeyBody'); if(!w||!j) return;
-  const max=Math.min(10,Math.max(2,j.max||3)), cur=Math.min(max,Math.max(0,j.cur||0));
-  let h='<label class="fld"><span>Destination</span><input id="jr_dest" placeholder="e.g. the North Slope, above the treeline" value="'+esc(j.dest||'')+'"></label>';
+  const max=Math.min(10,Math.max(1,j.max||3)), cur=Math.min(max,Math.max(0,j.cur||0));
+  let h=jrReadyHTML(j)+'<label class="fld"><span>Destination</span><input id="jr_dest" placeholder="e.g. the North Slope, above the treeline" value="'+esc(j.dest||'')+'"></label>';
   h+='<h3 style="margin:12px 0 4px">Legs to arrival</h3><p class="hint" style="margin:0 0 6px">Tap a box to set how far you\'ve come; clearing a vignette also advances one leg.</p><div class="boxes" id="jr_boxes"></div>';
   h+='<div class="status-meta"><span>Legs</span><select id="jr_max"></select>'+(cur>=max?'<span class="lim-warn" style="color:var(--teal)">✓ Arrived at '+esc(j.dest||'your destination')+'!</span>':'')+'</div>';
   h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — <i>time-passes</i> is a progress status: bump it when a Consequence (or an ignored road Threat) gives time-passes. At tier 4 the Oracle\'s Consequence gets much worse.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>'+((j.time||0)>=4?'<p class="hint" style="color:var(--hind,#b3261e);margin:4px 0 0">⚠ time-passes-4 — things turn much worse.</p>':'');
   h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
   h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button>';
-  w.innerHTML=h;
+  w.innerHTML=h; jrReadyWire(j);
   const bx=$('jr_boxes'); bx.className='jr-trail'; Object.assign(bx.dataset,{bot:'journey',botCur:j.cur||0,botMax:max,botTime:j.time||0,botVigs:(j.vignettes||[]).length,botDone:(j.vignettes||[]).filter(v=>v.done).length});
   bx.innerHTML=journeyTrailSVG(max,cur);
   bx.querySelectorAll('[data-leg]').forEach(g=>{ const t=+g.dataset.leg;
     const go=()=>{ const was=j.cur||0; j.cur=(cur===t?t-1:t); save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
     g.addEventListener('click',go); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
-  const sel=$('jr_max'); for(let L=2;L<=10;L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
+  const sel=$('jr_max'); for(let L=1;L<=10;L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
   sel.onchange=()=>{ j.max=+sel.value; if((j.cur||0)>j.max)j.cur=j.max; save(); renderJourney(); };
   $('jr_dest').oninput=e=>{ j.dest=e.target.value; save(); };
   $('jr_tm').onclick=()=>{ j.time=Math.max(0,(j.time||0)-1); save(); renderJourney(); };
@@ -3467,9 +3471,51 @@ function renderJourney(){
     done.onclick=()=>{ const was=j.cur||0; if(!v.done){ v.done=true; j.cur=Math.min(max,(j.cur||0)+1); } else v.done=false; save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
     const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none'; del.onclick=()=>{ j.vignettes.splice(i,1); save(); renderJourney(); };
     row.appendChild(inp); row.appendChild(roll); row.appendChild(done); row.appendChild(del); vw.appendChild(row);
+    const rv=v.ref&&jrVig(j,v.ref); if(rv){ const d=document.createElement('details'); d.className='jr-vd'; d.innerHTML='<summary>'+esc(rv.name)+' — what can happen</summary><p class="sub" style="margin:4px 0">'+esc(rv.desc)+'</p>'+rv.cons.map(x=>chConsHTML(x,'')).join(''); vw.appendChild(d); }
   });
   $('jr_addv').onclick=()=>{ (j.vignettes=j.vignettes||[]).push({id:uid(),text:'',done:false}); save(); renderJourney(); };
   $('jr_reset').onclick=()=>{ if(confirm('Reset this journey? Clears progress, clock, and vignettes.')){ S.journey={dest:'',max:3,cur:0,time:0,vignettes:[]}; save(); renderJourney(); } };
+}
+// ----- Ready-made Journeys (Core Book + Hearts of Ravensdale) -----
+let _jrOpen=null;   // transient: the Ready-made Journey box's open state (null = automatic)
+function litmJourneys(){ try{ return LITM_DATA.journeys||[]; }catch(e){ return []; } }
+function jrReady(j){ const r=j&&j.ready; return r?litmJourneys().find(x=>x.name===r.name&&x.src===r.src)||null:null; }
+function jrVig(j,name){ const R=jrReady(j); return R?(R.vignettes||[]).find(v=>v.name===name)||null:null; }
+function jrReadyHTML(j){
+  const J=litmJourneys(); if(!J.length) return '';
+  const R=jrReady(j), g=[];
+  J.forEach((x,i)=>{ const k=(x.src||'')+(x.area?' — '+x.area:''); let o=g.find(y=>y.k===k); if(!o) g.push(o={k,i:[]}); o.i.push(i); });
+  const cur=R?J.indexOf(R):-1;
+  const op=_jrOpen!==null?_jrOpen:(!R||!(j.vignettes||[]).length);
+  let h='<details class="jr-ready" id="jr_ready"'+(op?' open':'')+'><summary>📖 Ready-made Journey'+(R?' — '+esc(R.name):'')+'</summary>'
+    +'<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><select id="jr_sel" aria-label="Ready-made Journey" style="flex:1;min-width:0">'
+    +g.map(o=>'<optgroup label="'+esc(o.k)+'">'+o.i.map(i=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(J[i].name)+' ('+esc(J[i].kind)+')</option>').join('')+'</optgroup>').join('')
+    +'</select><button class="btn sm" id="jr_load" data-bot="jr-load">'+(R?'Switch':'Load')+'</button></div>';
+  if(R){
+    h+='<div class="ch-card" data-bot="jr-ready" data-bot-name="'+esc(R.name)+'"><div class="ch-hd"><b>'+esc(R.name)+'</b> <span class="muted">Journey — '+esc(R.kind)+'</span></div>'
+      +'<div class="sub muted" style="margin-top:2px">'+esc(R.src||'')+(R.page?', p. '+R.page:'')+(R.area?' · '+esc(R.area):'')+'</div>'
+      +'<p class="sub" style="margin:6px 0">'+esc(R.desc)+'</p>'+(R.notes||[]).map(n=>'<p class="sub muted" style="margin:0 0 4px">'+esc(n)+'</p>').join('')
+      +'<p class="plain" style="margin:6px 0">Play it in 1–6 steps (three is an involved engagement; six can be a whole adventure). Each step is a short scene with one Vignette.</p>'
+      +'<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="jr_steps">🎲 Steps (d6)</button><button class="btn sm ghost" id="jr_tags">＋ Scene tags</button><button class="btn sm" id="jr_draw" data-bot="jr-draw">🎲 Draw a vignette</button></div>'
+      +'<div class="ch-lb">Tags</div><div class="sub">'+(R.tags||[]).map(esc).join(' · ')+'</div>'
+      +'<details class="jr-vd"><summary>General Consequences</summary>'+(R.general||[]).map(x=>chConsHTML(x,'')).join('')+'</details>'
+      +'<div class="ch-lb">Vignettes — tap to add one</div><div class="jr-chips">'+(R.vignettes||[]).map((v,i)=>{ const used=(j.vignettes||[]).some(x=>x.ref===v.name); return '<button class="modchip'+(used?' help':'')+'" data-jrv="'+i+'"'+(used?' disabled':'')+'>'+esc(v.name)+'</button>'; }).join('')+'</div></div>';
+  }
+  return h+'</details>';
+}
+function jrAddVig(j,v){ (j.vignettes=j.vignettes||[]).push({id:uid(),text:v.name+' — '+v.desc,done:false,ref:v.name}); save(); renderJourney(); }
+function jrReadyWire(j){
+  const sel=$('jr_sel'); if(!sel) return; const J=litmJourneys();
+  $('jr_ready').ontoggle=e=>{ _jrOpen=e.target.open; };
+  $('jr_load').onclick=()=>{ const R=J[+sel.value]; if(!R) return; const old=jrReady(j);
+    if(old!==R && (j.vignettes||[]).length && !confirm('Load '+R.name+'? Your vignettes, legs and clock start over.')) return;
+    if(old!==R){ j.vignettes=[]; j.cur=0; j.time=0; }
+    j.ready={name:R.name,src:R.src}; if(!j.dest || (old && j.dest===old.name)) j.dest=R.name; save(); renderJourney(); toast(R.name+' loaded'); };
+  const R=jrReady(j); if(!R) return;
+  $('jr_steps').onclick=()=>{ const n=d6(); j.max=n; if((j.cur||0)>n) j.cur=n; save(); renderJourney(); toast('🎲 '+n+' step'+(n>1?'s':'')); };
+  $('jr_tags').onclick=()=>{ let n=0; (R.tags||[]).forEach(t=>{ if(/-\d$/.test(t)||S.scene.some(x=>x.text===t)) return; S.scene.push({id:uid(),text:t,type:'story',scratched:false}); n++; }); save(); renderAll(); toast(n?n+' scene tag'+(n>1?'s':'')+' added':'Already on the scene'); };
+  $('jr_draw').onclick=()=>{ const left=(R.vignettes||[]).filter(v=>!(j.vignettes||[]).some(x=>x.ref===v.name)); if(!left.length){ toast('Every vignette is already on the road'); return; } jrAddVig(j,left[Math.floor(Math.random()*left.length)]); };
+  document.querySelectorAll('#journeyBody [data-jrv]').forEach(b=>b.onclick=()=>jrAddVig(j,R.vignettes[+b.dataset.jrv]));
 }
 
 // ============================================================
@@ -3756,7 +3802,7 @@ function oracleGiveStatus(name, el, tier){
   giveStatusTier(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
   const now=st?st.boxes.lastIndexOf(true)+1:tier, who=(S.heroName||'Your hero').trim(), msg=who+' is now '+name+'-'+now+'.';
   storyAdd({kind:'conseq',text:msg}); if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function oracleWrite(k){ const line=(window._orActs||[])[k]||''; showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
+function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
 function oracleApplyScene(text){             // gap #5: add a rolled Consequence as a hindering scene tag
   text=(text||'').trim(); if(!text) return;
   S.scene.push({id:uid(),text:text,type:'hindering',scratched:false}); save();

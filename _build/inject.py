@@ -59,6 +59,7 @@ for sup in ['core-challenges.json','ravensdale-challenges.json','beaver-kin.json
             lst.append({kk:k[kk] for kk in ('name','power','weak','quest','special','src') if kk in k})
     data.setdefault('factions',[]).extend(sd.get('factions',[]))
     for c in sd.get('challenges',[]): data.setdefault('challenges',[]).append(c)
+    for jn in sd.get('journeys',[]): data.setdefault('journeys',[]).append(jn)
     if sd.get('challengeNote'):
         src=(sd.get('challenges') or [{}])[0].get('src','')
         data.setdefault('challengeNotes',[]).append({'src':src,'text':sd['challengeNote']})

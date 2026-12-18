@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5970 lines / ~1231 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6020 lines / ~1325 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~710 KB of it `LITM_DATA`, incl. the 141 ready-made Challenges).
-- **`sw.js` `CACHE_VERSION`**: `litm-v86` (bump on every deploy)
+  coach, ~803 KB of it `LITM_DATA`, incl. the 141 ready-made Challenges and 22 Journeys).
+- **`sw.js` `CACHE_VERSION`**: `litm-v87` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -137,12 +137,12 @@ three sources in `_build/` and injected:
   Outskirts & Fields, On the Trail, In the Wilds, Open Water, Forsaken Places, Town & City, The Castle, On the Battlefield, Blighted
   Badlands, Vaults of Darkness), `specials[]` ("Name: text" Special Features), immune Limits `{max:0, immune:true}` shown as "–", and
   Mighty aspects prefixed "Greatness:" where the book uses the crown icon) and **15 Journeys** (`journeys`: Landscape/Occasion, tags,
-  general Consequences, Vignettes — kept in the file, **not yet injected**). Listed first in the `for sup in [...]` loop.
+  general Consequences, Vignettes — injected into `LITM_DATA.journeys`). Listed first in the `for sup in [...]` loop.
   *Noble Banquet's p.175 vignettes were added from a later screenshot (7 vignettes).*
 - `_build/ravensdale-challenges.json` — **Hearts of Ravensdale ch. II Challenges — the Dales** (pp. 244–307, transcribed from the
   owner's copy — no buyer details): **55 Challenges + 8 Add-ons** (`addon:true`, shown "+✤ Add-on": Charms, Cold-Hearted,
   Hearthwitch, Herbalist, Invoker of Spells, Miasmic, Reclusive, Uncanny Awareness) **+ 1 template** (Speaking Beasts, `rating:0`),
-  with `secrets[]` ("Label: text"), and **7 Journeys** (not yet injected). Areas: Dalish Village, Across the Dale, Paths & Crossroads,
+  with `secrets[]` ("Label: text"), and **7 Journeys** (injected). Areas: Dalish Village, Across the Dale, Paths & Crossroads,
   Dalish Hills & Woodlands, Ruins of Gwyrdolin, Wetland & Lake, Remote Outland, Aldenweald, Craggen Highlands. Its `challengeNote`
   (Secrets + Add-ons) shows only on its own Challenges (`challengeNotes` are now `{src,text}`).
 - `_build/fonts/cinzel-sub.woff2` — **Cinzel** display font (OFL, `_build/fonts/OFL-Cinzel.txt`), Latin subset,
@@ -229,6 +229,8 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
   - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
     statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**72 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?`; `challengeNotes[{src,text}]`
+  - `journeys` — **22** ready-made Journeys (15 Core Book + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking),
+    src, page, area, desc, notes?[], tags[], general[], vignettes[{name,desc,cons[]}]}; used by the Journey montage (`jrReadyHTML`)
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
     Possessions); those five are now supplied authoritatively by `_build/specials-override.json`
@@ -263,7 +265,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   progress:[{name,goal,cur,max}],   // progress/Limit tracks (gap #4); max 2–10, complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
-  journey:{dest, max(2–10), cur, time, vignettes:[{text,done}]},   // Journey montage (Phase 6)
+  journey:{dest, max(1–10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey, ref = its vignette name
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 80
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
     {id,t,kind:'turn'|'oracle'|'note'|'conseq'|'milestone'|'camp', text(editable prose),
@@ -455,6 +457,14 @@ clock), and a list of **Vignette Challenges** — each row has a **🎲** (close
 to the Roll tab for a Quick action) and a **✓** that clears the vignette and advances one leg
 (strikes it through). Reaching the leg Limit shows **✓ Arrived at <dest>**. Persisted per hero in
 `journey`; a **Reset journey** button clears it.
+
+**Ready-made Journeys (2026-12-18, data only — no rule changes):** a **📖 Ready-made Journey** box at the top of the sheet
+(`jrReadyHTML`/`jrReadyWire`, `litmJourneys`, transient `_jrOpen`) lists the 22 book Journeys grouped *source — area*. **Load** sets
+`journey.ready` and the destination (switching asks first and restarts vignettes/legs/clock). The loaded card shows source/page, text,
+the book's "1–6 steps, one Vignette per step" line, **🎲 Steps (d6)** (sets legs; the legs picker now allows 1), **＋ Scene tags**
+(adds its story tags, skipping status-like ones), **🎲 Draw a vignette** (random unused) or tap a vignette chip, Tags, and General
+Consequences. A vignette added from the book keeps `ref`; its row gets a *what can happen* fold with the description and consequences
+(＋ status buttons / ✍ Write it via `chConsHTML`; writing closes the sheet and the Story offers *Back to the journey*).
 
 ### Solo play-loop bridges (seamless flow) ✅
 Cross-screen handoffs that close the solo loop without manual tab-hopping (all gated behind
