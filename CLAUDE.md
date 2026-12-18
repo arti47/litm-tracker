@@ -59,7 +59,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v82` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v83` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -921,7 +921,8 @@ Tab/arrows, cleared by any pointer) get focus moved into each ACT step (step 3 �
 picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open Hero" (voice control); *How to run a game* has a top ✕.
 
 ### App-level
-- **Multi-hero roster** (create / switch / delete).
+- **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of
+  leaving an "Unnamed Hero" slot; picking a Hero there replaces the blank placeholder.
 - **Export / import** a hero as JSON.
 - **Share / sync a Fellowship** — ☰ menu **Share Fellowship** writes a `{_litm:'fellowship',
   fellowship, relationships}` JSON file; **Import / sync Fellowship** reads one and (after a

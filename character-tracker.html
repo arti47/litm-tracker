@@ -4584,9 +4584,11 @@ function switchHero(id){ activeId=id; S=roster.find(h=>h.id===id); helpTags=[]; 
 function newHero(){ const h=blankHero(); roster.push(h); switchHero(h.id); toast('New hero created'); }
 function delHeroById(id){
   roster=roster.filter(h=>h.id!==id);
-  if(!roster.length) roster=[blankHero()];
+  const none=!roster.length;
+  if(none) roster=[blankHero()];
   if(activeId===id){ activeId=roster[0].id; S=roster[0]; renderAll(); }
   save(); renderRoster();
+  if(none) setTimeout(()=>{ closeOverlays(); showWelcome(); },0);   // last Hero gone: pick a new one instead of an "Unnamed Hero" slot
 }
 function deleteHero(){ if(confirm('Delete '+(S.heroName||'this hero')+'? This cannot be undone.')){ delHeroById(activeId); closeOverlays(); toast('Hero deleted'); } }
 
@@ -4689,6 +4691,9 @@ function wcPlay(i){ const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premade
   if(heroIsUntouched()){ const k=roster.findIndex(x=>x.id===S.id); if(k>=0) roster.splice(k,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }
 function maybeWelcome(){
   if(localStorage.getItem(LS_SEEN)==='1') return;
+  showWelcome();
+}
+function showWelcome(){
   setTimeout(renderWcGallery,0);   // LITM_DATA is defined later in the script
   const hp=$('howtoPlay'); if(hp) hp.open=true;              // auto-expand "How to play" once
   const wc=$('wc_solo'); if(wc) wc.checked=soloOn();
