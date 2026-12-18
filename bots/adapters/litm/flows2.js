@@ -64,15 +64,18 @@ async function oracleProfile(ctx, bot) {
   const ths = await themes(ctx);
   const pb0 = (await readAny(ctx, "pb"))[0];
   const adv = ths.filter((t) => ADVENTURE.includes(t.type)).length, grt = ths.filter((t) => GREATNESS.includes(t.type)).length;
-  if (pb0 && (ref.num(pb0.adv) !== adv || ref.num(pb0.great) !== grt))
+  const firstOpen = !bot.mem.pbOpened; bot.mem.pbOpened = true;   // the worksheet keeps your numbers until you leave the page
+  if (!firstOpen) {}
+  else if (pb0 && (ref.num(pb0.adv) !== adv || ref.num(pb0.great) !== grt))
     await bad(ctx, bot, "pb-mighty", "consistency", `Profile Builder starts at ${pb0.adv} Adventure / ${pb0.great} Greatness, the Hero has ${adv} / ${grt}`, "");
-  else await ok(ctx, bot, "pb-mighty");
+  else if (firstOpen) await ok(ctx, bot, "pb-mighty");
   if (bot.rng.chance(0.5)) await ctx.screen.tap("pb-great+");
   if (bot.rng.chance(0.7)) await ctx.screen.tap("pb-adv+");   // e.g. a fellow Hero's Adventure themes (group average)
   await ctx.need(bot, "pb-rollcr", null, "Profile Builder: roll CR");
   const pb = (await readAny(ctx, "pb"))[0];
   await report(ctx, bot, ref.profile(pb), "pb-profile");
-  const cr = ref.num(pb.cr), name = bot.rng.pick(["Bog Troll", "Ragged Jester", "Grey Wolf Pack"]);
+  bot.mem.pbN = (bot.mem.pbN || 0) + 1;   // a new Challenge each time (re-tracking a name keeps its old tracks)
+  const cr = ref.num(pb.cr), name = bot.rng.pick(["Bog Troll", "Ragged Jester", "Grey Wolf Pack"]) + (bot.mem.pbN > 1 ? " " + bot.mem.pbN : "");
   const lims = [["hard", "harm"], ["med", "trick"], ["easy", "escape"]].filter(([k]) => ref.num(pb[k]) > 0);
   for (const [k, v] of lims) await ctx.screen.choose(`pb-lim-${k}`, v);
   await ctx.screen.type("pb-name", name);
@@ -95,6 +98,8 @@ async function oracleProfile(ctx, bot) {
 async function journey(ctx, bot) {
   await ctx.need(bot, "tab", { where: { tab: "track" } }, "Scene tab:");
   if (!(await ctx.need(bot, "open-journey", null, "Open the Journey:"))) return;
+  // A later session starts a new journey (an earlier one may already have arrived).
+  if (await ctx.page.$("#jr_reset")) { ctx.page.once("dialog", (d) => d.accept().catch(() => {})); await ctx.page.click("#jr_reset").catch(() => {}); await wait(ctx, 200); }
   await ctx.screen.type("jr-dest", "the Drowned Chapel");
   await ctx.screen.choose("jr-max", "3");
   for (let i = 0; i < 3; i++) { await ctx.need(bot, "jr-add", null, "Journey: add a vignette"); await ctx.screen.type("jr-vig", ["a bog", "will-o'-wisps", "a tollgate of bones"][i], { where: { i } }); }
@@ -174,8 +179,9 @@ async function checkImprove(ctx, bot, before, weakBy) {
     if (!b || !a) continue;
     const want = Math.min(3, ref.num(b.improve) + n);
     if (ref.num(a.improve) !== want) { await bad(ctx, bot, "weakness-marks-improve", "rules", `Invoking ${n} weakness tag(s) of "${b.title}" should mark Improve ${b.improve} → ${want} (p.186), shows ${a.improve}`, ""); } else await ok(ctx, bot, "weakness-marks-improve");
-    if (want === 3 && ref.num(b.improve) < 3 && (await ctx.screen.has("improve-full"))) {
-      await ctx.need(bot, "improve-full", null, "Improve full: gain an improvement");
+    const btn = `#outcomeBox [data-markimp="${id}"]`;   // this theme's own button (two themes can fill on one roll)
+    if (want === 3 && ref.num(b.improve) < 3 && (await ctx.page.$(btn))) {
+      await ctx.page.click(btn).catch(() => {});
       await wait(ctx, 120);
       await resolveDev(ctx, bot, a);
     }

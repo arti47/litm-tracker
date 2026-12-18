@@ -24,6 +24,18 @@ module.exports = {
   seats: () => [{ role: "player", seat: 1 }],
   network: () => null,
   ux: require("./ux"),
+  // Health: old saves, a new version mid-game, many sessions, slow first load, offline (npm run bots:health).
+  health: {
+    mode: "solo",
+    // Saved data must still hold a usable hero with a story after a reload / an upgrade.
+    check: `() => { const out = []; let r = []; try { r = JSON.parse(localStorage.getItem("litm-roster-v1") || "[]"); } catch (e) { out.push("roster is not JSON"); }
+      if (!r.length) out.push("no heroes in the roster");
+      for (const h of r) { if (!h.id) out.push("a hero has no id"); if (!Array.isArray(h.themes)) out.push((h.heroName || h.id) + ": themes missing"); if (!Array.isArray(h.statuses)) out.push((h.heroName || h.id) + ": statuses missing"); }
+      const a = localStorage.getItem("litm-active-v1"); if (r.length && !r.some((h) => h.id === a)) out.push("the active hero is not in the roster");
+      if (!document.querySelector("#nav")) out.push("no tab bar on screen");
+      return out; }`,
+    budgets: { loadMs: 6000, bytes: 1600000, requests: 20 },
+  },
   // Rules inventory (what the book defines) → the report's Rules coverage; each check reports via ctx.verify.
   rules: require("./rules"),
   // Planted bugs (npx play-bots mutate): each must be caught by the referee. File = what the bots load.

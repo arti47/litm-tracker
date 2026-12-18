@@ -1,0 +1,26 @@
+[
+ {
+  "at": "2026-12-18",
+  "loadMs": 1792,
+  "fcp": 480,
+  "bytes": 337157,
+  "requests": 3,
+  "sessions": 20,
+  "msPerSession": 18467,
+  "heapMB": 12.9,
+  "storageKB": 106,
+  "fails": 13
+ },
+ {
+  "at": "2026-12-18",
+  "loadMs": 1789,
+  "fcp": 488,
+  "bytes": 337157,
+  "requests": 3,
+  "sessions": 20,
+  "msPerSession": 18343,
+  "heapMB": 13.4,
+  "storageKB": 112,
+  "fails": 0
+ }
+]

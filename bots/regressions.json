@@ -1,0 +1,16 @@
+{
+ "run": [],
+ "explore": [
+  {
+   "id": "x001",
+   "key": "walk@628270727",
+   "seed": 628270727,
+   "taps": 80,
+   "setup": false,
+   "found": [
+    "No way on from this screen: Dialog \"How to run a game\" has only: nothing"
+   ],
+   "added": "2026-12-18"
+  }
+ ]
+}
