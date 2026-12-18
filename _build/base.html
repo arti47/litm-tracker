@@ -1639,6 +1639,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 @media (max-height: 500px) { .hdr-title .hdr-tt { -webkit-line-clamp: 1; } }
 .hud-name .hud-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-name .hud-stars { flex: none; }
+.sheet-hx { display: flex; align-items: center; gap: 8px; }
+.sheet-hx .sheet-x { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--ink); font-size: 18px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -1810,7 +1812,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <ul>
         <li>＋ <b>Add status</b> (yours) or 👹 <b>Add foe status</b>; tap the 6-box track to set the <b>tier</b>.</li>
         <li>Set the <b>Limit</b> (1–6) — the tier that takes the target out (Hero = 5).</li>
-        <li>Foe statuses show 👹 and group by <b>target</b>; on the Roll tab they only count when tapped.</li>
+        <li>Foe statuses show 👹 and are listed by <b>target</b>; on the Roll tab they only count when tapped.</li>
       </ul>
       <h4>🎯 Progress &amp; Limits</h4>
       <ul>
@@ -1858,7 +1860,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   </div>
   <div class="card">
     <h2>🟢 Statuses <button type="button" class="infodot" onclick="explain('status')" title="What's this?">ⓘ</button></h2>
-    <p class="plain">A status is a condition like hurt or tired, from tier 1 (mild) to 6 (worst).</p>
+    <p class="plain">A status is how hurt, tired, hidden… your Hero is, from tier 1 (mild) to 6 (worst).</p>
     <p class="hint">Tier 1 (mild) → 6 (deadly/transformative). Tap a box to set the current tier; stacking pushes to the next free box. Each status is on <b>🧍 you</b> or <b>👹 a foe</b> — toggle per status. A Hero's <b>Limit is 5</b> (overcome at 5, killed/transformed at 6); a foe's is lower. Foe statuses show on the Roll tab marked 👹 — tap one to count it only when it actually helps or hinders your action.</p>
     <div id="statusList"></div>
     <div class="row" style="gap:8px">
@@ -1947,7 +1949,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     </details>
     <div class="adv">
     <h3>Situational (other tags / environment)</h3>
-    <p class="hint" style="margin:-2px 0 6px">Any other ± the Narrator invokes — a foe's tag, a group/Challenge's Might acting against you, etc.</p>
+    <p class="hint" style="margin:-2px 0 6px">Any other ± the Narrator invokes — a foe's tag, a Challenge's Might acting against you, etc.</p>
     <div class="stepper"><button onclick="adjSit(-1)" data-bot="sit-down">−</button><b id="sitVal" style="font-size:20px;min-width:40px;text-align:center">0</b><button onclick="adjSit(1)" data-bot="sit-up">+</button></div>
     <h3>🤝 Help from other Heroes</h3>
     <p class="hint" style="margin:-2px 0 6px">A tag another Hero invokes to help (or hinder) your action. Tap the value to cycle <b>+1 → 🔥+3 → −1 → off</b>.</p>
@@ -1992,7 +1994,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <table><tbody>
         <tr class="ref-row"><td>Build a Hero</td><td>Tap ☰ → <b>New Hero</b> (or 👥) for the guided wizard: pick a <b>Trope</b>, answer a <b>Themebook</b>, or start blank.</td></tr>
         <tr class="ref-row"><td>Hero tab</td><td>Your four <b>themes</b> — each has a title, power tags (🟡), weakness tags (🟠), a <b>Quest</b>, and Improve/Abandon/Milestone tracks. The <b>Backpack</b> holds story tags; <b>Promise</b> tracks advancement.</td></tr>
-        <tr class="ref-row"><td>Tracking tab</td><td><b>Statuses</b> (tiered conditions), <b>Scene</b> story tags, the Scene board (game loop), and the <b>Camp / Sojourn</b> helper.</td></tr>
+        <tr class="ref-row"><td>Tracking tab</td><td><b>Statuses</b> (tiers 1–6), <b>Scene</b> story tags, the Scene board (game loop), and the <b>Camp / Sojourn</b> helper.</td></tr>
         <tr class="ref-row"><td>Roll tab</td><td>Tap the tags &amp; status you're invoking, set your <b>Might</b>, then roll <b>2d6 + Power</b>. After a Success, spend Power in the Effects panel.</td></tr>
         <tr class="ref-row"><td>Develop</td><td>Filling a theme track prompts you to <b>improve</b>, <b>evolve</b>, or <b>replace</b> it. Reaching <b>5 Promise</b> opens a Moment of Fulfillment.</td></tr>
         <tr class="ref-row"><td>Camp</td><td>☰ → <b>Camp / Sojourn</b>: Rest to recover scratched tags &amp; statuses, Reflect to grow, recover a Fellowship part.</td></tr>
@@ -2219,7 +2221,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="btn wide ghost" onclick="welcomeGo('premade')">📦 Start with a ready-made Hero</button>
     <p class="hint" style="margin:3px 0 10px">Pick a pre-built character and play right away.</p>
     <button class="btn wide ghost" onclick="welcomeGo('explore')">✍️ I'll explore on my own</button>
-    <label class="welcome-solo"><input type="checkbox" id="wc_solo" data-bot="wc-solo" aria-label="I'm playing solo (no GM)"> <span><b>I'm playing solo</b> (no GM / game master).<br><span class="hint">Turns on the 🔮 Oracle — it answers your yes/no questions and builds the story, so you can play with no one running the game.</span></span></label>
+    <label class="welcome-solo"><input type="checkbox" id="wc_solo" data-bot="wc-solo" aria-label="I'm playing solo (no Narrator)"> <span><b>I'm playing solo</b> (no Narrator).<br><span class="hint">Turns on the 🔮 Oracle — it answers your yes/no questions and builds the story, so you can play with no one running the game.</span></span></label>
     <div class="welcome-loop"><b>How a turn works:</b> set the scene → <i>(solo)</i> ask the Oracle → describe your action → tap the tags that help → <b>Roll</b> → spend your Power → take any Consequences → repeat. Rest at <b>Camp</b>.</div>
     <button class="btn wide ghost" style="margin-top:10px" onclick="openPlayGuide()">🎯 How do I actually run a game? (Start · Sustain · End)</button>
   </div>
@@ -2228,13 +2230,13 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <!-- PLAY GUIDE OVERLAY -->
 <div class="overlay" id="playGuideOverlay" onclick="if(event.target===this)closePlayGuide()">
   <div class="sheet">
-    <h2>🎯 How to run a game</h2>
+    <h2 class="sheet-hx">🎯 How to run a game <button type="button" class="sheet-x" onclick="closePlayGuide()" aria-label="Close">✕</button></h2>
     <p class="hint" style="margin:-6px 0 12px">The whole arc in one place — from a blank screen to a satisfying ending. Do these in order; you'll be playing within minutes.</p>
 
     <div class="guide-phase">▶ Starting — your first 10 minutes</div>
     <ol class="guide-list">
       <li><b>Get a hero fast.</b> On the Welcome screen tap <b>📦 Ready-made Hero</b> (build your own later). You now have tags and dice.</li>
-      <li><b>Playing alone?</b> Tick <b>"I'm playing solo"</b> (or ☰ → Solo Play). The <b>🔮 Oracle</b> appears — it plays the GM for you.</li>
+      <li><b>Playing alone?</b> Tick <b>"I'm playing solo"</b> (or ☰ → Solo Play). The <b>🔮 Oracle</b> appears — it plays the Narrator for you.</li>
       <li><b>Frame one scene.</b> Tracking → <b>🎬 Scene</b>. Write <b>one goal</b> in <i>Stakes</i> (e.g. "find what's killing the sheep") and where you are. That's enough to start.</li>
       <li><b>(Solo) See what's here.</b> Oracle → <b>Conflict / Scene</b> → roll, and turn the result into a sentence of fiction. Now something is happening.</li>
     </ol>
@@ -2245,7 +2247,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <li>Risky or uncertain? → <b>Roll</b> tab: tap the tags that help, then Roll. <b>10+</b> clean · <b>7–9</b> it works but something bites · <b>6−</b> it goes wrong.</li>
       <li><b>Spend your Power</b> in the panel that appears — that's how you change the world (give a foe a status, grab a tag, fill a Progress track).</li>
       <li><b>(Solo)</b> on a 7–9 / 6−, tap <b>🔮 Roll a Consequence</b> to see what bites back, then <b>📓 Log to journal</b>.</li>
-      <li>Ask <b>Oracle → Yes/No</b> whenever you'd ask a GM "is that true?"</li>
+      <li>Ask <b>Oracle → Yes/No</b> whenever you'd ask the Narrator "is that true?"</li>
       <li>When the scene's goal is <b>settled</b> (won or lost), start a new scene — new Stakes; use <b>🧭 Journey</b> if you travel.</li>
       <li><b>Camp</b> between hard scenes to heal and grow.</li>
     </ol>
@@ -2825,7 +2827,7 @@ const TOUR_STEPS=[
     html:'On a Success a <b>Spend panel</b> appears here. Spend Power to <b>give or raise a status</b> (1 per tier), <b>add or recover a tag</b> (2), <b>discover</b> a detail (1), or perform a <b>feat</b> (1). Each button deducts its cost — try one.' },
   { tab:'track', setup:()=>{ let st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); if(!st){ giveStatusTier('hidden',2); } renderStatuses(); },
     target:()=>$('statusList').closest('.card'),
-    title:'Statuses — tiered conditions',
+    title:'Statuses — tiers 1 to 6',
     html:'A status is a tag with a <b>tier 1–6</b>. I gave Gerrin <b>hidden-2</b> as he slips into cover. Tap a box to set the tier. Positive statuses (hidden, inspired) help you; negative ones (wounded, scared) hinder.' },
   { tab:'track', setup:()=>{ let st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); if(!st){ giveStatusTier('hidden',2); st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); } if(st && st.boxes.filter(Boolean).length<2){ giveStatusTier('hidden',2); } renderStatuses(); },
     target:()=>$('statusList').closest('.card'),
@@ -3770,12 +3772,12 @@ function renderCamp(){
   h+='<h3 class="camp-h">3 · Activities</h3><p class="hint">Each Hero takes <b>2</b>: Rest, Reflect, or a Camp Action. You may choose a <b>3rd</b>, played last, at the expense of taking Consequences.</p>';
   h+='<div class="seg" style="margin-top:4px"><button id="camp_rest"'+(campCtx.restPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>💤 Rest</button><button id="camp_action"'+(campCtx.actPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>⚔️ Camp Action</button></div>';
   if(campCtx.actPick){ const ap=campCtx.apow|0;
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s conditions count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.</p>'
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s story tags and statuses count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.</p>'
       +'<label class="fld" style="margin:0 0 6px"><span>What do you do?</span><input id="camp_atext" placeholder="e.g. mend my cloak, scout the ridge"></label>'
       +'<div class="row" style="align-items:center;gap:10px"><span class="muted">Power</span><div class="stepper"><button id="camp_apm" aria-label="Less Power">−</button><b style="min-width:26px;text-align:center" data-bot="camp-act-power" data-bot-power="'+ap+'">'+ap+'</b><button id="camp_app" aria-label="More Power">+</button></div></div>'
       +'<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_ahalf"'+(ap<1?' disabled':'')+'>Spend '+(ap<1?'half':Math.ceil(ap/2))+' without rolling</button><button class="btn sm ghost" id="camp_aroll">🎲 Roll it</button></div></div>'; }
   if(campCtx.restPick){ const rc=restCandidates();
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. Mark any that persist or only partly recover (a short rest, harsh conditions). Scratched story tags are gone for good.</p>';
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. Mark any that persist or only partly recover (a short rest, harsh weather). Scratched story tags are gone for good.</p>';
     if(rc.tags.length) h+='<div class="camp-h2">Scratched power tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
     if(rc.sts.length) h+='<div class="camp-h2">Statuses</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1);
       return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire" selected>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep">Persists</option></select></label>'; }).join('');
@@ -3785,7 +3787,7 @@ function renderCamp(){
   h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — mark Improve on…</span><select id="camp_reflsel">'
     +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'</select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit?' disabled':'')+'>Reflect</button></div>';
   // 4 Fellowship — one choice per camp: recover a Fellowship tag OR create/update/renew a relationship tag
-  h+='<h3 class="camp-h">4 · Fellowship time — your group\'s shared theme</h3>'+(soloOn()?'<p class="plain">Playing alone? Your Fellowship is still your hero\'s bond with companions — recover one of its tags, or write how a relationship has changed.</p>':'')+'<p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
+  h+='<h3 class="camp-h">4 · Fellowship time — your Fellowship\'s shared theme</h3>'+(soloOn()?'<p class="plain">Playing alone? Your Fellowship is still your hero\'s bond with companions — recover one of its tags, or write how a relationship has changed.</p>':'')+'<p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
   if(campCtx.fel){ h+='<p class="camp-feldone">✓ '+esc(campCtx.fel)+'</p>'; }
   else {
     if(scratchedF.length){
@@ -4393,7 +4395,7 @@ function renderSpend(){
   // Reactions — Lessen Consequences (Core Book p.162); a 7–9 reaction may only lessen, a 10+ may also take any Effect
   const LS=[['lsin','🛡 Avoid incoming status'],['lskeep','🛡 Keep existing status'],['lstag','🛡 Block a new tag · 2'],['lsloss','🛡 Keep a tag · 2']];
   if(spend.reaction) E = spend.lessenOnly ? LS : LS.concat(E);
-  const CAP={status:'a condition on you',foe:'a condition on a foe',reduce:'ease a condition',bag:'gain an item or edge',recover:'un-use a used tag',progress:'fill a progress track',detail:'learn something',feat:spend._main?'one more thing you pull off':'locked: spend on your goal first',other:'anything else, at a cost',lsin:'take less of a new condition',lskeep:'stop a condition getting worse',lstag:'stop a bad tag appearing',lsloss:'keep a tag you\'d lose'};
+  const CAP={status:'a status on you',foe:'a status on a foe',reduce:'ease a status',bag:'gain an item or edge',recover:'un-use a used tag',progress:'fill a progress track',detail:'learn something',feat:spend._main?'one more thing you pull off':'locked: spend on your goal first',other:'anything else, at a cost',lsin:'take less of a new status',lskeep:'stop a status getting worse',lstag:'stop a bad tag appearing',lsloss:'keep a tag you\'d lose'};
   const SPI={status:'shield',foe:'',reduce:'shield',bag:'backpack',recover:'refresh-ccw',progress:'target',detail:'search',feat:'zap',other:'pen-line',lsin:'',lskeep:'',lstag:'',lsloss:''};
   h+='<div class="seg sp-tiles">'+E.map(e=>'<button data-e="'+e[0]+'" data-bot="spend-effect" data-bot-e="'+e[0]+'" onclick="spForm(\''+e[0]+'\')"'+(spend._form&&spend._form.type===e[0]?' class="on"':'')+(e[0]==='feat'&&!spend._main?' disabled title="After at least 1 Power on the main purpose"':'')+'>'+(SPI[e[0]]?icoSVG(SPI[e[0]]):'')+'<span>'+e[1]+'</span>'+(CAP[e[0]]?'<small class="sp-cap">'+CAP[e[0]]+'</small>':'')+'</button>').join('')+'</div>';
   h+='<div id="spForm"></div>';
@@ -4448,7 +4450,7 @@ function drawSpForm(){
   } else if(f.type==='foe'){
     w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>Inflict a status on a foe</span><input id="sp_nm" placeholder="e.g. wounded" value="'+esc(f.name||'')+'"></label>'
       +'<div style="flex:0 0 auto"><span style="font-size:11px;color:var(--ink-soft)">Tier</span><div class="stepper"><button id="sp_tm">−</button><b style="min-width:22px;text-align:center">'+f.tier+'</b><button id="sp_tp">+</button></div></div></div>'
-      +'<label class="fld" style="margin-top:8px"><span>Which foe (optional — groups it on the Tracking tab)</span><input id="sp_tg" placeholder="e.g. Bandits" value="'+esc(f.target||'')+'"></label>'
+      +'<label class="fld" style="margin-top:8px"><span>Which foe (optional — lists it under that foe on the Scene tab)</span><input id="sp_tg" placeholder="e.g. Bandits" value="'+esc(f.target||'')+'"></label>'
       +'<button class="btn sm" id="sp_apply" style="margin-top:8px">Apply · −'+f.tier+' Power</button>';
     $('sp_nm').oninput=e=>f.name=e.target.value;
     $('sp_tg').oninput=e=>f.target=e.target.value;
@@ -4638,10 +4640,10 @@ const JARGON={
   might:'Might is how the task compares to your hero. Below you = Favored (+3/+6); above you = Imperiled (−3/−6); matched = 0.',
   promise:'Promise fills as your themes grow. Reach 5 for a Moment of Fulfillment — a permanent reward (a Quintessence).',
   quintessence:'A Quintessence is a permanent, rule-bending quality your hero earns at a Moment of Fulfillment.',
-  fellowship:'The Fellowship is a shared theme the whole group can draw on, with its own tags and Quest.',
-  status:'A status is a condition (wounded, hidden, afraid…) tracked in tiers 1 (mild) to 6 (severe). Set the Limit to the tier that takes the target out (a hero is 5).',
+  fellowship:'The Fellowship is a shared theme all the Heroes can draw on, with its own tags and Quest.',
+  status:'A status (wounded, hidden, afraid…) is tracked in tiers 1 (mild) to 6 (severe). Set the Limit to the tier that takes the target out (a hero is 5).',
   burn:'Burn a helpful tag for +3 instead of +1 — but it gets scratched (used up until you rest).',
-  oracle:'The Oracle answers yes/no questions and generates scenes and consequences when you have no GM.'
+  oracle:'The Oracle answers yes/no questions and generates scenes and consequences when you have no Narrator.'
 };
 function explain(k){ const t=JARGON[k]; if(t) toast(t); }
 function heroIsUntouched(){ if(!S) return false;
