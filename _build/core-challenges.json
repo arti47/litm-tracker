@@ -1,5 +1,5 @@
 {
- "_source": "Legend in the Mist Core Book, Vol. II – The Narrator, ch. V Challenges (pp. 112–193). Transcribed from the owner's copy; no buyer details.",
+ "_source": "Legend in the Mist Core Book, Vol. II – The Narrator, ch. V Challenges (pp. 112–207): Challenges, Journeys, General Travel Vignettes, Locks & Traps, Poignant Moments, Challenge Add-ons. Transcribed from the owner's copy; no buyer details.",
  "challenges": [
   {
    "name": "Avoided Acquaintance",
@@ -4290,6 +4290,206 @@
      ]
     }
    ]
+  },
+  {
+   "name": "Adapted",
+   "addon": true,
+   "rating": 1,
+   "roles": "Pursuer, Watcher, Quarry",
+   "src": "Core Book",
+   "page": 206,
+   "area": "Challenge Add-ons",
+   "desc": "Well-adapted to living in a particular terrain or place, such as the sea, forested wilderness, mountain peaks, icy tundra, underground caves, desert dunes, or some otherworldly plane.",
+   "notes": [
+    "Choose two tags representing advantages in the chosen terrain, such as gills, climbing claws, wings, forest wisdom, see in the dark, tough hide, desert navigation, pack hunter, etc.",
+    "Choose an attitude, custom, or approach common to people or creatures of that place, such as territorial-2, nomadic-2, alert-2, etc."
+   ],
+   "limits": [],
+   "tags": [],
+   "statuses": [],
+   "mighty": [],
+   "threats": []
+  },
+  {
+   "name": "Ethereal",
+   "addon": true,
+   "rating": 1,
+   "roles": "Mystery, Sapper",
+   "src": "Core Book",
+   "page": 206,
+   "area": "Challenge Add-ons",
+   "desc": "Untethered to physical reality, this Challenge may be a spirit, a visitor from the nether realms, or someone cursed to live as a ghost.",
+   "limits": [
+    {
+     "name": "bind or banish",
+     "max": 3
+    },
+    {
+     "name": "harm",
+     "max": 0,
+     "immune": true
+    }
+   ],
+   "tags": [
+    "invisible"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "",
+     "desc": "Come into view, like dust blown in by the wind",
+     "cons": [
+      "Terrify all present (petrified-3)",
+      "Break charms and spells where they pass (burn a magic tag)",
+      "Touch someone and rob them of their life's breath (drained-of-life-2)",
+      "Disappear again (gain invisible or Blocked)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Desperate",
+   "addon": true,
+   "rating": 2,
+   "roles": "Charge, Countdown",
+   "src": "Core Book",
+   "page": 206,
+   "area": "Challenge Add-ons",
+   "desc": "Struggling for survival or for something vitaly important. They are willing to take almost any action.",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "desperate-3"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "",
+     "desc": "Declare their dire intentions or situation",
+     "cons": [
+      "Refuse to accept help (remove 2 tiers from convinced, or Blocked)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "Back up slowly with a wild look in their eye",
+     "cons": [
+      "Dart away from danger (gain escaping-3 or evasive-3)",
+      "Dart unpredictably into danger (gain advantageous-position-2 or remove 2 tiers from a tactical or preparation status)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "Prepare to take a huge risk",
+     "cons": [
+      "Do it! (take a status that maximises one of their Limits)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fiery, Frozen, or Thunderous",
+   "addon": true,
+   "rating": 1,
+   "roles": "Aggressor",
+   "src": "Core Book",
+   "page": 207,
+   "area": "Challenge Add-ons",
+   "desc": "A vessel for a raw element or an embodiment of it. The Challenge can choose to add burned-2, freezing-2, electrocuted-2, etc. to their regular attack Consequences, in addition to any other status inflicted.",
+   "limits": [],
+   "tags": [
+    "aura of [element]"
+   ],
+   "statuses": [],
+   "mighty": [
+    "Elemental body"
+   ],
+   "threats": [
+    {
+     "name": "",
+     "desc": "Radiate an aura of raw elemental power",
+     "cons": [
+      "Being close to the creature proves dangerous (burned-2, freezing-2, electrocuted-2, etc., or burn a tag)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "Elemental power gathers around their fist",
+     "cons": [
+      "Unleash a bolt of element power (burned-2, freezing-2, electrocuted-2, etc.)",
+      "Erect an [elemental] barrier"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mounted",
+   "addon": true,
+   "rating": 1,
+   "roles": "Aggressor, Pursuer",
+   "src": "Core Book",
+   "page": 207,
+   "area": "Challenge Add-ons",
+   "desc": "Possessing a trained mount and accustomed to riding it into (and away from) battle.",
+   "limits": [],
+   "tags": [
+    "mount",
+    "skilled rider"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "",
+     "desc": "Ride swiftly into the fray",
+     "cons": [
+      "Charge at a foe (gain charging-3 and follow up with a physical Consequence)",
+      "Trample someone (trampled-4 and either pinned-2 or prone-2)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "Rear their mount in pursuit",
+     "cons": [
+      "Ride after a fleeing foe (Blocked or catching-up-3)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mysterious",
+   "addon": true,
+   "rating": 1,
+   "roles": "Mystery",
+   "src": "Core Book",
+   "page": 207,
+   "area": "Challenge Add-ons",
+   "desc": "Intriguing and unknown, they are subtle and skilled at evading followers and questions.",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "evasive-3",
+    "mysterious-3"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "",
+     "desc": "Draw attention by their unusual appearance or actions",
+     "cons": [
+      "Make someone want to understand them (curious-2 or attracted-2)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "Creep out of view or into their hood or cover",
+     "cons": [
+      "Become mysterious-3 again, or become hidden-3",
+      "Disappear as soon as someone gets close (Blocked)"
+     ]
+    }
+   ]
   }
  ],
  "journeys": [
@@ -5589,6 +5789,658 @@
       "As the cloud passes over, you find one of you was struck by lightning (burnt-5 or scratch companion or mount tags).",
       "You are harrowed-3 or despaired-3 by the ordeal.",
       "Your clothes and belongings become caked over with clay (burdened-2)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Crafting",
+   "kind": "Undertaking",
+   "page": 194,
+   "area": "Undertakings",
+   "desc": "This Journey represents a process in which each Vignette is one more step toward completion. Unrelated scenes, and even entire adventures, could take place between the steps.",
+   "notes": [
+    "A Hero usually decides to embark on a crafting project in order to achieve the final product, taking the initiative to engage with the Vignettes in order to gain an eventual benefit. This benefit is decided by the Narrator, and should be agreed upon with the player.",
+    "Suggested Benefits: Represent the crafted item with a story tag, a story theme (Vol. I, page 165), or a new Possession or Relic theme (replace an existing one, Vol. I, page 192)."
+   ],
+   "tags": [],
+   "general": [
+    "You ruin some of your raw materials (scratch a tag for a material).",
+    "Your work draws the attention of a mischievous spirit (New Challenge: House Hob, page 115, or Boggart, page 124).",
+    "You grow tired-2 or frustrated-2 by the long hours and slow process."
+   ],
+   "vignettes": [
+    {
+     "name": "Distractions",
+     "desc": "Your work area becomes beset with noises, onlookers, or other distractions.",
+     "cons": [
+      "You become frustrated-2.",
+      "You lose track of an important tool (scratch a tag).",
+      "You lose focus at a critical moment (distracted-2 and if not fully lessened also wounded-2 or scratch a tag of physical ability)."
+     ]
+    },
+    {
+     "name": "Put in the Work",
+     "desc": "The time has come for that monotonous moment: sitting down to hammer, sew, chant, or mix, for an excruciatingly long amount of time. You must stay awake and focused, no break is allowed.",
+     "cons": [
+      "You get just as tired as you assumed you would (tired-2).",
+      "You stumble or take a break, with lingering consequences (the final story theme gains a flaw tag).",
+      "A single mistake is one too much, and you must start again (frustrated-2 and replay this Vignette)."
+     ]
+    },
+    {
+     "name": "Difficult Design",
+     "desc": "This crafting design or recipe is proving particularly challenging, and requires further development – which might prove to be beyond your capabilities.",
+     "cons": [
+      "Your trouble with this work harms your ego (insecure-2 or scratch a tag for your crafting skills).",
+      "You make a critical mistake with lingering consequences (the crafting process gains inefficient or overly complex).",
+      "You just can't crack it (the final story theme gains a flaw tag).",
+      "Finding the solution takes far longer than expected (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Poor Materials",
+     "desc": "These shoddy materials are no good; something must be done or the result will be poor indeed.",
+     "cons": [
+      "You run out of useful materials (short-on-supplies-1 or scratch a tag for materials).",
+      "You get into trouble with the suppliers (Blocked or ill-repute-1).",
+      "You are forced to cut corners (the final story theme gains a flaw tag)."
+     ]
+    },
+    {
+     "name": "Dangerous Materials",
+     "desc": "The next step requires you to use some highly toxic-2, acidic-2, flammable-2, or otherwise dangerous materials.",
+     "cons": [
+      "The potential for disaster makes you nervous-2.",
+      "The components mix in an explosive way (wounded-2 and burn a tag for your materials, tools, or workspace).",
+      "Someone is harmed (Ill Tidings)."
+     ]
+    },
+    {
+     "name": "Watchful Eye",
+     "desc": "Your skilled peers, or someone important to you, express interest in scrutinizing your work. Is it going to be good enough?",
+     "cons": [
+      "You become nervous-3.",
+      "You begin to overthink your design (Difficult Design, even if you've already done it).",
+      "They are not impressed (embarrassed-3)."
+     ]
+    },
+    {
+     "name": "Assistant Wrangling",
+     "desc": "You have assistants at your disposal, but they are proving to be too easily distracted or lazy.",
+     "cons": [
+      "You become frustrated-2 with them.",
+      "An assistant is wounded during the work (Ill Tidings).",
+      "An assistant is too anxious, tired, or angry, to continue working with you (scratch their tag or the process gains lacking-necessary-help-2)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Provisioning",
+   "kind": "Undertaking",
+   "page": 196,
+   "area": "Undertakings",
+   "desc": "Time to stock up on fresh supplies, and buy some new equipment for your next adventure. Heading into the markets and side streets, you visit the shops and follow the shouts of street hawkers, looking for better deals.",
+   "notes": [
+    "In this Journey, unlike most others, the Heroes might be allowed to choose which Vignette to approach and in which order, out of those offered by the Narrator. It typically ends when the Heroes have had enough, or when the Narrator deems the preparations complete. The Threat in many of the following Vignettes is the same: the merchant's attempt to get you to pay more.",
+    "Suggested Benefits: Create story tags and/or story themes for several items; create a well-supplied status for the Fellowship."
+   ],
+   "tags": [],
+   "general": [
+    "You pay the full price, which is quite a lot (short-on-coin-1).",
+    "You and the merchant end up not seeing eye to eye (Blocked).",
+    "You can only get low-quality items (add requires maintenance or breaks easily to an item tag).",
+    "You reveal more about your plans than you intended to (Exposure).",
+    "You hear some bad news about what's been going on down the road (Ill Tidings)."
+   ],
+   "vignettes": [
+    {
+     "name": "General Goods",
+     "desc": "You come into a general goods shop, stocked with foodstuffs, dry goods and useful tools. They sell in bulk! Oh, and they also have some attractive knick knacks...",
+     "cons": [
+      "You are talked into buying some useless and bulky junk that you think someone back home will like.",
+      "You are talked into buying supplies past their date (Complication, scratch the supplies or remove the status on your next camp)."
+     ]
+    },
+    {
+     "name": "Apothecary",
+     "desc": "The local healer and pharmacist offer medicines, herbs, dried fruits and preserved roots, and home-made restoratives.",
+     "cons": [
+      "The medicine is a bit off (gains quick to spoil or side effects).",
+      "Something in the store causes an allergic reaction in you (itching-2 or sickened-2)."
+     ]
+    },
+    {
+     "name": "Armorer's Shoppe",
+     "desc": "The armorer's shoppe is lined with displays of ornate and simple armors. The smell of oiled leather and steel would comfort you, if not for how costly these items are.",
+     "cons": [
+      "You are incorrectly measured for your armor (it gains poor fit, cumbersome or stiff joints).",
+      "The merchant of an establishment as respectable as this is especially shrewd (New Challenge: Shrewd Merchant, page 133)."
+     ]
+    },
+    {
+     "name": "Weapon Smithy",
+     "desc": "The metallic beat of the blacksmith's hammer rings in your ears as the heat of the forge blasts across your face. Deadly weapons sit ensconced within wooden racks lining the walls.",
+     "cons": [
+      "The weapon is serviceable, but ugly.",
+      "They don't have the kind of weapon you're looking for (Blocked).",
+      "They don't just sell weapons to anyone, and they don't seem to like you (Exposure or marked-1 by the guard)."
+     ]
+    },
+    {
+     "name": "Clothier",
+     "desc": "The tailor sizes you up as soon as you come in, noting your proportions and style instantly.",
+     "cons": [
+      "The clothier makes an offhand comment that damages your confidence (self-conscious-2).",
+      "You end up buying an accessory that's very eye-catching or out of style.",
+      "The fit and style of your new clothes give you a new spring in your step (overconfident-2).",
+      "You are seen by the kind of people who have opinions on your style choices (laughed-at-2)."
+     ]
+    },
+    {
+     "name": "Temple Blessings",
+     "desc": "The chapel is silent except for the muttered prayers of a few parishioners. A priest notes your entrance and moves towards you, robes rustling. Watch your behavior, there is a decorum to be kept here.",
+     "cons": [
+      "The priest is unhappy with your conduct or donation (guilty-2 or ill-repute-1).",
+      "The gods are unhappy with your conduct or behavior (bad-luck-2).",
+      "In this solemn place, you feel humbled-2, become homesick-2, or think of the woes ahead and become disheartened-2."
+     ]
+    },
+    {
+     "name": "Adventuring Hall",
+     "desc": "Several adventuring-type wannabes hang around this large, warm hall, admiring the walls covered with trophies and reading through journals left by brave heroes of old. Most appear too young and inexperienced, but perhaps some can be of help.",
+     "cons": [
+      "The help you hire is argumentative, easily distracted, greedy, can't stop talking, or the like.",
+      "You leave a bad impression, and word about you spreads (ill-repute-1).",
+      "The dynamic in your Fellowship is strained by the new hire's presence (rephrase a relationship tag to the worse)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Ritual",
+   "kind": "Undertaking",
+   "page": 198,
+   "area": "Undertakings",
+   "desc": "Whether in a dank cellar, at an ivy-strewn altar, or atop a mage's tower, conducting a religious or magical ritual is a dangerous and painstaking task. Every step of the ceremony must be performed accurately and imbued with the right spirit, lest terrible calamity shall be unleashed.",
+   "notes": [
+    "Suggested Benefits: At the end of a ritual, the practitioner gains 1 Power to spend on its magical Effects per successful step. Find additional rules under Witchcraft, Vol. I, page 227."
+   ],
+   "tags": [],
+   "general": [
+    "You are drained-2 (of life, or of magic) by the invisible power you channel.",
+    "You've lost-control-2 of the ritual or you become power-crazed-2.",
+    "You stumble into a situation where your skill or knowledge can no longer avail you (burn a tag).",
+    "Ingredients and implements are consumed in the ritual (burn an item tag)."
+   ],
+   "vignettes": [
+    {
+     "name": "Create a Protected or Sacred Space",
+     "desc": "Implements: magic cauldron, salt, candles, circle of protection. \"Absent vessel for true power, unseen forces shall devour.\"",
+     "cons": [
+      "Malicious forces or beings reach through the veil (spiritual taint or weakened-2 to someone present).",
+      "Malicious beings focus their attention on you (New Challenge).",
+      "A cyclone of raging chaos whirls around you (the scene becomes chaotic-3)."
+     ]
+    },
+    {
+     "name": "Beseech the Watcher of the Veil",
+     "desc": "Implements: ritual knife, paper effigy, arcane talisman, burning herbs. \"Reveal the roads and draw the veil, or naught will come of thy false spell.\"",
+     "cons": [
+      "The veil demands appeasement to grant access (indebted-3).",
+      "The pathways of magic seem labyrinthine (confused-2 or burn tags).",
+      "The veil rejects the spell (exhausted-1 or discouraged-1).",
+      "The forces that guard the veil beset you (New Challenge: Ominous Raven, page 127, Keeper of Thresholds, page 158, Otherworldly Assailant, page 159, or Stained Saint, page 192)."
+     ]
+    },
+    {
+     "name": "Form a Link to the Subject of the Spell",
+     "desc": "Implements: [the subject], lock of hair, their sleeping place, exact portrait. \"Call now forth the one to sway, be they near or far away.\"",
+     "cons": [
+      "The link wanes, becoming weaker and more tenuous (vague-link-2).",
+      "The subject of the spell gets a sense of being involved (Exposure).",
+      "Someone else is linked with the intended subject, or the wrong subject is linked."
+     ]
+    },
+    {
+     "name": "Channel a Higher Source of Power",
+     "desc": "Implements: [direct access to greater power], [coveted offering], [emotional bond]. \"Thy blessed mistress, cursed lord, beseech their grace now to afford.\"",
+     "cons": [
+      "The beseeching is refused or power fails to flow (reduce the ritual's final Power by 2).",
+      "You channel more power than you can control (scorched-2 or burn a tag).",
+      "The power you channel takes over your body (possessed-3)."
+     ]
+    },
+    {
+     "name": "Invoke a Magical Law",
+     "desc": "Implements: \"As Above, So Below\", \"The Law of Three\", \"Like Attracts Like\", \"The Part Is The Whole\". \"Ye who seek true might to tame, by what law thou stake thy claim?\"",
+     "cons": [
+      "You fail to apply the law's true meaning and your invocation backfires (magically-bound-2 or cursed-2).",
+      "Your reasoning causes someone or something you did not intend to become entangled in the spell (Yes, but…).",
+      "Your invocation of this law is a stretch. The ritual becomes unstable-2.",
+      "You pontificate for too long (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Make a Sacrifice",
+     "desc": "Implements: [sacrifice or offering]. \"Now bring forth your sacrifice, for naught is won without a price.\"",
+     "cons": [
+      "You pay with the intended sacrifice, but much more or worse than expected (burn a tag, indebted-3 or drained-of-life-3, or twisted-6).",
+      "You are forced to make a sacrifice you did not intend or risk losing the entire ritual (Force Them To Choose).",
+      "Your sacrifice is rejected or is revealed to be unfitting (Blocked)."
+     ]
+    },
+    {
+     "name": "A Magical Rival",
+     "desc": "Another magical practitioner becomes aware of your ritual – and resists it.",
+     "cons": [
+      "They discern or divine your physical location or your greater plan (Exposure).",
+      "They interrupt your ritual from afar with mystical means (Blocked or resisted-3).",
+      "They challenge you to a duel of spellcraft (New Challenge: Pastoral Priest or Priestess, page 116, Hedge Witch, page 125, Ambitious Conjurer, page 130, or Heartless Warlock, page 189).",
+      "They siphon some of the power of your ritual (they gain empowered-2 and reduce the ritual's final Power by 2)."
+     ]
+    },
+    {
+     "name": "Complete the Ritual",
+     "desc": "\"The time has come the weave to tie, unleash the spell and let it fly.\"",
+     "cons": [
+      "Some of the power leaks and manifests unexpectedly or undesirably (Complication or Yes, but…).",
+      "You struggle to take the final actions needed to finish the ritual (tired-3, burn magical tags, or time-passes-2).",
+      "The ritual leaves a magical mark on you (mage's mark, wilted limb, morbid presence).",
+      "You lose your magic for a while (drained-of-magic-5)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Chance Encounters",
+   "kind": "Vignettes",
+   "page": 200,
+   "area": "General Travel Vignettes",
+   "desc": "This collection of Vignettes (page 108) describes perils and challenging situations commonly encountered while traveling or adventuring, presented here for your use.",
+   "tags": [],
+   "general": [],
+   "vignettes": [
+    {
+     "name": "Angry Locals",
+     "desc": "A mob of angry-3 locals gather around you, looking for a scapegoat after a recent disaster.",
+     "cons": [
+      "You're singled out as suspicious foreigners and reported to the authorities (marked-1).",
+      "The locals drive you out of their lands with pitchforks and rotten vegetables (shamed-2 or angered-2, and Blocked).",
+      "You route these so-called vigilantes, gaining yourselves a reputation of a violent gang (ill-repute-1)."
+     ]
+    },
+    {
+     "name": "Cartographer",
+     "desc": "You stumble upon a map maker surveying the region from a high point and drawing on parchment. Their knowledge could be useful.",
+     "cons": [
+      "You pay through your nose for a chance to study their maps (short-on-coin-2).",
+      "Irked by your behavior, they give you the wrong directions on purpose (lost-2).",
+      "While you converse in this exposed location, a winged monster marks you for prey (New Challenge: Fabled Bird of Prey, page 139)."
+     ]
+    },
+    {
+     "name": "Enchanter's Demesne",
+     "desc": "You come upon a charming fae spirit in the wilds, or a beautiful enchanter in a cottage. They have a tempting offer.",
+     "cons": [
+      "You find yourself in their thrall (charmed-3), as they ask you to perform a task for them (Complication).",
+      "You reveal a secret to them, which they then pass on (Exposure).",
+      "They leave a lasting transfiguration curse on you (donkey's ears or putrid odor)."
+     ]
+    },
+    {
+     "name": "Plea for Assistance",
+     "desc": "Someone on the road shouts for help, begging to be heard, their broken cart in the ditch next to the path.",
+     "cons": [
+      "The repairs are tiring or costly (tired-1 or short-on-resources-1).",
+      "Your failure to help weighs on your heart (guilty-2).",
+      "It's an ambush! You are surrounded-2 (New Challenge: Brutal Outlaw, page 131)."
+     ]
+    },
+    {
+     "name": "Stampede",
+     "desc": "The ground begins to tremble underfoot and birds take flight as the sound of a thousand hooves intensifies.",
+     "cons": [
+      "You heedlessly throw yourself out of the way, falling in a patch of brambles (itchy-2).",
+      "You are caught in the stampede and trampled-4 by the beasts.",
+      "The stampede changes direction and destroys a nearby farmstead instead (ill-repute-2 or Ill Tidings)."
+     ]
+    },
+    {
+     "name": "Vindictive Challenger",
+     "desc": "Someone from your past tracked you down and now challenges you to pay for the misery you brought upon them.",
+     "cons": [
+      "You are shamed-2 in public.",
+      "You turn them away and they swear to return (Complication).",
+      "Their words overwhelm you with remorse (remorseful-3).",
+      "You end up paying a hefty sum to appease them (short-on-coin-3)",
+      "They accost or attack you (New Challenge: Avoided Acquaintance, page 112, or Ardent Knight, page 168)"
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Environmental Conditions",
+   "kind": "Vignettes",
+   "page": 201,
+   "area": "General Travel Vignettes",
+   "desc": "Weather and terrain that turn against travelers.",
+   "tags": [],
+   "general": [],
+   "vignettes": [
+    {
+     "name": "Blizzard",
+     "desc": "Icy winds carry a flurry of snow, coating the countryside with a blanket of white, freezing cold.",
+     "cons": [
+      "Icicles form upon your gear and clothing (laden-with-ice-2 or scratch a tag for a piece of gear).",
+      "You are blown off course and cannot see the road (lost-2 and snowblind-2).",
+      "The cold chills you to your bones (bitterly-cold-3).",
+      "You are snowed in (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Heatwave",
+     "desc": "As the sun burns high, the blazing heat is becoming burdensome",
+     "cons": [
+      "The heat is overbearing and you crave water (thirsty-3).",
+      "Your mounts are suffering and unable to bear the strain (slowed-2).",
+      "Your skin is reddened and burned (sunburned-3 and heatstroke-3)."
+     ]
+    },
+    {
+     "name": "Heavy Rain",
+     "desc": "Rain-laden clouds gather and churn overhead, and soon a heavy shower drenches the region, with no end in sight.",
+     "cons": [
+      "You are soaked through and through (wet-3 and cold-2, or scratch water-damaged item tag).",
+      "Travel soon turns into an ordeal as roads and trails become muddy-2.",
+      "Scents and tracks are washed away, and you lose track of your quarry (quarry gains escaping-2).",
+      "The dismal weather makes companions and mounts grumpy-2.",
+      "A nearby ford or bridge becomes impassable. You must wait or go the long way around (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Obscuring Fog",
+     "desc": "A thick fog rolls in, covering all in grey mist. You can scarcely see your own hand in front of your face, be careful where you step.",
+     "cons": [
+      "You lose track of the trail (lost-2).",
+      "You accidentally stumble into treacherous terrain (wounded-2 or transport is stuck-3).",
+      "Something howls in the fog (frightened-2 and New Challenge).",
+      "Something pounces out of the fog (surprised-2 and New Challenge).",
+      "Folk lock their doors in this eerie weather. The next person you meet is suspicious-2 and apprehensive-2."
+     ]
+    },
+    {
+     "name": "Thunderous Storm",
+     "desc": "You taste lightning on the wind. A storm is brewing, and shelter is needed.",
+     "cons": [
+      "Choose from Heavy Rain.",
+      "Your animals become unnerved-2.",
+      "A fallen tree, struck by lightning (burning-3), is blocking the road (Blocked).",
+      "Lightning strikes and brings a tree or the roof down on you (buried-3).",
+      "The gale winds push you back relentlessly (time-passes-1 or slowed-1).",
+      "This storm is the work of a giant, whose fearsome figure suddenly emerges from the clouds (New Encounter: Rampaging Giant, page 142)."
+     ]
+    },
+    {
+     "name": "Wildfire",
+     "desc": "The smell of smoke and an odd glow in the sky foreshadows the coming of the wildfire. Sooner than you realize, you will be surrounded by a blazing inferno.",
+     "cons": [
+      "You are separated from your companions in the chaos (Complication or lost-2).",
+      "You stumble through the fire, heavily burned-4.",
+      "You choke on the smoke (coughing-3).",
+      "The choking smoke lingers in the air long after the fire dies out."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Mishaps",
+   "kind": "Vignettes",
+   "page": 202,
+   "area": "General Travel Vignettes",
+   "desc": "Things that go wrong on the road.",
+   "tags": [],
+   "general": [],
+   "vignettes": [
+    {
+     "name": "Dwindling Supplies",
+     "desc": "Your packs and waterskins feel lighter and your tools seem worn. You need to restock or soon you will not have enough to sustain yourself or travel comfortably.",
+     "cons": [
+      "Even having rationed food and water, you're beginning to feel the shortage (hungry-2 and thirsty-2).",
+      "Replenishing your supplies turns out to be more costly than expected (short-on-coin-2).",
+      "You scrape together what you can get, but it does not bode well (poor quality gear or moldy rations).",
+      "You have worn or used the provisions you packed such as ropes, torches, and clothes, and soon you will find yourself in a bind (underprepared-2).",
+      "Upon inspection, one of your tools is in need of repairs (scratch a tag)."
+     ]
+    },
+    {
+     "name": "Exhaustion",
+     "desc": "You have been pushed to your limits and your body and mind begin to falter.",
+     "cons": [
+      "Your exhaustion makes it difficult to concentrate (distracted-2).",
+      "You start suffering from muscle cramps, repeating headaches, or gut issues.",
+      "Your body refuses to continue without some rest, food, and a drink (tired-3)."
+     ]
+    },
+    {
+     "name": "Injury",
+     "desc": "You realize that a minor pain is in truth a serious injury or that a closed wound is now festered.",
+     "cons": [
+      "You are left with an aching limb, muscle twist, or a bruised bone, or become clumsy-2.",
+      "You suffer from an infection (lethargic-2 and feverish-2).",
+      "Your injury is unseemly or makes you cough blood or ooze puss (disgusting-2).",
+      "Treatment is costly (short-on-coin-2) or recovery slow (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Lost Companion",
+     "desc": "A companion of yours has gone missing.",
+     "cons": [
+      "You spend a long while going after them (time-passes-1).",
+      "You find your friend, but grow worried that this journey is too much for them (disheartened-2 or lacks-confidence-in-[companion]-2).",
+      "Your companion cannot be found, or is found in a sorry state (Ill Tidings or scratch a tag).",
+      "You find them, but they reveal they chose to leave you without a word (upset-2 or angry-2)."
+     ]
+    },
+    {
+     "name": "Sickness",
+     "desc": "Your head is warm to the touch, your eyes burning, your throat hoarse.",
+     "cons": [
+      "Your fever is quite severe (hallucinating-2).",
+      "You feel like a walking corpse (weak-3).",
+      "More serious symptoms manifest (blind, blisters, weak bones, etc.).",
+      "Your treatment requires a lot of food or herbs (short-on-supplies-2 or scratch a tag)."
+     ]
+    },
+    {
+     "name": "Worn-Down Transportation",
+     "desc": "Your wagon, ship, or mount has been through a lot and will not last much longer.",
+     "cons": [
+      "Its condition deteriorates (gains a story tag for a new malfunction).",
+      "It doesn't handle like it used to (unbalanced-2).",
+      "It gives way and you get thrown or supplies fall off (wounded-3 or short-on-supplies-1).",
+      "It suffers a terrible breakdown or injury (damaged-3, injured-3, or scratch two tags)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Locks & Traps",
+   "kind": "Vignettes",
+   "page": 203,
+   "area": "General Travel Vignettes",
+   "desc": "Traps are unique in that the Narrator does not describe a clear Threat before delivering their Consequences. Instead, there is an implicit Threat when the Hero is trying to go where they should not or has entered a dangerous place. Heroes would be wise to search for traps where they suspect their presence, although such search actions could trigger the trap if unsuccessful.",
+   "notes": [
+    "As a second line of defense, a Hero can equip themselves with enough vigilance and quick instincts to react in time and avoid an undetected trap (lessen the Effect).",
+    "The following traps are designed as vignettes for a Journey, but you can also use their Consequences for traps that are triggered during a scene."
+   ],
+   "tags": [],
+   "general": [],
+   "vignettes": [
+    {
+     "name": "Boobytrapped Chest",
+     "desc": "This room must be the vault or treasury. A hefty chest rests against the wall, chained and locked.",
+     "cons": [
+      "You break your tools trying to open the chest (scratch a tag).",
+      "You trigger a hidden poisoned needle (pricked-3 and if not fully lessened poisoned-3).",
+      "A vial cracks, releasing a cloud of poisonous gas (coughing-3) or paralyzing toxin (paralyzed-3).",
+      "Something flares up inside the chest and smoke rises from it - its contents are destroyed (Blocked).",
+      "The lid of the chest is lined with little chimes and bells, making a ruckus (Exposure)."
+     ]
+    },
+    {
+     "name": "Hidden Pit",
+     "desc": "You pass through a dark tunnel / open land / great hall covered in debris, dirt, or patterned tiles. There is little cover here.",
+     "cons": [
+      "You fall into a hidden pit (trapped-4 and if not fully lessened bruised-3).",
+      "You fall into a hidden pit with spikes! (trapped-4 and if not fully lessened impaled-4).",
+      "You fall into a hidden pit full of water, and there is something crawling beneath the surface (trapped-3 and New Challenge: Corrupted Vermin, page 182)"
+     ]
+    },
+    {
+     "name": "Puzzle or Riddle Door",
+     "desc": "A heavy door blocks the passage forward, locked by a mechanism with a befuddling-2 logic puzzle or riddle.",
+     "cons": [
+      "You break through but you're exhausted (tired-3) and you've alerted the guards (Exposed).",
+      "You wrestle with this conundrum for a long time (time-passes-1).",
+      "Your brain hurts (headache-3).",
+      "A companion solves it quicker than you (insecure-2).",
+      "The mechanism breaks and cannot be operated (Blocked).",
+      "The mechanism triggers a trap (choose another vignette)."
+     ]
+    },
+    {
+     "name": "Snare or Bear Trap",
+     "desc": "You traverse a lightly wooded area / wide hallway / dry patch of the swamp. You can pick up the pace and cover more ground.",
+     "cons": [
+      "You are caught by a very fast snare (trapped-3 and if not fully lessened up-side-down-3).",
+      "You are caught by a thick net that envelopes you (restrained-4).",
+      "You are caught by a powerful bear trap (restrained-3, and if not fully lessened hobbled-3 and bleeding-2).",
+      "The snare is attached to jangling bones and hollow shells, which alert the trapper (Exposure)."
+     ]
+    },
+    {
+     "name": "Tripwire or Pressure Plate",
+     "desc": "You come to a narrow corridor / a dense forest / a room with a pedestal at its center (with a well-hidden tripwire or pressure plate trap.)",
+     "cons": [
+      "You trip and fall (prone-2).",
+      "A heavy spiked log swings right at you! (wounded-4).",
+      "A sharpened pendulum blade swings right at you (scratch a shield or armor tag and then slashed-5).",
+      "Dozens of little darts shoot at you from holes in an adjacent wall (pricked-4 and if not fully lessened, poisoned-3)",
+      "Boulders drop on your head and seal you in (crushed-4, buried-4, and Blocked).",
+      "The walls begin to move (New Challenge: Compactor Trap, page 191)."
+     ]
+    },
+    {
+     "name": "Grease Patch",
+     "desc": "The floor here looks slick, but you have to press on.",
+     "cons": [
+      "You trip and fall (prone-2).",
+      "You trip and slide down towards spikes (impaled-3) or a ledge (hanging-on-ledge-3).",
+      "You trip and slide down right into the hands of your enemies (New Challenge).",
+      "You trip and another mechanism ignites the grease (burning-3).",
+      "You trip and slide, while all your stuff flies in every direction (scratch three item tags)."
+     ]
+    },
+    {
+     "name": "Cursed Item",
+     "desc": "An item of exquisite craftsmanship and quality rests upon an ornate stand.",
+     "cons": [
+      "The item saps your vitality (weakened-2).",
+      "The item curses you upon touching it (cursed-3).",
+      "The item wraps its unseen tendrils around you so you may neve leave it (bound-5 or possessive-5).",
+      "The pedestal is boobytrapped (use Boobytrapped Chest).",
+      "A vindictive wraith is fettered to the item (New Challenge: Backwoods Haunting, page 123, or Otherworldly Assailant, page 159)."
+     ]
+    },
+    {
+     "name": "Warded Passageway",
+     "desc": "You come upon an archway, door, or hallway lined with strange runes / ribbons and trinkets / skulls, bones, and fangs. (A spell has been cast here to prevent passage and punish trespassers.)",
+     "cons": [
+      "You cannot step through no matter how much you try (Blocked).",
+      "You are thrown back by an invisible force (knocked-back-3 and bruised-2).",
+      "The runes strip you of your magical powers (drained-of-magic-4 or scratch two magical tags).",
+      "A witching bolt smites you where you stand (burnt-3)."
+     ]
+    }
+   ],
+   "src": "Core Book"
+  },
+  {
+   "name": "Poignant Moments",
+   "kind": "Vignettes",
+   "page": 204,
+   "area": "General Travel Vignettes",
+   "desc": "Poignant Moments represent little, personal story beats that prompt the Heroes to take a look at how they feel and what their thoughts are at this point in the journey, deepening their characterization. They can serve to change the tone from overcoming external challenges to inward reflection, both individually and among the Fellowship, or as palate cleansers to lighten the mood.",
+   "tags": [],
+   "general": [],
+   "vignettes": [
+    {
+     "name": "Inspiring Vista",
+     "desc": "The natural beauty of the scenic view that surrounds you is intoxicating. Take a moment to take it all in.",
+     "cons": [
+      "You revel in this beauty for a while longer (time-passes-1).",
+      "You consider foregoing your quest and living a simpler life (doubting-3).",
+      "Lost in your thoughts about your deeds or your place in the world, you become sad-2, homesick-2, or contemplative-2."
+     ]
+    },
+    {
+     "name": "Cautionary Tale",
+     "desc": "A local tells you the legend of a nearby ruin or a monster known to inhabit these parts.",
+     "cons": [
+      "You are fascinated-3 and take it upon yourself to see these things for yourself.",
+      "You are wrapped up in the imagery of this tale, alarmed by its telling (troubled-3).",
+      "You laugh aside the cautionary tale (underestimating-2).",
+      "You glean some details, but it's hard to know what's true (Yes, but…)."
+     ]
+    },
+    {
+     "name": "Deep Conversation",
+     "desc": "A moment of respite gives you the opportunity to get something off your chest or ask questions you've been meaning to ask those you travel with.",
+     "cons": [
+      "You become embarrassed-2 by what you're revealing, or hearing.",
+      "The nature of your relationship changes (reword the relationship tag).",
+      "You burn out emotionally (scratch a personality tag).",
+      "You develop strong feelings toward this companion (in-love-3, angry-3, overprotective-3)."
+     ]
+    },
+    {
+     "name": "Marching Song",
+     "desc": "The road stretches ahead and there's a long way to go. Your companions are bored or sullen. A good marching song would lift up their spirits.",
+     "cons": [
+      "Your singing reminds you of home and all you've left behind (homesick-2).",
+      "A companion tells you to shut up and an argument ensues (upset-2 or insulted-2).",
+      "You recount tales of ancient heroism, making you feel emboldened-3 or indebted-3 to those who came before.",
+      "You sing of battles lost or loved ones gone, emphasizing the peril you're in or your insignificance (troubled-3 or insecure-3)."
+     ]
+    },
+    {
+     "name": "Overgrown Shrine",
+     "desc": "You notice an old wayside shrine to a tutelary spirit, half-hidden amongst the underbrush. Perhaps you could say a prayer or make a wish.",
+     "cons": [
+      "Your confession of your actions brings up guilt (guilty-2 or repentant-2).",
+      "You realize your true wish and it's different from what you've thought. What is it? (Complication).",
+      "Someone in the Fellowship hears your words (Exposure) or mocks you (angry-2 or insulted-2).",
+      "You feel compelled to sacrifice something of yours to make an offering (scratch a tag or short-on-supplies-1)."
+     ]
+    },
+    {
+     "name": "Down at the Pub",
+     "desc": "A roadside public house beckons you with savory smells of meals and beverages, and joyous laughter. Take a break and relax.",
+     "cons": [
+      "You overdo it on food and drink (overstuffed-3 or drunken-3) or buy everyone another round (short-on-coin-1).",
+      "You really shouldn't have told that joke (embarrassed-2 or ill-repute-2).",
+      "You wake up in a ditch or a pig sty (filthy-3).",
+      "One of your companions tells you to relax and enjoy yourself (upset-2 or relaxed-2).",
+      "You take a shine to one of the locals (enamored-3 or friendly-3)."
      ]
     }
    ],

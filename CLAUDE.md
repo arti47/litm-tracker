@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (Core Book pp.194–207: Undertakings, travel vignettes, Add-ons; ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6020 lines / ~1325 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6020 lines / ~1360 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~803 KB of it `LITM_DATA`, incl. the 141 ready-made Challenges and 22 Journeys).
-- **`sw.js` `CACHE_VERSION`**: `litm-v87` (bump on every deploy)
+  coach, ~837 KB of it `LITM_DATA`, incl. the 147 ready-made Challenges and 30 Journeys / vignette sets).
+- **`sw.js` `CACHE_VERSION`**: `litm-v88` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -133,12 +133,15 @@ three sources in `_build/` and injected:
   threats → consequences). `inject.py` appends the kits to `LITM_DATA.themekits[type]` (`src:'Beaver Kin'`, `special`) and adds
   `LITM_DATA.factions`, `.challenges`, `.challengeNotes`. More supplements: add the file name to the `for sup in [...]` list.
 - `_build/core-challenges.json` — the **Core Book Vol. II (The Narrator), ch. V Challenges** (pp. 112–193, transcribed from the
-  owner's copy — no buyer details): **72 ready-made Challenges** (same schema as Beaver Kin plus `page`, `area` (Homestead & Village,
+  owner's copy — no buyer details; pp.194–207 added from a second upload): **72 ready-made Challenges + 6 Challenge Add-ons** (Adapted,
+  Ethereal, Desperate +✤✤, Fiery/Frozen/Thunderous, Mounted, Mysterious; threats may have only a `desc`) (same schema as Beaver Kin plus `page`, `area` (Homestead & Village,
   Outskirts & Fields, On the Trail, In the Wilds, Open Water, Forsaken Places, Town & City, The Castle, On the Battlefield, Blighted
   Badlands, Vaults of Darkness), `specials[]` ("Name: text" Special Features), immune Limits `{max:0, immune:true}` shown as "–", and
   Mighty aspects prefixed "Greatness:" where the book uses the crown icon) and **15 Journeys** (`journeys`: Landscape/Occasion, tags,
-  general Consequences, Vignettes — injected into `LITM_DATA.journeys`). Listed first in the `for sup in [...]` loop.
-  *Noble Banquet's p.175 vignettes were added from a later screenshot (7 vignettes).*
+  general Consequences, Vignettes — injected into `LITM_DATA.journeys`) **+ 3 Undertakings** (Crafting, Provisioning, Ritual)
+  **+ 5 vignette sets** (`kind:'Vignettes'`: Chance Encounters, Environmental Conditions, Mishaps, Locks & Traps, Poignant Moments). Listed first in the `for sup in [...]` loop.
+  *Noble Banquet's p.175 vignettes were added from a later screenshot (7 vignettes).* The starter adventure *The Heap-Thing
+  of Skunk Glen* (p.208+) is not included — the upload stops at p.210, before its Challenge profiles.
 - `_build/ravensdale-challenges.json` — **Hearts of Ravensdale ch. II Challenges — the Dales** (pp. 244–307, transcribed from the
   owner's copy — no buyer details): **55 Challenges + 8 Add-ons** (`addon:true`, shown "+✤ Add-on": Charms, Cold-Hearted,
   Hearthwitch, Herbalist, Invoker of Spells, Miasmic, Reclusive, Uncanny Awareness) **+ 1 template** (Speaking Beasts, `rating:0`),
@@ -228,8 +231,8 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 4 Beaver Kin**)
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
   - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
-    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**72 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?`; `challengeNotes[{src,text}]`
-  - `journeys` — **22** ready-made Journeys (15 Core Book + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking),
+    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**78 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?` (rating = number of ✤ it adds); `challengeNotes[{src,text}]`
+  - `journeys` — **30** (23 Core Book incl. 5 vignette sets + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking/Vignettes),
     src, page, area, desc, notes?[], tags[], general[], vignettes[{name,desc,cons[]}]}; used by the Journey montage (`jrReadyHTML`)
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
@@ -265,7 +268,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   progress:[{name,goal,cur,max}],   // progress/Limit tracks (gap #4); max 2–10, complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
-  journey:{dest, max(1–10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey, ref = its vignette name
+  journey:{dest, max(1–10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 80
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
     {id,t,kind:'turn'|'oracle'|'note'|'conseq'|'milestone'|'camp', text(editable prose),
@@ -465,6 +468,9 @@ the book's "1–6 steps, one Vignette per step" line, **🎲 Steps (d6)** (sets 
 (adds its story tags, skipping status-like ones), **🎲 Draw a vignette** (random unused) or tap a vignette chip, Tags, and General
 Consequences. A vignette added from the book keeps `ref`; its row gets a *what can happen* fold with the description and consequences
 (＋ status buttons / ✍ Write it via `chConsHTML`; writing closes the sheet and the Story offers *Back to the journey*).
+**Vignette sets** (`kind:'Vignettes'`: the Core Book's General Travel Vignettes, Locks & Traps, Poignant Moments) load *on top of*
+the current Journey — no reset, destination kept, no Steps/Tags buttons — so you can mix a trap or a storm into any road; each
+added vignette remembers its own source (`from`), so its consequences still show after you load another set.
 
 ### Solo play-loop bridges (seamless flow) ✅
 Cross-screen handoffs that close the solo loop without manual tab-hopping (all gated behind
@@ -966,7 +972,7 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   (`chTrack`) adds its Limits as empty foe tracks (Limit = max) and its starting statuses, like the Profile Builder; **📓 Log**.
 
 ### Core Book Challenges (2026-12-18) ✅ (data only — no rule changes)
-- The **72 Core Book Challenges** (Vol. II ch. V) join the Beaver Kin ones in **Oracle → More tools → Ready-made Challenges**. The picker
+- The **72 Core Book Challenges** (Vol. II ch. V) and its **6 Challenge Add-ons** (pp.206–207, "+✤"/"+✤✤ Add-on") join the Beaver Kin ones in **Oracle → More tools → Ready-made Challenges**. The picker
   is grouped by *source — area* (`chOptions`, `<optgroup>`); each card shows *Core Book, p. N · area*, **Special features**, and an
   immune Limit as **"–"** ("Immune — this Limit can't be reached"); **Track this Challenge** skips immune Limits, and a starting status
   written "a-2 or b-2" tracks the first option (`chStatus`).
