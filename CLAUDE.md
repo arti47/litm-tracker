@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5970 lines / ~1109 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5970 lines / ~1231 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~590 KB of it `LITM_DATA`, incl. the 77 ready-made Challenges).
-- **`sw.js` `CACHE_VERSION`**: `litm-v85` (bump on every deploy)
+  coach, ~710 KB of it `LITM_DATA`, incl. the 141 ready-made Challenges).
+- **`sw.js` `CACHE_VERSION`**: `litm-v86` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -138,7 +138,13 @@ three sources in `_build/` and injected:
   Badlands, Vaults of Darkness), `specials[]` ("Name: text" Special Features), immune Limits `{max:0, immune:true}` shown as "–", and
   Mighty aspects prefixed "Greatness:" where the book uses the crown icon) and **15 Journeys** (`journeys`: Landscape/Occasion, tags,
   general Consequences, Vignettes — kept in the file, **not yet injected**). Listed first in the `for sup in [...]` loop.
-  *Book page 175 (Noble Banquet's other vignettes) was not in the upload.*
+  *Noble Banquet's p.175 vignettes were added from a later screenshot (7 vignettes).*
+- `_build/ravensdale-challenges.json` — **Hearts of Ravensdale ch. II Challenges — the Dales** (pp. 244–307, transcribed from the
+  owner's copy — no buyer details): **55 Challenges + 8 Add-ons** (`addon:true`, shown "+✤ Add-on": Charms, Cold-Hearted,
+  Hearthwitch, Herbalist, Invoker of Spells, Miasmic, Reclusive, Uncanny Awareness) **+ 1 template** (Speaking Beasts, `rating:0`),
+  with `secrets[]` ("Label: text"), and **7 Journeys** (not yet injected). Areas: Dalish Village, Across the Dale, Paths & Crossroads,
+  Dalish Hills & Woodlands, Ruins of Gwyrdolin, Wetland & Lake, Remote Outland, Aldenweald, Craggen Highlands. Its `challengeNote`
+  (Secrets + Add-ons) shows only on its own Challenges (`challengeNotes` are now `{src,text}`).
 - `_build/fonts/cinzel-sub.woff2` — **Cinzel** display font (OFL, `_build/fonts/OFL-Cinzel.txt`), Latin subset,
   wght 600–700 (~21 KB). `inject.py` base64-embeds it at the `__CINZEL_WOFF2_B64__` marker in `base.html`'s
   `@font-face` (headings/titles only; body stays system sans). Offline-safe.
@@ -222,7 +228,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 4 Beaver Kin**)
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
   - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
-    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**72 Core Book + 5 Beaver Kin**); `challengeNotes[]`
+    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**72 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?`; `challengeNotes[{src,text}]`
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
     Possessions); those five are now supplied authoritatively by `_build/specials-override.json`
@@ -955,6 +961,11 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   immune Limit as **"–"** ("Immune — this Limit can't be reached"); **Track this Challenge** skips immune Limits, and a starting status
   written "a-2 or b-2" tracks the first option (`chStatus`).
 
+### Hearts of Ravensdale Challenges (2026-12-18) ✅ (data only — no rule changes)
+- The Dales chapter's **55 Challenges, 8 Add-ons and the Speaking Beasts template** join Ready-made Challenges (picker grouped
+  *Hearts of Ravensdale — area*; Add-ons labelled "(Add-on)" and "+✤ Add-on", the template "Template"; an empty Limits list shows "—").
+  Supplement notes show only under their own source's Challenges.
+
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of
   leaving an "Unnamed Hero" slot; picking a Hero there replaces the blank placeholder.
@@ -1106,7 +1117,7 @@ remaining items need Core-Book/notebook source text not reachable in this enviro
 ### Phase 8 — Narrator-adjacent (optional / separate companion)
 *Out of scope for a pure player app, but defined in the rules — consider a sibling Narrator
 app rather than bloating this one (cf. the TOR2E Loremaster companion).* 
-- [~] **Challenge / adversary profiles** — *(ready-made: all 72 Core Book + 5 Beaver Kin profiles are in Oracle → Ready-made Challenges, 2026-12-18; a Narrator-side editor is still open)* — Might-by-aspect, tags & statuses, Limits, Special
+- [~] **Challenge / adversary profiles** — *(ready-made: all 72 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin profiles are in Oracle → Ready-made Challenges, 2026-12-18; a Narrator-side editor is still open)* — Might-by-aspect, tags & statuses, Limits, Special
       Features, Vulnerabilities (e.g. the Winter Creature Pack: Wintershade, Mylings, icy
       crossings — already in the notebook).
 - [ ] **Frames of Play** — *The Mountain* (single central Series Challenge) and *The

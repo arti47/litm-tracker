@@ -3604,24 +3604,24 @@ function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name
     const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
   save(); renderStatuses(); if(typeof renderAll==='function') renderAll(); oracleAdd('Challenge', nm+' ('+c.roles+') enters the scene'); toast(nm+' added — its Limits are tracked on the Scene tab'); }
 function chOptions(C,sel){ const g=[]; C.forEach((x,i)=>{ const k=(x.src||'')+(x.area?' — '+x.area:''); let o=g.find(y=>y.k===k); if(!o) g.push(o={k,i:[]}); o.i.push(i); });
-  return g.map(o=>'<optgroup label="'+esc(o.k)+'">'+o.i.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(C[i].name)+'</option>').join('')+'</optgroup>').join(''); }
+  return g.map(o=>'<optgroup label="'+esc(o.k)+'">'+o.i.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(C[i].name)+(C[i].addon?' (Add-on)':'')+'</option>').join('')+'</optgroup>').join(''); }
 function drawReadyChallenges(b){
   const C=litmChallenges(); if(!C.length){ b.innerHTML='<p class="hint">No ready-made Challenges loaded.</p>'; return; }
   const sel=Math.min(_or.ch||0,C.length-1), c=C[sel];
   let h='<h3>Ready-made Challenges</h3><p class="plain" style="margin-top:0">Narrator material from the Core Book and supplements — in solo play you run them yourself. <b>Track this Challenge</b> puts its Limits and starting statuses on the Scene tab.</p>'
     +'<label class="fld"><span>Challenge</span><select id="ch_sel" aria-label="Ready-made Challenge">'+chOptions(C,sel)+'</select></label>'
-    +'<div class="ch-card" data-bot="challenge" data-bot-name="'+esc(c.name)+'"><div class="ch-hd"><b>'+esc(c.name)+'</b> <span class="muted">'+'✤'.repeat(c.rating||0)+' · '+esc(c.roles)+'</span></div>'
+    +'<div class="ch-card" data-bot="challenge" data-bot-name="'+esc(c.name)+'"><div class="ch-hd"><b>'+esc(c.name)+'</b> <span class="muted">'+(c.addon?'+✤ Add-on':c.rating?'✤'.repeat(c.rating):'Template')+' · '+esc(c.roles)+'</span></div>'
     +'<div class="sub muted" style="margin-top:2px">'+esc(c.src||'')+(c.page?', p. '+c.page:'')+(c.area?' · '+esc(c.area):'')+'</div>'
     +'<p class="sub" style="margin:6px 0">'+esc(c.desc)+'</p>'
     +(c.notes||[]).map(n=>'<p class="sub muted" style="margin:0 0 4px">'+esc(n)+'</p>').join('')
-    +'<div class="ch-grid"><div><div class="ch-lb">Limits</div>'+c.limits.map(l=>'<div><b>'+esc(l.name.toUpperCase())+' '+(l.immune?'–':l.max)+'</b>'+(l.immune?'<div class="sub">Immune — this Limit can\'t be reached</div>':'')+(l.then?'<div class="sub">'+esc(l.then)+'</div>':'')+'</div>').join('')
+    +'<div class="ch-grid"><div><div class="ch-lb">Limits</div>'+c.limits.map(l=>'<div><b>'+esc(l.name.toUpperCase())+' '+(l.immune?'–':l.max)+'</b>'+(l.immune?'<div class="sub">Immune — this Limit can\'t be reached</div>':'')+(l.then?'<div class="sub">'+esc(l.then)+'</div>':'')+'</div>').join('')+(c.limits.length?'':'<div class="sub">—</div>')
     +'<div class="ch-lb">Tags &amp; statuses</div><div class="sub">'+(c.tags||[]).concat(c.statuses||[]).map(esc).join(' · ')+'</div>'
     +((c.mighty||[]).length?'<div class="ch-lb">Mighty aspect</div><div class="sub">'+c.mighty.map(esc).join(' · ')+'</div>':'')
     +((c.specials||[]).length?'<div class="ch-lb">Special features</div>'+c.specials.map(t=>{ const i=t.indexOf(': '); return '<div class="sub" style="margin-bottom:4px">'+(i>0?'<b>'+esc(t.slice(0,i))+'.</b> '+esc(t.slice(i+2)):esc(t))+'</div>'; }).join(''):'')
     +((c.secrets||[]).length?'<div class="ch-lb">Secrets</div>'+c.secrets.map(t=>'<div class="sub" style="font-style:italic">'+esc(t)+'</div>').join(''):'')+'</div>'
     +'<div><div class="ch-lb">Threats &amp; consequences</div>'+c.threats.map(t=>(t.name?'<div class="ch-th"><b>'+esc(t.name.toUpperCase())+'</b> '+esc(t.desc)+'</div>':'<div class="ch-th"></div>')+t.cons.map(x=>chConsHTML(x,c.name)).join('')).join('')+'</div></div>'
     +'<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="ch_track" data-bot="ch-track">👹 Track this Challenge</button><button class="btn sm ghost" id="ch_log">📓 Log to journal</button></div></div>'
-    +(LITM_DATA.challengeNotes||[]).map(n=>'<p class="hint" style="margin-top:10px">'+esc(n)+'</p>').join('');
+    +(LITM_DATA.challengeNotes||[]).filter(n=>typeof n==='string'||n.src===c.src).map(n=>'<p class="hint" style="margin-top:10px">'+esc(n.text||n)+'</p>').join('');
   b.innerHTML=h;
   $('ch_sel').onchange=e=>{ _or.ch=+e.target.value; drawOracle(litmOracle()); };
   $('ch_track').onclick=()=>chTrack(sel);

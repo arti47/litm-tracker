@@ -1,0 +1,4350 @@
+{
+ "_source": "Legend in the Mist: Hearts of Ravensdale, ch. II Challenges — the Dales (pp. 244–307). Transcribed from the owner's copy; no buyer details.",
+ "challenges": [
+  {
+   "name": "Close-Knit Circle",
+   "rating": 2,
+   "roles": "Aggressor, Influence, Obstacle",
+   "src": "Hearts of Ravensdale",
+   "page": 244,
+   "area": "Dalish Village",
+   "desc": "Every village has one: a group of bullies, a clique of householders, an informal council of oldtimers, or a club of laborers – they spend the day together, socializing and throwing their weight around outsiders. Those who get in their way are soon removed with the twin weapons of rumors and shame. A Hero whose reject Limit is maxed becomes the target of Ostracism (page 251).",
+   "notes": [
+    "Being accepted is difficult, requiring the approval of the ringleader by proving oneself through a gauntlet of tasks. These can include anything from playing pranks on the circle's enemies, doing the circle's work for them, or joining them for some foolhardy activity."
+   ],
+   "limits": [
+    {
+     "name": "scare",
+     "max": 3
+    },
+    {
+     "name": "disband",
+     "max": 5
+    },
+    {
+     "name": "gain trust",
+     "max": 4,
+     "then": "The Hero becomes a posse member or can replace a theme with a Close-Knit Circle theme."
+    }
+   ],
+   "tags": [
+    "exclusive",
+    "skilled at [labor/role]",
+    "thick as thieves"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "specials": [
+    "Join the Club: Whenever a Hero takes action to gain the Close-Knit Circle's trust, the circle first deals one of their Haze Consequences."
+   ],
+   "threats": [
+    {
+     "name": "Bully",
+     "desc": "Gather around, telling inside jokes while pointing at someone",
+     "cons": [
+      "Speak ill of their victim to the other villagers (rejected-2)",
+      "Confront their victim directly (embarrassed-2 or intimidated-2)",
+      "Mock or break something important to their victim (scratch an item or confidence tag)",
+      "Use their connections to undermine someone's efforts (Blocked or New Challenge: Crafty Rumormonger (CBII 114), or Respected Elder (CBII 117))"
+     ]
+    },
+    {
+     "name": "Haze",
+     "desc": "Goad someone to do more tasks for the circle and prove their loyalty, bravery, or intelligence",
+     "cons": [
+      "Condition the newcomer's place on doing what they asked (Blocked and Complication)",
+      "Mock their efforts in front of other villagers (humiliated-2 and rejected-1)",
+      "Demand the newcomer take a vow of secrecy (tight-lipped-3)",
+      "Demean the newcomer by revealing that a seemingly innocent task was really harmful (rejected-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Curdle Curse",
+   "rating": 2,
+   "roles": "Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 246,
+   "area": "Dalish Village",
+   "desc": "A terrible curse performed by spiteful witches or miserable Creatures that turns milk sour and grows (undesired) mold on cheese and bread. It's the bane of farmers whose livelihood depends on dairy and produce.",
+   "limits": [
+    {
+     "name": "cleanse",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "foul stench"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Contaminate",
+     "desc": "A rank smell wafts through the air",
+     "cons": [
+      "The stores are spoiled (Complication, village is starving-1, reduce supplies by 1 tier, or scratch all dairy-related tags)",
+      "Spoiled food causes disease to spread (Ill Tidings or villagers are sick-1)",
+      "Vermins are attracted (New Challenge: Plague Rats (CBII 162), or Swarm of Insects, (CBII 183))"
+     ]
+    },
+    {
+     "name": "Reek",
+     "desc": "The state of the food makes you retch",
+     "cons": [
+      "Your clothes stink of spoiled milk (reeking-2)",
+      "The food's rank stench or taste is gross (queasy-3)"
+     ]
+    },
+    {
+     "name": "Befoul spirits",
+     "desc": "People scowl and blame one another for bringing this curse about",
+     "cons": [
+      "Mistrust grows (the village gains distrustful-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Drowned Cellar",
+   "rating": 2,
+   "roles": "Countdown, Obstacle",
+   "src": "Hearts of Ravensdale",
+   "page": 246,
+   "area": "Dalish Village",
+   "desc": "The cellar of a homestead is flooding, due to heavy rains, a diverted stream, or a mean curse. A trapped person, a keepsake, or some other vital item is down there and must be saved; alternatively, the Heroes are caught inside. The Heroes must wade in to reach who or what they wish to save, wade out to escape the rising water, or both, all before the cellar is completely flooded.",
+   "notes": [
+    "The status flooded hinders movement, except for diving; being panicked hinders clear thinking and focused action, as well as reactions to resist drowning."
+   ],
+   "limits": [
+    {
+     "name": "wade in",
+     "max": 4
+    },
+    {
+     "name": "wade out",
+     "max": 4
+    },
+    {
+     "name": "flooded",
+     "max": 4,
+     "then": "Items are destroyed (Ill Tidings or scratch tags) and NPCs and Heroes still in the cellar begin to Drown. Optionally, the cellar and house collapse."
+    }
+   ],
+   "tags": [
+    "muddied water"
+   ],
+   "statuses": [
+    "panicked-2 (persons trapped inside)"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Flood",
+     "desc": "The cellar walls and ceiling are streaming water which continues to pool",
+     "cons": [
+      "The water level rise (flooded-1)",
+      "The water destroys supplies or other important stockpiles (reduce by 2 tiers, or scratch a tag)",
+      "The water destroys household keepsakes or another important item (scratch a tag)",
+      "The house itself begins to crumble under the strain (Ill Tidings)"
+     ]
+    },
+    {
+     "name": "Chaos",
+     "desc": "A person or a pet is revealed to be trapped down there!",
+     "cons": [
+      "Everyone is shouting, the noise is deafening (give panicked-1 to all present)",
+      "A cabinet, barrel, or crumbling rocks from the walls fall and block the way",
+      "Someone becomes tangled-2 in the debris"
+     ]
+    },
+    {
+     "name": "Drown",
+     "desc": "Someone's head goes underwater",
+     "cons": [
+      "The person underwater is drowning-1"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GritSmelter",
+   "rating": 2,
+   "roles": "Influence, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 247,
+   "area": "Dalish Village",
+   "desc": "GritSmelter, known in the Dales as Laura Gritsmelter, is a Twilight Emissary of the Emerald (Burnt) Branch embodying an aspect of enduring belief in humankind, sent to seek and forge new heroes. She works at a village for a few years as a blacksmith, while forging the qualities she seeks in the locals. When her work is done or if she is suspected, she packs up and goes to another village.",
+   "notes": [
+    "When a Hero shows at her forge for everyday smithing needs, they will be subjected to questions that will put their Quests at risk and in conflict in order to reveal their true self, timed with the blows of the hammer. This process (represented as a Complication) causes intense emotional distress, but in the end, it brings out one's potential, encouraging Heroes to mark Abandon or Milestone based on what is said. Alternatively, give forged-3 and force a theme change when forged (6) is maxed.",
+    "GritSmelter wears an impeccable human guise and is not designed to have her true self revealed, except by the most resourceful and astute Heroes. She is often described as a middle-aged dark-skinned \"giant\", towering over other folk in her leathery bear-hide apron."
+   ],
+   "limits": [
+    {
+     "name": "excuse yourself",
+     "max": 5
+    }
+   ],
+   "tags": [
+    "careful choice of words",
+    "eye for detail",
+    "read people like an open book"
+   ],
+   "statuses": [
+    "no-nonsense-3"
+   ],
+   "mighty": [
+    "Impeccable guise (human she's in love with)",
+    "Potent spirit"
+   ],
+   "threats": [
+    {
+     "name": "Chat",
+     "desc": "Make casual conversation while weaving in some personal questions",
+     "cons": [
+      "Learn more about the Hero and their Quests (Exposure)",
+      "Tell the Hero to stay a little longer, as she's almost done (compelled-to-stay-3)"
+     ]
+    },
+    {
+     "name": "Forge courage",
+     "desc": "Hammer away while heavily hinting at a Hero's fear, wish, or secret",
+     "cons": [
+      "Confront the Hero with the possibility of losing what is dear to them, not getting what they crave, or their secret revealed (Complication and worried-3)"
+     ]
+    },
+    {
+     "name": "Forge wisdom",
+     "desc": "Gently broach unusual topics such as the Unseen or what's beyond the Dales",
+     "cons": [
+      "Face the Hero with a broader reality (Complication and awed-3 or contemplative-3)"
+     ]
+    },
+    {
+     "name": "Forge fate",
+     "desc": "Inquire about an important decision the Hero has not yet made or isn't even aware of yet",
+     "cons": [
+      "Press the point until the Hero makes a choice, at least in words (Complication and compelled-to-answer-3)"
+     ]
+    },
+    {
+     "name": "Forge in fire",
+     "desc": "Give a wry, disappointed leer: \"If words cannot forge you, then life shall.\"",
+     "cons": [
+      "Make a Hero fearful of the dangers life may bring (reclusive-4)",
+      "Adversity strikes in the Hero's life, turning fortunes (Complication)",
+      "Soon thereafter, calamity strikes (New Challenge: Local Disaster, page 248)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Inviolable Place",
+   "rating": 3,
+   "roles": "Obstacle",
+   "src": "Hearts of Ravensdale",
+   "page": 248,
+   "area": "Dalish Village",
+   "desc": "The Inviolable Place is a location that is forbidden or taboo to enter under most circumstances – a Wise One's cabin, a sacred grotto, a gated cemetery, an exclusive social gathering, a locked garden, etc. Getting in without being seen is difficult, but not impossible. Getting caught can have severe social Consequences.",
+   "notes": [
+    "Such a place is often guarded by a Grumpy Keeper around (CBII 114)."
+   ],
+   "limits": [
+    {
+     "name": "gain entry",
+     "max": 5
+    },
+    {
+     "name": "caught",
+     "max": 3,
+     "then": "A Hero is chastised (shamed-4 and ill-repute-2), imprisoned (restrained-5), or faces a New Challenge."
+    }
+   ],
+   "tags": [
+    "forbidden",
+    "locked or walled off"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Repel",
+     "desc": "As you face the next obstacle on your way in, your heart is beating in your chest; you really shouldn't be here",
+     "cons": [
+      "Someone begins to suspect you are here (suspecting-1 on caught)",
+      "You accidentally make a ruckus (Exposure or suspecting-1 on caught)",
+      "Upon closer inspection, this place is better guarded than you'd thought (gain second fence, warding shrine, guard dog, etc.)",
+      "The entryway you tried is far too fortified or the lock is too much for you (Blocked)",
+      "There's something your way (New Challenge: Puzzle or Riddle Door, or Snare or Bear Trap (CBII 203)).",
+      "You think you've gained entry, but realize you're in a dead-end hallway, outbuilding, or other distraction (lost-2 or confused-2)",
+      "You become more anxious (worried-2) or get second thoughts (disheartened-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Local Disaster",
+   "rating": 3,
+   "roles": "Aggressor, Countdown",
+   "src": "Hearts of Ravensdale",
+   "page": 248,
+   "area": "Dalish Village",
+   "desc": "A rare disturbance to the Dales' peaceful atmosphere, a Local Disaster is a force of nature that threatens an entire community. These can take the form of a fire, flood, mudslide, or storm. Although they cannot be completely stopped, they can be weathered – but only with the help of the community.",
+   "notes": [
+    "You can replace avert with extinguish for a fire, divert for flood or mudslide, survive for a blizzard, etc.",
+    "Giving avert or lessening or reducing devastated are Adventure-level actions, encompassing the village."
+   ],
+   "limits": [
+    {
+     "name": "avert",
+     "max": 4
+    },
+    {
+     "name": "escape",
+     "max": 3
+    },
+    {
+     "name": "devestate",
+     "max": 4,
+     "then": "The disaster overcomes the entire settlement, completely leveling it (Ill Tidings)."
+    }
+   ],
+   "tags": [
+    "blazing inferno, relentless torrent, freezing sleet, or blistering winds"
+   ],
+   "statuses": [
+    "panicked-2 (the community)"
+   ],
+   "mighty": [
+    "Force of nature"
+   ],
+   "threats": [
+    {
+     "name": "Lay waste",
+     "desc": "The disaster rampages through the village",
+     "cons": [
+      "Grow in intensity or scope, destroying small structures (devastated-1 or Ill Tidings)",
+      "Destroy barricades or break through containment attempts (scratch barricade tag or reduce status on avert by 1 tier)",
+      "A fallen tree or debris blocks the path (Blocked or reduce escape by 1 tier) or hits someone (crushed-3 and/or trapped-3)"
+     ]
+    },
+    {
+     "name": "Endanger",
+     "desc": "A shout comes from somewhere, desperately calling for help",
+     "cons": [
+      "A helpless villager is trapped (Complication) or a beloved pet runs unknowingly into danger (New Challenge: Runaway Farm Animal, CBII 127)",
+      "Someone is caught directly in the calamity (burned-4, drowning-4, crushed-4, or battered-4)",
+      "Chaos erupts, scattering townsfolk (give panicked-2 to all villagers)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Masked Rascals",
+   "rating": 2,
+   "roles": "Quarry, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 249,
+   "area": "Dalish Village",
+   "desc": "Despite being raised by well-respected Dalespeople, some youth still find an outlet in mischief and mayhem. These adolescents are up to no good, donning masks under the cover of night to pull devious pranks on unsuspecting villagers. In some Dales, this is seen as a rite of passage or is taken as a part of seasonal festivals. Even if caught or suspected, their parents will always rush to their defense, claiming that their \"little angels would never do such a thing\".",
+   "limits": [
+    {
+     "name": "scare",
+     "max": 3
+    },
+    {
+     "name": "convince",
+     "max": 3
+    },
+    {
+     "name": "catch or escape",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "favored children",
+    "masked faces",
+    "practiced liars",
+    "sticky trap, farting cushion, irritating powder, or rotten egg",
+    "slingshot"
+   ],
+   "statuses": [
+    "mischievous-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Prank",
+     "desc": "Snicker deviously as they concoct their next prank",
+     "cons": [
+      "Target someone with an annoying but harmless prank (annoyed-2, embarrassed-2, tripped-2, stinky-2, or spooked-2)",
+      "Swipe something that caught their attention (scratch an item tag)",
+      "Their trick goes wrong, hurting themselves or others (grazed-1 or bruised-2)",
+      "Anger the wrong target (New Challenge: Imposing Pet, CBII 115) or Curse Eater, page 264)"
+     ]
+    },
+    {
+     "name": "Lie",
+     "desc": "Blame the Heroes for a prank they just pulled",
+     "cons": [
+      "People believe them (Complication)",
+      "Claim things that never happened, proudly and with a bold face (reduce convinced on another Challenge by 1 tier)"
+     ]
+    },
+    {
+     "name": "Scatter",
+     "desc": "Start to run away, breaking into several groups",
+     "cons": [
+      "Run through paths they know very well (gain escaping-1 and add muddy slopes, thick foliage, or cart in the way)",
+      "Escape into someone's house, or through a gap too narrow (Blocked)",
+      "Their parents arrive to defend them (New Challenge: Commoner, CBII 113) or Respected Elder, CBII 117)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hearthwitch",
+   "addon": true,
+   "rating": 1,
+   "roles": "Obstacle, Support",
+   "src": "Hearts of Ravensdale",
+   "page": 249,
+   "area": "Dalish Village",
+   "desc": "Hearth Witches care for a home, a hearth, or a shrine (page 275), sprinkling dried fragrant herbs and crackling burrs into their fires to infuse them with Unseen power. The folk magic they perform is enhanced by the tended status of their hearth, strengthening their defenses (reducing Hero action Power) and increasing their magical aptitude (reducing Hero reaction Power). However, every spell that draws upon the fire or the shrine also drains its magic (untended-1).",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "tended-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Protect the home",
+     "desc": "The hearth blazes as the witch begins to chant over it",
+     "cons": [
+      "Designate their hearth as a sanctuary to repel unwanted guests (give warded-against-[choose]-3 to the area)",
+      "Bless the defenders (give invigorated-2, warded-against-harm-2, or reduce negative statuses by 2 tiers)",
+      "Hex invaders (clouded-senses-2, unsteady-2 or entangled-2)",
+      "Beseech a guardian spirit to come forth (New Challenge: House Hob, CBII 115, Boggart, CBII 124, or Moldering Jack, CBII 126)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "Sweep away dirt, clean, and ritually energize a home or shine (tended-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mrowkin",
+   "rating": 2,
+   "roles": "Quarry, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 250,
+   "area": "Dalish Village",
+   "desc": "A mrowkin is a long-legged feline with a human-like face, native to the Dales (some say with a distant relationship to Creatures of Twilight). They are intelligent and malicious and enjoy stealing food and breaking fragile ceramics. Some people manage to gain a mrowkin's affections by feeding them vermin hearts, but their wild nature makes them difficult to truly be tamed.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 2
+    },
+    {
+     "name": "catch",
+     "max": 4
+    },
+    {
+     "name": "bribe",
+     "max": 2
+    },
+    {
+     "name": "bond",
+     "max": 5
+    }
+   ],
+   "tags": [
+    "nimble"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Prowl",
+     "desc": "A window is slightly nudged, or a tail is seen for a moment",
+     "cons": [
+      "Knock down an item (scratch a tag) hitting a person (stunned-2)",
+      "Cause a ruckus that attracts attention (Exposure)",
+      "Rummage through the pantries (short-on-supplies-1)",
+      "Meow and make noises late into the night (tired-2 or distracted-2)",
+      "Invite other Mrowkin to the feast (gain Adventure: Infestation)"
+     ]
+    },
+    {
+     "name": "Pester",
+     "desc": "Stay low and sway its tail while smirking deviously",
+     "cons": [
+      "Suddenly scratch at someone (bleeding-1 or embarrassing face scratch)",
+      "Disappear behind something (gain hidden-2)",
+      "Escape down a narrow opening (Blocked or reduce caught by one tier)"
+     ]
+    },
+    {
+     "name": "Parley",
+     "desc": "Sit straight and stare, as if it wants something",
+     "cons": [
+      "It is strangely adorable (charmed-1)",
+      "It grimaces at an offering (reduce bribed by one tier)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Neighbor with a Secret",
+   "rating": 2,
+   "roles": "Charge, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 251,
+   "area": "Dalish Village",
+   "desc": "A local is keeping a major secret and will go to great lengths to hide it. If uncovered, their secret may expose others to danger or reveal something terrible (Ill Tidings), giving them a good reason to hide it from others.",
+   "notes": [
+    "To uncover the secret, the Heroes should investigate as usual; it may be guarded in an Inviolable Place (page 248). If they are set to help protect it, they might need to overcome other Challenges threatening to expose this one such as a Crafty Rumormonger (CBII 114), Masked Rascals (page 249), or a Respected Elder (CBII 117)."
+   ],
+   "limits": [
+    {
+     "name": "scare",
+     "max": 3
+    },
+    {
+     "name": "expose",
+     "max": 3
+    }
+   ],
+   "tags": [],
+   "statuses": [
+    "tight-lipped-2",
+    "paranoid-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Lurk",
+     "desc": "Be seen in an unlikely place, appearing shifty",
+     "cons": [
+      "Slip into a concealed area like a dark forest or a tight alley",
+      "Look around, becoming increasingly nervous (gain alert-2)",
+      "Confront someone following them (Exposure)",
+      "Turn a corner and disappear from a pursuer (Blocked)"
+     ]
+    },
+    {
+     "name": "Withhold",
+     "desc": "Avoid the subject, deny, deflect, or blame others",
+     "cons": [
+      "Provide acceptable excuses or alibi (reduce exposed by 1)",
+      "Seem innocent in front of others, making the Hero look bullyish or nosy (ill-repute-2)",
+      "Provide a false lead, which turns out to be a dead end (Blocked)",
+      "Threaten \"Back off!\", warning of dire consequences (browbeaten-1, Complication)",
+      "Circle the conversation (frustrated-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ostracism",
+   "rating": 2,
+   "roles": "Aggressor, Charge",
+   "src": "Hearts of Ravensdale",
+   "page": 251,
+   "area": "Dalish Village",
+   "desc": "When a villager is a known criminal, accused of unDalish acts or forbidden practices, or in some cases is just different from the other folk in the Dale, they may inevitably become a pariah and a social outcast. This could happen when a rejected or ill-repute Limit is maxed.",
+   "notes": [
+    "These undesirables are constantly bullied by their neighbors, sometimes stemming from the actions of a Crafty Rumormonger (CBII 114) a Close-Knit Circle (page 244), or a Respected Elder (CBII 117). If things are allowed to escalate, the village will rally as a mob to take matters into their own hands.",
+    "Placated/outraged is a polar status."
+   ],
+   "limits": [
+    {
+     "name": "placate",
+     "max": 4
+    },
+    {
+     "name": "outrage",
+     "max": 4,
+     "then": "The village decides to expel the pariah as an angry mob (Commoner militia (CB2, page 113) with Adventure: Mob)"
+    }
+   ],
+   "tags": [
+    "prejudice"
+   ],
+   "statuses": [
+    "outraged-1"
+   ],
+   "mighty": [
+    "United in fear or anger (authority figures)"
+   ],
+   "threats": [
+    {
+     "name": "Vilify",
+     "desc": "Whisper among themselves, leering at the pariah",
+     "cons": [
+      "The pariah's presence or actions unnerves the villagers (gain outraged-1)",
+      "Slanderous rumors and stories blow out of proportion ([vicious new rumor] or ashamed-2)",
+      "Someone is accused of associating with the outcast (gain ill-repute-2)",
+      "Refuse or deny interaction with the pariah, lest they be implicated (Blocked)"
+     ]
+    },
+    {
+     "name": "Confront",
+     "desc": "A voice from the crowd yells out, \"We don't want you here!\"",
+     "cons": [
+      "Someone steps up to lead the crowd against the pariah (New Challenge: Commoner rabble-rouser, CBII 113)",
+      "The Red Marshals are called to deal with the pariah, who is accused of looking for trouble (New Challenge: Red Marshal, page 265)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Canny Murder",
+   "rating": 3,
+   "roles": "Aggressor, Sapper, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 256,
+   "area": "Across the Dale",
+   "desc": "This murder of crows employs surprising deviousness to steal from cornfields or fruit orchards. They could be ordinary crows, or act as familiars to a Creature of Twilight. Mere scarecrows won't deter this murder but Dalesfolk who turn to their Wise One can receive various wards that might keep the crows away.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "scare away",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "remarkable craftiness",
+    "spiteful",
+    "swift flying"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Loom",
+     "desc": "A dozen or so ravens sit silently on fences and trees, staring with interest",
+     "cons": [
+      "Watch carefully and learn a small but important detail (Exposure)",
+      "Unnerve someone with their presence or sheer numbers (scared-2)"
+     ]
+    },
+    {
+     "name": "Caw",
+     "desc": "As the crows gather, the air fills with shrill squawks",
+     "cons": [
+      "Their cries attract many more crows (gain Adventure: massive flock)",
+      "Repeat someone's overheard secrets through uncanny mimicry (Exposure)"
+     ]
+    },
+    {
+     "name": "Harrass",
+     "desc": "A flock of darkness covers the sky as the murder circles their intended victim",
+     "cons": [
+      "Attack a victim with pecks and scratches (bleeding-2)",
+      "Steal a valuable item or send it crashing down from the sky (scratch an item tag)",
+      "Swoop in and swarm a group (give multiple targets distracted-2)",
+      "Devour crops or food (short-on-supplies-2 or scratch food tags)",
+      "Harass and lure a vicious predator into a village (New Challenge: Big Cat, CBII 138)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chained Hound",
+   "rating": 3,
+   "roles": "Aggressor, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 257,
+   "area": "Across the Dale",
+   "desc": "The eastern and southern Dales are sometimes haunted by an ill omen from the Wanderlands: an emaciated hunting dog with eyes like embers dragging a rusted iron chain behind it that burns with a deathly fire. It runs wildly through the countryside, avoided by all who know the tales of the misfortune it brings, digging in Old Kingdom ruins and disturbing the dead from their restless sleep.",
+   "notes": [
+    "The doomed status is a curse that promises a gruesome end if it exceeds its Limit. It can only be removed by a practitioner with the power to remove curses, such as a Curse Eater."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3,
+     "then": "The Hound turns to ashes and the cursed burning chain attaches itself to a new victim."
+    },
+    {
+     "name": "restrain",
+     "max": 3
+    },
+    {
+     "name": "escape",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "immense hound",
+    "supernatural senses"
+   ],
+   "statuses": [
+    "rabid-3",
+    "alert-2"
+   ],
+   "mighty": [
+    "Relentless ferocity (hold leash)"
+   ],
+   "secrets": [
+    "Chain: During the War of Thaumaturges, large hunting dogs were \"enlisted\" by the Wight Sorcerers of Old Gwyrdolin by use of cursed chains infused with Wanecraft, which unnaturally extended the Hound's life and ferocity. If the curse of the chain is cleansed (5), the poor animal would finally find its peace."
+   ],
+   "threats": [
+    {
+     "name": "Howl",
+     "desc": "Its howl echoes in the darkness with its chain aglow",
+     "cons": [
+      "Bay loudly as if calling on tragedy (doomed-1)",
+      "Sends shivers down the spines of all who hear its howl or look upon it (disheartened-2)",
+      "Turn the grass ashen and sap good fortune (cursed-2, doomed-2, or burn a good fortune tag to all nearby)"
+     ]
+    },
+    {
+     "name": "Maim",
+     "desc": "Snarl aggressively, its eyes smoldering",
+     "cons": [
+      "Clamp its jaws and shake (grabbed-2, wounded-2, and doomed-3)",
+      "Pounce and hold someone down (restrained-3 and doomed-2)"
+     ]
+    },
+    {
+     "name": "Chain",
+     "desc": "The Hound's crackling chain flaps and whips about, as if by itself",
+     "cons": [
+      "Burn anyone nearby or trying to hold it (doomed-2, burned-2, and difficult to heal)",
+      "Direct the Hound toward a source of mystic power (marked-3)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dire Skunk",
+   "rating": 2,
+   "roles": "Aggressor, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 257,
+   "area": "Across the Dale",
+   "desc": "One of the worst uninvited guests a Dalesperson could have, this animal is almost as big as a sheep. They make dens near homes and barns, coming out to steal food during the night. Surprisingly aggressive, their most potent weapon is a foul-smelling spray – no one wants to associate with anyone stinking of skunk.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "repel or scare",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "sensitive nose"
+   ],
+   "statuses": [
+    "aggressive-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "Remedy: Thankfully, there are some home remedies that can remove a skunk's stench, such as a vinegar bath, tomato bandages, or pungent herbal poultices. These same remedies can also overpower a skunk's nose, driving it away."
+   ],
+   "threats": [
+    {
+     "name": "Threaten",
+     "desc": "Raise its hindquarters and tail to make itself look bigger",
+     "cons": [
+      "Swipe or bite at anything that gets too close (wounded-2)",
+      "Snarl, growing (gain aggressive-2) or scaring attackers (frightened-2)",
+      "Spray a rancid liquid from its rear (putrid-stench-4 and difficult to remove, with disgusted-2 to all people)"
+     ]
+    },
+    {
+     "name": "Forage",
+     "desc": "Sniff at the air for something good to eat",
+     "cons": [
+      "Dig out crops or break into the food stores (short-on-supplies-1 or Ill Tidings)",
+      "Scurry away through a hole it made (Blocked)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Exasperated Farmer",
+   "rating": 2,
+   "roles": "Charge, Influence",
+   "src": "Hearts of Ravensdale",
+   "page": 258,
+   "area": "Across the Dale",
+   "desc": "A farmer's work is never finished, and sometimes there's just too much work and too few hands. The farmer needs help with one or more of the following tasks:",
+   "notes": [
+    "The field needs tilling or crops need to be harvested; An Honest Day's Work (CBII 123)",
+    "Soothe a spiteful-3 House Hob (CBII 115)",
+    "Straighten out a Lackadaisical Shepherd (page 258)",
+    "Deliver bundled crops or supplies to another village, traveling through a Lawless Roadway (CBII 134)",
+    "Convince a stingy-2 Alderman (Respected Elder, CBII 117) to remove a demand",
+    "Convince a reclusive-2 Oldways practitioner to bless crops with vermin repellent",
+    "Drive out the Well Toads contaminating water (page 262)",
+    "Investigate the malign portents plaguing the farm (Curdle Curse, page 246, or Red Crop, page 259)",
+    "Whenever such a task is completed, anyone who assisted the farmer is treated to a hearty meal (well-fed-3) and is traded some stock (supplies-1)."
+   ],
+   "limits": [
+    {
+     "name": "avoid",
+     "max": 3
+    },
+    {
+     "name": "shirk",
+     "max": 3
+    },
+    {
+     "name": "infuriate",
+     "max": 3,
+     "then": "The Farmer refuses any further help, and word spreads around (ill-repute-3 to Heroes involved)."
+    }
+   ],
+   "tags": [
+    "easily frustrated",
+    "rough and tough"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Scowl",
+     "desc": "Cross their arms and grimace, expecting better from a fellow Dalish",
+     "cons": [
+      "Scold and chew out for \"not doing it right\" (embarrassed-2 or frustrated-2, and Farmer gains infuriated-1)",
+      "Intervene, grumbling \"Let me show you how it's done!\", potentially putting themselves in danger (Ill Tidings, and gains infuriated-1).",
+      "Balk and rebuff attempts of shirking duty (reduce statuses on shirk by 1)."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lackadaisical Shepherd",
+   "rating": 2,
+   "roles": "Charge",
+   "src": "Hearts of Ravensdale",
+   "page": 258,
+   "area": "Across the Dale",
+   "desc": "A long day watching over a flock of sheep and grazing livestock can be boring for a young shepherd, especially when all they want is to play with their friends. They'll do anything to pass the time or for something exciting to happen, but this recklessness can invite danger to the youth or their troublesome flock.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 1
+    },
+    {
+     "name": "scare",
+     "max": 2
+    }
+   ],
+   "tags": [
+    "accident-prone",
+    "meandering flock"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Wander",
+     "desc": "Walk in a random direction, humming without a care",
+     "cons": [
+      "Unintentionally step into the wilds as something catches their interest (gain lost-2)",
+      "Trip and dangle off a steep cliff (Complication and gain panicked-2)",
+      "Get ambushed by a predator (New Challenge: Boar of the Thicket, page 270)"
+     ]
+    },
+    {
+     "name": "Daydream",
+     "desc": "Become absorbed with thoughts of home, a new song, or adventures in far-off lands",
+     "cons": [
+      "Close their eyes and indulge in fantasies (gain distracted-3)",
+      "Loudly sing to the flock a catchy new rhyme they just made (Exposure)",
+      "Doze off, causing an animal from his flock to go missing (New Challenge: Runaway Farm Animal, CBII 127)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Puvka",
+   "rating": 2,
+   "roles": "Mystery, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 259,
+   "area": "Across the Dale",
+   "desc": "Folk say one must beware when an animal displays unnatural intelligence, for it might be a Puvka. These Creatures of Twilight – as large as fruits yet light and fluffy like pollen – are pernicious shapeshifters, taking the guise of different farm animals and disturbing daily life with their frightening pranks. It takes a courageous individual to drive away a Puvka before it infests a village.",
+   "limits": [
+    {
+     "name": "capture",
+     "max": 3
+    },
+    {
+     "name": "harm",
+     "max": 2
+    }
+   ],
+   "tags": [],
+   "statuses": [
+    "fleeting-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "Remedy: Wise Ones know a recipe for Puvca lure which helps catch them. Tagging it with a charm against Twilight prevents its transformation.",
+    "True Nature: When springtime winds blow, the Aldenweald disseminates magical pollen that turns into Puvka. They are little Emissaries whose role is to rouse the Dalish from their sleepy lives."
+   ],
+   "threats": [
+    {
+     "name": "Take form",
+     "desc": "A fluffy animal of indeterminate nature is sighted slinking around the farm",
+     "cons": [
+      "Find what animal could annoy their victim (Exposure)"
+     ]
+    },
+    {
+     "name": "Prank",
+     "desc": "A wise yet stubborn farm animal seems bent on interrupting work, a ritual, or a gathering",
+     "cons": [
+      "Prevent a victim from important duties (Blocked and frustrated-2)",
+      "Free livestock (New Challenge: Runaway Farm Animal with Adventure: Herd, CBII 127)",
+      "Spook someone by revealing their true face (scare-3)"
+     ]
+    },
+    {
+     "name": "Escape",
+     "desc": "Act natural while slowly turning away from a Hero",
+     "cons": [
+      "Make a run for it or slither out of bonds (reduce statuses on capture by 1 tier)",
+      "Change its form to a different animal (Complication)",
+      "Dive into a tight space, a dense thicket, or blend in with similar animals"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Red Crop",
+   "rating": 3,
+   "roles": "Influence",
+   "src": "Hearts of Ravensdale",
+   "page": 259,
+   "area": "Across the Dale",
+   "desc": "The Red Crop is a mysterious disease affecting barley, wheat, and millet, that causes red liquid to ooze out of the panicles, making the crop taste strangely like blood. When consumed in food or brews, it causes the victim to grow irritable and forms rashes on their skin. The more these victims indulge in acts of violence or fury, the more the rash grows until their skin turns fully red. It can be cleansed, but the source must be handled to prevent it from returning.",
+   "notes": [
+    "Cleansing a person is Origin-level; cleansing a village or a field is Adventure-level."
+   ],
+   "limits": [
+    {
+     "name": "cleanse",
+     "max": 4
+    }
+   ],
+   "tags": [],
+   "statuses": [],
+   "mighty": [
+    "Infected field"
+   ],
+   "specials": [
+    "Red Crop Flare-Up: When an infected individual takes a violent or aggressive action they gain enraged-1. If the symptoms are treated, they return at the beginning of the next scene (enraged-1 and flaring rash)."
+   ],
+   "secrets": [
+    "Origin: Red Crop is a curse usually caused by a Thaumaturge, a Fallen Leaf, or a Pool of Wanehunger."
+   ],
+   "threats": [
+    {
+     "name": "Consume",
+     "desc": "The food smells slightly metallic and is stained red",
+     "cons": [
+      "Someone eats food tainted with the Red Crop, becoming infected (Complication, enraged-1, and flaring rash)"
+     ]
+    },
+    {
+     "name": "Spread",
+     "desc": "The entire field seems to be tinted red",
+     "cons": [
+      "The marks of the plague appear in other fields (Complication)",
+      "More and more locals display symptoms (gain Adventure: Infected village)",
+      "The granary is also infected (short-on-supplies-2 to the village)"
+     ]
+    },
+    {
+     "name": "Incense",
+     "desc": "Across the village, harsh words boil over into violence",
+     "cons": [
+      "Someone is angry over a perceived slight (enraged-2 and/or New Challenge)",
+      "A shouting match devolves into a fist fight (bad-blood-2 to the village)",
+      "Relationships are strained or ruined (scratch relationship tags)",
+      "Someone sets fire to the fields (New Challenge: Local Disaster, page 248)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reeling Harvester",
+   "rating": 4,
+   "roles": "Aggressor, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 261,
+   "area": "Across the Dale",
+   "desc": "Once or twice a year, some farmer in Barleytown, Pasture, or the Ravensdale gazes in terror as their fields are torn up by a destructive spinning whirlwind. It is common knowledge that such calamity is inexorable; anyone who comes near it is cut to shreds. The few who have survived this fate tell of hearing a maddened, weeping laughter from within.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 5
+    },
+    {
+     "name": "calm down",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "dust devil",
+    "sharp scythe and sickle",
+    "wailing gale"
+   ],
+   "statuses": [
+    "drunken-rage-3"
+   ],
+   "mighty": [
+    "Raging winds (see sidebar)"
+   ],
+   "specials": [
+    "Slicing Wind: When the Harvester is approached or attacked up close, it first inflicts slashed-2."
+   ],
+   "secrets": [
+    "Whirlwind: Behind the dust devil, the Harvester is a monstrous red-faced godling with four arms bearing a scythe, a sickle, a beer keg, and a tankard, with a flowery wreath on his head.",
+    "True Nature: The Harvester is a Fallen Leaf, once the guardian Star of a certain Dalish barley field. He is in love with the Star of a neighboring flowery meadow, but she did not fall as he did, and so he drunkenly stumbles into farms to take his anger out on the Dalish, while yearning for an answer from his paramour (a token from his beloved is a Vulnerability of his Adventure: raging winds). His wreath is a gift he meant to give her.",
+    "Smell of Beer: He drowns his yearning with a brew of whirlwind speed (Adventure), a recipe he invented."
+   ],
+   "threats": [
+    {
+     "name": "Vent anguish",
+     "desc": "The whirlwind screams in anger and storms towards the closest object or person",
+     "cons": [
+      "Slash with bladed tools (bleeding-out-3)",
+      "Suck someone up in the whirlwind (swept-up-3) or throw a trapped person or object from the whirlwind onto something hard (crushed-3)",
+      "Blow someone or something away with wind (knocked-down-3 or destroy cover tags)",
+      "Throw swirling dust at the eyes (blinded-2 to all nearby)"
+     ]
+    },
+    {
+     "name": "Drink",
+     "desc": "Fill his tankard to the brim from the keg on his shoulder",
+     "cons": [
+      "Take a swig before going on a drunken rant (gain drunken-rage-1)",
+      "Spill his beer on someone (intoxicated-3)"
+     ]
+    },
+    {
+     "name": "Rampage",
+     "desc": "Blow in the direction of a populated area",
+     "cons": [
+      "Shred an entire field, leaving nothing salvageable (Ill Tidings and short-on-supplies-2 for the village)",
+      "Uproot a building or collapse its foundations (Ill Tidings)",
+      "His fury seeps into the surrounding barley (New Challenge: Red Crop, page 259)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Charms",
+   "addon": true,
+   "rating": 1,
+   "roles": "Varies",
+   "src": "Hearts of Ravensdale",
+   "page": 261,
+   "area": "Across the Dale",
+   "desc": "This Challenge possesses a talisman, totem, poppet, or other charm made by an Oldways practitioner (see Charmcraft, page 146) or some other folk magic practices.",
+   "notes": [
+    "Choose one or more charms: hunter's luck, owl's vigilance charm, protection against Twilight, swift-ride horseshoe, token of safety, warrior's talisman of battle might, etc."
+   ],
+   "limits": [],
+   "tags": [],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Use charm",
+     "desc": "Clutch tightly to their charm and pray that its power is unleashed",
+     "cons": [
+      "Chant a prayer or song to protect them (gain warded-against-harm-2 or warded-against-Twilight-2) or to give them strength (gain invigorated-2)",
+      "Soothe an injury or a troubled mind (reduce a negative physical or mental status by 1)",
+      "Banish-2 a Creature of Twilight"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Unseasonable Hail",
+   "rating": 2,
+   "roles": "Aggressor, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 262,
+   "area": "Across the Dale",
+   "desc": "Unexpectedly, even during the dry seasons, a storm of sleet blows through and is suddenly transformed into deadly hail. It could be brought by the icy winds of the Upper Dales or conjured by some Creature of Twilight. Escaping such a strom requires knowledge of the weather and a fast steed, as well as the hardiness to withstand a painful pelting.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 6
+    },
+    {
+     "name": "scare",
+     "max": 3,
+     "then": "The storm passes."
+    }
+   ],
+   "tags": [
+    "fist-sized hail",
+    "strong gales"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "specials": [
+    "It Can't Go On Forever: Every time a round is complete (all Heroes acted), the Hail gains time-passes-1 on endure."
+   ],
+   "threats": [
+    {
+     "name": "Pelt",
+     "desc": "The hail steadily increases in size",
+     "cons": [
+      "A large hail hits the head of an exposed victim (bleeding-2 and staggering-2)",
+      "A villager is caught out in the open (Ill Tidings)",
+      "Crops are destroyed (Ill Tidings and short-on-supplies-2 for the village)"
+     ]
+    },
+    {
+     "name": "Destroy",
+     "desc": "The roof creaks from the smashing ice",
+     "cons": [
+      "Severely damage a structure (demolished-1 to a building)",
+      "Shatter cover or reinforcements (scratch a tag)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Well Toads",
+   "rating": 1,
+   "roles": "Aggressor, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 262,
+   "area": "Across the Dale",
+   "desc": "Corpulent toads covered in pustules and warts, these small amphibians resemble normal toads save for their human-like eyes, plagued skin, and omnivorous diet – they will eat anything they can find. The toad's flesh and excretions are vile and their presence can poison a village's well. Herons and crows who prey upon Well Toads become just as poisonous, so folk who live near swamps often avoid harming these birds.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 1
+    },
+    {
+     "name": "catch",
+     "max": 2
+    },
+    {
+     "name": "befoul",
+     "max": 3,
+     "then": "This water source gives anyone who drinks from it poisoned-1."
+    }
+   ],
+   "tags": [
+    "disgusting and slimy"
+   ],
+   "statuses": [
+    "hidden-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "True Nature: Well Toads are Fallen Leaves who can multiply, with younger toads bursting out of the boils on an older toad's back. Over the centuries, this has cost them much of their power and so they became mindless creatures. They may also form when ordinary Toads are infected by Wanehunger."
+   ],
+   "threats": [
+    {
+     "name": "Gobble",
+     "desc": "Reach with a tongue to grab anything it can find and scarf it down",
+     "cons": [
+      "Consume an object whole (scratch an item tag)",
+      "Attempt to eat a person in futility, causing a rash",
+      "Barf out its last meal on someone (sick-2)",
+      "Eat enough food that it grows in size (short-on-supplies-1 and gain flabby mass)"
+     ]
+    },
+    {
+     "name": "Befoul",
+     "desc": "A croaking sound can be heard nearby",
+     "cons": [
+      "Someone is aggravated over a perceived slight (enraged-2 and/or New Challenge)",
+      "A shouting match devolves into a fist fight (Ill Tidings and bad-blood-2 to the village)",
+      "Bathe in water, its pustules bursting (befoul-2 a watersource or fresh food store)",
+      "Create a mess just by existing in a place (give filthy mess to a camp, workspace, or a home)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Caravan of the Lost",
+   "rating": 2,
+   "roles": "Influence, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 263,
+   "area": "Paths & Crossroads",
+   "desc": "The Caravan of the Lost is a procession of foreigners who wander the Dales by night, lighting its roads with their colorful torches. Legend has it they are cursed, yearning to return home but never arriving at a destination. Nevertheless, these kind travelers offer food and safety to those on the roads.",
+   "notes": [
+    "The status welcomed compels a Hero or NPC to continue traveling with the Caravan. When maxed, the character permanently becomes a member of the Caravan of the Lost. While traveling with the Caravan, Heroes are affected by its lost status, hindering escape."
+   ],
+   "limits": [
+    {
+     "name": "escape",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "deceptive torchlight",
+    "experienced travelers"
+   ],
+   "statuses": [
+    "lost-4",
+    "inviting-2",
+    "mysterious-2"
+   ],
+   "mighty": [
+    "Convoy"
+   ],
+   "specials": [
+    "Feels Like Home: Whenever someone completes a Journey or camping scene with the Caravan, they gain welcomed-2."
+   ],
+   "secrets": [
+    "Torches: The true, dead form of the Caravan members is visible only in complete darkness, starlight, or moonlight. During the day, they become invisible and incorporeal presences.",
+    "True Nature: The Caravan was a procession of Old Gwyrdolin headed to the burial sites of the Dolmen Knolls. Wanehunger turned them into living dead who sap the life of newcomers until they become eternal members of the caravan.",
+    "Strange Wagon: The Caravan was on its way to bury the cursed hand of a Wight Sorcerer, the relic which damned it, and which is still hidden in one of the wagons, protected by its people. Only when it is removed can the Caravan be banished (5)."
+   ],
+   "threats": [
+    {
+     "name": "Welcome",
+     "desc": "Come night, offer their food, company, and safety by their fire to fellow travelers",
+     "cons": [
+      "Tell stories of how they long for home (homesick-2 or melancholic-2)",
+      "Those who accept feel welcomed-2 and at home",
+      "After the meal, a guest feels well-fed-2 and drowsy-2 (or reduce alert by 2 tiers)"
+     ]
+    },
+    {
+     "name": "Shutter",
+     "desc": "Come dawn, enter their covered wagons and close them shut, leaving a campfire with water and food",
+     "cons": [
+      "Push back anyone trying to penetrate their wooden painted doors (winded-2 and New Challenge: Inviolable Place, page 248)",
+      "The roads nearby no longer seem familiar (restore lost-4 if it was reduced)",
+      "Those who eat the food feel ever more welcomed-2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cold-Hearted Stabber",
+   "rating": 3,
+   "roles": "Mystery, Aggressor, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 264,
+   "area": "Paths & Crossroads",
+   "desc": "The Winter King is said to have many strange servants, but perhaps most surprising are those of humankind who join his death cult, turning their back on all that breathes and grows. Among them are abandoned youths and dispossessed simple folk trained to infiltrate communities and dispatch his opponents – past, present, or prophesied.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "catch / escape",
+     "max": 4
+    },
+    {
+     "name": "sway",
+     "max": 0,
+     "immune": true
+    }
+   ],
+   "tags": [
+    "hidden dagger or hidden hand crossbow"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "secrets": [
+    "Heart: This person's heart is infected with a sorcerous poison which makes them cold-hearted-5. However, with enough affection or the right magic, the poison can be temporarily removed and then warmed-up (5), bringing them into a debilitating inner conflict.",
+    "Poison: The poison, known as Fondness' End, freezes one's heart and can famously only be cured by a Great Thaumaturge or a great act of sacrifice."
+   ],
+   "threats": [
+    {
+     "name": "Lurk",
+     "desc": "A chilling north wind blows gently through",
+     "cons": [
+      "Creep into a suitable hiding place (gain hidden-3 or stealthy-3)",
+      "Study their mark from hiding or under a false guise (Exposure)",
+      "Wear a false emotion (gain jovial-3, upset-3, or calm-3)",
+      "Secretly sow seeds of bitterness and despair (give bitter-2 or despaired-2)"
+     ]
+    },
+    {
+     "name": "Chill",
+     "desc": "Whisper a hopeless diatribe as ice form at their fingertips",
+     "cons": [
+      "Cause a room to grow cold and gloomy or fill it with obscuring mist",
+      "Freeze, crack, and break a tool or weapon (scratch a tag)",
+      "Make someone very cold-3 and cause cramps-2",
+      "Leap as if carried by wind (gain light-weight-2 or getting-away-2)"
+     ]
+    },
+    {
+     "name": "Assail",
+     "desc": "Swoop out from cover to deliver a killing blow",
+     "cons": [
+      "Stab or shoot someone in the heart (bleeding-5)",
+      "Poison someone with a sorcerous, freezing poison (cold-hearted-3)",
+      "Shift their balance from side to side, poised (gain dodging-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Curse Eater",
+   "rating": 2,
+   "roles": "Obstacle, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 264,
+   "area": "Paths & Crossroads",
+   "desc": "Curse Eaters are vagabonds who cleanse curses by transferring them into food that they consume (page 73). Their bodies become warped, their skin covered in lesions, and their disposition cantankerous.",
+   "notes": [
+    "Dalesfolk hold equal measures of disgust, respect, and pity for Curse Eaters. It is taboo to ignore them, but their tainted presence threatens to infect everyday dealings, even if it's only in one's mind."
+   ],
+   "limits": [
+    {
+     "name": "drive away",
+     "max": 3
+    },
+    {
+     "name": "excuse yourself",
+     "max": 4
+    },
+    {
+     "name": "satisfy",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "pitiful"
+   ],
+   "statuses": [
+    "hungry-2"
+   ],
+   "mighty": [],
+   "specials": [
+    "Parting Words: If you drive-away a Curse Eater, or leave without excusing-yourself or feeding them (satisfied), you take guilty-3 and ill-repute-3. If they are angry, you also take cursed-3."
+   ],
+   "secrets": [
+    "True Nature: Their practice is rooted in Wanecraft. They can be cleansed (6) if they fast for a week."
+   ],
+   "threats": [
+    {
+     "name": "Inconvenience",
+     "desc": "Walk unsteadily bemoaning their misfortune",
+     "cons": [
+      "Make their pitiful misery known (guilty-2)",
+      "Beg for a donation or payment (short-on-coin-1, or scratch an item tag), or turn angry-2 when denied",
+      "Sense and call out the presence of the supernatural (Exposure)",
+      "Warn that their bad luck is infectious (bad-luck-2 or self-sabotaging-2)"
+     ]
+    },
+    {
+     "name": "Eat curses",
+     "desc": "Mash a morsel of food in their alms bowl",
+     "cons": [
+      "Transfer a nearby malignance or curse into food (food gains cursed-3)",
+      "While eating, spit a piece of cursed food at someone (cursed-1)",
+      "Break any curse (scratch two tags or dimmed-4)",
+      "Consume the cursed food, retching (give guilty-3 and gain hungry-3)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mossback Underbough",
+   "rating": 3,
+   "roles": "Obstacle, Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 265,
+   "area": "Paths & Crossroads",
+   "desc": "Vain and proud, Mossback is a monstrous Creature with skin like grit and rock shards, who claims ownership of every bridge in the Dales. It hides beneath bridges and jumps out to surprise travelers, demanding tribute. Its tolls vary, from physical payment (scratch an item tag or short-on-supplies-2) to poems and songs praising his bridges. Dalesfolk sometimes toss shining stones or sing songs when crossing a bridge, in case Mossback is lurking beneath, else they risk the Creature's fiery retribution.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    },
+    {
+     "name": "flatter",
+     "max": 4
+    },
+    {
+     "name": "anger",
+     "max": 3,
+     "then": "Begin using its Roll Consequences."
+    }
+   ],
+   "tags": [
+    "blends with the river"
+   ],
+   "statuses": [
+    "conceited-2"
+   ],
+   "mighty": [
+    "Large and strong",
+    "Stony skin (see sidebar)"
+   ],
+   "specials": [
+    "Exploding River Pebbles: When Mossback takes a burned status, someone nearby takes a wounded status of the same tier."
+   ],
+   "secrets": [
+    "True Nature: A Fallen Leaf, the former Star of River Rocks and Boulders, still angry for cosntruction of the Underbough Bridge (page 106)."
+   ],
+   "threats": [
+    {
+     "name": "Ambush",
+     "desc": "Just as one naively crosses a bridge…",
+     "cons": [
+      "Leap out of the water in all his monstrous glory (surprised-3 and frightened-3)"
+     ]
+    },
+    {
+     "name": "Demand",
+     "desc": "Growl and demand a price for even looking at the bridge",
+     "cons": [
+      "Be unsatisfied with an offering and refuse it (Blocked)",
+      "Shout \"No one's getting past!\" (Blocked and gain defensive-2)",
+      "Growl and draw very close to his victim (frightened-2)",
+      "Grow impatient (reduce flattered by 1 tier or gain angry-1)"
+     ]
+    },
+    {
+     "name": "Roll",
+     "desc": "Curl into a boulder and roll unevenly towards someone",
+     "cons": [
+      "Ram into someone (crushed-4)",
+      "Knock someone off the bridge (dangling-2 or soaked-3)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Red Marshal",
+   "rating": 3,
+   "roles": "Aggressor, Pursuer, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 265,
+   "area": "Paths & Crossroads",
+   "desc": "The famous protectors of the Dales, the Red Marshals are an order of glorified constables who watch over the Dalish and the Dalespeace (page 68). A rare few are Mounted (CBII 207). Honorable and well-intending for the most part, they rarely break their Scarlet Oath.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "bribe",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "scare",
+     "max": 4
+    },
+    {
+     "name": "escape",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "red armor",
+    "respected by the Dalish",
+    "bound by duty",
+    "wilderness training"
+   ],
+   "statuses": [
+    "alert-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Stand watch",
+     "desc": "Keenly scan their surroundings, red cloaks flapping",
+     "cons": [
+      "Search for hidden threats (Exposure reduce stealth status by 2 tiers)",
+      "Move to a more advantageous position (surrounded-2 or cover-2)",
+      "Remember their duty (gain alert-2)"
+     ]
+    },
+    {
+     "name": "Intervene",
+     "desc": "Engage with a troublesome situation, drawing attention",
+     "cons": [
+      "Brandish their authority (gain in-charge-3)",
+      "Give a stern talking-to (ashamed-3)",
+      "Detain a troublemaker (Complication and restrained-3)"
+     ]
+    },
+    {
+     "name": "Battle",
+     "desc": "Swing their weapon with focus and deliberation",
+     "cons": [
+      "Strike with their weapon or shoot an arrow (wounded-3)",
+      "Counter a martial maneuver (scratch a tag or reduce martial statuses)",
+      "Watch a comrade's back or defend a Dalesperson (give shielded-2)",
+      "Call out to rally-2 their comrades"
+     ]
+    },
+    {
+     "name": "Give chase",
+     "desc": "Call out \"Stop! In the name of the Dalespeace!\"",
+     "cons": [
+      "Catch up to a fleeing opponent (gain catching-up-1)",
+      "Corral fugitives toward unfavorable terrain (uneven rocks, thorny thicket, deep mud, open fields)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sidurg the Crafty",
+   "rating": 3,
+   "roles": "Influence, Pursuer",
+   "src": "Hearts of Ravensdale",
+   "page": 266,
+   "area": "Paths & Crossroads",
+   "desc": "This peculiar, hooded magician can be found in taverns across the Dales. Approaching folk as a familiar acquaintance, Sidurg offers coin and supplies for seemingly useless trinkets. A shrewd trader, he's unusually insistent about completing a purchase. He would even sometimes trade an amber coin from the Old Kingdom (page 65).",
+   "notes": [
+    "Folk who refuse his trades and bid him farewell soon find him in their path again, but now with a foul mood. They say he travels on the wind and anyone who has caught his eye will never escape him – once Sidurg identifies a desired trinket, he never lets go."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    },
+    {
+     "name": "escape",
+     "max": 4
+    },
+    {
+     "name": "convince",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "beguiling",
+    "fast-talker"
+   ],
+   "statuses": [
+    "insightful-2",
+    "mysterious-3"
+   ],
+   "mighty": [
+    "Fetch magic (see sidebar)",
+    "Potent spirit"
+   ],
+   "secrets": [
+    "Prideful: If taunted sufficiently, Sidurg will call himself by his full title \"Imbiber of the Brazen Chalice\" (page 204), betraying his affiliation.",
+    "Be Everywhere: Sidurg does not ride the winds; he is a master of the Art of Fetching (\"cloning\"). While he is seen traveling one way, he sends one of his elaborate fetches after a trinket, giving the impression he is everywhere. The fetch uses the same profile and can only be distinguished from him with magic.",
+    "Fetch: Each fetch is a part of Sidurg's spirit (Spryd) infused in a mass of rough material that is sent out with a task. It can be banished (3), and it can also be dimmed (4), in which case it returns to its original form. It shares vulnerability with the source material: fire for a wood fetch, water for a mud fetch, etc. Sidurg sees, hears, and knows everything his network of fetches know."
+   ],
+   "threats": [
+    {
+     "name": "Trade",
+     "desc": "Point at a trinket someone is carrying and express desire to have it",
+     "cons": [
+      "Infer more about the item and how it was obtained (Exposure)",
+      "Offer a trade surpassing the value of the item (tempted-3; if accepted, scratch item tag and abundant-supplies-2 or hefty-purse-2)",
+      "Offer a Gwyrdolin amber coin (if accepted, scratch item tag; if refused, ashamed-4 or ill-repute-4 for breaking taboo)",
+      "Give a veiled threat about visiting a Hero's faraway loved one, mentioned by name (coerced-3)"
+     ]
+    },
+    {
+     "name": "Hound",
+     "desc": "Appear in an unlikely place during a time of stress and present an ultimatum",
+     "cons": [
+      "Take what he came for (scratch tag and Complication)",
+      "Gesture at someone to render them paralized-3 or sleepy-3",
+      "Wiggle his wand to stave off attacks or sorcery (gain warded-from-harm-3 or warded-from-magic-3)",
+      "Raise a host of minor fetches that resemble him from dirt, leaves, or snow (can't-tell-which-one-4)",
+      "Have his fetches bring him something, block-3 a path, or restrain-3 someone (or Blocked)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stormhelm Knight",
+   "rating": 3,
+   "roles": "Influence, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 267,
+   "area": "Paths & Crossroads",
+   "desc": "As Stormhelm turns its eye to the Dales, a handful of the city's knights-errant are sent on a quest to uncover the secrets and treasures of the hilly land, looking for whatever can be used in the brewing war against the Winter King.",
+   "notes": [
+    "This knight, lightly armored by Helmian standards, has traveled far and seen much. Their presence alone ignites dreams and fears in the hearts of the simple Dalish. They may be secretly Cold-Hearted (page 302), a worshipper of the Winter King."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "convince",
+     "max": 3
+    },
+    {
+     "name": "bribe",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "foreign",
+    "Helmian mail & plate armor",
+    "rouncey horse",
+    "steel shield"
+   ],
+   "statuses": [
+    "sworn-3"
+   ],
+   "mighty": [
+    "Knight of Stormhelm"
+   ],
+   "threats": [
+    {
+     "name": "Scout",
+     "desc": "Eye the landscape and listen in on conversations",
+     "cons": [
+      "Become alert-2, keeping their eyes and ears open",
+      "Make note and report someone or something that could be valuable to Stormhelm (Exposure or marked-3)",
+      "Take advantage of the folks' naivety (gain trusted-2)"
+     ]
+    },
+    {
+     "name": "Unsettle",
+     "desc": "Sneer at the simple Dalish lifestyle and tell tall tales about Stormhelm",
+     "cons": [
+      "Inspire someone to become a knight (inspired-2)",
+      "Bully and push around a weak peasant (cowered-2)",
+      "Proclaim their duty of \"safeguarding the realms\" (convinced-2)",
+      "Share horrors of war against the King of Winter (terrified-3)",
+      "Recruit someone to their cause (Ill Tidings or New Challenge: Commoner militia, CBII 113)"
+     ]
+    },
+    {
+     "name": "Challenge",
+     "desc": "Call the name of their House as a battle cry",
+     "cons": [
+      "Taunt an opponent to face them in battle (taunted-3)",
+      "Charge and smite with their weapon (wounded-3 and prone-2)",
+      "Raise their shield and sword defensively (parrying-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Boar of the Thicket",
+   "rating": 3,
+   "roles": "Aggressor, Quarry",
+   "src": "Hearts of Ravensdale",
+   "page": 270,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Folktales tell of a swineherd from the Wanderlands who fed his sick boar runt water from an Old Kingdom aqueduct. The water healed the young runt and gave it a deep green fur, but also caused it to go wild and dangerous. Now grown, the Boar of the Thicket rampages throughout the Dales, sowing chaos wherever it goes.",
+   "notes": [
+    "Many hunters have attempted to find and slay the boar for its nigh-impenetrable hide and its fabled blessed flesh that is said to grant its strength to those that consume it."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    },
+    {
+     "name": "trap",
+     "max": 4
+    },
+    {
+     "name": "bond",
+     "max": 6
+    }
+   ],
+   "tags": [
+    "blade-like tusks",
+    "nigh-impenetrable hide",
+    "sensitive nose"
+   ],
+   "statuses": [
+    "alert-1",
+    "furious-1"
+   ],
+   "mighty": [
+    "Strength of twenty hunters"
+   ],
+   "specials": [
+    "Wild Fury: Whenever the boar is wounded or restrained, it gains furious-1."
+   ],
+   "secrets": [
+    "Special Water: The water in the aqueduct was mixed with the residue of Gwyrdolan alchemy, including discarded leftovers from the creation process of entheogens (page 238). This magical water amplified the boar's endurance and ferocity."
+   ],
+   "threats": [
+    {
+     "name": "Signs of passing",
+     "desc": "You see a small tree, its trunk shattered, and a boulder that was recently moved by some great force",
+     "cons": [
+      "The boar sniffs or hears the hunters (gain alert-1 or Exposure)",
+      "The boar squeals raucously (rattled-1 to all hunters)"
+     ]
+    },
+    {
+     "name": "Charge",
+     "desc": "Stomp the ground, kicking up dirt, steam rising from its snout",
+     "cons": [
+      "Violently gore someone in its way (mauled-4 and prone-2)",
+      "Shrug off or break out of restraints (reduce trapped by 1 tier)",
+      "Take off to a heavily wooded area (dense thickets or rough terrain)"
+     ]
+    },
+    {
+     "name": "Assault village",
+     "desc": "Villagers cry in alarm as the boar appears closeby, squealing",
+     "cons": [
+      "Crash through a building (rubble and Ill Tidings)",
+      "Ravage a populated area (village gains panicked-2 and Ill Tidings)",
+      "Flatten crops underneath (village gains short-on-supplies-1)",
+      "Ruin a holy site or disrupt a ritual (village gains cursed-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Crowling",
+   "rating": 2,
+   "roles": "Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 271,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Thieves and scoundrels, these members of the notorious Cult of the Crow call themselves Crow-Sisters, Crow-Brothers, or simply \"Crowlings\". They roam the edges of the Ravensdale and other dales in search of items of Unseen power such as those used by Oldways practitioners, which they like to steal after the manner of their corvine familiars. Rumor has it they sacrifice these trinkets to their feathered god, but no-one has ever seen one of their rituals and lived.",
+   "notes": [
+    "Not all Crowlings are strange, disheveled outlanders; some are householders and respectable villagers (such as Neighbor With A Secret, page 251). Some Crowlings learn words of power from their god (add Invoker of Spells, page 275)."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 2
+    },
+    {
+     "name": "catch or outrun",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "crow's cunning",
+    "crow feather token",
+    "secret paths in the woods"
+   ],
+   "statuses": [
+    "swift-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "Crow Feather Token: Their token of membership is a feather of their woodland god, which holds some of his corvine sorcery.",
+    "Stolen Offerings: The magical items they steal are offerings to Grandfather Crow (page 288) who uses them to break the item owner's magic."
+   ],
+   "threats": [
+    {
+     "name": "Snatch",
+     "desc": "Shiftily eye an important item or tool",
+     "cons": [
+      "Sense an item's symbolic meaning or magical potential (Exposure)",
+      "Snatch the item and stash it in their satchel (scratch an item tag)"
+     ]
+    },
+    {
+     "name": "Bolt",
+     "desc": "Move swiftly in a flutter of black feathers",
+     "cons": [
+      "Break into a sprint and gain distance (gain outrun-2)",
+      "Climb onto higher ground or a roof (gain out-of-reach-2)",
+      "Throw pebbles or improvised caltrops to impede a pursuer (hobbled-2)"
+     ]
+    },
+    {
+     "name": "Invoke",
+     "desc": "Grasp their crow feather token and caw with raspy corvine calls that echo a strange deeper voice",
+     "cons": [
+      "Break the token and grow feathery wings (gain jet-black wings and scratch crow feather token or a magical item tag they hold)",
+      "Summon a murder of crows (New Challenge: Canny Murder, page 256)",
+      "Sap the magic of a person whose item they hold (scratch a tag or dimmed-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gloamwolf",
+   "rating": 4,
+   "roles": "Aggressor, Pursuer",
+   "src": "Hearts of Ravensdale",
+   "page": 271,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "The Dalish tell the tale of a wolf without any fur or flesh on its head, leaving but a bare skull with blazing, sickly eyes. They tell that it does not hunt for sustenance but for the simple cruelty of the kill. It can strike anywhere but it is impossible to smite down, as its lumbering body constantly flickers like a candle in a storm, disappearing and reappearing unexpectedly.",
+   "notes": [
+    "Dalesfolk greatly fear what they call \"the Gloamwolf\", and mere rumors of its presence in an area are enough to make folk relocate for a few weeks. In some places, Oldways practitioners gather animal skulls to create shrines that ward away the Gloamwolf."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 5
+    },
+    {
+     "name": "outrun",
+     "max": 4
+    },
+    {
+     "name": "bind",
+     "max": 5
+    },
+    {
+     "name": "calm",
+     "max": 5
+    }
+   ],
+   "tags": [
+    "preternatural senses",
+    "terrifying visage",
+    "war-scarred hide"
+   ],
+   "statuses": [
+    "flickering-3"
+   ],
+   "mighty": [
+    "Large and strong",
+    "Ferocious (show of kindness)"
+   ],
+   "secrets": [
+    "Flickering Body: The Gloamwolf's body is flickering, making it hard to pin down. A binding ritual circle can cause it to materialize, reducing flickering.",
+    "Laughter: A Gloamwolf never kills on purpose. It is simply playing without knowing its own strength.",
+    "True Nature: This Fallen Leaf is one of several former Stars of Dappled Light Filtering Through Trees, playful and elusive spirit that were captured by the Winter King and twisted it into a weapon of war."
+   ],
+   "threats": [
+    {
+     "name": "Rampage",
+     "desc": "Snarl and bear its fangs with eyes burning, as a strange laughter is heard",
+     "cons": [
+      "Curdle blood with mixed growl and laugh (terrified-3)",
+      "Pounce on its prey (crushed-3 and pinned-down-4)",
+      "Tear asunder homes and rip up fields (wrecked-4)",
+      "Chase down its victim (gain catching-up-2)",
+      "Catch the scent of another traveler, a lost child, or a village (Exposure or Complication)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mother of Mandragora",
+   "rating": 4,
+   "roles": "Aggressor, Obstacle, Quarry",
+   "src": "Hearts of Ravensdale",
+   "page": 272,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Hunters and recluses of the deep forest tell of a giant mandrake plant that grows in hidden groves. Its stem and roots resemble the curved figure of a woman; some say she is an alluring sorceress, others that it is only a plant's imitation of a woman's shape. Even the few who saw her beauty up close are not sure which is true.",
+   "notes": [
+    "Many Thaumaturges and Oldways practitioners covet the Mother's potent mandrake roots for their potioncraft. These are rumored to be the ingredient in a panacea which can cure any malady or curse, or a decoction to unlock one's latent mystic sight. However, few ever come away with both their life and the root intact."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "thick bark",
+    "thorny vines",
+    "sense for magic"
+   ],
+   "statuses": [
+    "anguished-2",
+    "warded-against-magic-3"
+   ],
+   "mighty": [
+    "Captivating beauty",
+    "Massive plant"
+   ],
+   "secrets": [
+    "The Roots: The roots of this plant are called true mandrake, the key ingredient in the Gwyrdolan entheogen Decoction of Mandragora (page 222).",
+    "True Nature: This Fallen Leaf is the former Star of Transcendance, who calcified as a plant and multiplied over the ages.",
+    "Secret History: As a Star, she awakened humans to Thaumaturgy and fell in love with a herbalist Thaumaturge, booning him with a powerful entheogen. She later Fell in the War. All Mothers of Mandragora think their patch of land is the herbalist's grave and protect it jealously.",
+    "Love: If one does proclaim (4) to come in the name of love, she may give them one of her roots willingly."
+   ],
+   "threats": [
+    {
+     "name": "Grow",
+     "desc": "Gnarled, fleshy, thorny vines creep over the ground",
+     "cons": [
+      "Bloom flowers that accentuate her beauty (beguiled-3)",
+      "Obstruct a way outside of her grove with tangles of branches (Blocked or overgrown thicket)",
+      "Ensnare using her vines (entangled-3) and steal away items from bags (scratch item tags)",
+      "Sprout mandrake buds from the ground (New Challenge: Mandrake Buds, destroy 2, with a dizzying-2 scream)"
+     ]
+    },
+    {
+     "name": "Scream",
+     "desc": "The forest grows quiet as the Mother of Mandragora draws air to it",
+     "cons": [
+      "Shriek with a voice that shakes one's body and soul (disoriented-4 or hypnotized-4 to all who can hear)"
+     ]
+    },
+    {
+     "name": "Absorb",
+     "desc": "Her leaves and petals begin to sway tenderly around her victim, spreading a fresh scent",
+     "cons": [
+      "Drain a victim's blood (drained-3) or soul (dimmed-3), becoming invigorated-2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Uncanny Awareness",
+   "addon": true,
+   "rating": 1,
+   "roles": "Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 272,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Through \"the Sight\" or other means, this Challenge is able to sense or perceive the Unseen, becoming aware of the Heroes' spellwork, magical items, Twilight Kin abilities, uncanny nature, or other forms of magic.",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "mystically-aware-3"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Sense",
+     "desc": "Listen to the whispers of spirits or gaze with eyes glazed over, revealing things Unseen",
+     "cons": [
+      "Sense the presence of magical influences in persons, locations, creatures, or things (Exposure)"
+     ]
+    },
+    {
+     "name": "Divine",
+     "desc": "Read the omens in bones, wind, or entrails",
+     "cons": [
+      "Reveal secrets about the past or present known only to the Heroes (Exposure)",
+      "Foretell a terrible future that awaits you (fated-2 or Ill Tidings)",
+      "See an eventuality others cannot (gain or give an ally forewarned-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Patch of Poison Vine",
+   "rating": 1,
+   "roles": "Obstacle",
+   "src": "Hearts of Ravensdale",
+   "page": 273,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Unwary travellers, children, or animals can all find themselves surrounded by undergrowth tangles of common poison ivy or brambles, and some foragers have to cross such patches to reach a coveted mushroom or flower. The Dalish have different folklore remedies for its toxins: rinsing the rashes with milk, chewing on a daisy flower, having a cat lick the afflicted area, rubbing an egg over it to absorb the poison, or drinking soup made from the vine's bitter fruit.",
+   "limits": [
+    {
+     "name": "cut down",
+     "max": 3
+    },
+    {
+     "name": "traverse",
+     "max": 4
+    },
+    {
+     "name": "burn",
+     "max": 2,
+     "then": "Eveyone nearby takes itchy-3."
+    }
+   ],
+   "tags": [
+    "poisonous thorns",
+    "tangle of vines"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "secrets": [
+    "Handling: It is common to cut the vines but not to burn them, as the resulting smoke spreads the poison."
+   ],
+   "threats": [
+    {
+     "name": "Tangle",
+     "desc": "The thorns of the winding vines prick exposed flesh and cut into fabric",
+     "cons": [
+      "Someone crossing becomes entangled-2 (if not fully lessened, then also bleeding-1 and itchy-1)",
+      "An item gets caught in the brambles (scratch a tag)",
+      "A trapped victim becomes panicked-2 (and remove 1 tier from traverse)"
+     ]
+    },
+    {
+     "name": "Poison",
+     "desc": "The itchy poison spreads with every moment it is left untreated",
+     "cons": [
+      "The itch worsens (itchy-1 and a symptom such as skin rash, unsightly blisters, panicked-1, fatigued-1, blurry-vision-1, or sick-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tall Tale Game",
+   "rating": 3,
+   "roles": "Mystery, Quarry",
+   "src": "Hearts of Ravensdale",
+   "page": 273,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "An elusive game like a fish, deer, or hare that no hunter has managed to catch. Even tracking it is an arduous task, but well worth it – you've never seen one this big before, I tell you!",
+   "notes": [
+    "This creature has a specific physical quirk or perhaps a story or legend attached to it. It usually has a weakness, which can be uncovered by talking to the wise, but there are too many legends of its location and habits that muddle the truth. Anyone who manages to trap the beast will be revered by other hunters, receiving a tale of their own.",
+    "To hunt the Challenge, one must first track it before they can catch it.",
+    "Tags: choose two of quick as the wind, iron-like hide / scales, protected by a spirit, impeccable camouflage, preternatural senses, miniscule, or immense size."
+   ],
+   "limits": [
+    {
+     "name": "track",
+     "max": 3
+    },
+    {
+     "name": "catch or outrun",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "elusive",
+    "too many legends"
+   ],
+   "statuses": [
+    "alert-3"
+   ],
+   "mighty": [
+    "Fabled beast (accurate lore)"
+   ],
+   "threats": [
+    {
+     "name": "Mislead",
+     "desc": "Someone shares yet another version of the legend",
+     "cons": [
+      "Their tale is very convincing (confused-2)",
+      "They doubt and belittle your skill (humiliated-2 or doubting-2)"
+     ]
+    },
+    {
+     "name": "Avoid",
+     "desc": "In the wild, signs of such a beast are few and far between",
+     "cons": [
+      "You meet a rival hunter (New Challenge: Lone Tracker, CBII 126)",
+      "The creature's tracks disappear (reduce tracked by 1 tier)",
+      "You are led to more hostile land (deep waters, steep cliffs, dense forest, etc.)",
+      "Your travel grows more challenging (New Challenge: An appropriate Landscape Journey Vignette)"
+     ]
+    },
+    {
+     "name": "Flee",
+     "desc": "Suddenly stop and watch for nearby hunters",
+     "cons": [
+      "Catch the scent or sight of a hunter (Exposure)",
+      "Bolt away from its pursuer (outrun-1)",
+      "Trample all is in its path (scratch a trap tag, prone-2, or bruised-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shrine",
+   "rating": 2,
+   "roles": "Sapper, Support",
+   "src": "Hearts of Ravensdale",
+   "page": 275,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "Whether a wayside altar, village fountain, or mossy swamp monolith, shrines are an important part of the Oldways and of Dalish life, serving as places of protection, spiritual cleansing, and natural wonder. They store and release Unseen forces and can be used by NPCs who know their ways.",
+   "notes": [
+    "The tended status reflects the accumulated spiritual force of the shrine and hinders reactions to resist its magic, but each miraculous manifestation drains this power (untended-1), see Folk Magic (page 226)."
+   ],
+   "limits": [
+    {
+     "name": "dismantle",
+     "max": 3
+    },
+    {
+     "name": "desecrate",
+     "max": 3
+    },
+    {
+     "name": "tend",
+     "max": 5,
+     "then": "Deliver a Manifest Consequence to a large area, large group, or for a long time."
+    }
+   ],
+   "tags": [],
+   "statuses": [
+    "tended-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Gather power",
+     "desc": "The shrine's gnarled frame dances in the candlelight",
+     "cons": [
+      "Someone prays, lights incense, or makes an offering at the shrine (gain tended-1)",
+      "Over time, the shrine draws power from the surrounding area (gain tended-1)",
+      "The shrine absorbs the force of a spell or ritual nearby (gain tended-1)",
+      "An unseen movement or a whisper makes someone nervous-1"
+     ]
+    },
+    {
+     "name": "Manifest",
+     "desc": "The air around the shrine becomes hazy and heavy; its decorations tremble in the wind",
+     "cons": [
+      "A misfortune befalls someone opposing or ignoring the shrine (scratch a tag, tangled-2, cursed-2, or pushed-back-2)",
+      "Someone supporting the shrine is protected from harm (warded-against-[choose]-2)",
+      "Someone supporting the shrine is healed or restored (the area around the shrine becomes cold-2, windy-2, cursed-2, etc.)",
+      "Someone around the shrine becomes obsessed-2, enraptured-2, sleepy-2, enraged-2, etc."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Invoker of Spells",
+   "addon": true,
+   "rating": 1,
+   "roles": "Aggressor, Support",
+   "src": "Hearts of Ravensdale",
+   "page": 275,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "This Challenge can invoke traditional spells and incantations as a practitioner of the Oldways or a disciple of some other magical art. Unless they are a Thaumaturge (page 233), they suffer tired-1 with each Consequence they deliver.",
+   "notes": [
+    "Choose one magical implement: bone adornments, carved effigy, hazel wand, impure crystal, painted leather drum.",
+    "Choose one trait, attitude, or a social status: destructive-2, mysterious-2, respected-2, loved-by-animals-2, etc."
+   ],
+   "limits": [
+    {
+     "name": "exhaust",
+     "max": 4
+    }
+   ],
+   "tags": [],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Cast a spell",
+     "desc": "Chant darkly as their eyes roll back in their sockets",
+     "cons": [
+      "Place a spiteful curse (fever and poxes, rusted blades, forgetful-3, hateful-3, etc.)",
+      "Place a ward upon someone or something (give warded-against-harm-2 or warded-against-Twilight-2)",
+      "Paralyze someone or hold something with Unseen force (paralyzed-3 or invisibly-locked-3)",
+      "Expel a weapon or tool from someone's hand, or shatter it (scratch a tag)",
+      "Call upon the weather (cold-2, wet-2, blown-back-2, shocked-2)",
+      "Summon a beast or Creature of Twilight (New Challenge)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dolmen",
+   "rating": 3,
+   "roles": "Countdown, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 278,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "No one knows exactly what these rough-hewn stone monuments were to Old Gwyrdolin. Most oft seen as three large stones arranged as a skewed shelter, they exude mystery and danger through their lichen patterns and spiral etchings and, most of all, the gaping darkness within.",
+   "notes": [
+    "Often Dolmens are burial places, leading to an underground Barrow (page 282). Should they be disturbed, the dead buried there might stir from their rest. Oldways practices and perhaps other magicks may keep the accursed spirits dormant (lay to rest), at least for a while. This is a polar status to awaken.",
+    "With minor changes, this Challenge Profile can be used as a template for similarly bewitched locations where an undesired presence stirs, such as the mushroom circles of the Vila (page 297) in Aldeanweald glades."
+   ],
+   "limits": [
+    {
+     "name": "awaken",
+     "max": 4,
+     "then": "New Challenge: Dolmen Dirger, Page 279, or Backwoods Haunting, CBII 123."
+    },
+    {
+     "name": "lay to rest",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "empowered at night",
+    "heavy stones"
+   ],
+   "statuses": [
+    "spooky-2"
+   ],
+   "mighty": [
+    "Olden magic (Twilight Lullaby)"
+   ],
+   "secrets": [
+    "True Nature: Most Dolmens are Pools of Wanehunger, animating their dead (who cannot be banished here). Others can hold Thaumaturgical enchantments or be built at natural Pools of Power.",
+    "Dispelling the Curse: It is possible to completely dispel the Dolmen's cursed-5, although it is often very difficult (Greatness level task)."
+   ],
+   "threats": [
+    {
+     "name": "Haunt",
+     "desc": "A shriek echoes from within; a maggot-filled raven passes by; a rock underfoot is revealed to be a skull",
+     "cons": [
+      "A dread chills your bones (frightened-2 and cold-1)",
+      "Your courage fails you (scratch a tag of bravery)",
+      "Something about this place beckons you (foolishly-curious-3)"
+     ]
+    },
+    {
+     "name": "Awakening",
+     "desc": "Something not of this world stirs in the Dolmen's stony shadows",
+     "cons": [
+      "The nature of the place sticks to you like tar (cursed-3)",
+      "Whatever rests here is beginning to wake (awake-1)",
+      "From beneath, a skeletal hand reaches to grab your ankle (terrified-3, grabbed-1, gain awake-1, and New Challenge: Unshriven Revenant, CBII 159)",
+      "Imbue its horrors with more power (give empowered-2 or warded-against-magic-2)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "As time goes by, the Dolmen's dark influence spreads to nearby places (Complication, increasing its Sphere of Influence)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dolmen Dirger",
+   "rating": 3,
+   "roles": "Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 279,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "An accursed wraith of olden times who died with great regrets now rises from its barrows, singing its funerary dirge to fill the hearts of the living with soul-shattering grief.",
+   "notes": [
+    "Simple folks' only hope is to appease the spirit temporarily by honoring its death. Bone Tenders know how to lay to rest these ghosts for a moon or a season, but they must then remain undisturbed."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "appease",
+     "max": 4
+    },
+    {
+     "name": "lay to rest",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "haunting voice"
+   ],
+   "statuses": [
+    "grief-stricken-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "Ward: A Dirger will not pass over their former name or dirge written on the ground.",
+    "Banish: It can only be banished (3) if they leave their gravesite (Incarnation of Wanehunger).",
+    "Cleanse: Adventure: Purifying its cursed-5 gravesite is the only way to destroy it.",
+    "Past Life: Dirgers who were Wight Sorcerers have Adventure: Potent Wanehunger."
+   ],
+   "threats": [
+    {
+     "name": "Haunt",
+     "desc": "Stare at the living with lifeless eyes devoid of all emotion save sorrow",
+     "cons": [
+      "Lament with an echoing, otherworldly voice (broken-heart-3 or hopeless-3 to all who hear)",
+      "Unleash a shriek that strikes hearts with terror (petrified-2 to all who hear)",
+      "Hover over a living being and open its maw to feed on their soul (drained-of-life-2)",
+      "Flicker between the mortal and spiritual world (gain barely-visible-2)",
+      "Disturb more spirits, if any are nearby (become a Adventure: Procession)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Spriggan",
+   "rating": 3,
+   "roles": "Aggressor, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 280,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "Small and wizened, this Creature of Twilight guards overgrown ruins to protect a precious treasure, to preserve secret lore, or if bound by an oath to do so. Do not let its size fool you, for a Spriggan has the physical prowess of a giant and magical abilities to bewitch trespassers. Still, this does not deter thieves from foolishly intruding its domain.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    },
+    {
+     "name": "outwit",
+     "max": 3
+    },
+    {
+     "name": "parley",
+     "max": 5
+    }
+   ],
+   "tags": [
+    "knee-high",
+    "cantankerous"
+   ],
+   "statuses": [
+    "alert-2",
+    "territorial-3",
+    "home-advantage-2"
+   ],
+   "mighty": [
+    "Giant's strength",
+    "Command of nature (Oldways chant)"
+   ],
+   "secrets": [
+    "Sap: A Spriggan's sap is an entheogen (page 238).",
+    "True Nature: A Fallen Leaf, it is one of many who became titans during the War to fight with the Winter King, later calcifying into a miniscule form. It now rues the past, though it can barely recollect it."
+   ],
+   "threats": [
+    {
+     "name": "Patrol",
+     "desc": "Grumble as it examines a disturbance in its lair",
+     "cons": [
+      "Discover tracks of an intruder (Exposure or reduce hidden or stealthy by 2)",
+      "Blend in nature with its moss-covered hide and bark skin (gain hidden-2)",
+      "Grow poison thorny vines to guard an entrance, exit, or treasure"
+     ]
+    },
+    {
+     "name": "Drive out",
+     "desc": "Stomp towards an intruder, shouting in an old tongue",
+     "cons": [
+      "Promise \"Most terrible retribution!\" (scared-2)",
+      "Punch with astonishing strength (crushed-3 and knocked-back-3)",
+      "Grow larger (replace knee-high with giant size)"
+     ]
+    },
+    {
+     "name": "Cast a spell",
+     "desc": "Leer maliciously, mutter ancient words, and flick a gnarled finger as leaves suddenly rustle and swirl",
+     "cons": [
+      "Animate a carried item to fly towards it (scratch an item tag)",
+      "Command a gust of wind to blow someone away (knocked-back-3)",
+      "Cast a spiteful hex on a thief (unlucky-2, itchy-2, or starving-2)",
+      "Break an enchantment or counter a spell (scratch a magical tag)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Miasmic",
+   "addon": true,
+   "rating": 1,
+   "roles": "Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 280,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "The taint known as the Miasma (page 197) has seeped into the marshes and fens of the Dales, particularly in the south, closer to the ruins of Old Gwyrdolin. The Miasma is more than a choking vapor: it spreads a true corruption of the spirit, that drives the infected to consume all. Infected represents contact with the Miasma, while hungry represents its symptoms (see page 240).",
+   "limits": [
+    {
+     "name": "cleanse",
+     "max": 4
+    }
+   ],
+   "tags": [],
+   "statuses": [
+    "hungry-3"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Spread miasma",
+     "desc": "Drool and moan with ravenous hunger",
+     "cons": [
+      "Move ever closer to an innocent victim (closing-in-1)",
+      "Bite someone (bleeding-2 and infected-2)",
+      "Become hungrier and hungrier as the miasma spreads in them (gain hungry-1)",
+      "Infect stale water or stuffy rooms (infected-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wanderlands Grave Robber",
+   "rating": 3,
+   "roles": "Sapper, Countdown, Quarry",
+   "src": "Hearts of Ravensdale",
+   "page": 281,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "Any sensible Dalish would scorn a grave robber, who dishonors the dead for riches; still, in South Crossing they are somewhat tolerated as a manner of practicality. Many who come from the Wanderlands bring with them items that could only have been looted from an Old Kingdom tomb.",
+   "notes": [
+    "A Wanderlands graverobber who catches a whiff of treasure in the Dales is likely to chase the lead, believing they have little competition and sabotaging the efforts of any rival treasure-hunters without scruples.",
+    "As long as a grave robber is tracking the Heroes or is in the area, their Waylay Consequences can be delivered in during a Journey or Vignette."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 2
+    },
+    {
+     "name": "throw off",
+     "max": 4
+    },
+    {
+     "name": "reach treasure",
+     "max": 4,
+     "then": "The Grave Robber reaches the treasure before the Heroes."
+    },
+    {
+     "name": "outrun",
+     "max": 4,
+     "then": "If the Heroes max this first, they catch the Grave Robber. If the Grave Robber maxes this first, they flee with the treasure."
+    }
+   ],
+   "tags": [
+    "quick-footed",
+    "sense for treasure",
+    "talisman against magic",
+    "unscrupulous"
+   ],
+   "statuses": [
+    "alert-2",
+    "evasive-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Listen in",
+     "desc": "Show up in a dusty hat and clattering bundles when the Heroes learn of a treasure",
+     "cons": [
+      "Overhear a conversation about possible treasure (Exposure)",
+      "Learn about a weakness of the Heroes (Exposure)",
+      "Steal a clue, key, or map before the Heroes get to it (Blocked or scratch a tag)",
+      "Shadow the Heroes (tracked-2)"
+     ]
+    },
+    {
+     "name": "Waylay",
+     "desc": "Turn up again at the site of a ruin, tomb, or graveyard, grinning suspiciously",
+     "cons": [
+      "Topple a wall, bar a door, or cut a bridge to block the Heroes' way (Blocked)",
+      "Tamper with signage or waymarkers (lost-2 or time-passes-1, and hungry-2)",
+      "Set a trap to slow down the Heroes (trapped-3 or New Challenge)",
+      "Sabotage the Heroes' supplies, mounts, gear, or morale (scratch a tag or give a tier-2 status)",
+      "Whack someone with a shovel (staggering-2)",
+      "Be seen or heard further ahead than the Heroes (gain reaching-treasure-1)"
+     ]
+    },
+    {
+     "name": "Escape",
+     "desc": "Wave goodbye at the Heroes, holding the treasure in their other hand",
+     "cons": [
+      "Gain distance as they move out of reach (gain escaping-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Albino Salamander",
+   "rating": 3,
+   "roles": "Aggressor, Pursuer",
+   "src": "Hearts of Ravensdale",
+   "page": 284,
+   "area": "Wetland & Lake",
+   "desc": "A colossal amphibian that lurks within underground river caves and flooded Old Kingdom ruins, the Albino Salamander only surfaces onto lake shores when it's dark, to feast on large birds and stray livestock. Despite its size, this apex predator is quick, using ambush tactics to hunt even dogs and deer.",
+   "notes": [
+    "Some fishers leave portions of their catch as offerings to satisfy its hunger, finding a gem-like stone in its place at first light. But woe to the greedy, as trespassing into the creature's den to steal its pearly gifts is a sure way to be swallowed whole."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 5
+    },
+    {
+     "name": "escape",
+     "max": 3
+    },
+    {
+     "name": "satisfy",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "agile and quick",
+    "sensitive to bright light",
+    "thick hide"
+   ],
+   "statuses": [
+    "slimy-3",
+    "hidden-2"
+   ],
+   "mighty": [
+    "Huge and heavy"
+   ],
+   "secrets": [
+    "True Nature: Such a beast could be a natural animal, a smaller salamander enlarged by Wanehunger, or a Fallen Leaf that was the Star of Underwater Caves."
+   ],
+   "threats": [
+    {
+     "name": "Ambush",
+     "desc": "Wide ripples disturb the face of the water, or a great shadow passes underwater",
+     "cons": [
+      "Lurch out of hiding to swallow its prey, its jaws open wide (swallowed-5 and gain satisfied-3)",
+      "Whip its heavy tail to wallop someone (crushed-3 and knocked-down-2)"
+     ]
+    },
+    {
+     "name": "Chase",
+     "desc": "Swim with purpose, as the water gushes around its slick body",
+     "cons": [
+      "Gain on its prey (reduce escape by 1 tier)",
+      "Chase its target into deeper waters or labyrinthine tunnels"
+     ]
+    },
+    {
+     "name": "Reconsider",
+     "desc": "Stop in place and stare, as if weighing its next steps",
+     "cons": [
+      "Wounds on its slimy skin ooze, sizzle, and close (reduce wounded by 2 tiers)",
+      "Splash water on any sources of light to extinguish them (scratch tags or reduce fire by 2 tiers)",
+      "Suddenly slide into the water and vanish (Blocked or gain hidden-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ol' Scales",
+   "rating": 3,
+   "roles": "Influence, Countdown",
+   "src": "Hearts of Ravensdale",
+   "page": 285,
+   "area": "Wetland & Lake",
+   "desc": "In the Dales, the familiar tale about the wish-giving goldfish is a cautionary one. Children are told never to converse with a speaking fish for it will offer them riches that will eventually lead them to lose all they have. At first, it's no larger than one's hand, granting small gifts, conjuring gems, or retrieving lost things.",
+   "notes": [
+    "Greedy is a compelling status that hinders resisting Ol' Scales' advances. The boons given by Ol' Scales can be an item tag, abundant-supplies-2, secret love, lucky-2, or similar."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "trick",
+     "max": 3
+    },
+    {
+     "name": "satiate",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "grow",
+     "max": 5,
+     "then": "Gain Adventure: Enormous bulk, impenetrable flab, and sticky whip-like tongue and Consume."
+    }
+   ],
+   "tags": [
+    "disarming cadence",
+    "pitiful appearance"
+   ],
+   "statuses": [
+    "friendly-and-polite-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "Endgame: When it finally grows to gargantuan size, no meal can satisfy it save its victim.",
+    "True Nature: GildedScales is a Ruddy Bough Emissary sent to rid the world of the greed of humankind. Alternatively, it could be a Wanecraft-infected fish."
+   ],
+   "threats": [
+    {
+     "name": "Beg",
+     "desc": "\"Please kind soul, I just want a tiny bite. Surely you must want something as well! Everyone wants something.\"",
+     "cons": [
+      "Become more insistent, stomach growling (convince-2 or guilty-2)",
+      "Entice by showing it can fulfill a desire with magic (tempted-2)",
+      "Grant a boon in exchange for an equivalent meal (gain growing-1)."
+     ]
+    },
+    {
+     "name": "Incite greed",
+     "desc": "Smile in a manner that barely hides some inner satisfaction",
+     "cons": [
+      "Inflame material wants (greedy-3, starving-3, indulgent-3, or wasteful-3)",
+      "Make someone who is greedy also jealously protective of it"
+     ]
+    },
+    {
+     "name": "Consume",
+     "desc": "(When fully grown) Salivate while eyeing you like a predator",
+     "cons": [
+      "Open wide and swallow (consumed-5)",
+      "Flap and slap with its considerable mass (crushed-3 and pinned-3)",
+      "Hold its prey underwater (drowning-3)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "Strike a deal with an unwitting person, who falls into its clutches (Ill Tidings)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Peregrine of the Fens",
+   "rating": 3,
+   "roles": "Aggressor, Pursuer, Quarry",
+   "src": "Hearts of Ravensdale",
+   "page": 286,
+   "area": "Wetland & Lake",
+   "desc": "Campfire tales whisper of a giant blue-and-gray peregrine falcon with markings of sparkling azure said to nest in the watery areas of the Dales, capable of even flying underwater. Spotting the massive bird is considered very good luck as she is believed to hunt Creatures of Twilight for which she scours the land high and low.",
+   "notes": [
+    "Most encounters with a Peregrine will be with one of her fledgelings, who are of modest size, merely two to three times that of a mundane peregrine. The mother is a Adventure: gigantic bird and is rarely seen in populated areas."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "bond",
+     "max": 6
+    },
+    {
+     "name": "catch or escape",
+     "max": 5
+    }
+   ],
+   "tags": [
+    "daunting wingspan",
+    "iron-sharp beak and talons",
+    "underwater maneuvers"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "specials": [
+    "Witchhunter's Bane: When a Consequence would drain or sap the Peregrine's magical abilities, it is applied to the source of the Consequence instead."
+   ],
+   "secrets": [
+    "Prey: She preys on Emissaries, especially of the Ruddy Bough, such as FangGifter (page 201), who is always looking for Heroes to slay the beast. The Emerald Branch are also not safe from her wrath.",
+    "True Nature: A Fallen Leaf, she is the lost pet and soulbound companion of the fallen Witchwood Emissary LastShriek, who turned to hunting his fellow Emissaries after he Fell. The mother also has a Adventure: Potent spirit.",
+    "Lost Master: LastShriek cannot as of yet enter the Dales to call his companion to his side and so they remain separated.",
+    "Feathers: The fledglings' feathers can be used to make a Witchunter's Bane talisman, deflecting magic sapping. The mother's feathers can be used to fletch a Witchhunter-Hunting Arrow which treats an Emissary as Origin Might for a single attack."
+   ],
+   "threats": [
+    {
+     "name": "Fly",
+     "desc": "Flap its majestic wings, spraying droplets of sparking water as it soars",
+     "cons": [
+      "Pick up speed (escape-3, catch-3, or remove three tiers from a tracking status against her)",
+      "Scour the land below for her prey (remove two tiers from a hiding or stealth status)",
+      "Fly too fast to be outmaneuvered (Blocked)"
+     ]
+    },
+    {
+     "name": "Dive",
+     "desc": "Splash into the water, swimming with its powerful wings",
+     "cons": [
+      "Dive too deep underwater to be found or harmed (Blocked)",
+      "Wash off spells, curses, and enchantments (remove 4 tiers from a negative magic affecting her)",
+      "Draw on the power of the water to heal her (remove 2 tiers of physical harm)"
+     ]
+    },
+    {
+     "name": "Hunt",
+     "desc": "Let out a shrill shriek as its apphire eyes transfix on its prey",
+     "cons": [
+      "Swoop down from the sky or up from underwater, clawing at her prey (torn-to-pieces-4 or grabbed-3)",
+      "Paralyze certain Creatures of Twilight with her cry (paralyzed-3, see sidebar)",
+      "Shatter a weapon or item used for hunting or sapping magic (scratch a tag)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Apparition",
+   "rating": 1,
+   "roles": "Influence, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 287,
+   "area": "Remote Outland",
+   "desc": "A faceless hooded figure in the woods, a weeping voice carried on the wind blowing through an ancient battlefield, or an invisible lingering dread hovering over a cursed hilltop – such eerie and cryptic manifestations can portent the presence of otherworldly forces, lurking in the Unseen. Oftentimes, these apparitions gently tug at onlookers, calling them to fathom their intent and only leaving when it has become known. Oldways practitioners recognize them as omens intended for specific individuals.",
+   "notes": [
+    "For an Apparition that leads the Heroes somewhere, use Will-O'-The-Wisp (CBII 143)."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "fathom",
+     "max": 3,
+     "then": "The Hero is sworn to the Apparition's cause (bound-by-oath-4) or hear their future foretold (fated-4), then booned with a [blessing] to help them prevail."
+    },
+    {
+     "name": "displease",
+     "max": 3,
+     "then": "Press its point or punish impudence, reincarnating as a New Challenge: Otherworldly Assailant (CBII 159), Curdle Curse (page 246), Dolmen Dirger (page 279), Local Disaster (page 248), or bearing a mark that leads to Ostracism (page 251)."
+    }
+   ],
+   "tags": [
+    "ethereal"
+   ],
+   "statuses": [
+    "mysterious-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "True Nature: An Incarnation of Spryd, its source may be one of many such as a Star, an enchantment, an earthly Pool of Power, or a Pool of Wanehunger. It can only be banished (2) outside of its source's Sphere of Influence."
+   ],
+   "threats": [
+    {
+     "name": "Appear",
+     "desc": "Hauntingly loom or echo in the vicinity of its chosen mortal",
+     "cons": [
+      "Seemingly do nothing or repeat the same action endlessly (gain mysterious-1)",
+      "Conjure nearby manifestations that resonate with its message (sneezing pollen, sinking quagmire, creeping mists)",
+      "Influence the mood of onlookers (terrified-2, mesmerized-2, inspired-2, ecstatic-2, intoxicated-2, etc.)"
+     ]
+    },
+    {
+     "name": "Portent",
+     "desc": "Speak or visibly reveal another clue about that which it wishes to convey",
+     "cons": [
+      "Herald or hint at an approaching doom that's not too late to stop (worried-2 or apprehensive-2)",
+      "Chafe at being ignored or misunderstood, causing discomfort (displeased-1 and ouch-1, burnt-1, startled-1, prone-1 etc.)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grandfather Crow",
+   "rating": 4,
+   "roles": "Aggressor, Influence, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 288,
+   "area": "Remote Outland",
+   "desc": "Whispered fireside tales describe a terrifying Creature of Twilight that dwells in the forest, an ancient and twisted god of crows with human hands, dark feathered wings, and a face that is at the same time man and crow. Devout followers of his woodland cult, known as Crowlings (page 271), bring him gifts of stolen Oldways items or even kidnap practitioners to offer up to him in their bizarre woodland rituals.",
+   "notes": [
+    "Despite his monstrous appearance and grisly work, Grandfather Crow speaks with a kind, elderly tone that belies his scheming. He acts as a mentor to his followers, offering outcasts and thieves a place where they can feel wanted. He often denounces the Oldways and its practitioners as misguided, dangerous, or diabolic."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 6
+    },
+    {
+     "name": "banish",
+     "max": 6
+    },
+    {
+     "name": "beseech",
+     "max": 5
+    }
+   ],
+   "tags": [],
+   "statuses": [
+    "warded-against-magic-4"
+   ],
+   "mighty": [
+    "Patriarch of the Crowlings",
+    "Great monstrous crow",
+    "Potent spirit"
+   ],
+   "specials": [
+    "Snatch Magic: Scratch any magical tag used in an action against Grandfather Crow. If it was burned for Power, he gains inspirited-1."
+   ],
+   "secrets": [
+    "Stolen Items: He can sap a practitioner's magic through their stolen items (see dimmed, page 224).",
+    "True Nature: He is a Twilight Emissary of the Ruddy Bough (Witchwood) tasked with destroying magical relics, old lore, and any avenues for Thaumaturgy.",
+    "Secrecy: His far-reaching influence relies on secrecy, as he must avoid disturbing the Dalespeace. If he and his cult were exposed (5), his Might would work to his detriment."
+   ],
+   "threats": [
+    {
+     "name": "Answer summons",
+     "desc": "A winged shadow is blocking out the sun or stars",
+     "cons": [
+      "Appear in all his majesty (awestruck-3 or fearful-3 to everyone)"
+     ]
+    },
+    {
+     "name": "Preach",
+     "desc": "Groom his feathers or stroke his beard",
+     "cons": [
+      "Demand silence, as supplicants kneel and even the forest and wind fall still (give compliant-3 to all who hear)",
+      "Curl his wing or arm around a new recruit and whisper in their ears (listening-3, convinced-3, or devoted-3)",
+      "Rebuke a practitioner of magic, saying their path will only lead to suffering (despaired-3)"
+     ]
+    },
+    {
+     "name": "Call",
+     "desc": "Caw loudly with the voice of a thousand crows in unison",
+     "cons": [
+      "His children come out of shadows (New Challenge: Crowlings with Adventure: Gathering, page 271, or Canny Murder, page 256)",
+      "Command his children (give guided-2 or reduce a negative morale status by 2 tiers)"
+     ]
+    },
+    {
+     "name": "Break magic",
+     "desc": "The shadow of a person or item changes into a crow, trying to fly towards its Grandfather",
+     "cons": [
+      "Sap the force of a practitioner, enchantment, or item (dimmed-4 or scratch two tags)"
+     ]
+    },
+    {
+     "name": "Attack",
+     "desc": "Let out a blood-curdling scream, then swoop down at his victims",
+     "cons": [
+      "Beat his wings, blowing away all nearby (knocked-back-3) or flying out of reach (Blocked)",
+      "Grasp, slash, or crush with his gargantuan talons or hands (restrained-4 or bleeding-4 to up to three people, or wrecked-4 to structures)",
+      "Curse someone to slowly turn into a crow (Complication and cursed-3)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "The Hag of Black Oak",
+   "rating": 4,
+   "roles": "Influence, Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 290,
+   "area": "Remote Outland",
+   "desc": "As the legend goes, the Hag of Black Oak has a cure for every woe and will grant your desire if you wish for it with all your heart. Her ramshackle hut is hidden in the swamps; finding it is the first test (Morose Mire, CBII 150). Entering the hut unseen is the second test (Inviolable Place, page 248), or else the Hag makes it vanish.",
+   "notes": [
+    "Inside, it is cosy, plush, and warm, and the Hag – who may appear in many forms – tempts her visitors with all manner of delights, which they must decline, as the final test. Then she will grant your wish, but the price is always \"something you don't know you have\"."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "beg for mercy",
+     "max": 6
+    }
+   ],
+   "tags": [
+    "counterspell",
+    "heart of wood",
+    "honeyed words"
+   ],
+   "statuses": [],
+   "mighty": [
+    "Potent spirit (see sidebar)"
+   ],
+   "secrets": [
+    "True Nature: Once the Star of Budding Acorns, this Fallen Leaf now hates Thaumaturges and the Trees, pettily acting against the mystic cycle of Spryd (page 179). She possesses vast magical knowledge.",
+    "The Tests are all a ruse to stoke the flames of desire in her victims so they are more agreeable to the final trade.",
+    "Her Price is a heart's ability to grow. Those who pay it cannot benefit from Thaumaturgy Quintessences (page 234). She pickles their Acorn and keeps it in her pantry, their trapped Spryd never able to sprout nor die.",
+    "Weakness: The single jar of pickled dead leaves in the pantry holds her own Spryd, a Vulnerability of her Adventure: Potent spirit. If destroyed, she gains the Limit harm (3)."
+   ],
+   "threats": [
+    {
+     "name": "Tempt",
+     "desc": "Lick her lips as she offers a petitioner every manner of food and delight",
+     "cons": [
+      "Present an item or offer a pleasure the petitioner most wants (tempted-2)",
+      "Reveal a petitioner's greatest desires (Exposure and give the tag)",
+      "Employ flattery or use the petitioner's woes against them (scratch a tag of willpower or resistance)",
+      "Once the test is passed, offer the true trade: \"Your wish, for your heart.\" (Complication)"
+     ]
+    },
+    {
+     "name": "Lash out",
+     "desc": "Wail and gnash her teeth, cursing those who have angered her or wasted her time",
+     "cons": [
+      "Rescind any boons she has given, if possible (remove tags or statuses)",
+      "Spit a glob of burning mucus (corroded-3 and/or glued-3)",
+      "Plunge her clawed hand into someone's chest to take their heart by force (heart-gripped-4)",
+      "Consume pickled acorns and become stronger (gain inspirited-3 and invigorated-3)",
+      "Awaken the dead in the bog (New Challenge: Waken Sentry, page 320)",
+      "Gesticulate with crooked fingers to cast a spell (gain warded-against-magic-3, scratch two magical tags, or reduce a magical status by 3 tiers)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Harrow",
+   "rating": 4,
+   "roles": "Aggressor, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 291,
+   "area": "Remote Outland",
+   "desc": "Sometimes, folk will go missing – a lone traveller never again seen or an isolated house not heard from in months. Later they are found, all dead, without a clear cause. It always happens in the dark, close to a cave or ravine. Witnesses tell of a darkness that spreads out, snuffing light and fire as it engulfs all. What happens to those swallowed by the darkness is unknown – the poor souls always end up dead. This haunting is known in the Dales as a Harrow.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "convince",
+     "max": 0,
+     "immune": true
+    },
+    {
+     "name": "overcome fear",
+     "max": 4,
+     "then": "The Hero for whom this Limit is maxed is immune to In the Dark Consequences."
+    },
+    {
+     "name": "dispel darkness",
+     "max": 3,
+     "then": "Those in the lit area are immune to In the Dark Consequences."
+    }
+   ],
+   "tags": [
+    "silent as a shadow"
+   ],
+   "statuses": [],
+   "mighty": [
+    "Overbearing darkness (used to being blind)",
+    "Huge size"
+   ],
+   "secrets": [
+    "Darkness: It feeds on light and fire. Only magical or blessed fire can dispel its darkness in a given area, which it then avoids.",
+    "True Intent: It is not malicious or violent; rather, it behaves like a hungry animal. Deaths occur due to trampling, darkness-related accidents or hearts giving out from terror.",
+    "Banish: It is not a \"haunt\" but a flesh-and-blood Creature. It cannot be banished. To force it to leave, one must starve it of light and fire for three nights.",
+    "True Form: It can be revealed by dispelling the darkness directly around it (requires cornering or restraining it); then, it is not unlike an Albino Salamander (page 284).",
+    "True Nature: A Fallen Leaf, once the Star of the Hearth Fire. During the War, droves of returning soldiers never found peace even in their own homes and so the Star fell, becoming a monster who crawls in dark places and emerges only at night to consume light and fire"
+   ],
+   "threats": [
+    {
+     "name": "Endarken",
+     "desc": "Flames flicker and gutter and the light of the moon and stars darkens",
+     "cons": [
+      "All nearby lights and fires are snuffed (scratch tags, only magical fires can lessen)",
+      "It's impossible to tell whatever is causing this (gain hidden-3 or Blocked)",
+      "A larger source of light belonging to a house or a passing caravan catches its attention (Ill Tidings)"
+     ]
+    },
+    {
+     "name": "In the dark",
+     "desc": "Shapes appear and shift in the darkness without beginning or end, making it impossible to know which way is which",
+     "cons": [
+      "Something brushes against you, or the silence and the dark play tricks on your mind (scratch a bravery tag or terrified-3)",
+      "You suffer a terrible accident involving hazardous features of your surroundings (wounded-3, tangled-3, or Complication as you get stuck somewhere)",
+      "The Harrow appears right beside you, its black eyes somehow visible against the inky darkness (terrified-4)",
+      "You are violently walloped with great invisible force (crushed-4)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hexia",
+   "rating": 3,
+   "roles": "Aggressor, Influence, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 292,
+   "area": "Remote Outland",
+   "desc": "Hexia are leathery, bloodsucking Creatures endowed with fangs, long claws, and webbing between their elbows and their knees. They are said to be desperate Dalish who have fallen under the Witchwood's spell. Fledgling Hexia bear a twilight mark recognized by other Creatures with whom they mate and consort for magical power, eventually becoming True Hexia. Devoid of any morals, they fly out of the Witchwood to kidnap and kill their former Dalish kin, sparing no one, not even children.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 4
+    },
+    {
+     "name": "banish",
+     "max": 4
+    },
+    {
+     "name": "dark ritual",
+     "max": 4,
+     "then": "Deliver one of the Twisted Magicks Consequences with a long-term effect, to a faraway target, or to an entire village."
+    }
+   ],
+   "tags": [
+    "terrifying visage"
+   ],
+   "statuses": [
+    "cruel-2"
+   ],
+   "mighty": [
+    "Brutal (see sidebar)"
+   ],
+   "secrets": [
+    "Victims: They prey primarily on individuals with a strong spirit, which they can sense and feed on.",
+    "True Nature: They are the transformed devotees of the Ruddy Bough, whose power stems both from their Twilight Kin blood and from magic gifted to them by the Witchwood.",
+    "Fear: They hate looking at their twisted form, which is why daylight and mirrored surfaces scare them (hidden Vulnerability of Adventure: Brutal)"
+   ],
+   "threats": [
+    {
+     "name": "Swoop",
+     "desc": "Circle above or creep behind trees ominously, a silent fanged shadow",
+     "cons": [
+      "Sense and mark their prey, preternaturally knowing where it is (Exposure and marked-3)",
+      "Climb or glide to a superior-postion-2",
+      "Pounce and maul someone with their claws (bleeding-3 or scratch defensive tags)",
+      "Tear away something or someone held close (Complication, scratch a tag, or restrained-2)",
+      "Feed on the blood and essence of a restrained person (dimmed-2 or bleeding-2, and remove 2 tiers of negative statuses)"
+     ]
+    },
+    {
+     "name": "Twisted magicks",
+     "desc": "Scowl, curse, and spit out a spiteful incantation as the night seethes around them",
+     "cons": [
+      "Torment with horrifying visions of one's greatest fears or their worst selves (terrified-3 or maddened-3, and Exposure)",
+      "Place a hex on someone (disfigured, jelly bones, wracking-headache-3, etc.)",
+      "Blight the land (barren fields, endless night, or New Challenge: Curdle Curse, page 246)",
+      "Add ingredients, draw sigils, and empower the spell (dark-ritual-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eglerion",
+   "rating": 5,
+   "roles": "Pursuer, Influence, Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 294,
+   "area": "Aldenweald",
+   "desc": "Exuding gracefulness and inexorability, the strangely sorrowful human mask of this fate-sealing spirit is almost a mockery of his power; mortals cannot help but shiver in his presence. He is the feared and fabled hunter, warrior, and emissary of the Aldenweald, appearing when a true threat to the forest must be found, resolved, or put down.",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 6
+    },
+    {
+     "name": "banish",
+     "max": 6
+    },
+    {
+     "name": "escape",
+     "max": 6
+    },
+    {
+     "name": "convince",
+     "max": 5
+    },
+    {
+     "name": "prove worth",
+     "max": 5,
+     "then": "Eglerion boons the Heroes with a great treasure, a valuable piece of lore, magical power (inspirited-6), or renewed hope."
+    }
+   ],
+   "tags": [
+    "Blade of Reflections",
+    "melodious voice",
+    "scintillating armor"
+   ],
+   "statuses": [
+    "mysterious-4"
+   ],
+   "mighty": [
+    "Battle prowess",
+    "Blinding speed",
+    "Potent spirit"
+   ],
+   "specials": [
+    "Bells-of-Fate Finisher: When Eglerion maxes out a Limit in a way that would kill a Hero (e.g., wounded-6), he instead forces the Hero to replace a theme."
+   ],
+   "secrets": [
+    "True Nature: He is a Twilight Emissary of the Emerald Branch (page 198) tasked with finding and dissuading the Branch's enemies, killing mortals only as a last resort.",
+    "Purpose: He seeks Heroes who are true, valiant, and kind, and requires them to prove their worth.",
+    "Power: Eglerion is holding back. If defeated, he may return later with greater Might (Greatness in all aspects)."
+   ],
+   "threats": [
+    {
+     "name": "Hunt down",
+     "desc": "An ill wind blows through the trees, portending the wrath of the Twilight",
+     "cons": [
+      "Mystically mark his quarry from afar (marked-by-Twilight-3)",
+      "Travel over land like a fleeting shadow (approaching-3)",
+      "Someone the Heroes trust is revealed to be Eglerion in disguise (Complication)"
+     ]
+    },
+    {
+     "name": "Challenge",
+     "desc": "With the voice of destiny itself, proclaim to his mark that their actions deem them unworthy",
+     "cons": [
+      "Question a Hero's beliefs, quest, or capabilities (hesitating-3, disheartened-3, contemplative-3)",
+      "Dismantle an argument or manner of thinking (scratch a tag or reduce 2 tiers on convince)",
+      "Deliver an ominous ultimatum before vanishing in a flurry of dried leaves and flower petals (Complication and Blocked)"
+     ]
+    },
+    {
+     "name": "Test might",
+     "desc": "Salute with his blade of shifting reflections",
+     "cons": [
+      "Strike down foes with a storm of flashing sword strokes (gravely-wounded-5 then bleeding-4, or bleeding-4 to multiple targets)",
+      "Stand still, awaiting the first move (gain defensive-3)",
+      "Become so blurry as to appear as two (New Challenge: Eglerion, with harm 1)"
+     ]
+    },
+    {
+     "name": "Bewilder",
+     "desc": "The colors around grow more and more vivid",
+     "cons": [
+      "Make someone drowsy-4 or trapped-in-a-dream-4",
+      "Delve into someone's mind and find their greatest fears or hopes (Exposure)",
+      "Command someone in a way their mind cannot resist (compelled-4)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BrambleMaw",
+   "rating": 4,
+   "roles": "Aggressor, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 296,
+   "area": "Aldenweald",
+   "desc": "While the Dalish often venture into the Aldenweald's outskirts, they refuse to go further for fear of the creatures that lurk in its depths. They say that if a traveler hears a haunting song whistled in the breeze, then BrambleMaw draws near.",
+   "notes": [
+    "This \"BrambleMaw\" – a name that was preserved in Woodend tales – is an Unseen force that protects the forest. Legend has it those who look through a hag stone – a river stone with a hole bored into it – can see his true form: a giant old man with wooden skin and a knee-long thicket of thorns for a beard. BrambleMaw is made from the forest itself, he is the wind blowing in the trees, the babbling brooks, and the ancient stones.",
+    "He is said to be accompanied by his faithful companion, a giant dog with green fur."
+   ],
+   "limits": [
+    {
+     "name": "destroy",
+     "max": 6
+    },
+    {
+     "name": "convince or befriend",
+     "max": 4
+    },
+    {
+     "name": "elude",
+     "max": 4
+    }
+   ],
+   "tags": [
+    "gargantuan walking staff",
+    "invisible",
+    "wooden and stoney skin"
+   ],
+   "statuses": [
+    "mystically-aware-3",
+    "gruff-2"
+   ],
+   "mighty": [
+    "Greatness: Potent spirit (see sidebar)",
+    "Greatness: Gargantuan"
+   ],
+   "secrets": [
+    "Ire-of-the-Aldenweald represents the forest conspiring against an intruder and hinders all navigation, survival, and camp actions as well as reactions to avoid harm in the forest.",
+    "True Nature: He is an Incarnation of the Aldenweald, acting as its gardener and the gatekeeper of the Burnt Branch, ensuring no trespasser enters the heart of the forest. He cannot be banished within the forest boundaries, which he never leaves.",
+    "Storytelling: He has a love for entertaining stories; a good comedic tale can get him to listen for a moment (Vulnerability of Greatness: Potent spirit for social actions)."
+   ],
+   "threats": [
+    {
+     "name": "Warn",
+     "desc": "You can't help but feel that the forest is angry at your intrusion",
+     "cons": [
+      "The entire forest conspires against an intruder (give ire-of-the-Aldenweald-2)",
+      "An impassable, tangled wood grows in the way (Blocked)",
+      "A path is filled with poison thorns (New Challenge: Patch of Poison Vine, page 273, with Adventure: Dense thicket)",
+      "Strange visions bewilder-3 travelers, or separate them (Complication)"
+     ]
+    },
+    {
+     "name": "Expel",
+     "desc": "The entire forest seems to inhale deeply as the trees all sway in the same direction",
+     "cons": [
+      "Unleash a landslide (buried-in-dirt-4)",
+      "Split the earth to swallow up interlopers (dangling-4 or broken-leg-4)",
+      "Blow out a strong gale or a gushing river (carried-away-4)"
+     ]
+    },
+    {
+     "name": "Fight",
+     "desc": "The thud of great footsteps shakes the leaves off the trees in a terrible flurry",
+     "cons": [
+      "Smash with his terrifying strength (crushed-5)",
+      "Whistle for his guard dog (New Challenge: Protective Bear, CBII 142)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "Grimace at someone's continued presence (gain unfriendly-1)",
+      "Turn into a litter of leaves or disappear after walking in between trees (Blocked)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Speaking Beasts",
+   "rating": 0,
+   "roles": "Mystery, Sapper, Influence",
+   "src": "Hearts of Ravensdale",
+   "page": 297,
+   "area": "Aldenweald",
+   "desc": "The fables of the Dales are rife with animals that are miraculously blessed with the wits and speech of humanfolk. Such Creatures accost travelers, guard strange places, or blend in with livestock or household pets to avoid detection. Their temperament may vary; some may use their speech to give advice to folk who earn their favor, while most use it to trick humans into harm.",
+   "notes": [
+    "To create a Speaking Beast Challenge Profile, mash up the physical elements (Limits, tags, statuses, etc.) of an animal Profile with the mental and skillful elements of a human Profile."
+   ],
+   "limits": [],
+   "tags": [],
+   "statuses": [],
+   "mighty": [],
+   "secrets": [
+    "True Nature: Deep in the Aldenweald, Beaver-Kin and Karhu (Bear-Kin) exist as uplifted animal species similar to humanfolk. However, a speaking animal or animal-like being can also be an Incarnation, Emissary, Fallen Leaf, or Craggen Turnskin."
+   ],
+   "threats": [
+    {
+     "name": "Speak",
+     "desc": "\"What? Never heard an animal speak before?\"",
+     "cons": [
+      "Shock someone by merely speaking (bewildered-2)",
+      "Demand to be fed (short-on-supplies-1) or to be groomed (time-passes-1)",
+      "Stay silent when asked to prove it can speak (embarrassed-2)",
+      "Call its master (New Challenge: Vila, page 297, Hexia, page 292, or Hedge Witch, CBII 125)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Vila",
+   "rating": 2,
+   "roles": "Sapper, Influence",
+   "src": "Hearts of Ravensdale",
+   "page": 297,
+   "area": "Aldenweald",
+   "desc": "Within the Aldenweald dwell elusive spirits who wear humanlike guises to deceive foolish Dalespeople. Their faces are many – alluring, strange, majestic, or bestial – and they take pleasure in treating with and tricking those brave or foolish enough to frequent their woods.",
+   "notes": [
+    "Parleying with the Vila is a dangerous pursuit which demands wit and cunning. Woodend folk have traditional rules when encountering them: never give your name, be courteous, never lie (half-truths are fine), and never speak of your meeting to others."
+   ],
+   "limits": [
+    {
+     "name": "beseech",
+     "max": 3,
+     "then": "The Vila helps, but it comes with strange or complicated instructions (Yes, but…)."
+    },
+    {
+     "name": "outwit",
+     "max": 3,
+     "then": "The Hero leaves or gains the Vila's help without strings attached."
+    },
+    {
+     "name": "harm",
+     "max": 2,
+     "then": "The Vila vanishes, replaced by an outraged forest dweller (New Challenge)."
+    }
+   ],
+   "tags": [
+    "keen awareness",
+    "shifting illusions"
+   ],
+   "statuses": [
+    "mysterious-3",
+    "alluring-2",
+    "fleeting-2"
+   ],
+   "mighty": [],
+   "secrets": [
+    "True Intent: Seemingly capricious, their odd requests are calculated to test human folk and find those worthy of the boon of their magic.",
+    "True Nature: They are Incarnations of the Burnt Branch (page 198) or Earthly Incarnations in their service. They never leave the Aldenweald."
+   ],
+   "threats": [
+    {
+     "name": "Beckon",
+     "desc": "Frolic and laugh amidst the trees, slipping in and out of view",
+     "cons": [
+      "Entice someone to follow, whispering of the marvels they can show them (beguiled-2 or curious-2, and lost-2)",
+      "Intuit their victim's trade, loved ones, or Quest (Exposure)"
+     ]
+    },
+    {
+     "name": "Bewilder",
+     "desc": "Invite their victim to dance, feast, or converse",
+     "cons": [
+      "Put a spell on someone to test their determination (forgetful-2, beguiled-2, intoxicated-2, sleepy-2, confounded-2, etc.)",
+      "Transform someone's body part into an animal part for amusement (horse head, pig's hooves, goat eyes, etc.)",
+      "Create a Changeling of someone (New Challenge, CBII 157) to sow chaos",
+      "Trace a mark of the Vila on someone's skin",
+      "Lead them to a larger Adventure: Vila gathering or feast",
+      "Disappear and turn into a gust of wind, puddle of water, or heap of rocks (Blocked)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Craggen Druid",
+   "rating": 3,
+   "roles": "Support",
+   "src": "Hearts of Ravensdale",
+   "page": 300,
+   "area": "Craggen Highlands",
+   "desc": "Wizened, maddened, and weathered by the storms and visions of \"the Otherworld\", often leaning on a heavy, gnarled wooden staff, the Druids of the highlands follow their own spiritual path, inscrutable to their own people as it is to the Dalish. They guide the Craggen and serve as one of a clan's leading Three. Their domain is the Unseen world and the mystical safety of the sacred havens Highlands. They use their uncanny knowing to provide advice and assistance to members of their clan.",
+   "notes": [
+    "All Craggen Druids are seers and possess the Uncanny Awareness Add-On (page 272). Choose another Add-On to represent their Folk Magic: Charms, Hearthwitch (for shrines), Herbalist, or Invoker of Spells. These have been factored into the Druid's Challenge Rating.",
+    "For some of the monsters and beasts that prowl the Highlands, use Big Cat (CBII 138), Fabled Bird of Prey (CBII 139), Monstrous Spider & Web (CBII 141), Protective Bear (CBII 142), Rampaging Giant (CBII 142), Albino Salamander (page 284), Gloamwolf (page 271), or Spriggan (page 280)."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 2
+    },
+    {
+     "name": "impress",
+     "max": 4
+    },
+    {
+     "name": "ritual",
+     "max": 4,
+     "then": "The Druid summons a storm (Unseasonable Hail, page 262) or an \"Offspring of Storm\" (Otherworldly Assailant, CBII 159) to harrow the clan's enemies, or delivers a magic Consequences with a long-term effect, to someone faraway, or to a group of people."
+    }
+   ],
+   "tags": [
+    "clan's respect"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "specials": [
+    "Guarded: Whenever the Druid would be physically attacked or harmed while their guardian is able to protect them, the guardian becomes the target of that action instead – before counting Power for the action."
+   ],
+   "threats": [
+    {
+     "name": "Guide",
+     "desc": "Mutter and observe, deep in thought, while onlookers await their words",
+     "cons": [
+      "Issue a stern warning to someone disrespecting the Unseen (chastised-3)",
+      "Curse someone to hell, marking them as an enemy of the Craggen (give hostile-3 to allies, or give marked-3 to an enemy)",
+      "See through lies, deception or assess someone's character or intentions (Exposure)",
+      "Provide advice about the Unseen (to allies)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "Reel, wail, and call out to the skies as part of their ritual (ritual-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Craggen Banner Bearer",
+   "rating": 3,
+   "roles": "Quarry, Sapper, Support",
+   "src": "Hearts of Ravensdale",
+   "page": 301,
+   "area": "Craggen Highlands",
+   "desc": "Borne high on the highland winds, tattered painted banners hanging on bone-adorned poles are often the first thing seen when a Craggen warband crests a hill, striking terror in their foes, be they beast or man. To bear the banner is an honor among the Craggen, even if it keeps a warrior away from battle, as it means to bear the spirit of the warband. The Banner Bearer is often difficult to reach, guarded as they are by the other warriors.",
+   "notes": [
+    "See page 230 for some examples for banners used by the clans. As long as the banner is raised, it helps relevant actions by nearby allies and hinders relevant actions by enemies.",
+    "Tags: choose one of Blade-Bound Banner, Lashed Spine Banner, War Gong or other."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3,
+     "then": "The warband takes disheartened-2."
+    },
+    {
+     "name": "break",
+     "max": 4,
+     "then": "The warband takes disheartened-2."
+    },
+    {
+     "name": "reach",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "fiercely dutiful",
+    "rawhide-and-iron jerkin",
+    "light spear"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "specials": [
+    "Guarded: Whenever the Banner Bearer would be physically harmed while their guardian is able to protect them, the guardian becomes the target of that action."
+   ],
+   "threats": [
+    {
+     "name": "Brandish",
+     "desc": "Raise the banner higher and take up a battle chant",
+     "cons": [
+      "Bolster their allies (give an appropriate tier 2 status, such as guided-strikes-2 or disciplined-2)",
+      "Weaken their enemies (give an appropriate tier 2 status, such as frightened-2 or confused-2)"
+     ]
+    },
+    {
+     "name": "",
+     "desc": "",
+     "cons": [
+      "Clan warriors change position to block advancement to the Banner Bearer (reduce reach by two tiers)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Craggen Raider",
+   "rating": 3,
+   "roles": "Aggressor, Pursuer",
+   "src": "Hearts of Ravensdale",
+   "page": 301,
+   "area": "Craggen Highlands",
+   "desc": "Hardened and conditioned through battling the monstrous Creatures of their land, the notorious raiders of the highlander clans are their people's defenders and at times providers. The backbone of every warband, they are trained in hit-and-run tactics with light weapons and armor which are meant to harry and intimidate as much as fight the enemy head-on. In an open area like the highlands, where height advantage and natural hiding spots are plentiful, they can be a menacing fighting force. A warband has at least a dozen Raiders (Adventure: Warband).",
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "intimidate",
+     "max": 4
+    },
+    {
+     "name": "catch or escape",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "steel nerves",
+    "rawhide-and-iron jerkin",
+    "broadaxe or heavy boar spear"
+   ],
+   "statuses": [
+    "battle-ready-2"
+   ],
+   "mighty": [],
+   "specials": [
+    "Conditioned: When fighting or traveling, the Raider ignores up to two environmental tags or statuses (of tier 3 or less) common to the Craggen Highlands (muddy ground, steep incline, cold-3, wet-3).",
+    "Storied Warrior (+✤): Gain Adventure: Battle prowess and a magical trophy claw gauntlet, tusk-studded buckler, or pain-bearing talisman."
+   ],
+   "threats": [
+    {
+     "name": "Harry",
+     "desc": "Holler and advance from a distance",
+     "cons": [
+      "Close in while banging their weapons and shields (catch-2)",
+      "Whoop and roar threats and warnings (scared-3)",
+      "Move to a better position to chase and attack from (gain hidden-position-2 or higher-ground-2)"
+     ]
+    },
+    {
+     "name": "Raid",
+     "desc": "Close the distance and move to cut off their mark from escape routes",
+     "cons": [
+      "Rush forward and push their mark back into a corner (cornered-2 or reduce defensive statuses by 2 tiers)",
+      "Feign and strike with their weapon (wounded-3 and shaken-2)",
+      "Snatch something and run away (gain escaping-2 and scratch an item tag)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Craggen Seeker",
+   "rating": 2,
+   "roles": "Watcher, Pursuer",
+   "src": "Hearts of Ravensdale",
+   "page": 302,
+   "area": "Craggen Highlands",
+   "desc": "Craggen Seekers are rugged Highland scouts who travel far and wide across barren expanses to provide their clans with current reports of monster or enemy movements, invaluable for the defense of their vulnerable camps. They are resourceful, light on their feet, and chosen for their acute senses.",
+   "limits": [
+    {
+     "name": "escape / catch",
+     "max": 4
+    },
+    {
+     "name": "harm",
+     "max": 2
+    }
+   ],
+   "tags": [
+    "highlander fur overcoat",
+    "hunting spear"
+   ],
+   "statuses": [],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Scout",
+     "desc": "Loom over a windswept ridge or on a stony crag, surveying the lands around",
+     "cons": [
+      "Spot someone attempting to sneak through their land (Exposure)",
+      "Figure out how their quarry escapes them, even if magic is used (scratch a tag)",
+      "Take a swig from a bottle of an unknown Craggen concoction (gain alert-2 and invigorated-2)",
+      "Blow a horn or send a trained hawk to alert their clan (New Challenge: Craggen Raiders, page 301)"
+     ]
+    },
+    {
+     "name": "Pursue",
+     "desc": "Doggedly track their quarry overland",
+     "cons": [
+      "Follow scent, tracks, and other signs to close the distance to their quarry (gain catching-up-1)",
+      "Chase their quarry into difficult terrain (scene gains swamp, steep slope, uneven ground, or dense fog)",
+      "Shoot a hobbling shot with their sling (hobbled-2) or throw their spear (wounded-3)",
+      "Nimbly climb to get to higher-ground-2"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cold-Hearted",
+   "addon": true,
+   "rating": 1,
+   "roles": "Watcher, Aggressor, Sapper",
+   "src": "Hearts of Ravensdale",
+   "page": 302,
+   "area": "Craggen Highlands",
+   "desc": "The Winter King has many servants, but none are as contradictory as the Cult of the Cold-Hearted (page 196), mortals who have come under his sway, especially in the city of Stormhelm. Here in the Dales, a few are influenced by his chilling despair, becoming icy in their demeanor as they come to accept that all love and warmth are false hopes. They serve him as spies and scouts, preparing the ground for his conquest of eternal frost.",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "cold-hearted-5",
+    "icy-demeanor-3"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Spy",
+     "desc": "Wear a believable emotional facade while they promote the Winter King's agenda",
+     "cons": [
+      "Study their opponents' emotions (Exposure)",
+      "Record important details about their surroundings to send to the Cult (Exposure)",
+      "Shrug off an emotion (remove all emotional statuses or gain icy-demeanor-3)",
+      "Resist interrogation, questioning, or torture (remove all related progress statuses)",
+      "Sow bitterness and despair in others (disheartened-2 or bitter-2)"
+     ]
+    },
+    {
+     "name": "Vial",
+     "desc": "Carefully take out a small vial of half-crystallized pale liquid (Fondness' End)",
+     "cons": [
+      "Blow a drop into the air to make it cold and gloomy or produce obscuring mist",
+      "Poison someone with it, turning their heart cold (cold-hearted-3)",
+      "Drop the vial, freezing everything in its vicinity (frozen-solid-6 to all nearby)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Craggen Turnskin",
+   "rating": 3,
+   "roles": "Aggressor, Watcher",
+   "src": "Hearts of Ravensdale",
+   "page": 303,
+   "area": "Craggen Highlands",
+   "desc": "Turnskins are strange, reclusive highland warriors who dwell and consort with wild beasts, learning their ways until they are able to feel as one of them and don their forms. Among both Craggen and beasts, they are revered for their prowess in battle but suspected for their mixed loyalties as they each wear a cloak made of the hide of the animal they call their kin.",
+   "notes": [
+    "They travel, fight and hunt alone, without man-made tools, and rely on their ferocity and their close kinship with animals to keep them safe. In a warband, they may serve as scouts, spies, vanguard, or ambush fighters attacking the back lines – depending on the manner of beast with which they are close."
+   ],
+   "limits": [
+    {
+     "name": "harm",
+     "max": 3
+    },
+    {
+     "name": "scare",
+     "max": 5
+    },
+    {
+     "name": "turn",
+     "max": 2,
+     "then": "New Challenge: use animal Challenge Profile."
+    }
+   ],
+   "tags": [
+    "eagle feather hood, wolf hide cloak or monitor lizard skin",
+    "animal instincts"
+   ],
+   "statuses": [
+    "feral-3"
+   ],
+   "mighty": [],
+   "specials": [
+    "Beast Bond: If an animal controlled by the Turnskin is harmed, the Turnskin takes painful-recoil at the same tier."
+   ],
+   "threats": [
+    {
+     "name": "Spy",
+     "desc": "A lone animal follows the Fellowship from a distance",
+     "cons": [
+      "The Turnskin, nearby, learns where the Fellowship is, what it's doing and where it is headed (Exposure or tracking-3)",
+      "The animal runs away (outrun-2 or Blocked)"
+     ]
+    },
+    {
+     "name": "Fight",
+     "desc": "Lunge with claw-like nails and sharpened fangs, their animal kin fighting by their side",
+     "cons": [
+      "Pounce, slam, or trample underfoot (prone-3 or pinned-down-3)",
+      "Bite, claw, or sting a vulnerable spot (wounded-3 or mauled-3)"
+     ]
+    },
+    {
+     "name": "Turn",
+     "desc": "Don their animal skin and close their eyes",
+     "cons": [
+      "Shake and froth as they go into a feral frenzy (gain frenzy-2)",
+      "Strike terror in all foes who behold them (scared-2)",
+      "The hide envelopes them as they assume more and more the form of a beast (gain turning-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Herbalist",
+   "addon": true,
+   "rating": 1,
+   "roles": "Sapper, Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 303,
+   "area": "Craggen Highlands",
+   "desc": "The Dales are full of potent herbs and those who know how to use them. This Challenge can concoct Oldways or other folk recipes that have miraculous properties. They suffer short-on-ingredients-1 with each Dispense Consequence they deliver and can no longer use them when they run out of ingredients.",
+   "limits": [],
+   "tags": [],
+   "statuses": [
+    "ingredients-4"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Dispense",
+     "desc": "Take a pinch of dried leaves or powdered roots, or uncork a clay flask",
+     "cons": [
+      "Light up a censer full of smoking incense (dizzy-2, intoxicated-2, or warded-against-Twilight-2)",
+      "Sneakily lace food or drink with three drops from a tincture (sleepy-3, in-love-3, poisoned-3, delirious-3, or paralyzed-3)",
+      "Give an ally a tonic or a salve (reduce a physical harm status by 2 tiers, or give invigorated-2)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Thrad Pine-Splitter",
+   "rating": 4,
+   "roles": "Aggressor",
+   "src": "Hearts of Ravensdale",
+   "page": 305,
+   "area": "Craggen Highlands",
+   "desc": "A legend among his people, this thundering Thaumaturge commands the storms and roams the Highlands, battling the ancient monsters that harrow the Craggen clans – or anyone who threatens their survival. His tall, heavyset frame, ragged clan garb, and uncouth manners contrast and compound the crackling atmosphere surrounding him, most prominently his unforgettable eyes, like portals into power itself. Reputedly, he loathes the Dalish for keeping their abundance behind walls.",
+   "limits": [
+    {
+     "name": "parley",
+     "max": 5
+    },
+    {
+     "name": "harm",
+     "max": 5
+    },
+    {
+     "name": "dim",
+     "max": 6
+    },
+    {
+     "name": "brew a storm",
+     "max": 5,
+     "then": "A sudden lightning storm sows wide-scale devastation but spares Thrad and his allies (Ill Tidings)."
+    }
+   ],
+   "tags": [
+    "lightning rod staff",
+    "stronger against wood",
+    "stronger in the open air"
+   ],
+   "statuses": [],
+   "mighty": [
+    "Potent spirit (see sidebar)"
+   ],
+   "specials": [
+    "Crackling Atmosphere: Whenever anyone attacks Thrad in melee combat or steps too close, that person first takes shocked-3 or scorched-3. Arrows and small rocks disintegrate a few feet away from him."
+   ],
+   "secrets": [
+    "Past: He is the protégé and lover of Feilann Ryde (page 207), but they are now separated. A message or token of hope from her can quell his spirit so he is less resistant (a Vulnerability of Adventure: Potent spirit for social actions).",
+    "Plans: He knows of the fraying Hem and hates it for separating him from his love. When it falls, he plans to attack Cedargate, let his people raid the bounties of the Dales, and be reunited with RimeFray."
+   ],
+   "threats": [
+    {
+     "name": "Overbear",
+     "desc": "Laugh with the sound of rolling thunder, making his power known",
+     "cons": [
+      "Bluntly tell someone to get the hell out of his way (intimidated-3)",
+      "Laugh off any attempts to pressure him (reduce 2 tiers of social statuses)",
+      "Take a shine to someone and wink at them (friendly-1)"
+     ]
+    },
+    {
+     "name": "Battle",
+     "desc": "Summon the power of the sky, engulfed in crackling lightning and loud explosions",
+     "cons": [
+      "Evaporate a foe or split open a barrier (scorched-4 or wrecked-4)",
+      "Smite an area with an explosive bolt (shocked-3 and deafened-2 to all nearby)",
+      "Envelop himself in a bright ribbon of lightning (gain warded-against-magic-3 or warded-against-harm-3)",
+      "Brew up a storm (brewing-1, raining-1, and windy-1 in a large area)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reclusive",
+   "addon": true,
+   "rating": 1,
+   "roles": "Quarry, Mystery",
+   "src": "Hearts of Ravensdale",
+   "page": 305,
+   "area": "Craggen Highlands",
+   "desc": "A hermit that lives deep in the woods or a villager in self-imposed isolation who does their best to avoid others. This Add-on is for Dalesfolk Challenges that are recluses, wanderers, and other folk who would rather be left alone.",
+   "limits": [
+    {
+     "name": "track",
+     "max": 3
+    },
+    {
+     "name": "convince",
+     "max": 3
+    }
+   ],
+   "tags": [
+    "unsociable"
+   ],
+   "statuses": [
+    "evasive-2"
+   ],
+   "mighty": [],
+   "threats": [
+    {
+     "name": "Use charm",
+     "desc": "Look away from the Hero's direction and shy away from others",
+     "cons": [
+      "Run away and disappear from a social interaction (Blocked)",
+      "Cover their tracks (reduce tracked by 1) or avoid the topic at hand (reduce convinced by 1)",
+      "Demand to be left alone, causing a commotion that puts the Hero on the spot (drawing-attention-3)"
+     ]
+    }
+   ]
+  }
+ ],
+ "journeys": [
+  {
+   "name": "Blood & Water Feud",
+   "kind": "Occasion",
+   "page": 252,
+   "area": "Dalish Village",
+   "desc": "Two families have feuded for as long as anyone can remember. It's all too easy to get drawn into their rivalry even if one engages with them sparsely, and aggressions often escalate. This-side and that-side are polar statuses representing the Hero's perceived faction allegiances; each helps interacting with one side and hinders interacting with the other.",
+   "tags": [
+    "hot tempers",
+    "map of claimed territories",
+    "list of grievances"
+   ],
+   "general": [
+    "Someone thinks you're working with the rivals (that-side-2, watched-2, or suspected-2).",
+    "One of the feuding family members blames you for something you didn't do (that-side-2).",
+    "You draw the wrong kind of attention (New Challenge: Crafty Rumormonger, CBII 114).",
+    "Someone begins to follow you around (New Challenge: Lone Tracker, CBII 126)."
+   ],
+   "vignettes": [
+    {
+     "name": "Tavern Slurslinging",
+     "desc": "A tense night at the tavern grows sour, as drunken-2 members of the two families begin slinging insults at each other from across the room.",
+     "cons": [
+      "Some choice words are thrown at you (insulted-2 or angry-2).",
+      "Someone starts a fight and wants you to pick a side (New Challenge: Commoner rabble-rouser, CBII 113)",
+      "One of the tavern patrons takes a shine to you (New Challenge: Tavern Lark, CBII 165).",
+      "The tavern owner throws you out along with other rabble-rousers (Blocked)."
+     ]
+    },
+    {
+     "name": "Sabotaged Cart",
+     "desc": "A farmer's cart throws a wheel (broken-3) and she suspects foul play. She asks you to help her investigate the scene and track down the culprit.",
+     "cons": [
+      "Catching the culprit earns you a reputation of supporting this-side-2; letting them go earns you the opposite (that-side-2).",
+      "Helping her allows supplies to reach her side of the feud (they gain well-supplied-2).",
+      "This endeavor costs you time (time-passes-2) and resources (short-on-supplies-2)."
+     ]
+    },
+    {
+     "name": "Road Brawl",
+     "desc": "Two groups of angry-2 Dalesfolk argue out on the road, accusing each other of old transgressions.",
+     "cons": [
+      "A violent scuffle ensues in the mud and you get hurt (bruised-2 or scratch a tag, and filthy-2).",
+      "Someone is gravely wounded (Ill Tidings, and that side gets vengeful-2).",
+      "Someone draws a hidden weapon or calls a few armed friends of theirs (New Challenge: Commoner militia, CBII 113)."
+     ]
+    },
+    {
+     "name": "Mysterious Fire",
+     "desc": "A building you are near suddenly roars in a blazing inferno! Members of one of the rival families might be inside.",
+     "cons": [
+      "You get scorched by the fire (burned-3).",
+      "Someone inside cries out in terrible pain as they come to harm from the fire or a collapsing wall (Ill Tidings).",
+      "You can find no clear signs of how the fire started or by whom (Blocked)."
+     ]
+    },
+    {
+     "name": "Star-Crossed Lovers",
+     "desc": "You stumble upon a secret tryst of two lovers opposing sides of the feud. They offer you coin to hide their secret.",
+     "cons": [
+      "You are marked by both sides (reset this-side or that-side and gain marked-3).",
+      "An angry-2 mob forms to search for the couple (New Challenge: Commoner militia, CBII 113, with Adventure: Mob).",
+      "You feel guilty-3 for turning them in or for not helping them.",
+      "One of them curses you for your part in this (loveless-3)."
+     ]
+    },
+    {
+     "name": "Blood Curse",
+     "desc": "A scream is heard in the village in the dead of night. A person wronged by the feud stands in a bloody ritual circle, about to sacrifice someone from the other side.",
+     "cons": [
+      "A calamity is unleashed on the village (New Challenge: Local Disaster, page 248)",
+      "The community is forever torn (Ill Tidings and hateful-6).",
+      "The other family suffers a Curdle Curse (page 246).",
+      "You take the brunt of the curse (cursed-6)."
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Common Weal",
+   "kind": "Undertaking",
+   "page": 254,
+   "area": "Dalish Village",
+   "desc": "The village must work towards a communal goal: prepare food for the wintertime, repair the defensive wall, rebuild an important structure, decorate a shrine, aid a starving family, or the like. However, not everyone is cooperative. Village leaders are hesitant and certain laggards see themselves as exempt.",
+   "notes": [
+    "Suggested Benefits: At the end of a Common Weal, the community gains 1 Power to spend on the fruit of their work per successful step. Their work is considered Adventure level."
+   ],
+   "tags": [
+    "pressing need",
+    "layabouts",
+    "overworked Dalesfolk"
+   ],
+   "general": [
+    "A setback causes people to get demoralized-1 or irate-1",
+    "The work is sloppy and wasteful (short-on-supplies-1 for the village).",
+    "Someone is injured during the work (injured-3 to a person or fewer-hands-1 to the village).",
+    "This phase of the work takes too much time (time-passes-1)."
+   ],
+   "vignettes": [
+    {
+     "name": "Recalcitrant Elders",
+     "desc": "The leaders of the village are suspicious-2 about this problem, and must be convinced to take action.",
+     "cons": [
+      "The village elders are proving to do more harm than good (meddling elders).",
+      "The elders are willing to pull their weight, for a favor (Yes, But…).",
+      "The elders think another problem is more pressing (Blocked until another Journey or task is undertaken by the Fellowship to appease the elders)."
+     ]
+    },
+    {
+     "name": "Unwelcome Advice",
+     "desc": "Someone begins to claim that the problem cannot be fixed, spreading disparaging remarks.",
+     "cons": [
+      "People begin to lose hope (the village gains despaired-2).",
+      "The \"expert\" speaks ill of your motives and knowledge (ill-repute-2).",
+      "Their incessant badgering exhausts you (tired-2)."
+     ]
+    },
+    {
+     "name": "Shortsighted Blacksmith",
+     "desc": "The village blacksmith demands something unreasonable for her continued efforts: an apology, a relative brought from another Dale, or a hand in marriage.",
+     "cons": [
+      "She refuses to work any more (no blacksmith).",
+      "The way you handled this makes a few more villagers refuse to pitch in (village takes demoralized-1 or irate-1).",
+      "(If no Success) Out of spite, she sabotages the communal work (reduce a stockpile or progress status by 1)."
+     ]
+    },
+    {
+     "name": "Dragging Feet",
+     "desc": "The community begins to complain about how tiring the work is.",
+     "cons": [
+      "People become exhausted (the village gains tired-2).",
+      "People dislike you for making them work (disliked-2).",
+      "People take long breaks and chatter more than they work (time-passes-2)."
+     ]
+    },
+    {
+     "name": "Saboteur",
+     "desc": "An elder drags out a thief they caught trying to steal supplies or sabotage the work.",
+     "cons": [
+      "You'll have to continue without some tools and supplies (scratch tags or short-on-supplies-2).",
+      "The elder criticizes you for not watching the supplies (shamed-2).",
+      "The saboteur lunges at you (bruised-2 or cursed-to-fail-2).",
+      "The villagers want to / refuse to make an example of the thief (New Challenge: Ostracism, page 251)."
+     ]
+    },
+    {
+     "name": "Gathering Materials",
+     "desc": "Gathering the tools and raw materials together will take work.",
+     "cons": [
+      "The work will have to continue with some missing materials (short-on-supplies-1).",
+      "Obtaining the materials costs a lot of time (time-passes-2) or coin (short-on-coin-2 or scratch resource tags).",
+      "Someone is in your way to the materials you need (New Challenge: Exasperated Farmer, page 258, Maddened Woodcutter, CBII 140, or Protective Bear, CBII 142)."
+     ]
+    },
+    {
+     "name": "Accident",
+     "desc": "Something terrible is about to happen on the work site – a support beam is collapsing, a barrel of oil is dangerously close to fire, or similar.",
+     "cons": [
+      "Someone in the community is severely hurt (Ill Tidings or injured-3).",
+      "The responsibility weighs heavy on your shoulders (guilt-3 or stressed-3).",
+      "A disaster is unleashed (New Challenge: Drowned Cellar, page 246, or Local Disaster, page 248).",
+      "The accident exposes an ancient burial site (New Challenge: Backwoods Haunting, CBII 123, or Dolmen, page 278)"
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Travel On Dalish Roads",
+   "kind": "Landscape",
+   "page": 268,
+   "area": "Paths & Crossroads",
+   "desc": "Dalish roads are old and rugged, and while the high roads are built on the bones of Old Gwyrdolin stone, others are nothing more than well-traveled paths. One's journey is generally pleasant, if bumpy, with opportunities to meet Dalesfolk at crossroads and villages.",
+   "notes": [
+    "You can also use Vignettes from Lawless Roadway (CBII 134-135)."
+   ],
+   "tags": [
+    "unpaved country road",
+    "places to rest & trade"
+   ],
+   "general": [
+    "The constant bumps in the road make you sore-1.",
+    "It's been a while since you had a chance to gather some supplies (short-on-supplies-1).",
+    "One of your pack or riding animals is growing tired-1 or injured (scratch an animal tag).",
+    "You dally too long (time-passes-1)."
+   ],
+   "vignettes": [
+    {
+     "name": "Farmers Market",
+     "desc": "You come upon a line of creaking carts loaded with some goods. The farmers are desperate-1 to trade honey, wool, and seasonal produce, and expect you to at least show an interest.",
+     "cons": [
+      "Something about you gets their guard dog snappy (New Challenge: Imposing Pet, CBII 115).",
+      "The farmers insist on making a trade (choose ill-repute-1 or short-on-coin-1).",
+      "The farmers beseech you to escort them due to rumors of a creature stalking the nearby woods (guilty-2 or New Challenge)."
+     ]
+    },
+    {
+     "name": "Roadside Inn",
+     "desc": "You arrive at a shabby inn that has seen better days, but after a long day's journey, the smells of food and the promise of a warm hearth are very inviting-3.",
+     "cons": [
+      "The food is not nearly as good as it smells (sick-2).",
+      "A charlatan by the hearth swindles something off you (embarrassed-2 and scratch an equipment tag).",
+      "The winsome barperson wins your heart (in-love-3).",
+      "Due to downed libations or just the cozy environment, you reveal a few secrets to strangers (Exposure or New Challenge: Sidurg the Crafty, page 266)."
+     ]
+    },
+    {
+     "name": "Encroaching Herd",
+     "desc": "A herd of cows or other animals are crossing the roadway just ahead of you.",
+     "cons": [
+      "The animals block travel entirely for a long while (time-passes-1 or Blocked).",
+      "The filthy animals rub up against you leaving you dirty-2 and smelly-2.",
+      "The animals flock to you and chew at your supplies (scratch a tag or short-on-supplies-2).",
+      "You accidentally spook one of them, and the Exasperated Farmer (page 258) demands you bring them back (New Challenge: Runaway Farm Animal, CBII 127)."
+     ]
+    },
+    {
+     "name": "Untended Shrine",
+     "desc": "By a roadside pond stands a cairn; the leaves on the trees above it shake, as if in anger, and ripples disturb the surface. The spirit of this place is unsettled.",
+     "cons": [
+      "The custom of this place demands you give a sacrifice (scratch a tag) or perform a dance (winded-2 or embarrassed-2).",
+      "An invisible force pushes you into the pond (prone-2 and if not fully reduced, covered-in-muck-3).",
+      "You leave this place feeling as if you've taken some of its malignance with you (cursed-1)."
+     ]
+    },
+    {
+     "name": "River Ford",
+     "desc": "A raging river must be crossed, and the bridge is in bad repair.",
+     "cons": [
+      "While crossing, your mount or animal companion is spooked and bolts (New Challenge: Runaway Farm Animal, CBII 127).",
+      "You slip and plunge deep into the rushing water (soaked-3, cold-2, coughing-2 or scratch an item tag).",
+      "You slip into the stream and it carries you away (lost-2, and switch to the Rambling Journey).",
+      "A Creature leaps out from under the bridge (New Challenge: Mossback Underbough, page 265)."
+     ]
+    },
+    {
+     "name": "Crossroads Conversation",
+     "desc": "As you come upon a crossroads, a circle of Dalesfolk sharing stories and gossip invite you to join them for a little while. It would be rude to refuse.",
+     "cons": [
+      "You hear a rumor that shocks you or makes you upset (troubled-2).",
+      "Someone offers baked goods just like they make back home (homesick-2).",
+      "The locals inform you that the signpost is bent and pointing the wrong way (Complication, or lost-2).",
+      "The chatter comes to a halt as a sickly beggar approaches (New Challenge: Curse Eater, page 264)."
+     ]
+    },
+    {
+     "name": "Local Festival",
+     "desc": "A Dalish celebration of wild-2 revellers has spilled out onto the road, the noise of celebration audible from across the valley.",
+     "cons": [
+      "It's impossible to get through the dense crowd (Blocked).",
+      "Your participation ends with you feeling sick-2 and unable to recall the last hour (Complication).",
+      "You're sad-2 to leave the simple, safe fun of the revelleries.",
+      "They choose you for their mascot and carry you into the heart of the festivities (restrained-3 and New Challenge: an Adventure: host of Drunk Commoners, CBII 113)"
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Rambling",
+   "kind": "Landscape",
+   "page": 276,
+   "area": "Dalish Hills & Woodlands",
+   "desc": "The most enchanted places in the Dales are arrived at by no road. Cutting cross country, over hills and up mountainsides, navigating the Dale's whispering verdant forests, trodding through wetland and streams – all this may be much harder than travel by cart and horse but it offers unparalleled wild beauty, mystery and wonder.",
+   "tags": [
+    "rough terrain",
+    "unpredictable weather"
+   ],
+   "general": [
+    "You tumble down a hill and hurt yourself (bruised-2) or lose something valuable (scratch a tag).",
+    "You lose track of time (Complication or time-passes-1).",
+    "You grow hungry-1, cold-1, tired-1 or disheartened-1 by the long march.",
+    "Surrounded by wilderness, you haven't the faintest idea where you are (lost-2)"
+   ],
+   "vignettes": [
+    {
+     "name": "Ravine Crossing",
+     "desc": "A deep ravine cuts across your path, its rocks covered in slippery moss. A gushing stream can be heard at its bottom. Someone felled a tree trunk across the chasm, but crossing this way is chancy.",
+     "cons": [
+      "You plummet down the chasm, breaking a leg or arm (broken-bone-4).",
+      "Finding another way to cross takes a long time (time-passes-2).",
+      "The log cracks, breaks, and falls down the chasm – separating you from your companions (Blocked).",
+      "Your life flashes before you as you cross (contemplative-2 or regretful-2)."
+     ]
+    },
+    {
+     "name": "Hidden Spring",
+     "desc": "You hear water running under a deep thicket, a hidden spring. Dozens of colorful ribbons are tied to the branches above: offerings, warnings, or both.",
+     "cons": [
+      "The strange ribbons give you a lingering sense of being watched for hours later (worried-2).",
+      "This beautiful natural spot makes you want to stay here longer (won't-leave-2).",
+      "You realize too late that the thicket has poisonous leaves (itchy-1).",
+      "You disturb or disrespect the spirit of this place (cursed-1 or New Challenge: Local Godling, CBII 140)."
+     ]
+    },
+    {
+     "name": "Shelter from the Rain",
+     "desc": "An intense rain shower begins and will soak you to your bones if you don't find shelter, perhaps a nearby lodge or hut.",
+     "cons": [
+      "You are thoroughly drenched-3.",
+      "You flounder in the mud (caked-in-mud-2).",
+      "Your shelter is disgusting (filthy-2) or smells of wet farm animals (smelly-2).",
+      "You share the shelter with a boring travel companion who tells long-winded stories and invites themselves to join you.",
+      "A cabin nearby is already occupied (New Challenge: Hedge Witch, CBII 125 or Hag of Black Oak, page 290)."
+     ]
+    },
+    {
+     "name": "Boundary Shrine and Wall",
+     "desc": "You find a lone boundary stone shrine, standing next to a long wall of loose, mossy rocks, stretching across the ground.",
+     "cons": [
+      "Making a proper offering requires food (short-on-supplies-1) or intense prayer (tired-1 or raspy-1).",
+      "The shrine curses you with heavy boots (hobbled-2) or a distinct stench that marks you as an intruder (smelly-marking-2).",
+      "As if conjured by the shrine, a wild animal suddenly attacks you (New Challenge: Dire Skunk, page 257, Protective Bear, CBII 142, or Big Cat, CBII 138).",
+      "Whoever built this shrine suddenly becomes aware of your presence (Exposure or New Challenge, such as Maddened Woodcutter, CBII 140, or other)."
+     ]
+    },
+    {
+     "name": "Furtive Woodland Ritual",
+     "desc": "Whispers and chants are heard among the trees, as you approach a band of ritualists performing a secretive ceremony in the deep woods.",
+     "cons": [
+      "They see your face or some other recognizable feature they'll use to find you later (Exposure and marked-3).",
+      "They invite you to join their ritual and calmly explain its benefits (believing-3).",
+      "You've seen things you shouldn't have (rattled-3).",
+      "They become defensive or aggressive (New Challenge: Neighbor With A Secret, page 251, Crowling, page 271, or Hexia, page 292)."
+     ]
+    },
+    {
+     "name": "Join a Dalish Picnic",
+     "desc": "A few people are having a lovely picnic in a little meadow next to a stream. They call out to you, insisting that you join them for a while.",
+     "cons": [
+      "They make snide comments or you make a faux pas (embarrassed-2).",
+      "You spend too much time (time-passes-1) or food (short-on-supplies-1) with them.",
+      "You take a shine to one of them (enamoured-3).",
+      "They soon turn out to be rather mean (New Challenge: Close-Knit Circle, page 244).",
+      "One of them is a familiar face you hoped to never see again (New Challenge: Avoided Acquaintance, CBII 112)."
+     ]
+    },
+    {
+     "name": "Overlook",
+     "desc": "You come upon a small rise overlooking two valleys.",
+     "cons": [
+      "The hill is not as small as you thought, and the climb makes you winded-3.",
+      "The headwinds pick up, blowing away something that was poorly secured, such as a hat, map, or other flimsy item (choose: scratch an item tag or time-passes-2).",
+      "Someone spots you on the hill that you wish had not (Exposure).",
+      "From up here, you can see the sky churning and broiling overhead (New Vignette, weather, CBII 201)",
+      "There is an old ruin hidden in the foliage here (New Challenge: Dolmen, page 278)."
+     ]
+    },
+    {
+     "name": "Foraging Opportunity!",
+     "desc": "You notice the forest bed, light, and moisture are perfect for certain flowers, herbs, or mushrooms you seek. They could be growing nearby.",
+     "cons": [
+      "Something you or your companion smell, taste, or touch turns out to be poisoned (poisoned-2 or itchy-2).",
+      "You disturb a hive of bees or other local bug life (stung-3).",
+      "You find what you seek, but it's surrounded by stinging nettles (New Challenge: Patch of Poison Vine, page 273).",
+      "You inadvertently walk into a hidden hunting trap (hanging-4, or caught-2 and wounded-2)."
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Barrow",
+   "kind": "Landscape",
+   "page": 282,
+   "area": "Ruins of Gwyrdolin",
+   "desc": "Beneath the stony cairn lies an excavated tunnel leading into a dark and dangerous treasure trove. What spirits of Old Gwyrdolin haunt these tombs?",
+   "notes": [
+    "Use also Vignettes from Forlorn Ruins, CBII 160-161, and Locks & Traps, CBII 203-204."
+   ],
+   "tags": [
+    "darkness of the grave",
+    "hewed stone boulders",
+    "quiet chill",
+    "mysterious-2"
+   ],
+   "general": [
+    "A sudden noise makes you jump (frightened-1).",
+    "The sense of death and loss becomes overbearing (disheartened-1).",
+    "The tangle of tunnels sprawls endlessly underneath the knoll (lost-2 or time-passes-1).",
+    "You disturb the sleep of something deeper within (restless-1 to a future Challenge)",
+    "You sense a dark presence approaching, hunting you down (catch-1; when catch 4 is maxed, present a New Challenge: Dolmen Dirger, page 279, or Otherworldly Assailant or Unshriven Revenant, CBII 159)"
+   ],
+   "vignettes": [
+    {
+     "name": "Trapped Hound",
+     "desc": "The wailing of a distressed-2 hunting dog echoes within the barrow's tunnels. It must have fallen in, trapped in this accursed place.",
+     "cons": [
+      "The dog howls one last time and then goes silent (worried-2 or guilty-2).",
+      "The hound seems to be much deeper in than you'd thought (lost-1).",
+      "You find it, but it's gravely-wounded-4.",
+      "You find it, but there's something unnatural about it (New Challenge: Chained Hound, page 257)."
+     ]
+    },
+    {
+     "name": "Beckoned to Enter",
+     "desc": "At the gaping mouth of the barrow you can barely make out the contours of a tunnel beyond, delving deep into the hillside. You must steel your resolve before entering this daunting-2 place.",
+     "cons": [
+      "You feel strangely compelled to enter the barrow (curious-2 or compelled-to-delve-2).",
+      "You recall tales of golden treasure found within barrows such as these (greedy-2).",
+      "You find yourself lacking the courage to enter (Blocked or apprehensive-2).",
+      "You think it best to leave something of yours outside, in case they come looking for you (choose: scratch a tag or unlucky-2).",
+      "A faint light appears within the tunnel (New Challenge: Will-O'-The-Wisp, CBII 143)."
+     ]
+    },
+    {
+     "name": "Path of Filth",
+     "desc": "The shadowy passageway ahead is full of stagnant water that has pooled into it over the years.",
+     "cons": [
+      "Going through the water you become filthy-3, wet-2, and sick-2.",
+      "Turning back costs precious time (time-passes-1) or is trickier than you thought (lost-2).",
+      "You slip and drop something in murky sludge; you won't find it again (scratch a tag).",
+      "The water is stagnant with more than just foul smells, but you discover this too late (New Challenge: Stagnant Thoughts, CBII 183)."
+     ]
+    },
+    {
+     "name": "Escaping the Barrow",
+     "desc": "The time has come to leave this place, yet the network of tunnels suddenly feels tighter and more constrictive, as if trying to keep you buried.",
+     "cons": [
+      "You find yet another dead end (lost-2 and frustrated-2).",
+      "Something seems to be hunting you through the darkness (worried-2 or catch-2).",
+      "The tunnels begin to crumble around you (Blocked and injured-3)."
+     ]
+    },
+    {
+     "name": "Collapsing Stone",
+     "desc": "In a tight passage, partially blocked by collapsed debris, the packed stone wall of the barrow seems loose and unreliable. You ought to take caution as you cross.",
+     "cons": [
+      "You trip on rock and get scraped up (grazed-2).",
+      "Another part of the wall crashes on you from above (crushed-3 and pinned-3).",
+      "The wall caves in, blocking your advance or separating you from others (Blocked or scratch companion tags)."
+     ]
+    },
+    {
+     "name": "A Dreaded Warning",
+     "desc": "Several Oldways marks and signs are drawn in chalk next to an ancient bronze plaque, with an inscription in the language of the Old Kingdom.",
+     "cons": [
+      "The inscription promises death and ruin to anyone who disturbs this place (frightened-2).",
+      "The inscription is a curse upon the first person to step in (withering-curse-3).",
+      "The inscription has vital details about the nature of this place, but you do not fully understand it (Yes, but…).",
+      "You misunderstand these instructions on how to avoid a trap (use a Consequence from Hidden Pit, CBII 203)"
+     ]
+    },
+    {
+     "name": "Gwyrdolan Effigies",
+     "desc": "You find a set of foreboding statues and intricate carved reliefs, each depicting a more menacing figure or horrific scene than the last.",
+     "cons": [
+      "The carvings evoke in you a strange hunger (hungry-2).",
+      "Some presence in this place overpowers you, causing you to faint (confused-2, bruised-2, and time-passes-2).",
+      "One face in the carvings will haunt you for a long while (troubled sleep).",
+      "You experience a flashback or vision, revealing your connection with this place (shocked-3).",
+      "The ghost of an Old Gwyrdolin king rises from an effigy, singing its own funerary dirge (New Challenge: Dolmen Dirger, page 279)."
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Aldenweald Outskirts",
+   "kind": "Landscape",
+   "page": 298,
+   "area": "Aldenweald",
+   "desc": "In the enchanting woods of the Aldenweald, flame-colored leaves and vibrant moss and lichen carpet the moist dirt, under which thick, age-old roots twist and rise into trees taller than the eye can see, with verdant canopies that sway gently in the wind as the sunlight filters through. Every step here is magic, and secrets whisper behind every trunk and within each hollow.",
+   "notes": [
+    "The Aldenweald always knows who walks amidst its trees, but forest's-attention signifies it pays special consideration to someone or to a group of people."
+   ],
+   "tags": [
+    "distant whispers",
+    "rich with bounty and game",
+    "thick undergrowth"
+   ],
+   "general": [
+    "There is a growing sense that someone is watching (forest's-attention-1).",
+    "Time seems to slip through your fingers in this place (time-passes-3).",
+    "The very forest seems to change beneath your feet (lost-3).",
+    "You step into a particularly dense thicket (scratched-1, itching-2, or scratch an item tag)."
+   ],
+   "vignettes": [
+    {
+     "name": "Talking Hollow",
+     "desc": "You come across a girthy, hollowed tree trunk, when suddenly a voice calls out: \"Do come in! What are you waiting for?\"",
+     "cons": [
+      "You step through the hollow into the same forest, only it's the opposite season (cold-2, sweating-2, wet-2, or muddy-2).",
+      "Your behavior evokes the ire-of-the-Aldenweald-2 (see page 296).",
+      "The voice promptly entrusts you with an impossible task (bound-by-oath-3).",
+      "A strange creature lives inside (New Challenge: Local Godling, CBII 140, or Spriggan, page 280).",
+      "You discover a beautiful glade on the other side but there's no one there (New Challenge: Bewitching Glade, CBII 138)."
+     ]
+    },
+    {
+     "name": "Forest Recluse",
+     "desc": "A disheveled hermit, dressed in clothes of bark and wine, her hair strewn with dried herbs, stands in your path and yells that you must turn back because you are entering her part of the woods.",
+     "cons": [
+      "She lets you pass if you leave her a useful tool she needs (scratch a tag).",
+      "She \"banishes\" you, forbidding you to ever come through here again (Blocked).",
+      "Without warning or a visible weapon, a tiny dart suddenly stings your neck (sleepy-3 or delirious-3).",
+      "You fall into a trap she carefully concealed (trapped-3) as she walks away, cackling."
+     ]
+    },
+    {
+     "name": "Mysterious Feast",
+     "desc": "Enticing-2 laughter and sweet melodies echo through the forest, and glowing firelight can be seen amidst the trunks. You've been warned about joining such gatherings.",
+     "cons": [
+      "When you arrive, the firelight goes out and the music stops (dejected-2).",
+      "You lose yourself in a night of delirious revelry (tired-3 and headache-3).",
+      "You find that you are the main course of the feast – and then wake up from the nightmare (panicked-3).",
+      "A strange person in flowing gown and donning a wreath welcomes you (New Challenge: Vila, page 297)."
+     ]
+    },
+    {
+     "name": "Buzzing Beehive",
+     "desc": "A large wild beehive, surrounded by a swarm of bees, buzzes right above a narrow path. Woodenders know that in this season, the hives are heavy with restorative honey.",
+     "cons": [
+      "The bees swarm and sting you or your companions (swollen-2).",
+      "You mishandle the honey, becoming sticky-2 and fragrant-2.",
+      "A passing Woodender sees your blundering and tells everyone of your poor outdoorsmanship (mocked-in-Woodend-3).",
+      "Your behavior angers an Unseen presence who guards the bees (cursed to attract insects or always a worker, never a queen)"
+     ]
+    },
+    {
+     "name": "Shifting Trees",
+     "desc": "You're sure the moss-covered trees in this part of the forest shift a few steps whenever you are not looking. You'll lose the trail if this doesn't stop.",
+     "cons": [
+      "The forest is toying with you, making you repeat your steps (lost-2 and time-passes-2).",
+      "This gnawing feeling builds up into real frustration (upset-2) or fear (spooked-2).",
+      "Your means of navigation, mundane or occult, becomes utterly useless (scratch item or skill tag).",
+      "Your sanity is fraying little by little (bewildered-2)."
+     ]
+    },
+    {
+     "name": "Murmuring Ferns",
+     "desc": "Under great towering trees, an almost infinite swathe of lush ferns rustle and whisper. It shouldn't be hard to cut across, but the shrubbery is waist-high, concealing the ground.",
+     "cons": [
+      "The ferns repeat everything you say here, possibly revealing plans and secrets (Exposure and forest's-attention-1).",
+      "You inadvertently kick a cluster of mushrooms underfoot, spreading its spores into the air (intoxicated-3).",
+      "Something is moving below the ferns, making you anxious-2 (or New Challenge: Puvka, page 259, or Dire Skunk, page 257).",
+      "At the far edge of the ferns, you see the silhouette of a marvelous stag (New Challenge: Antlered Forest Spirit, CBII 136, or Tall Tale Game, page 273)."
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  },
+  {
+   "name": "Across The Highlands",
+   "kind": "Landscape",
+   "page": 306,
+   "area": "Craggen Highlands",
+   "desc": "Before you unravels an endless, windswept expanse of knife-sharp mountains, craggy plateaus, and deep ravines. Tales have it that its heather-adorned bogs and barren rocky outcrops hide not only Highland raiders, but many monstrous fiends.",
+   "notes": [
+    "Use also the Vignettes Blizzard, Heavy Rain, Obscuring Fog, and Thundering Storm (CBII 201) or any of the Mishaps (CBII 202)."
+   ],
+   "tags": [
+    "roving Craggen clans",
+    "treacherous cliffs",
+    "wandering monsters"
+   ],
+   "general": [
+    "The trail gives way under your feet and you slide down the mountain (bruised-3 or broken-limb-4)",
+    "Travel through this harsh land takes a heavy toll (tired-2 or hungry-2).",
+    "There's not a lot to forage here and game is scarce and scant (short-on-supplies-2).",
+    "The constant foul weather is getting to you or your companions (irritable-2)."
+   ],
+   "vignettes": [
+    {
+     "name": "Blistering Winds",
+     "desc": "Unrelenting winds howl and swirl around you, but the highlands offer no shelter.",
+     "cons": [
+      "You're not making any progress with the wind against you (time-passes-2).",
+      "When the wind finally dies down, you come away aching-2, tired-2, partially-blinded-2 or frostbitten-2.",
+      "Some bundles, supplies, or valuables are blown over the edge of a cliff (short-on-supplies-2 or scratch a tag).",
+      "The wind itself takes up a vague, turbulent human form to assail you (New Challenge: Otherworldly Assailant, CBII 159, or Thrad Pine-Splitter, page 305)."
+     ]
+    },
+    {
+     "name": "Wasted Meat",
+     "desc": "Just off the path you find a deer carcass riddled with arrows. Who would just leave such a prize out here? Are they close?",
+     "cons": [
+      "You take time to decide what to do while the feeling of danger looms (uneasy-2).",
+      "You realize too late that the carcass is rotten or poisoned (sick-3 to anyone who eats the meat).",
+      "It's a trap! The ground falls under your feet and you plummet down into a spiked pit (bleeding-3 and trapped-3).",
+      "The deer was left here to lure a monster (New Challenge: Fabled Bird of Prey, CBII 139)."
+     ]
+    },
+    {
+     "name": "Craggen Haven",
+     "desc": "Huddled under the towering wall of an ancient ruin is an assembly of dozens of animal hide tents and makeshift shelters, a Craggen haven. They won't like you skulking about, so you had better introduce yourself.",
+     "cons": [
+      "Their scouts are everywhere (New Challenge: Craggen Seeker)",
+      "Disliking your stance, they turn you away empty handed (Blocked).",
+      "To let you in, they demand a high price in supplies and valuables (short-on-supplies-2, short-on-materials-2, or short-on-coin-2).",
+      "You become quite fond of these hardy folk (friendly-to-Craggen-2).",
+      "By the crackling fire, a Craggen druid unexpectedly foretells your doom (fated-3)."
+     ]
+    },
+    {
+     "name": "Lightless Night",
+     "desc": "No matter what you do, you cannot keep your fire or lantern going. Looks like this is going to be a cold-2 and dark-3 night, but you'll have to somehow endure.",
+     "cons": [
+      "You argue over how to keep the fire going (rising-tensions-2).",
+      "Predators begin to circle the campsite looking for opportunities (deprived-of-sleep-2 or New Challenge: Big Cat, CBII 138).",
+      "You realize that you've made camp near an old, mouldering shrine, which may be the cause of your misfortune (scratch fire-making tools or food tags, short-on-supplies-2, or New Challenge: Shrine, page 275, or Dolmen, page 278)."
+     ]
+    },
+    {
+     "name": "Craggen Raiding Party",
+     "desc": "A formidable band of highland warriors makes its way across the scrubland, its outriders and seekers watchful and vigilant-2. Perhaps it's best not to cross paths with them.",
+     "cons": [
+      "There's no crossing this land until they are gone (Blocked).",
+      "They strip you of all food, travel equipment, weapons, and valuables before leaving (short-on-supplies-5 and/or scratch tags).",
+      "You isolate their scout but must prevent them from calling the others (New Challenge: Craggen Seeker, page 302)",
+      "They attack your Fellowship (New Challenge: Craggen Raider, page 301, and Craggen Banner-Bearer, page 301)"
+     ]
+    },
+    {
+     "name": "Grotto Shortcut",
+     "desc": "You come upon a craggy, windswept hill with a cave at its foot. Through the darkness, you see a light on the other side, a possible shortcut under the hill.",
+     "cons": [
+      "The cave's rocky walls prove more hazardous than expected (bruised-2 or twisted ankle).",
+      "You unexpectedly stumble through a deep, cold stream while crossing the cave (wet-2 and cold-2).",
+      "The cave is swarming with bats whose screeches fray your nerves (on-edge-2) and whose stench is nauseating-2.",
+      "Something else lives in this cave (New Challenge: Rampaging Giant, CBII 142, Albino Salamander, page 284, Harrow, page 291, or Spriggan, page 280)."
+     ]
+    },
+    {
+     "name": "A View of the Sea",
+     "desc": "Atop this high promontory, it dawns on you that you are peering into an infinite plane of ashen-blue water that extends into the horizon. Stormclouds ominously but silently glide over its mirrored surface, a portent of doom and grandeur. How does it inspire you?",
+     "cons": [
+      "You feel insignificant or inadequate to face a world so enormous (self-doubting-3 or insecure-3).",
+      "You are struck with wanderlust-3 or inexplicable longing-3 for what is beyond this earth.",
+      "You feel compelled to capture this somehow, but it only leads to frustration (frustrated-3).",
+      "You feel a deep, resonating knowing that nothing will ever be the same again (contemplative-3 or, replace a theme)."
+     ]
+    }
+   ],
+   "src": "Hearts of Ravensdale"
+  }
+ ],
+ "challengeNote": "Secrets (Hearts of Ravensdale): some Challenges have Secrets — weaknesses, vulnerabilities, hidden motives, behaviors and past details. Heroes discover them by taking action; each Secret's label tells what is needed to reveal it (labels are safe to read for Solo/Co-op players). Add-ons (+✤) are added to another Challenge: Charms, Cold-Hearted, Hearthwitch, Herbalist, Invoker of Spells, Miasmic, Reclusive, Uncanny Awareness."
+}

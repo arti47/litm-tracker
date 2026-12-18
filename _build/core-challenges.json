@@ -5351,9 +5351,6 @@
    "page": 174,
    "area": "The Castle",
    "desc": "The mansion's grounds thrum with the excitement of political intrigue. A lavish banquet is placed before these nobles, but few are gauche enough to partake. Instead, they cluster in groups, eying each other like predators.",
-   "notes": [
-    "Only the first vignette is included — page 175 was not in the uploaded chapter."
-   ],
    "tags": [
     "decadent food",
     "famous and powerful people",
@@ -5373,6 +5370,61 @@
       "You bumble your presentation, making a powerful person angry-2, disinterested-2, or bored-2.",
       "One of the dignitaries puts you on the spot with a tough question about your past or adventures (Exposed or they gain insulted-2).",
       "You are picked on by another guest (New Challenge: inebriated-2 Ardent Knight, page 168, or a jealous-2 Rival Bard, page 165)."
+     ]
+    },
+    {
+     "name": "Pockets of Intrigue",
+     "desc": "You hear whispers and stifled laughter from a corner of the room. Several isolated schemers are discussing the latest gossip – matters both secret and useful.",
+     "cons": [
+      "You overhear some incendiary political plotting; you can't unhear it (Complication).",
+      "They notice your presence, and move someplace else (cold-shoulder-2 and Blocked).",
+      "You are welcomed into the conversation, but the courtiers get more out of you than you do from them (Exposed)."
+     ]
+    },
+    {
+     "name": "Invitation to Dance",
+     "desc": "The music changes into a graceful melody and everyone arranges themselves in lines and circles. You are invited to engage in the court dance.",
+     "cons": [
+      "You fail to keep up with the steps of the dance (embarrassed-3).",
+      "The dancing provides diversion, but you come away tired-1.",
+      "You find yourself in a dance-off with someone who takes it personally ([rival for the evening]).",
+      "You become popular (all-eyes-on-me-2) to the chagrin of whoever invited you to dance (they gain jealous-2)."
+     ]
+    },
+    {
+     "name": "Flirting Heir",
+     "desc": "The attractive heir apparent to the lordly house of this estate seems to have eyes for you, making furtive glances throughout the evening, but never approaching. Are they waiting for you to take the first step?",
+     "cons": [
+      "The heir is appalled at your action (embarrassed-2, and they gain disinterested-2).",
+      "The heir charms or impresses you (smitten-3).",
+      "Someone in the court approaches you, offering to reveal the heir's favorite gifts, for a price (Complication)."
+     ]
+    },
+    {
+     "name": "A Vicious Rumor",
+     "desc": "A courtier approaches and asks in playful mockery if a terrible rumor about you is true; people around turn their head, interested.",
+     "cons": [
+      "The rumor is spreading further (ill-repute-2).",
+      "They don't really care, they just wanted to mock you (provoked-2 and angry-2).",
+      "You garner a terrible nickname that spreads like wildfire (embarrassed-2 and clown of the evening)."
+     ]
+    },
+    {
+     "name": "Poisoned Food",
+     "desc": "You notice someone holding their stomach. Then someone else quickly makes for the privy. You suspect the delicious hors d'oeuvres were poisoned – and you, too, had some.",
+     "cons": [
+      "You only learn vague details about the snake who did this (Yes, But…).",
+      "You feel ill (unsettled-stomach-2).",
+      "Your interest in the hors d'oeuvres lead people to think you poisoned them (suspected-3)."
+     ]
+    },
+    {
+     "name": "Assassination Attempt",
+     "desc": "Someone lurks in a shadowy corner, trying to avoid all attention – but you notice them.",
+     "cons": [
+      "A noble calls you away for a moment, and when you look back, the figure has disappeared (Blocked).",
+      "The lurker sees you as a threat, and engages (New Challenge: Catspaw, page 169).",
+      "The assassin stabs their victim – and flees (wounded-4 and poisoned-3 or Ill Tidings)."
      ]
     }
    ],
