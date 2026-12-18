@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5960 lines / ~1007 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5970 lines / ~1109 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v84` (bump on every deploy)
+  coach, ~590 KB of it `LITM_DATA`, incl. the 77 ready-made Challenges).
+- **`sw.js` `CACHE_VERSION`**: `litm-v85` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -132,6 +132,13 @@ three sources in `_build/` and injected:
   Crafty Werefox, Adventurous Little Kit, Indulgent Guests: rating, roles, Limits, tags & statuses, mighty aspect, secrets,
   threats → consequences). `inject.py` appends the kits to `LITM_DATA.themekits[type]` (`src:'Beaver Kin'`, `special`) and adds
   `LITM_DATA.factions`, `.challenges`, `.challengeNotes`. More supplements: add the file name to the `for sup in [...]` list.
+- `_build/core-challenges.json` — the **Core Book Vol. II (The Narrator), ch. V Challenges** (pp. 112–193, transcribed from the
+  owner's copy — no buyer details): **72 ready-made Challenges** (same schema as Beaver Kin plus `page`, `area` (Homestead & Village,
+  Outskirts & Fields, On the Trail, In the Wilds, Open Water, Forsaken Places, Town & City, The Castle, On the Battlefield, Blighted
+  Badlands, Vaults of Darkness), `specials[]` ("Name: text" Special Features), immune Limits `{max:0, immune:true}` shown as "–", and
+  Mighty aspects prefixed "Greatness:" where the book uses the crown icon) and **15 Journeys** (`journeys`: Landscape/Occasion, tags,
+  general Consequences, Vignettes — kept in the file, **not yet injected**). Listed first in the `for sup in [...]` loop.
+  *Book page 175 (Noble Banquet's other vignettes) was not in the upload.*
 - `_build/fonts/cinzel-sub.woff2` — **Cinzel** display font (OFL, `_build/fonts/OFL-Cinzel.txt`), Latin subset,
   wght 600–700 (~21 KB). `inject.py` base64-embeds it at the `__CINZEL_WOFF2_B64__` marker in `base.html`'s
   `@font-face` (headings/titles only; body stays system sans). Offline-safe.
@@ -214,8 +221,8 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   - `themebooks` — 20 types × {concept, powerQ[], weakQ[], questIdeas[]}
   - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 4 Beaver Kin**)
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
-  - `challenges` — ready-made Challenges {name, rating, roles, src, desc, notes[], limits[{name,max,then?}], tags[], statuses[],
-    mighty[], secrets[], threats[{name,desc,cons[]}]} (5 Beaver Kin); `challengeNotes[]`
+  - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
+    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**72 Core Book + 5 Beaver Kin**); `challengeNotes[]`
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
     Possessions); those five are now supplied authoritatively by `_build/specials-override.json`
@@ -937,10 +944,16 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   "From the <kit> kit (Beaver Kin)".
 - **Lore tab → Beaver Kin — faction** (`renderFactionRef`, `#refFactions`): the Narrator-secret note, intro, motifs, sections, and a
   table of the 4 kits.
-- **Oracle → More tools → Ready-made Challenges** (`drawReadyChallenges`, solo): pick a Challenge, see its rating/roles, Limits (with
+- **Oracle → More tools → Ready-made Challenges** (`drawReadyChallenges`, solo; picker grouped by source — area via `chOptions`): pick a Challenge, see its rating/roles, Limits (with
   what happens at the Limit), tags & statuses, mighty aspect, secrets and threats; each consequence offers **＋ status** buttons
   (`chGive`; "(gain …)" lines go to the Challenge as a foe status, others to your Hero) and **✍ Write it**; **👹 Track this Challenge**
   (`chTrack`) adds its Limits as empty foe tracks (Limit = max) and its starting statuses, like the Profile Builder; **📓 Log**.
+
+### Core Book Challenges (2026-12-18) ✅ (data only — no rule changes)
+- The **72 Core Book Challenges** (Vol. II ch. V) join the Beaver Kin ones in **Oracle → More tools → Ready-made Challenges**. The picker
+  is grouped by *source — area* (`chOptions`, `<optgroup>`); each card shows *Core Book, p. N · area*, **Special features**, and an
+  immune Limit as **"–"** ("Immune — this Limit can't be reached"); **Track this Challenge** skips immune Limits, and a starting status
+  written "a-2 or b-2" tracks the first option (`chStatus`).
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of
@@ -1093,7 +1106,7 @@ remaining items need Core-Book/notebook source text not reachable in this enviro
 ### Phase 8 — Narrator-adjacent (optional / separate companion)
 *Out of scope for a pure player app, but defined in the rules — consider a sibling Narrator
 app rather than bloating this one (cf. the TOR2E Loremaster companion).* 
-- [ ] **Challenge / adversary profiles** — Might-by-aspect, tags & statuses, Limits, Special
+- [~] **Challenge / adversary profiles** — *(ready-made: all 72 Core Book + 5 Beaver Kin profiles are in Oracle → Ready-made Challenges, 2026-12-18; a Narrator-side editor is still open)* — Might-by-aspect, tags & statuses, Limits, Special
       Features, Vulnerabilities (e.g. the Winter Creature Pack: Wintershade, Mylings, icy
       crossings — already in the notebook).
 - [ ] **Frames of Play** — *The Mountain* (single central Series Challenge) and *The
