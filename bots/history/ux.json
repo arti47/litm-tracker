@@ -933,5 +933,122 @@
    "surprise": 10,
    "stuck": 3
   }
+ },
+ {
+  "at": "2026-12-18T09:22:17.111Z",
+  "ease": 98,
+  "fails": 1,
+  "warns": 90,
+  "ease:chaos": 96,
+  "ease:large-text": 98,
+  "ease:screen-reader": 98,
+  "ease:one-handed": 98,
+  "ease:small-phone": 98,
+  "ease:tablet": 99,
+  "byPersona": {
+   "chaos": 96,
+   "large-text": 98,
+   "screen-reader": 98,
+   "one-handed": 98,
+   "small-phone": 98,
+   "tablet": 99
+  },
+  "kinds": {
+   "jargon": 54,
+   "overflow": 1,
+   "a11y": 20,
+   "no-primary": 1,
+   "lost-place": 2,
+   "surprise": 10,
+   "stuck": 3
+  }
+ },
+ {
+  "at": "2026-12-18T09:26:57.804Z",
+  "ease": 98,
+  "fails": 0,
+  "warns": 76,
+  "ease:colour-blind": 98,
+  "ease:low-light": 98,
+  "ease:keyboard": 98,
+  "ease:voice": 96,
+  "ease:bad-network": 98,
+  "byPersona": {
+   "colour-blind": 98,
+   "low-light": 98,
+   "keyboard": 98,
+   "voice": 96,
+   "bad-network": 98
+  },
+  "kinds": {
+   "jargon": 44,
+   "far-by-keyboard": 9,
+   "no-primary": 1,
+   "label-not-in-name": 7,
+   "lost-place": 2,
+   "surprise": 10,
+   "stuck": 3
+  }
+ },
+ {
+  "at": "2026-12-18T09:41:09.850Z",
+  "ease": 98,
+  "fails": 0,
+  "warns": 102,
+  "ease:newbie": 96,
+  "ease:parent-child": 98,
+  "ease:chaos": 98,
+  "ease:keyboard": 98,
+  "ease:voice": 98,
+  "ease:small-phone": 98,
+  "taps:first-roll": 8,
+  "taps:ask-oracle": 4,
+  "taps:note": 3,
+  "taps:spend-power": 11,
+  "taps:status": 5,
+  "taps:look-up": 3,
+  "taps:camp": 6,
+  "byPersona": {
+   "newbie": 96,
+   "parent-child": 98,
+   "chaos": 98,
+   "keyboard": 98,
+   "voice": 98,
+   "small-phone": 98
+  },
+  "kinds": {
+   "a11y": 20,
+   "jargon": 56,
+   "out-of-thumb": 1,
+   "lost-place": 2,
+   "far-by-keyboard": 7,
+   "no-primary": 2,
+   "small-target": 1,
+   "surprise": 10,
+   "stuck": 3
+  }
+ },
+ {
+  "at": "2026-12-18T09:49:57.630Z",
+  "ease": 98,
+  "fails": 0,
+  "warns": 53,
+  "ease:chaos": 98,
+  "ease:keyboard": 98,
+  "ease:parent-child": 98,
+  "ease:voice": 98,
+  "byPersona": {
+   "chaos": 98,
+   "keyboard": 98,
+   "parent-child": 98,
+   "voice": 98
+  },
+  "kinds": {
+   "jargon": 35,
+   "far-by-keyboard": 4,
+   "no-primary": 1,
+   "surprise": 10,
+   "stuck": 3
+  }
  }
 ]

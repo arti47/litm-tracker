@@ -1639,6 +1639,9 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 @media (max-height: 500px) { .hdr-title .hdr-tt { -webkit-line-clamp: 1; } }
 .hud-name .hud-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-name .hud-stars { flex: none; }
+.sheet-hx { display: flex; align-items: center; gap: 8px; }
+.sheet-hx .sheet-x { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--ink); font-size: 18px; cursor: pointer; }
+.act-intent { overflow-wrap: anywhere; min-width: 0; }
 </style>
 </head>
 <body>
@@ -2228,7 +2231,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <!-- PLAY GUIDE OVERLAY -->
 <div class="overlay" id="playGuideOverlay" onclick="if(event.target===this)closePlayGuide()">
   <div class="sheet">
-    <h2>🎯 How to run a game</h2>
+    <h2 class="sheet-hx">🎯 How to run a game <button type="button" class="sheet-x" onclick="closePlayGuide()" aria-label="Close">✕</button></h2>
     <p class="hint" style="margin:-6px 0 12px">The whole arc in one place — from a blank screen to a satisfying ending. Do these in order; you'll be playing within minutes.</p>
 
     <div class="guide-phase">▶ Starting — your first 10 minutes</div>
@@ -2520,11 +2523,19 @@ function markDialogs(){ document.querySelectorAll('.overlay, .wz-ov').forEach(o=
 // Resume after a reload (same browser tab, sessionStorage): the open tab, an open camp, or a roll outcome still being spent.
 const LS_RESUME='litm-resume'; let _resumeReady=false;   // nothing is written until the boot has read it
 function saveResume(){ try{ if(!_resumeReady || !S) return; const camp=$('campOverlay') && $('campOverlay').classList.contains('show');
+  const wo=$('welcomeOverlay'), pvOn=document.querySelector('#wcGallery .wc-hero.on[data-pm]');
   const r={hero:S.id, tab:document.body.dataset.tab, act:document.body.dataset.act, intent:_pendingIntent||'', camp:camp?campCtx:null, spend:spend||null,
+    draft:($('cmpText')||{}).value||'', wc:(wo && wo.classList.contains('show'))?{pv:pvOn?+pvOn.dataset.pm:-1, solo:!!($('wc_solo')||{}).checked}:null,
     out:(document.body.dataset.tab==='roll' && $('outcomeBox'))?$('outcomeBox').innerHTML:''};
   sessionStorage.setItem(LS_RESUME,JSON.stringify(r)); }catch(e){} }
 function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){} _resumeReady=true;
-  if(!r || !S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
+  if(!r) return;
+  if(r.draft && $('cmpText') && !$('cmpText').value) $('cmpText').value=r.draft;   // a reload keeps what you were typing
+  if(r.wc && $('welcomeOverlay').classList.contains('show')){   // a reload on the Welcome sheet keeps the solo tick and the open preview
+    const c=$('wc_solo'); if(c && r.wc.solo) c.checked=true;
+    if(r.wc.pv>=0) setTimeout(()=>{ const b=document.querySelector('#wcGallery .wc-hero[data-pm="'+r.wc.pv+'"]'); if(b && !b.classList.contains('on')) b.click(); },0);
+    return; }
+  if(!S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
   if(r.camp){ campCtx=r.camp; _campPaused=true; openCamp();
     if(r.spend && r.spend._camp){ const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); } spend=r.spend; renderSpend(); renderCamp(); }
     return; }
@@ -2537,11 +2548,18 @@ addEventListener('pointerdown',()=>{ const f=$('outcomeFlash'); if(f && f.classL
 let _cbTap={el:null,at:0};
 addEventListener('click',e=>{ const c=e.target; if(!(c instanceof HTMLInputElement) || c.type!=='checkbox') return; const now=Date.now();
   if(_cbTap.el===c && now-_cbTap.at<350){ e.preventDefault(); e.stopPropagation(); return; } _cbTap={el:c,at:now}; },true);
+// Keyboard players: when a step or sheet opens, focus moves into it (only after Tab/arrow use, never on touch).
+let _kbMode=false;
+addEventListener('keydown',e=>{ if(/^(Tab|Arrow)/.test(e.key)) _kbMode=true; },true);
+addEventListener('pointerdown',()=>{ _kbMode=false; },true);
+function kbFocusIn(box,pref){ if(!_kbMode || !box) return; setTimeout(()=>{ const vis=x=>x && !x.disabled && x.getClientRects().length && getComputedStyle(x).visibility!=='hidden';
+  const f=(pref && vis(pref))?pref:[...box.querySelectorAll('button:not([disabled]),[role=button][tabindex="0"],input:not([type=hidden]),select,textarea,a[href]')].find(vis); if(f) f.focus({preventScroll:false}); },60); }
+addEventListener('input',e=>{ if(e.target && e.target.id==='cmpText') saveResume(); });
 function armTapGuard(r){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_lastPt.x,y:_lastPt.y,r:r||48,until:Date.now()+450}; }
 // While the full-screen New Hero wizard is open, the app behind it can't be reached by keyboard or screen reader.
 function syncInert(){ const on=!!document.querySelector('.wz-ov.show'); ['#main','header'].forEach(q=>{ const e=document.querySelector(q); if(e) e.inert=on; }); }
 new MutationObserver(ms=>{ if(ms.some(m=>m.target.classList && m.target.classList.contains('wz-ov'))) syncInert(); for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
-    if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); } } })
+    if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); kbFocusIn(el.querySelector('.sheet')||el); } } })
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
 // After a delete: say what went, with a one-tap Undo (the header ↶ still works too).
@@ -3704,7 +3722,7 @@ function restCandidates(){
   return {tags,sts,neg};
 }
 function campFull(){ if(campCtx.used>=campCtx.limit){ toast('No activities left — a Hero takes '+campCtx.limit+' at camp'); return true; } return false; }
-function campRest(){ if(campFull()) return; campCtx.restPick=true; renderCamp(); }
+function campRest(){ if(campFull()) return; campCtx.restPick=true; renderCamp(); kbFocusIn(document.querySelector('#campBody .camp-restpick')); }
 function campRestConfirm(){
   if(campFull()){ campCtx.restPick=false; renderCamp(); return; }
   const body=$('campBody'); let n=0, red=0;
@@ -3715,7 +3733,7 @@ function campRestConfirm(){
     else if(sel.value==='part'){ for(let i=0;i<6;i++) st.boxes[i]=st.boxes[i+1]||false; if(!st.boxes.some(Boolean)) S.statuses.splice(S.statuses.indexOf(st),1); part++; } });
   body.querySelectorAll('[data-rneg]:checked').forEach(cb=>{ const i=S.backpack.findIndex(x=>x.id===cb.dataset.rneg); if(i>=0){ S.backpack.splice(i,1); negx++; } });
   campCtx.restPick=false; campCtx.used++; campCtx.log.push('Rest — recovered '+n+' power tag(s); '+ex+' status(es) expired'+(part?', '+part+' partly recovered (−1 tier)':'')+(negx?'; '+negx+' negative story tag(s) expired':''));
-  save(); renderAll(); renderCamp();
+  save(); renderAll(); renderCamp(); kbFocusIn($('campBody'),$('camp_done'));
 }
 function campReflect(idx){
   const th=S.themes[idx]; if(!th || campFull()) return;
@@ -3742,7 +3760,7 @@ function campSetRel(who, name, tag){ if(campCtx.fel) return; tag=(tag||'').trim(
   campFelDone('Relationship — '+(r.name||'')+' / '+tag); }
 function campRenewRel(idx){ if(campCtx.fel) return; const r=S.relationships[idx]; if(r){ r.scratched=false; campFelDone('Renewed relationship — '+((r.name||'')+(r.tag?(' / '+r.tag):''))); } }
 function renderCamp(){
-  if(!campCtx) return;
+  if(!campCtx) return; setTimeout(saveResume,0);
   const body=$('campBody');
   const scene=S.scene||[];
   const scratchedF=S.fellowship.power.filter(t=>t.scratched && (t.text||'').trim());
@@ -4271,6 +4289,7 @@ function rollDice(){
     rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; renderRoller();   // the next action starts fresh
     if(typeof tourOnRoll==='function') tourOnRoll(tier);
     if(typeof coachOnRoll==='function') coachOnRoll(tier);
+    kbFocusIn($('outcomeBox'));
   }, 480);
 }
 
@@ -4663,8 +4682,9 @@ function renderWcGallery(){ const g=$('wcGallery'); if(!g) return; const P=(type
       +(c.quote?'<div class="wc-pv-q">'+esc(c.quote)+'</div>':'')
       +'<div class="wc-pv-th">'+(c.themes||[]).map(t=>'<span>'+esc(t.title||t.type)+'</span>').join('')+'</div>'
       +'<button class="btn wide" data-bot="wc-play" onclick="wcPlay('+i+')">▶ Play as '+esc(first)+'</button>';
-    pv.style.display='block'; }); }
-function wcPrevClose(){ const pv=$('wcPrev'); if(pv) pv.style.display='none'; document.querySelectorAll('.wc-hero.on').forEach(x=>x.classList.remove('on')); }
+    pv.style.display='block'; saveResume(); }); }
+addEventListener('change',e=>{ if(e.target && e.target.id==='wc_solo') saveResume(); });
+function wcPrevClose(){ const pv=$('wcPrev'); if(pv) pv.style.display='none'; document.querySelectorAll('.wc-hero.on').forEach(x=>x.classList.remove('on')); saveResume(); }
 function wcPlay(i){ const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premades)||[]; const c=P[i]; if(!c) return; const h=heroFromPremade(c);
   if(heroIsUntouched()){ const k=roster.findIndex(x=>x.id===S.id); if(k>=0) roster.splice(k,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }
 function maybeWelcome(){
@@ -4970,7 +4990,7 @@ function renderStoryHud(){
   const sc=curScene();
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean)).map(x=>{ const t=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe';
     return '<span class="hud-tok'+(foe?' foe':'')+'" title="'+esc(x.name)+'">'+(foe?'👹':'')+esc(x.name)+'<b>'+t+'</b></span>'; }).join('');
-  w.innerHTML='<button class="hud-crest" onclick="showTab(\'hero\')" aria-label="Open Hero">'+heroCrestSVG(S,34)+'</button>'
+  w.innerHTML='<button class="hud-crest" onclick="showTab(\'hero\')" aria-label="'+esc(heroInitials(S))+' — open Hero">'+heroCrestSVG(S,34)+'</button>'
     +'<div class="hud-mid"><div class="hud-name"><span class="hud-nm">'+(esc(S.heroName)||'Your hero')+'</span><span class="hud-stars">'+[1,2,3,4,5].map(i=>'<svg class="ico'+(i<=S.promise?' on':'')+'"><use href="#i-star"/></svg>').join('')+'</span></div>'
     +'<div class="hud-quest">'+(sc&&sc.stakes?'🎯 '+esc(sc.stakes):'<span class="muted">No stakes set</span>')+'</div>'
     +(toks?'<div class="hud-toks">'+toks+'</div>':'')+'</div>';
@@ -5000,7 +5020,7 @@ function cmpAsk(){
 function actWide(){ return window.matchMedia && matchMedia('(min-width: 900px)').matches; }
 function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n; if(typeof saveResume==='function') setTimeout(saveResume,0);
   document.querySelectorAll('#actSteps [data-go]').forEach(b=>{ const g=+b.dataset.go; b.classList.toggle('on',g===n); b.classList.toggle('done',g<n); });
-  if(!actWide()) window.scrollTo(0,0); updateRollDock(); }
+  if(!actWide()) window.scrollTo(0,0); updateRollDock(); kbFocusIn(document.querySelector('.act-step[data-s="'+n+'"]'), n===3?$('rollBtn'):null); }
 document.querySelectorAll('#actSteps [data-go]').forEach(b=>b.onclick=()=>actGo(+b.dataset.go));
 function actRevealFor(el){ if(!el || !el.closest) return; const st=el.closest('.act-step'); if(st && st.dataset.s) actGo(+st.dataset.s); }
 

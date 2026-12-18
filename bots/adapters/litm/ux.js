@@ -129,6 +129,9 @@ module.exports = {
     // The Hero tab is the character sheet to read; its action is the floating Roll button. Only the tablet and the rotated
     // phone (where the sheet shows several theme cards side by side) see several equal cards — that is the sheet itself.
     { kind: "no-primary", screen: "^hero$" },
+    // After a 7–9 the Story offers the three ways to take the Consequence (Spend Power · Roll a Consequence · Write it) as
+    // equal choices on purpose — the rulebook leaves the choice to the player; the composer's Act/Ask/Note are likewise peers.
+    { kind: "no-primary", screen: "^journal$", why: "Equal choices by design (take the Consequence; Act/Ask/Note)" },
   ],
   quiz: [
     { q: "What do you roll, and what do you add to it?", answer: "() => 'two six-sided dice (2d6) plus Power'" },

@@ -4,5 +4,11 @@
   "screens": 30,
   "fails": 1,
   "warns": 0
+ },
+ {
+  "at": "2026-12-18T09:57:49.423Z",
+  "screens": 44,
+  "fails": 0,
+  "warns": 1
  }
 ]

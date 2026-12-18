@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5880 lines / ~988 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5900 lines / ~990 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v81` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v82` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -72,7 +72,7 @@ As of last verification:
   - `litm-ui` — Display settings JSON `{size:'s'|'m'|'l'|'xl', motion:'auto'|'reduce', haptics:bool}`; app-level
   - (`litm-hero` appears only as the default export filename stem, not a storage key)
   - **sessionStorage** `litm-splashed` — `'1'` once the launch splash has shown this browser session (UI only)
-  - **sessionStorage** `litm-resume` — `{hero, tab, camp, spend, out}`: where you were (open camp, a roll outcome still being
+  - **sessionStorage** `litm-resume` — `{hero, tab, act, intent, camp, spend, out, draft, wc}`: where you were (open camp, a roll outcome still being
     spent, the tab) so a reload in the same browser tab puts you back (`saveResume`/`restoreResume`); UI only
 
 ### Stack
@@ -915,6 +915,10 @@ watermark clipped (no 320px sideways scroll); hit-area halos removed where they 
 get 3 lines. **Long names**: header title clamps inside `#hdrTitleT` (no half-cut 3rd line), Story bar name (`.hud-nm`)
 ellipsizes so the Promise stars always show. **Rulebook words** (owner-confirmed, `ux.terms`): app text says
 *Narrator* (not GM / game master), *status* (not condition), *Fellowship* / *Heroes* (not group) — wording only.
+**UX 1.7.0 fixes (owner approved):** long intent words wrap (`.act-intent`); a reload keeps the composer draft (`litm-resume.draft`),
+the Welcome solo tick and open hero preview (`litm-resume.wc`) and an open Camp Rest picker; **keyboard players** (`_kbMode`, set by
+Tab/arrows, cleared by any pointer) get focus moved into each ACT step (step 3 → *Roll*), the outcome, an opened sheet, the Rest
+picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open Hero" (voice control); *How to run a game* has a top ✕.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete).
@@ -1155,6 +1159,24 @@ with a Core Book / Oracle cite); every referee check reports via `ctx.verify(bot
 evolve without Promise) — `npx play-bots mutate`: **8/8 caught**. To exercise them the bots now: burn at least once per bot,
 stack onto an existing status half the time, sometimes reduce a status to zero, add a weakness tag ~35% of acts, and (table)
 open each scene with two Reactions. Upstream: the false `no-update-prompt` is filed as arti47/play-bots#1.
+**play-bots 1.7.0 (2026-12-18)** — devDep `github:arti47/play-bots#v1.7.0`; scripts `bots:explore`, `bots:health`, `bots:rules`,
+`bots:ui`, `bots:trends`, `bots:ux`, `bots:ux:all`. Every check on:
+- **Functionality** — `bots:explore` (30 screens; 1 dead end found → guide ✕ added), `bots:health` (saves `bots/saves/v79.json`, update,
+  20-session soak, speed budgets `{loadMs:6000, bytes:1.6MB, requests:20}`, offline; `health` block in `index.js`); history in
+  `bots/history/`, `bots/regressions.json`. No network modes → no phone-each chaos.
+- **Rules** — `rules.js` **46 rules** (cites "Rulebook — <chapter>, p. N"; 18 still without a page — Oracle supplement / app-only),
+  `rulebook.js`: `setDice` hook (wraps `rollDice`/`cmpAsk`/`#or_yn`, no app change), **dice** (2d6 faces/sum/success rate, Yes/No bands,
+  600 rolls), **23 cases** (Gerrin p.150 example, 10/9/7/6 edges, double 6 imperiled, double 1 favored, Minimum One, Might ±3, burn +3,
+  reaction min 2 / +1 / lessen-only, Oracle bands incl. Power), **random** ready-made Heroes, **data** (planted thresholds / burn / Might /
+  reaction / Oracle bands all caught). `npm run bots:rules`: **0 fail · 0 warn**; no rulebook mismatch found.
+- **UI** — `ui.js`: 23 screens (Welcome, preview, wizard, Story, Oracle answer, Scene, Hero view/edit, ACT 1–3, 10+/7–9 results, Camp,
+  Journey, Lore, Action Grimoire, Oracle, More tools, Menu, Display settings, roster), masks `#toast`/`.save-dot`, JPEG; **92 approved
+  pictures** in `bots/approved/ui/` (all viewed). Accepted: Welcome gallery/preview overlap (own scroll box / fixed preview), fixed
+  Roll/*Back to the story* poking out on portrait phones. Advice only: 15 text sizes, main-button look varies, close-button sizes.
+- **UX** — tasks repeat ×3 for the learning curve (`u.attempt`; later tries start from the Story); `terms` (owner-confirmed rulebook
+  words). All 23 personas (161 runs): **0 fail** after fixes; learning curve fewer taps every task (first roll 8→6→6, Oracle 4→1→1);
+  every interruption (reload / week later / call / rotate / offline) carries on with no lost work. Remaining warns: rulebook jargon
+  (explained by ⓘ), `meta-viewport` (owner decision), keyboard Tab distance on Roll/Spend, child reading level in Camp.
 **Pinned to `v1.3.1`** (2026-12-12, `init --update`): devDep `github:arti47/play-bots#v1.3.1` (`play-bots latest` is a no-op on a
 tag pin; `bots:update` still moves to `main` if wanted). Added scripts `bots:ux` / `bots:ux:all` and `.claude/agents/ux-stranger.md`.
 
