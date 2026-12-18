@@ -49,17 +49,22 @@ if os.path.exists(ppath):
     data['premades']=json.load(open(ppath,encoding='utf-8'))['premades']
 # Supplements: extra theme kits (with their own Special Improvement), faction lore and ready-made Challenges.
 # Beaver Kin (a new faction for Hearts of Ravensdale) — transcribed from the owner's copy.
-for sup in ['core-challenges.json','ravensdale-challenges.json','beaver-kin.json']:
+for sup in ['core-challenges.json','ravensdale-challenges.json','ravensdale-kits.json','ravensdale-lore.json','beaver-kin.json']:
     sp=os.path.join(B,sup)
     if not os.path.exists(sp): continue
     sd=json.load(open(sp,encoding='utf-8'))
     for k in sd.get('themekits',[]):
         lst=data.setdefault('themekits',{}).setdefault(k['type'],[])
         if not any(x.get('name')==k['name'] for x in lst):
-            lst.append({kk:k[kk] for kk in ('name','power','weak','quest','special','src') if kk in k})
+            lst.append({kk:k[kk] for kk in ('name','power','weak','quest','special','src','page','art') if kk in k})
     data.setdefault('factions',[]).extend(sd.get('factions',[]))
     for c in sd.get('challenges',[]): data.setdefault('challenges',[]).append(c)
     for jn in sd.get('journeys',[]): data.setdefault('journeys',[]).append(jn)
+    if sd.get('lore'): data.setdefault('supLore',[]).append(sd['lore'])
+    for q in sd.get('quintessences',[]):
+        if not any(x.get('name')==q['name'] for x in data.get('quintessences',[])): data.setdefault('quintessences',[]).append(q)
+    for x in sd.get('supSpecials',[]): data.setdefault('supSpecials',[]).append(x)
+    for c in sd.get('companions',[]): data.setdefault('companions',[]).append(dict(c,src='Hearts of Ravensdale'))
     if sd.get('challengeNote'):
         src=(sd.get('challenges') or [{}])[0].get('src','')
         data.setdefault('challengeNotes',[]).append({'src':src,'text':sd['challengeNote']})

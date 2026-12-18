@@ -42,7 +42,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (Core Book pp.194–207: Undertakings, travel vignettes, Add-ons; ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-18** (Hearts of Ravensdale pp.140–243: kits, magic, lore; Core Book pp.194–207: Undertakings, travel vignettes, Add-ons; ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6020 lines / ~1360 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6060 lines / ~1671 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~837 KB of it `LITM_DATA`, incl. the 147 ready-made Challenges and 30 Journeys / vignette sets).
-- **`sw.js` `CACHE_VERSION`**: `litm-v88` (bump on every deploy)
+  coach, ~1142 KB of it `LITM_DATA`, incl. the 147 ready-made Challenges, 30 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
+- **`sw.js` `CACHE_VERSION`**: `litm-v89` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -148,6 +148,18 @@ three sources in `_build/` and injected:
   with `secrets[]` ("Label: text"), and **7 Journeys** (injected). Areas: Dalish Village, Across the Dale, Paths & Crossroads,
   Dalish Hills & Woodlands, Ruins of Gwyrdolin, Wetland & Lake, Remote Outland, Aldenweald, Craggen Highlands. Its `challengeNote`
   (Secrets + Add-ons) shows only on its own Challenges (`challengeNotes` are now `{src,text}`).
+- `_build/ravensdale-kits.json` — **Hearts of Ravensdale theme kits** (pp.146–163, 216–220, 230–232, 241–243): **59 kits** — 28 Oldways/Dalish
+  (Magic: Artful Stitching … Curse Eating, Crowling; People *Hexia-Blooded*; Trait *Incredible Hammerstroke*), 23 Uncanny Hero kits (Craggen
+  Highlander, Stormhelm, Cold-Hearted, Twilight Emissary, Fallen Leaf, Wanehunger), 6 Craggen Folk Magic kits, 3 **Thaumaturgical Arts**
+  (`art:true`; Angling, Shepherd, Veiling — the 9 constellation powers as power tags) — each with its Special Improvement and `page`; plus
+  **12 Companions** (story themes, 2 power + 1 weakness → `LITM_DATA.companions`, shown in Lore, not the wizard). Parsed from the PDF's
+  block layout (`kits.py`: type label → name, power, weakness, quest, Special Improvement blocks).
+- `_build/ravensdale-lore.json` — **Hearts of Ravensdale pp.140–243 as Lore chapters** (`LITM_DATA.supLore[{src,chapters[{title,from,to,secret,
+  items[{h,t}|{p}|{aside,p}]}]}]`): Crafting Designs; Oldways Magic & Other Spells; Past the Bounds; Of Spirit & Stars; Winds of Change;
+  Secrets of the Dales (these four `secret:true`, the book's "Heroes, read no further!"); Making an Uncanny Hero (+ Companions); The Unseen
+  Magic (Folk Magic & Thaumaturgy). Printed text from the PDF text layer (headings by font size); the 67 slanted handwritten sidebars were
+  transcribed by hand (`aside`). Also **2 Quintessences** (Budding Thaumaturge, Great Thaumaturge — merged into `LITM_DATA.quintessences`
+  with `src`) and `supSpecials` (**One More Step**, for a budding Thaumaturge's Art theme: `match:'^art of'`).
 - `_build/fonts/cinzel-sub.woff2` — **Cinzel** display font (OFL, `_build/fonts/OFL-Cinzel.txt`), Latin subset,
   wght 600–700 (~21 KB). `inject.py` base64-embeds it at the `__CINZEL_WOFF2_B64__` marker in `base.html`'s
   `@font-face` (headings/titles only; body stays system sans). Offline-safe.
@@ -228,12 +240,14 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
 - `MIGHT_OF` — maps each type → `origin|adventure|greatness|any` for the Might badge.
 - `LITM_DATA` (injected) — the Phase-2 rules dataset consumed by the wizard:
   - `themebooks` — 20 types × {concept, powerQ[], weakQ[], questIdeas[]}
-  - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 4 Beaver Kin**)
+  - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 59 Hearts of Ravensdale + 4 Beaver Kin**; `page?`, `art?`)
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
   - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
     statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**78 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?` (rating = number of ✤ it adds); `challengeNotes[{src,text}]`
   - `journeys` — **30** (23 Core Book incl. 5 vignette sets + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking/Vignettes),
     src, page, area, desc, notes?[], tags[], general[], vignettes[{name,desc,cons[]}]}; used by the Journey montage (`jrReadyHTML`)
+  - `supLore` — supplement rules & lore chapters (Hearts of Ravensdale, see Build process); `companions` — 12 Companion story themes;
+    `supSpecials` — supplement Special Improvements not tied to one kit (One More Step)
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
     Possessions); those five are now supplied authoritatively by `_build/specials-override.json`
@@ -981,6 +995,17 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - The Dales chapter's **55 Challenges, 8 Add-ons and the Speaking Beasts template** join Ready-made Challenges (picker grouped
   *Hearts of Ravensdale — area*; Add-ons labelled "(Add-on)" and "+✤ Add-on", the template "Template"; an empty Limits list shows "—").
   Supplement notes show only under their own source's Challenges.
+
+### Hearts of Ravensdale — kits, magic & lore (2026-12-18) ✅ (data only — no rule changes)
+- **Wizard**: the 59 kits appear under their theme types (Quickest + Detailed); the kit dropdown is grouped by book (`kitOptions` in
+  `wizard.js`: Core Book / Hearts of Ravensdale / Beaver Kin `<optgroup>`s).
+- **Special Improvement picker**: Core improvements first, then the improvement of the kit the theme is named after (or a `supSpecials`
+  match, e.g. *One More Step* on an "Art of …" theme); every other kit's improvement is folded under *Other theme kits’ improvements (N)*.
+- **Quintessences**: *Budding Thaumaturge* and *Great Thaumaturge* join the Moment-of-Fulfillment picker and the Lore list, marked
+  "(Hearts of Ravensdale)". Recorded as text like the others (no roller encoding).
+- **Lore tab**: 8 *Hearts of Ravensdale — …* accordions (`renderSupLoreRef`, `#refSupLore`, `loreP` bolds "Item (materials)" names and
+  turns `•` runs into lists), searchable with the Lore search; the four setting-secret chapters open with a Narrator-secrets warning; the
+  Uncanny Hero chapter ends with the Companions table.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of

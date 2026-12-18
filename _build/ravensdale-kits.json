@@ -1,0 +1,1792 @@
+{
+ "_source": "Legend in the Mist: Hearts of Ravensdale, ch. I Oldways Magic (pp.146–163), Making an Uncanny Hero (pp.216–221), The Unseen Magic (pp.230–243). Transcribed from the owner's copy; no buyer details.",
+ "themekits": [
+  {
+   "type": "Magic",
+   "name": "Artful Stitching",
+   "power": [
+    "protective patterns",
+    "hidden stitches",
+    "[choose specific pattern]",
+    "fast stitching",
+    "beautiful to behold",
+    "spin my own yarn",
+    "needlework is best done together",
+    "inherited golden needle",
+    "social manipulation"
+   ],
+   "weak": [
+    "delicate",
+    "must be worn or seen",
+    "in high demand",
+    "assumed to be manipulative"
+   ],
+   "quest": "Subtle work does the trick.",
+   "src": "Hearts of Ravensdale",
+   "page": 146,
+   "special": {
+    "name": "Little Gifts",
+    "desc": "Whenever you make or repair an item for someone else by request, if Successful, you may also give it one pattern tag that you know (without spending Power on it)."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Charmcraft",
+   "power": [
+    "imbue with health and fertility",
+    "ward against injury",
+    "quick temporary charms",
+    "hard to dispel",
+    "recognize magical trinkets",
+    "goodwill gift",
+    "satchel of materials",
+    "precision handiwork",
+    "market stall connections"
+   ],
+   "weak": [
+    "power fades with use",
+    "requires focus",
+    "conflicting charms",
+    "aching joints"
+   ],
+   "quest": "I wish my simple charms could offer so much more.",
+   "src": "Hearts of Ravensdale",
+   "page": 146,
+   "special": {
+    "name": "Invocation",
+    "desc": "Your charms’ story tags can be burned for Power when accompanied by a spoken invocation. They then provide 4 Power instead of 3, and the charm’s magic is lost."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Poppet Making",
+   "power": [
+    "steady the mind",
+    "dreamtime companions",
+    "ward off illness",
+    "guardian poppets",
+    "stuffed with scented herbs",
+    "old lullabies",
+    "sewing kit",
+    "calming touch",
+    "trusted confidant"
+   ],
+   "weak": [
+    "broken families",
+    "unfamiliar recipients",
+    "overdependent on poppet",
+    "embroiled in family feuds"
+   ],
+   "quest": "Our family ties keep us safe.",
+   "src": "Hearts of Ravensdale",
+   "page": 147,
+   "special": {
+    "name": "Soul Tether",
+    "desc": "Your poppets are a magical bond to you. You can perceive and act through them, as if you were there in spirit, but you can also be acted against."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Wood Whisperer",
+   "power": [
+    "find wood anywhere",
+    "[choose an enchantment]",
+    "shape wood like clay",
+    "inspiring workmanship",
+    "appease forest spirits",
+    "stronger in my hands",
+    "strong sap glue",
+    "tool repair",
+    "warriors’ respect"
+   ],
+   "weak": [
+    "incorporating metal",
+    "incantation must be heard",
+    "stiff spine",
+    "burdened by responsibility"
+   ],
+   "quest": "My whispered creations save lives; they mustn’t fail.",
+   "src": "Hearts of Ravensdale",
+   "page": 147,
+   "special": {
+    "name": "Shield Whisperer",
+    "desc": "A Hero using one of your whispered shields may scratch a tag in its story theme to avoid a physical Consequence that the shield can protect them from."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Cobblebones Reader",
+   "power": [
+    "foretell danger",
+    "guide to good fortune",
+    "fudge the outcome",
+    "dramatic foreshadowing",
+    "interpret symbolism",
+    "reading for a promising youth",
+    "custom-crafted Cobblebones set",
+    "smart gamble",
+    "encourage a donation"
+   ],
+   "weak": [
+    "clouded fate",
+    "no time to study the stones",
+    "terrified by what I see",
+    "often called a charlatan"
+   ],
+   "quest": "Never read a fate if I wasn’t asked.",
+   "src": "Hearts of Ravensdale",
+   "page": 148,
+   "special": {
+    "name": "Personal Reading",
+    "desc": "When camping, if you choose to Reflect, you may also gain forewarned-2 or guided-2 to help you with the events of the next day."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Dowsing",
+   "power": [
+    "woodland essences",
+    "village essences",
+    "follow the flow of water",
+    "trace power to its origin",
+    "stronger when barefoot",
+    "heirloom forked dowsing rod",
+    "notice weather changes",
+    "forge a path",
+    "guiding others"
+   ],
+   "weak": [
+    "finding relics",
+    "noise and commotion",
+    "drawn to dangerous places",
+    "restless wanderer"
+   ],
+   "quest": "When I get the tingle, I have to follow it.",
+   "src": "Hearts of Ravensdale",
+   "page": 148,
+   "special": {
+    "name": "Drink from the Source",
+    "desc": "Once per scene, when you are at a place of abundant essence, you may absorb this essence and receive the same status at the same tier, reducing that place’s status by 1."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Friend of the Vila",
+   "power": [
+    "ask for help in dire need",
+    "a miraculous cure",
+    "minor glamours and illusions",
+    "preternatural guidance",
+    "stronger in the Aldenweald",
+    "charm of camouflage",
+    "beseech Cunning Creatures",
+    "measured words"
+   ],
+   "weak": [
+    "far from the Aldenweald",
+    "come to them empty-handed",
+    "bewildering instructions",
+    "“touched by the fey”"
+   ],
+   "quest": "I must never cross them, for I need their help.",
+   "src": "Hearts of Ravensdale",
+   "page": 149,
+   "special": {
+    "name": "Unseen Paths",
+    "desc": "Once per session, you may scratch Friend of the Vila to be whisked by them from one place to another within their domain (the Aldenweald or its outskirts, including Woodend). This may nullify Consequences you were about to suffer."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "“The Sight”",
+   "power": [
+    "see Unseen beings",
+    "peer into someone’s soul",
+    "premonitions of danger",
+    "pierce through deceit",
+    "discern magic",
+    "find a Creature’s weakness",
+    "perceive remote places",
+    "hide the fact I know"
+   ],
+   "weak": [
+    "splitting headaches",
+    "weaker when I’m upset",
+    "can’t unsee",
+    "avoided by locals"
+   ],
+   "quest": "Never turn away from the truth.",
+   "src": "Hearts of Ravensdale",
+   "page": 149,
+   "special": {
+    "name": "Innate Sight",
+    "desc": "Once per scene, when you enter a room, you may ask the Narrator to reveal one unseen detail therein."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Hearthkeeper",
+   "power": [
+    "strengthen family bonds",
+    "cleanse with fire",
+    "listen through flames",
+    "dispel bad feelings",
+    "winter nights",
+    "ash poker",
+    "promote recovery",
+    "seasonal house repairs",
+    "fortify the house"
+   ],
+   "weak": [
+    "alone at home",
+    "needs fresh kindling",
+    "attracts bloodsuckers",
+    "often exhausted"
+   ],
+   "quest": "I tend this fire as I would a living soul.",
+   "src": "Hearts of Ravensdale",
+   "page": 150,
+   "special": {
+    "name": "Wandering Flame",
+    "desc": "When you leave your home, you may take a hearthfire ember with you. When you feed this ember to any fire, scratch this tag, then take one action as if that fire was your hearthfire."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Hospitality Magic",
+   "power": [
+    "shelter guests from harm",
+    "feast for a village",
+    "enchanted sleep",
+    "chores do themselves",
+    "local history",
+    "stronger with locals",
+    "bottomless stew pot",
+    "entice travelers",
+    "reputation for safety"
+   ],
+   "weak": [
+    "hostility between guests",
+    "must honor guest-right",
+    "eerie atmosphere",
+    "no privacy"
+   ],
+   "quest": "Under my roof, my word is the last word.",
+   "src": "Hearts of Ravensdale",
+   "page": 150,
+   "special": {
+    "name": "Mementos",
+    "desc": "Once per session, you may create a story tag representing an item gifted to you or left behind by a guest."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "House Spirits",
+   "power": [
+    "spirits of warmth",
+    "fetch objects",
+    "make little offerings",
+    "gentle requests",
+    "read a room’s energy",
+    "better out of sight",
+    "hand broom",
+    "help with cooking",
+    "house considered lucky"
+   ],
+   "weak": [
+    "unexpected guests",
+    "spirits demand attention",
+    "suspicious neighbors",
+    "items go missing"
+   ],
+   "quest": "The spirits of my home are like family to me.",
+   "src": "Hearts of Ravensdale",
+   "page": 151,
+   "special": {
+    "name": "Always Around",
+    "desc": "Once per session, while at home, one of your house spirits may manifest. Create a story tag for it, even right before a roll."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Magical Garden",
+   "power": [
+    "medicinal plants",
+    "living hedge",
+    "nourish for resiliency",
+    "intoxicating pollen",
+    "daily care",
+    "rapid sprouting",
+    "exotic seed bag",
+    "gather specimen",
+    "gardening tools"
+   ],
+   "weak": [
+    "aggressive harvesting",
+    "invasive species",
+    "seasonal moods",
+    "unusual pests"
+   ],
+   "quest": "Grow the rarest plants in my garden.",
+   "src": "Hearts of Ravensdale",
+   "page": 151,
+   "special": {
+    "name": "Fruits of Labor",
+    "desc": "At the start of every session, you may create a story tag representing a useful plant that grew in your garden."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Blessed Brewing",
+   "power": [
+    "[choose favorite recipe]",
+    "mind-altering brews",
+    "emotion-evoking brews",
+    "vigor-giving brews",
+    "fast affecting",
+    "select good ingredients",
+    "share a round",
+    "stashed flask",
+    "memorable toasts"
+   ],
+   "weak": [
+    "mixing different brews",
+    "requires precision",
+    "often inebriated",
+    "need constant company"
+   ],
+   "quest": "Drinks are meant to be shared.",
+   "src": "Hearts of Ravensdale",
+   "page": 154,
+   "special": {
+    "name": "Sniff Trouble",
+    "desc": "Whenever you take Consequences from creating or serving your brews, you may ask the Narrator to let you choose between two options for Consequences."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Crafty Home Cooking",
+   "power": [
+    "[choose favorite recipe]",
+    "recipes against Twilight",
+    "recipes of healing",
+    "hide its magical properties",
+    "food preservation",
+    "festival food",
+    "auntie’s recipe book",
+    "tell ingredients by smell",
+    "perfect host"
+   ],
+   "weak": [
+    "fancy food",
+    "needs a well-equipped kitchen",
+    "accidental magical poisoning",
+    "overeager host"
+   ],
+   "quest": "They don’t need to know what’s in it.",
+   "src": "Hearts of Ravensdale",
+   "page": 154,
+   "special": {
+    "name": "Make Ends Meet",
+    "desc": "When missing one ingredient for a recipe, you may still cook it, treating the ingredient instead as a hindering story tag (-1 Power), as long as it is not a rare ingredient."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Folk Cures",
+   "power": [
+    "[choose favorite recipe]",
+    "bodily remedies",
+    "cures of the soul",
+    "interpersonal concoctions",
+    "pest control – natural or not",
+    "purification mixtures",
+    "diagnose condition",
+    "mortar and pestle",
+    "bandaging and wound care"
+   ],
+   "weak": [
+    "unnatural anatomy",
+    "must be followed to the letter",
+    "ever-jangling backpack",
+    "hounded by sick clients"
+   ],
+   "quest": "Collecting and preserving the cures of the Dales is my life’s purpose.",
+   "src": "Hearts of Ravensdale",
+   "page": 155,
+   "special": {
+    "name": "Back Burner",
+    "desc": "When your Fellowship camps or sojourns, you may gain a story tag for a known recipe if you have the ingredients (or ingredients, at tier 1 or higher)."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Wild Harvester",
+   "power": [
+    "fungi and moss",
+    "wise in the ways of growing things",
+    "smell what’s hidden",
+    "poison resistance",
+    "identifying flora",
+    "untouched wilderness",
+    "razor-sharp sickle",
+    "field cooking",
+    "teas and infusions"
+   ],
+   "weak": [
+    "cultivated land",
+    "not the right season",
+    "always smells like plants",
+    "people who doubt nature"
+   ],
+   "quest": "The most potent essence can be found in the meanest herb.",
+   "src": "Hearts of Ravensdale",
+   "page": 155,
+   "special": {
+    "name": "Safe Travels, Safe Tasting",
+    "desc": "Scratch a tag from this theme to completely avoid a traveling Consequence or a poisoning Consequence while foraging."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Boundary Cairns",
+   "power": [
+    "repel interlopers",
+    "detect unusual presence",
+    "dissipate harmful magic",
+    "corrode invaders’ equipment",
+    "strengthen walls and fortifications",
+    "visions of approaching danger",
+    "build into natural features",
+    "awe-striking decorations",
+    "bless with vigilance"
+   ],
+   "weak": [
+    "unfamiliar area",
+    "cairns too far apart",
+    "always on the fringes",
+    "constantly on guard"
+   ],
+   "quest": "No danger shall pass here so long as I watch over this place.",
+   "src": "Hearts of Ravensdale",
+   "page": 157,
+   "special": {
+    "name": "Builder’s Tricks",
+    "desc": "When you create a shrine, it gains your choice of hard to spot, sturdy, intimidating, or trap."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Dedicated Shrine Tender",
+   "power": [
+    "pray at the shrine",
+    "evoke [choose shrine essence]",
+    "sense trespassers",
+    "invest my own vitality",
+    "shrine history",
+    "shrine care and repairs",
+    "ceremonial robes",
+    "residents of the area",
+    "donated offerings"
+   ],
+   "weak": [
+    "disrespectful guests",
+    "costly regular upkeep",
+    "trace of the shrine’s power",
+    "possessive"
+   ],
+   "quest": "Here I find a deeper providence which no other shrine can match.",
+   "src": "Hearts of Ravensdale",
+   "page": 158,
+   "special": {
+    "name": "Chief Tender",
+    "desc": "The shrine has other tenders, and they follow your example. Once per session, you may create a story tag representing an ability or service performed by one of them for the benefit of your shared duty."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "[Enchanted Place]",
+   "power": [
+    "know it like the back of my hand",
+    "nature comes to my aid",
+    "mesmerise with preternatural beauty",
+    "omens from the local spirit",
+    "ask innocent questions",
+    "restorative rest",
+    "spirit-marked pebble",
+    "sense ill-intent",
+    "gestures of respect"
+   ],
+   "weak": [
+    "uninvited guests",
+    "polluting influences",
+    "hear them always",
+    "must return often"
+   ],
+   "quest": "I’ll tell no one of this place.",
+   "src": "Hearts of Ravensdale",
+   "page": 158,
+   "special": {
+    "name": "Telltale Signs",
+    "desc": "While you are in your enchanted place, you know exactly who is there with you, who visited recently, and what they touched."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Oldways Pilgrim",
+   "power": [
+    "identify shrine purpose",
+    "wayside and traveler shrines",
+    "healing shrines",
+    "consecration rituals",
+    "leave a token behind",
+    "commune with local spirits",
+    "engraved offering bowl",
+    "endure the elements",
+    "friends in many Dales"
+   ],
+   "weak": [
+    "not a builder",
+    "foreign shrines",
+    "structural damage",
+    "unaccustomed to company"
+   ],
+   "quest": "Every shrine deserves my utmost respect.",
+   "src": "Hearts of Ravensdale",
+   "page": 159,
+   "special": {
+    "name": "Appreciate the Craft",
+    "desc": "Whenever you interact with a shrine and Succeed, you may ask the Narrator for a valuable detail about the shrine’s makers or its history."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Hexes and Blessings",
+   "power": [
+    "curse with a bodily affliction",
+    "bless the kind",
+    "protective blessings",
+    "cause a minor accident",
+    "sense hopes and fears",
+    "investigate a curse",
+    "deflect a spell",
+    "handmade crooked wand",
+    "intimidation"
+   ],
+   "weak": [
+    "must perceive the recipient",
+    "recipient must hear me",
+    "rebounded curses",
+    "domineering"
+   ],
+   "quest": "Repay both compassion and cruelty in kind.",
+   "src": "Hearts of Ravensdale",
+   "page": 160,
+   "special": {
+    "name": "Fueled by Spite",
+    "desc": "Once per session, when you weave a spell against someone who gave you a harmful status in this scene, that status is considered helpful for this action."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Oldways Witch",
+   "power": [
+    "wisdom and foresight",
+    "repel the Twilight",
+    "bewitch a hearth",
+    "practical spells",
+    "elaborate rituals",
+    "omens and weather signs",
+    "concoct foul medicines",
+    "preparing charms",
+    "sacrificial magic"
+   ],
+   "weak": [
+    "this requires an expert",
+    "needs justified cause",
+    "frightening appearance",
+    "blamed for misfortune"
+   ],
+   "quest": "I follow in the footsteps of the Lady.",
+   "src": "Hearts of Ravensdale",
+   "page": 160,
+   "special": {
+    "name": "Thick Grimoire",
+    "desc": "Once per session, when you see an Oldways practitioner work their magic, you may gain it as a spell story tag or learn the associated recipe or design."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Practical Magic",
+   "power": [
+    "household spells",
+    "travel spells",
+    "craft spells",
+    "ignite fire",
+    "break an item from afar",
+    "animate tools",
+    "rejuvenating tonic",
+    "compel a person to work",
+    "industrious"
+   ],
+   "weak": [
+    "impractical applications",
+    "weaker with an audience",
+    "too many spells at once",
+    "harder for me without magic"
+   ],
+   "quest": "Never go to sleep without finishing the day’s chores.",
+   "src": "Hearts of Ravensdale",
+   "page": 161,
+   "special": {
+    "name": "Many Hands",
+    "desc": "Once per session, when camping, you may take a third activity period without Consequence if you use it for a camp action using tags from this theme."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Twilight Lullaby",
+   "power": [
+    "put restless spirits to sleep",
+    "sign of revealing",
+    "sign of warding",
+    "beautiful singing voice",
+    "dolmens, ruins, and barrows",
+    "perpetual vigilance",
+    "incense-ball staff",
+    "put children to sleep",
+    "keep silent"
+   ],
+   "weak": [
+    "sore throat",
+    "must be able to speak",
+    "unidentified Creatures",
+    "angry powerful spirits"
+   ],
+   "quest": "This world is for the living; sleep, honored dead, as you should.",
+   "src": "Hearts of Ravensdale",
+   "page": 161,
+   "special": {
+    "name": "Sleep Like the Dead",
+    "desc": "Once per session, when you have a few minutes’ respite, you may take the Rest activity as if you were camping. The Narrator may limit the type of statuses and tags you can recover this way."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Curse Eating",
+   "power": [
+    "fresh curses",
+    "digest anything",
+    "ignore curses",
+    "sense corruption",
+    "crossroads",
+    "a piece of cursed food",
+    "tolerate pain",
+    "dispense bitter wisdom",
+    "kind strangers"
+   ],
+   "weak": [
+    "ancient curses",
+    "requires fasting",
+    "sickly appearance",
+    "constantly hungry"
+   ],
+   "quest": "It is right that I should take the burden of others’ misfortune.",
+   "src": "Hearts of Ravensdale",
+   "page": 162,
+   "special": {
+    "name": "Object Memory",
+    "desc": "Once per session, you may touch an object and receive a short, blurry vision about its recent history. Ask the Narrator for a relevant detail. The vision they provide might be vague."
+   }
+  },
+  {
+   "type": "People",
+   "name": "Hexia-Blooded",
+   "power": [
+    "glide with underarm webbing",
+    "rageful curses",
+    "sacrificial dagger",
+    "versed in the ways of Twilight",
+    "the Witchwood",
+    "summon a true Hexia",
+    "long sharp teeth",
+    "mysterious",
+    "vampiric feeding"
+   ],
+   "weak": [
+    "beholden to the Witchwood",
+    "irascible Hexia",
+    "uncontrolled bloodthirst",
+    "treated like a monster"
+   ],
+   "quest": "I hunger for the blood of witches and sorcerers.",
+   "src": "Hearts of Ravensdale",
+   "page": 162,
+   "special": {
+    "name": "Stifle Witchcraft",
+    "desc": "Once per scene, when you act or react against a human while they’re performing magic and roll 6 or less, you may Succeed or lessen as well."
+   }
+  },
+  {
+   "type": "Trait",
+   "name": "Incredible Hammerstroke",
+   "power": [
+    "knock their lights out",
+    "hammer tricks",
+    "quick-reach belt loop",
+    "pound attacks away",
+    "blacksmith workshop",
+    "craft the hardest materials",
+    "wreck structures and devices",
+    "impress",
+    "headstrong"
+   ],
+   "weak": [
+    "well-known locally",
+    "foot the bill",
+    "I want to show off",
+    "nobody cares about my talent"
+   ],
+   "quest": "Let me hit it!",
+   "src": "Hearts of Ravensdale",
+   "page": 162,
+   "special": {
+    "name": "Real Smasher",
+    "desc": "Once per session, when you wield your hammer, you may ignore being Imperiled in terms of strength, or treat being Very Imperiled as being Imperiled."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Crowling",
+   "power": [
+    "grow corvine features",
+    "an eye for magic",
+    "I have something of theirs",
+    "break an enchantment",
+    "Grandfather Crow",
+    "sap a practitioner",
+    "never forget a face",
+    "swoop and snatch",
+    "counterspell"
+   ],
+   "weak": [
+    "sprout feathers",
+    "I have nothing of theirs",
+    "beholden to Grandfather Crow",
+    "ostracized"
+   ],
+   "quest": "Bring all the shiny magic to Grandfather.",
+   "src": "Hearts of Ravensdale",
+   "page": 162,
+   "special": {
+    "name": "Claw Away at It",
+    "desc": "When you act Successfully against a practitioner whose magic item you possess, you may either scratch their magic tags for 1 Power instead of 2, or gain a free extra feat to block their specific magic action of your choice."
+   }
+  },
+  {
+   "type": "Devotion",
+   "name": "Trial of the Vulture",
+   "power": [
+    "scavenging",
+    "desperation motivates me",
+    "vulture skull necklace",
+    "find a safe spot",
+    "fleeing danger",
+    "hardy",
+    "side with the winner",
+    "make do with scraps",
+    "mask my scent"
+   ],
+   "weak": [
+    "unsympathetic",
+    "always in survival mode",
+    "disheveled appearance",
+    "barren landscapes"
+   ],
+   "quest": "Prove that there is a vulture inside of me.",
+   "src": "Hearts of Ravensdale",
+   "page": 216,
+   "special": {
+    "name": "Vulture’s Endurance",
+    "desc": "Once per scene, when you roll to resist hunger or the elements, you first gain desperate-2, which helps the roll."
+   }
+  },
+  {
+   "type": "People",
+   "name": "Craggen Highlander",
+   "power": [
+    "sturdy physique",
+    "highland travel",
+    "hunting weapon",
+    "monster tracking",
+    "rock climbing",
+    "ask my clan for help",
+    "brutal strikes",
+    "fiercely loyal",
+    "guided by the stars"
+   ],
+   "weak": [
+    "belligerent",
+    "territorial",
+    "holds a grudge",
+    "mistrust by Dalish"
+   ],
+   "quest": "Loyalty to the clan is the only way to survive.",
+   "src": "Hearts of Ravensdale",
+   "page": 216,
+   "special": {
+    "name": "Native of the Crags",
+    "desc": "When in or around the Craggen Highlands, you ignore lost until the status is 4 or higher."
+   }
+  },
+  {
+   "type": "Circumstance",
+   "name": "Prisoner of the Dalish",
+   "power": [
+    "shackles and chain",
+    "fellow prisoners",
+    "silent eavesdropping",
+    "play dumb",
+    "Red Marshal forts",
+    "no social duties here",
+    "escape bindings",
+    "lockpicking",
+    "keep my chin held high"
+   ],
+   "weak": [
+    "accused of more crimes",
+    "I look dangerous",
+    "language barrier",
+    "kept away from valuables"
+   ],
+   "quest": "Endure the Dalish until the time is right.",
+   "src": "Hearts of Ravensdale",
+   "page": 216,
+   "special": {
+    "name": "Roguish Outlander Charm",
+    "desc": "Once per scene, when you charm or convince a Dalesperson, you may use a weakness tag from this theme as helpful instead of hindering, and still mark Improve."
+   }
+  },
+  {
+   "type": "Influence",
+   "name": "Bearer of Scars",
+   "power": [
+    "clan feasts",
+    "raider lieutenants",
+    "rally the clan",
+    "dominate clan politics",
+    "control of clan resources",
+    "unbloodied aspirants",
+    "passionate",
+    "challenge to single combat",
+    "proud of my scars"
+   ],
+   "weak": [
+    "rival clans",
+    "revel in excess",
+    "would-be warlords",
+    "the Dalish"
+   ],
+   "quest": "My scars are proof that I must rule.",
+   "src": "Hearts of Ravensdale",
+   "page": 216,
+   "special": {
+    "name": "Reveal My Scars",
+    "desc": "Once per scene, upon showing your scars to a group of people, you gain either admired-2 or feared-2 (Narrator’s choice)."
+   }
+  },
+  {
+   "type": "Trait",
+   "name": "Cold-Hearted",
+   "power": [
+    "ignore emotion",
+    "endure the cold",
+    "vial of Fondness’ End",
+    "identify Winter King’s servants",
+    "hopeless situations",
+    "spycraft",
+    "find bitterness in others",
+    "freezing-cold touch",
+    "wear my “Warm Face”"
+   ],
+   "weak": [
+    "callous",
+    "tight-knit communities",
+    "distinctive scar",
+    "hope"
+   ],
+   "quest": "Nothing can outlast oblivion itself.",
+   "src": "Hearts of Ravensdale",
+   "page": 217,
+   "special": {
+    "name": "Heartless Backstabber",
+    "desc": "When you scratch a relationship tag (power, story, or Fellowship) in an act of betrayal, it generates 1 more Power than it normally would."
+   }
+  },
+  {
+   "type": "Knowledge",
+   "name": "Helmian Chronicler",
+   "power": [
+    "Helmian history",
+    "Gwyrdolan script",
+    "identify ruins",
+    "historical context",
+    "glyph of discombobulation",
+    "illustration and cartography",
+    "quill and tome",
+    "experienced traveler",
+    "Stormhelm’s current campaigns"
+   ],
+   "weak": [
+    "recent history",
+    "embellished tales",
+    "sought by grave robbers",
+    "oblivious while reading"
+   ],
+   "quest": "I shall transcribe events of great Helmian import for posterity!",
+   "src": "Hearts of Ravensdale",
+   "page": 217,
+   "special": {
+    "name": "History Repeats Itself",
+    "desc": "Once per scene, you may gain or give forewarned-1 to avoid a fate or give someone fated-1 to doom them to a fate, if it’s a fate history could predict."
+   }
+  },
+  {
+   "type": "Influence",
+   "name": "Stormhelm Rank",
+   "power": [
+    "command proper respect",
+    "knights and soldiers",
+    "speak for Stormhelm",
+    "military engagements",
+    "exquisite arms and armor",
+    "Helmian commoners",
+    "seizing assets",
+    "tactical expert",
+    "unified front"
+   ],
+   "weak": [
+    "non-Helmians",
+    "push them too hard",
+    "Winter King’s forces",
+    "lacks diplomatic subtlety"
+   ],
+   "quest": "Establish a Helmian foothold within the Dales.",
+   "src": "Hearts of Ravensdale",
+   "page": 217,
+   "special": {
+    "name": "Supply Lines",
+    "desc": "Once per session, when you camp or sojourn, you may create a free story tag representing supplies or equipment from Stormhelm."
+   }
+  },
+  {
+   "type": "Relic",
+   "name": "Weapon of Old Gwyrdolin",
+   "power": [
+    "searing Gwyrdolan sigils",
+    "seemingly unbreakable",
+    "thrill of ancient power",
+    "draw magical power",
+    "[weapon type] fighting stance",
+    "slay Creatures of Twilight",
+    "detect magic",
+    "always returns to me",
+    "key to Gwyrdolan doors"
+   ],
+   "weak": [
+    "unnerving whispers",
+    "expends a lot of power",
+    "unmade by Thaumaturgy",
+    "I hunger for power"
+   ],
+   "quest": "“Hold me aloft and conquer the foes of Gwyrdolin.”",
+   "src": "Hearts of Ravensdale",
+   "page": 217,
+   "special": {
+    "name": "Death Dealing",
+    "desc": "Once per scene, when you kill someone with this weapon, you can recover a scratched tag."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Spidery Reclaimer",
+   "power": [
+    "crawl up surfaces",
+    "magic-dampening shroud",
+    "arachnid legs",
+    "sense magic nearby",
+    "absorb and impart magical force (Spryd)",
+    "sticky web",
+    "dark and forgotten places",
+    "summon spiders",
+    "preternatural reflexes"
+   ],
+   "weak": [
+    "vulnerable spindly limbs",
+    "do anything for a relic",
+    "visibly inhuman",
+    "powerful Thaumaturges"
+   ],
+   "quest": "The humanssss’ magickkk belongs to ussss.",
+   "src": "Hearts of Ravensdale",
+   "page": 218,
+   "special": {
+    "name": "Envenom Magic",
+    "desc": "Once per session, choose a magic spell, tool, or effect nearby. Until the next camping scene, whenever anyone uses or interacts with it, they take poisoned-1."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Twilight Avenger",
+   "power": [
+    "fast as the wind",
+    "conjured weaponry",
+    "turn into mist",
+    "enter my prey’s mind",
+    "miraculous regeneration",
+    "paralyzing presence",
+    "made for [land]",
+    "made to hunt [prey]",
+    "ignore mortals"
+   ],
+   "weak": [
+    "Gwyrdolan artifacts",
+    "detached from my branch",
+    "not made to relate",
+    "fearless humanfolk"
+   ],
+   "quest": "Hunt down threats to the Branch.",
+   "src": "Hearts of Ravensdale",
+   "page": 218,
+   "special": {
+    "name": "A Breath Away",
+    "desc": "Once per session, you can declare you are now positioned anywhere in the scene that isn’t warded against Twilight and gain a tier-2 status representing your advantageous position."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Walker in the Dales",
+   "power": [
+    "guide spiritual journeys",
+    "mimic feats of Oldways magic",
+    "uncanny Dalesperson disguise",
+    "sense Thaumaturgical potential",
+    "healing touch",
+    "shroud of mystery",
+    "adept at village life",
+    "budding Thaumaturges",
+    "stoke their heart’s fire"
+   ],
+   "weak": [
+    "Wanecraft wounds me",
+    "compelled to teach the worthy",
+    "disguise uncovered",
+    "village busybodies"
+   ],
+   "quest": "Tend to the Acorns and guide them in secret.",
+   "src": "Hearts of Ravensdale",
+   "page": 218,
+   "special": {
+    "name": "Spring of Spryd",
+    "desc": "Magic practitioners in your presence gain inspirited-1 at the beginning of each scene, but suffer one additional tier of exhausted or drained when using their magic."
+   }
+  },
+  {
+   "type": "Monstrosity",
+   "name": "Overgrown Bulwark",
+   "power": [
+    "bark harder than steel",
+    "grow hedges and thickets",
+    "massive tree for a club",
+    "regrow from stumps",
+    "profuse magical spores",
+    "defend the forest",
+    "see cycles of Acorn souls",
+    "nature spirits and godlings",
+    "as tall as the sky"
+   ],
+   "weak": [
+    "underestimates humans",
+    "damaged roots",
+    "fire",
+    "the Winter King"
+   ],
+   "quest": "I was made to defend this forest.",
+   "src": "Hearts of Ravensdale",
+   "page": 218,
+   "special": {
+    "name": "Adaptation",
+    "desc": "Once per scene, when afflicted with a physical status, you may gain a story tag representing a resistance to that status in the future, such as fire-resistant or metabolize poison."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Rootbed Shambler",
+   "power": [
+    "burrow through the earth",
+    "animate soil and stone",
+    "razor-like claws",
+    "know every plant, seed, and root",
+    "draw vigor from the earth",
+    "overwhelming loamy stench",
+    "stronger underground",
+    "rodents and creepy crawlers",
+    "pull someone underground"
+   ],
+   "weak": [
+    "ritually claimed land",
+    "circles of binding",
+    "slow and ponderous",
+    "angry farmers"
+   ],
+   "quest": "It’s better down here.",
+   "src": "Hearts of Ravensdale",
+   "page": 219,
+   "special": {
+    "name": "Dirt Stories",
+    "desc": "Whenever you enter a scene where there is soil or dirt, you may ask the Narrator for one valuable detail you could learn from it."
+   }
+  },
+  {
+   "type": "Past",
+   "name": "Fallen From Grace",
+   "power": [
+    "even Stars may fall",
+    "enchanting stardust",
+    "memories of godhood",
+    "former worshippers",
+    "negotiating with spirits",
+    "uncannily wise",
+    "understand the Unseen",
+    "long-term thinking",
+    "fellow Fallen Leaves"
+   ],
+   "weak": [
+    "secret betrayal",
+    "the Stars themselves",
+    "the night sky",
+    "fits of depression"
+   ],
+   "quest": "What was lost might one day be returned.",
+   "src": "Hearts of Ravensdale",
+   "page": 219,
+   "special": {
+    "name": "Flashes of the Stars",
+    "desc": "Once per session, when you are within what was once your Sphere of Influence as a Star, you may act at one level of Might higher than you are for a single action."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Meadow Sylph",
+   "power": [
+    "float on the breeze",
+    "whisper over great distances",
+    "disappear into thin air",
+    "sense it in the air",
+    "revived by smell of flowers",
+    "enchanting beauty",
+    "command over meadows",
+    "lull mortals to sleep",
+    "enter their dreams"
+   ],
+   "weak": [
+    "enclosed places",
+    "drawn to joy and laughter",
+    "lack of physical substance",
+    "noisy crowds"
+   ],
+   "quest": "Always remain free as the wind.",
+   "src": "Hearts of Ravensdale",
+   "page": 219,
+   "special": {
+    "name": "Meadow Wind’s Caress",
+    "desc": "Once per scene, at your option, a mortal who briefly sleeps near you in the open, clear air can gain the effects of a Rest period, as if they were camping."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Spitfire Ogre",
+   "power": [
+    "throw up liquid flame",
+    "incredibly strong",
+    "hardened skin",
+    "“see” warmth through barriers",
+    "consume fuel for my fire",
+    "searing touch",
+    "command hearths and forges",
+    "melt metals",
+    "terror-striking bellow"
+   ],
+   "weak": [
+    "it’s too wet here",
+    "bound to hearth magic",
+    "uncontrolled flaming burps",
+    "Witchwood Emissaries"
+   ],
+   "quest": "Show some respect, or I’ll cook you where you stand.",
+   "src": "Hearts of Ravensdale",
+   "page": 219,
+   "special": {
+    "name": "Unquenchable Fire",
+    "desc": "When you act or react using tags from this theme, you may ignore fire-quenching statuses such as cold, wet, or choked if they are tier 3 or less."
+   }
+  },
+  {
+   "type": "Influence",
+   "name": "Woodland Cult",
+   "power": [
+    "bring me offerings",
+    "spies in the village",
+    "my shrines and effigies",
+    "The Forbidden Grove",
+    "charms and talismans",
+    "desperate outcasts",
+    "midnight rites",
+    "disarming gaze",
+    "armed with hunting weapons"
+   ],
+   "weak": [
+    "strong minds",
+    "too reliant on followers",
+    "competing cults",
+    "protection against Twilight"
+   ],
+   "quest": "Worship me, and I will protect you.",
+   "src": "Hearts of Ravensdale",
+   "page": 219,
+   "special": {
+    "name": "Escape Into the Woods",
+    "desc": "Once per game session you may exit a scene without the need to take an action or engage in a chase, so long as there are nearby wilds to escape into."
+   }
+  },
+  {
+   "type": "Trait",
+   "name": "Foul Miasma",
+   "power": [
+    "infect with disease",
+    "hallucinogenic vapors",
+    "stronger in swamps",
+    "overpower the senses",
+    "close quarters",
+    "unnerve and intimidate",
+    "sense dark forces",
+    "corroding miasma",
+    "vial of strong perfume"
+   ],
+   "weak": [
+    "noticeable stench",
+    "attracts the dead",
+    "unintentional infection",
+    "strong winds"
+   ],
+   "quest": "Spread. Spread. Spread.",
+   "src": "Hearts of Ravensdale",
+   "page": 220,
+   "special": {
+    "name": "Shroud of Vapor",
+    "desc": "Once per session, you can make any human being who can breathe your miasma sick- 3 or nauseous-3, even just before they take action."
+   }
+  },
+  {
+   "type": "Trait",
+   "name": "Unnaturally Famished",
+   "power": [
+    "beg for food",
+    "evoke pity",
+    "sharp teeth",
+    "digest anything",
+    "food-motivated",
+    "stealing",
+    "acute sense of smell",
+    "chew through restraints",
+    "pretend not to be hungry"
+   ],
+   "weak": [
+    "emaciated face",
+    "worried loved ones",
+    "must eat constantly",
+    "material too hard to chew"
+   ],
+   "quest": "I need more food.",
+   "src": "Hearts of Ravensdale",
+   "page": 220,
+   "special": {
+    "name": "Acid Saliva",
+    "desc": "Once per scene, before taking an eating action, you can scratch one tag representing a barrier to your feeding, such as a container, armor, or lock."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Heartsucking Strix",
+   "power": [
+    "feed on emotions",
+    "beguiling stare",
+    "appear like a loved one",
+    "sense strong feelings",
+    "rejuvenating feeding",
+    "aura of sentimentality",
+    "villages after dark",
+    "tormented artists",
+    "suck their soul out"
+   ],
+   "weak": [
+    "charms and wards",
+    "affected by consumed feeling",
+    "repulsive looks",
+    "self-possessed individuals"
+   ],
+   "quest": "The more you feel, the more I feel alive.",
+   "src": "Hearts of Ravensdale",
+   "page": 220,
+   "special": {
+    "name": "Improved Vampirism",
+    "desc": "Once per session, you may reduce an emotional status on someone nearby by up to three tiers, and remove or gain a physical status of the same tier on yourself."
+   }
+  },
+  {
+   "type": "Uncanny Being",
+   "name": "Undying Wight",
+   "power": [
+    "unearthly strength",
+    "ignore wounds",
+    "gruesome visage",
+    "smell the living",
+    "regenerate by sucking blood",
+    "sickening miasma",
+    "ancient ruins",
+    "scavenging ravens",
+    "mutter in Old Gwyrdolan"
+   ],
+   "weak": [
+    "Bone Tender lullaby",
+    "banishing spells",
+    "shambling gait",
+    "Twilight hunters"
+   ],
+   "quest": "Remind the living how much they have to lose.",
+   "src": "Hearts of Ravensdale",
+   "page": 220,
+   "special": {
+    "name": "Recall Old Gwyrdolin",
+    "desc": "Upon encountering an item, edifice, or other remnant of Old Gwyrdolin, you may ask the Narrator for one valuable detail about it."
+   }
+  },
+  {
+   "type": "Monstrosity",
+   "name": "All-Devouring Wurm",
+   "power": [
+    "many-toothed maw",
+    "siphon nearby life",
+    "doomsday shriek",
+    "impenetrable chitin",
+    "suck entire villages in",
+    "insatiable Wanehunger",
+    "peer into the Waning",
+    "army of the dead",
+    "oblivion incarnate"
+   ],
+   "weak": [
+    "hope",
+    "love",
+    "chink in my chitin",
+    "snotty heroes"
+   ],
+   "quest": "Nothing shall remain.",
+   "src": "Hearts of Ravensdale",
+   "page": 220,
+   "special": {
+    "name": "Abandon All Hope",
+    "desc": "Upon entering a scene, you can make all onlookers take despaired-3. Heroes can choose to mark Abandon instead."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen Banner Fashioner",
+   "power": [
+    "banners of clan ferocity",
+    "banners of enemy weakness",
+    "banners of clan unity",
+    "shield the bearer",
+    "sense strong auras",
+    "stronger in my hands",
+    "[choose favorite banner]",
+    "tactician",
+    "clan politics"
+   ],
+   "weak": [
+    "clan infighting",
+    "requires constant upkeep",
+    "hungry for battle",
+    "blamed for clan losses"
+   ],
+   "quest": "If the banner falls, we fall.",
+   "src": "Hearts of Ravensdale",
+   "page": 230,
+   "special": {
+    "name": "Banner Stays Up",
+    "desc": "Whenever one of your banners or its bearer takes a harmful Consequence from an enemy, the warband gets protective-formation-2."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen Blood Letter",
+   "power": [
+    "secretly draw blood",
+    "apply essence to others",
+    "influence others from afar",
+    "immediate consumption",
+    "smell essences in others",
+    "willing donor",
+    "ritual blood vial",
+    "gauge bodily health",
+    "feared"
+   ],
+   "weak": [
+    "non-human bodies",
+    "slow bloodflow",
+    "weak bodies",
+    "draws hungry spirits"
+   ],
+   "quest": "Power is control over others, not a violent spectacle.",
+   "src": "Hearts of Ravensdale",
+   "page": 231,
+   "special": {
+    "name": "Bloodmonger",
+    "desc": "Whenever you Successfully let blood, choose two free extra feats: no one around noticed, the wound won’t become infected, the essence will keep for longer, the donor didn’t see you, there is no trace left."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen Druid",
+   "power": [
+    "divination",
+    "bind an oath by fate",
+    "ritual circles",
+    "impress onlookers",
+    "lore of the Unseen",
+    "sacred havens",
+    "herbal concoctions",
+    "careful observation",
+    "figure of authority"
+   ],
+   "weak": [
+    "unfamiliar beings",
+    "needs time to observe",
+    "pulled into conflict",
+    "cannot choose sides"
+   ],
+   "quest": "I am the voice of wisdom and good judgment.",
+   "src": "Hearts of Ravensdale",
+   "page": 231,
+   "special": {
+    "name": "Trusted Counsel",
+    "desc": "Once per scene, when you roll in order to give guidance or help to someone who asked for your counsel, if you do not Succeed, you may Succeed anyway."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen Trophy Crafting",
+   "power": [
+    "[choose creature] parts",
+    "hide and fur trophies",
+    "gain beast abilities",
+    "terrifying trophies",
+    "beast habitats",
+    "fresh kill",
+    "blood-stained serrated knife",
+    "tracking prey",
+    "proven hunter"
+   ],
+   "weak": [
+    "unfamiliar area",
+    "someone else’s kill",
+    "itching for a hunt",
+    "some find it unnerving"
+   ],
+   "quest": "Seek ever stronger prey.",
+   "src": "Hearts of Ravensdale",
+   "page": 232,
+   "special": {
+    "name": "Thrifty Crafting",
+    "desc": "Whenever you create a trophy and Succeed, you may give it an additional tag representing a non-magical property or use."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen Turnskin",
+   "power": [
+    "flying beasts",
+    "predators",
+    "grow natural weapons",
+    "feral ferocity",
+    "bonding with animals",
+    "moonlit nights",
+    "[favorite animal hide]",
+    "dream into an animal",
+    "pack tactics"
+   ],
+   "weak": [
+    "form withers when scrutinized",
+    "hide I didn’t hunt myself",
+    "uncontrolled animal urges",
+    "unwanted transformation"
+   ],
+   "quest": "I am the beast.",
+   "src": "Hearts of Ravensdale",
+   "page": 232,
+   "special": {
+    "name": "Warg Dreams",
+    "desc": "Whenever you Rest during camping, you may also dream into an animal, near or far, and ask the Narrator for one valuable detail it can perceive."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Craggen War-Witch",
+   "power": [
+    "hardened body",
+    "miraculous leap",
+    "pain sharpens senses",
+    "healing meditation",
+    "sense enemy weakness",
+    "prolonged combat",
+    "battle-scarred spear",
+    "battlefield awareness",
+    "honored warrior"
+   ],
+   "weak": [
+    "restricted movement",
+    "demands regular training",
+    "muscles ache afterwards",
+    "socially shunned"
+   ],
+   "quest": "Pain is a lesson, not an enemy.",
+   "src": "Hearts of Ravensdale",
+   "page": 232,
+   "special": {
+    "name": "Welcomed Ordeal",
+    "desc": "Once per scene, when you would take a physical harm status and are not Imperiled or Extremely Imperiled, you may scratch a tag in this theme instead."
+   }
+  },
+  {
+   "type": "Magic",
+   "name": "Art of Angling",
+   "power": [
+    "Fishing Rod Mastery",
+    "Unbreakable Line",
+    "Mind Cast",
+    "Still Waters",
+    "Bite Sense",
+    "Read the Currents",
+    "Right Bait",
+    "Hook the Soul",
+    "Dredge the Deep"
+   ],
+   "weak": [
+    "unstable ground",
+    "prey is too content",
+    "nothing stirs me",
+    "slow to act"
+   ],
+   "quest": "Strike only when ready, not a moment before.",
+   "special": {
+    "name": "Baited",
+    "desc": "When there is an aggressive enemy in the scene and you have the spotlight, you may choose not to act, and instead give them baited-3, which helps any action or reaction against them."
+   },
+   "src": "Hearts of Ravensdale",
+   "page": 241,
+   "art": true
+  },
+  {
+   "type": "Magic",
+   "name": "Art of the Shepherd",
+   "power": [
+    "Flock Looks To Me",
+    "Instill Feelings",
+    "Know My Flock",
+    "Instill Thoughts",
+    "Aura of Discipline",
+    "Sculpt the Crowd",
+    "Protect The Flock",
+    "Move As One",
+    "Living Zeal"
+   ],
+   "weak": [
+    "followers are in mortal danger",
+    "self-doubt",
+    "overbearing presence",
+    "loss of self"
+   ],
+   "quest": "Make the best decision for the flock.",
+   "special": {
+    "name": "Loyal Sacrifice",
+    "desc": "Once per scene, you can have your flock take a status instead of you, as long as they are physically capable of defending you from it."
+   },
+   "src": "Hearts of Ravensdale",
+   "page": 242,
+   "art": true
+  },
+  {
+   "type": "Magic",
+   "name": "Art of Veiling",
+   "power": [
+    "Instinctive Veil",
+    "Falling Cloaks",
+    "Silken Breeze",
+    "Queen’s Quaint Quilt",
+    "Repellent Thread",
+    "Stitcher’s Sight",
+    "Crafted Mask",
+    "Spirit Veil",
+    "Unseeing Veil"
+   ],
+   "weak": [
+    "too many eyes",
+    "fails under close inspection",
+    "fading voice",
+    "hard to trust"
+   ],
+   "quest": "Change the world without leaving a trace.",
+   "special": {
+    "name": "Veil of Mundanity",
+    "desc": "When you are not using your Thaumaturgy, your awakened soul cannot be detected by outside scrutiny."
+   },
+   "src": "Hearts of Ravensdale",
+   "page": 243,
+   "art": true
+  }
+ ],
+ "companions": [
+  {
+   "name": "Farm Mule",
+   "group": "Animals",
+   "power": [
+    "strong and stubborn",
+    "powerful kick"
+   ],
+   "weak": [
+    "ornery"
+   ]
+  },
+  {
+   "name": "Friendly Badger",
+   "group": "Animals",
+   "power": [
+    "thick fatty hide",
+    "strong claws"
+   ],
+   "weak": [
+    "overprotective"
+   ]
+  },
+  {
+   "name": "Hive of Bees",
+   "group": "Animals",
+   "power": [
+    "stinging swarm",
+    "fresh honey"
+   ],
+   "weak": [
+    "indiscriminate attacks"
+   ]
+  },
+  {
+   "name": "Family Black Sheep",
+   "group": "Village Folk",
+   "power": [
+    "sneaky risk-taker",
+    "ignores social pressure"
+   ],
+   "weak": [
+    "disliked by the family"
+   ]
+  },
+  {
+   "name": "Hearth Cook",
+   "group": "Village Folk",
+   "power": [
+    "delicious food",
+    "welcoming smile"
+   ],
+   "weak": [
+    "strong odors"
+   ]
+  },
+  {
+   "name": "Village Busybody",
+   "group": "Village Folk",
+   "power": [
+    "the latest gossip",
+    "popular"
+   ],
+   "weak": [
+    "viciously critical"
+   ]
+  },
+  {
+   "name": "Highlander Guide",
+   "group": "Wayfarers",
+   "power": [
+    "Highland survival",
+    "fierce warrior"
+   ],
+   "weak": [
+    "dislikes the Dalish"
+   ]
+  },
+  {
+   "name": "Postal Courier",
+   "group": "Wayfarers",
+   "power": [
+    "protective of cargo",
+    "stalwart pony"
+   ],
+   "weak": [
+    "must stay on route"
+   ]
+  },
+  {
+   "name": "Traveling Tinker",
+   "group": "Wayfarers",
+   "power": [
+    "rapid repairs",
+    "known in many villages"
+   ],
+   "weak": [
+    "grumpy"
+   ]
+  },
+  {
+   "name": "Aging Bone-Tender",
+   "group": "Oldways",
+   "power": [
+    "outland ranger",
+    "Twilight Lullaby"
+   ],
+   "weak": [
+    "speaks ominously"
+   ]
+  },
+  {
+   "name": "House Spirit",
+   "group": "Oldways",
+   "power": [
+    "protect the household",
+    "animate furniture"
+   ],
+   "weak": [
+    "hates chores"
+   ]
+  },
+  {
+   "name": "Oldways Pilgrim",
+   "group": "Oldways",
+   "power": [
+    "pearls of wisdom",
+    "shrine-tending"
+   ],
+   "weak": [
+    "leisurely paced"
+   ]
+  }
+ ]
+}

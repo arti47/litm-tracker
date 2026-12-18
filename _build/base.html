@@ -1653,6 +1653,15 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .jr-ready>summary,.jr-vd>summary{cursor:pointer;font-weight:700}
 .jr-vd{margin:4px 0 8px 6px}
 .jr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sp-others{margin-top:8px}.sp-others>summary{cursor:pointer;font-weight:700;padding:6px 0}
+.lore-sec .lore-h2{font-family:var(--font-display);font-size:20px;margin:14px 0 6px}
+.lore-sec .lore-h3{font-family:var(--font-display);font-size:17px;margin:14px 0 4px;color:var(--teal)}
+.lore-sec .lore-h4{font-family:var(--font-display);font-size:15px;margin:12px 0 4px}
+.lore-sec .lore-h5{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 2px}
+.lore-sec .lore-p{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
+.lore-sec .lore-ul{margin:0 0 8px 18px;padding:0;line-height:1.45}
+.lore-sec .lore-aside{border-left:3px solid var(--accent,#b0834a);background:var(--card-bg);padding:6px 10px;margin:8px 0;font-style:italic;border-radius:4px}
+.lore-sec .lore-aside b{display:block;font-style:normal;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -2103,6 +2112,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 
     <div id="refQuint"></div>
     <div id="refFactions"></div>
+    <div id="refSupLore"></div>
 
     <div class="ref-sec">
       <h3>Camping</h3>
@@ -2670,7 +2680,26 @@ function filterRef(){
   });
   const e=$('refEmpty'); if(e) e.style.display=(q && !anyVisible)?'':'none';
 }
-function renderRefData(){ renderQuintRef(); renderMightRef(); renderFactionRef(); attachRefAccordion(); filterRef(); }
+function renderRefData(){ renderQuintRef(); renderMightRef(); renderFactionRef(); renderSupLoreRef(); attachRefAccordion(); filterRef(); }
+function loreP(t){   // a supplement paragraph: bullets as a list, a leading "Item Name (materials)" in bold
+  t=String(t||''); const parts=t.split(/\s*•\s+/);
+  const em=x=>esc(x).replace(/^((?:[A-Z][\w’'\-]*|of|the|and|&amp;|a|in|to)(?:\s+(?:[A-Z][\w’'\-]*|of|the|and|&amp;|a|in|to)){0,5})\s(?=\()/,'<b>$1</b> ').replace(/^([A-Z][^:.]{2,40}):\s/,'<b>$1:</b> ');
+  if(parts.length>2 || (parts.length===2 && parts[0].length<240)) return '<p class="lore-p">'+em(parts[0])+'</p><ul class="lore-ul">'+parts.slice(1).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  return '<p class="lore-p">'+em(t)+'</p>'; }
+function renderSupLoreRef(){   // supplement rules & lore chapters (Hearts of Ravensdale)
+  const host=$('refSupLore'); if(!host) return; let S=[]; try{ S=LITM_DATA.supLore||[]; }catch(e){}
+  host.innerHTML=S.map(src=>src.chapters.map(c=>{
+    let h='<div class="ref-sec lore-sec" data-bot="sup-lore" data-bot-name="'+esc(c.title)+'"><h3>'+esc(src.src)+' — '+esc(c.title)+'</h3>'
+      +'<p class="ref-row muted" style="margin:0 0 8px">'+esc(src.src)+', pp. '+c.from+'–'+c.to+'</p>'
+      +(c.secret?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ Narrator’s secrets.</b> The book says “Heroes, read no further!” — these truths are best revealed during your stories. Playing solo, you are your own Narrator: read on only if you want to know.</p>':'');
+    c.items.forEach(i=>{
+      if(i.h) h+='<div class="ref-row lore-h'+i.h+'" role="heading" aria-level="'+Math.min(6,i.h+2)+'">'+esc(i.t)+'</div>';
+      else if(i.aside!==undefined) h+='<div class="ref-row lore-aside">'+(i.aside?'<b>'+esc(i.aside)+'</b>':'')+String(i.p).split('\n').map(loreP).join('')+'</div>';
+      else h+='<div class="ref-row">'+loreP(i.p)+'</div>'; });
+    if(/Uncanny Hero/.test(c.title)){ let C=[]; try{ C=LITM_DATA.companions||[]; }catch(e){}
+      if(C.length) h+='<div class="ref-row"><div class="lore-h4">Companions (story themes)</div><table><tbody>'+C.map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.group)+'</span></td><td>'+x.power.map(esc).join(', ')+'<br><span class="muted">weakness:</span> '+x.weak.map(esc).join(', ')+'</td></tr>').join('')+'</tbody></table></div>';
+      h+='<p class="ref-row hint">The Uncanny Hero, Oldways and Craggen theme kits are in the New Hero wizard under their theme types (“Hearts of Ravensdale”).</p>'; }
+    return h+'</div>'; }).join('')).join(''); }
 function renderFactionRef(){   // supplement factions (e.g. Beaver Kin): lore, motifs, theme kits
   const host=$('refFactions'); if(!host) return; let F=[]; try{ F=(LITM_DATA.factions||[]); }catch(e){}
   host.innerHTML=F.map(f=>{ const kits=[]; try{ Object.entries(LITM_DATA.themekits||{}).forEach(([t,l])=>l.forEach(k=>{ if(k.src && f.name.indexOf(k.src)>=0) kits.push([t,k]); })); }catch(e){}
@@ -3004,7 +3033,7 @@ function renderQuintRef(){
   const host=$('refQuint'); if(!host) return;
   const list=litmQuintessences();
   if(!list.length){ host.innerHTML=''; return; }
-  const rows=list.map(q=>'<tr class="ref-row"><td>'+esc(q.name)+'</td><td>'+esc(q.effect)+'</td></tr>').join('');
+  const rows=list.map(q=>'<tr class="ref-row"><td>'+esc(q.name)+(q.src?'<br><span class="muted">'+esc(q.src)+'</span>':'')+'</td><td>'+esc(q.effect)+'</td></tr>').join('');
   host.innerHTML='<div class="ref-sec"><h3>Quintessences</h3>'
     +'<p class="ref-row muted" style="line-height:1.4">Permanent, rule-breaking qualities — gain one at each Moment of Fulfillment (Promise filled to 5).</p>'
     +'<table><tbody>'+rows+'</tbody></table></div>';
@@ -3970,7 +3999,8 @@ function litmSpecials(type){
   try { if(typeof LITM_DATA!=='undefined' && LITM_DATA.specials){
     const base=LITM_DATA.specials[type]||[];
     const kits=((LITM_DATA.themekits||{})[type]||[]).filter(k=>k.special).map(k=>({name:k.special.name, desc:k.special.desc, kit:k.name, src:k.src||''}));   // a supplement kit's own Special Improvement
-    return base.concat(kits.filter(x=>!base.some(b=>b.name===x.name))); } }
+    const sup=(LITM_DATA.supSpecials||[]).filter(x=>x.type===type).map(x=>({name:x.name,desc:x.desc,kit:x.kit,src:x.src,match:x.match}));
+    return base.concat(kits.filter(x=>!base.some(b=>b.name===x.name)), sup); } }
   catch(e){}
   return [];
 }
@@ -3988,15 +4018,19 @@ function renderSpecialPicker(){
   const w=$('specialList'); w.innerHTML='';
   if(!list.length){ w.innerHTML='<p class="muted">No special improvements found for this theme type.</p>'; return; }
   const chosen=(th.specials||[]).map(s=>s.name);
-  list.forEach(sp=>{
+  const nm=(th.title||'').trim().toLowerCase(), mine=sp=>sp.kit && (sp.kit.toLowerCase()===nm || (sp.match && new RegExp(sp.match,'i').test(nm)));
+  const others=list.filter(sp=>sp.kit && !mine(sp) && chosen.indexOf(sp.name)<0);
+  let otherBox=null; if(others.length){ otherBox=document.createElement('details'); otherBox.className='sp-others'; otherBox.innerHTML='<summary>Other theme kits’ improvements ('+others.length+')</summary>'; }
+  list.filter(sp=>!sp.kit).concat(list.filter(mine), list.filter(sp=>sp.kit&&!mine(sp)&&chosen.indexOf(sp.name)>=0), others).forEach(sp=>{
     const on=chosen.indexOf(sp.name)>=0;
     const b=document.createElement('button'); b.className='special-pick'+(on?' sel':'');
     b.innerHTML='<div class="hd"><b>'+esc(sp.name)+'</b><span class="mk">'+(on?'✓ chosen':'＋ add')+'</span></div>'
       +'<div class="ds">'+esc((sp.desc||'').replace(/\s+/g,' ').trim())+'</div>'
       +(sp.kit?'<div class="ds muted" style="font-style:italic">From the '+esc(sp.kit)+' kit'+(sp.src?' ('+esc(sp.src)+')':'')+'</div>':'');
     b.onclick=()=>toggleSpecial(th, sp);
-    w.appendChild(b);
+    (otherBox && others.indexOf(sp)>=0 ? otherBox : w).appendChild(b);
   });
+  if(otherBox) w.appendChild(otherBox);
 }
 function toggleSpecial(th, sp){
   if(!Array.isArray(th.specials)) th.specials=[];
@@ -4125,7 +4159,7 @@ function renderMoF(){
     ? list.map(q=>{ const owned=hasQuintessence(q.name); const isSel=sel===q.name;
         return '<button type="button" class="q-pick'+(isSel?' sel':'')+(owned?' owned':'')+'" data-q="'+esc(q.name)+'"'+(owned?' disabled':'')+'>'
           +'<b>'+esc(q.name)+(owned?' <span class="q-have">✓ have</span>':'')+'</b>'
-          +'<span class="q-eff">'+esc(q.effect)+'</span></button>'; }).join('')
+          +'<span class="q-eff">'+esc(q.effect)+(q.src?' <i>('+esc(q.src)+')</i>':'')+'</span></button>'; }).join('')
     : '<p class="hint">Quintessence list unavailable.</p>';
   const pk=devCtx.form.pick||'quint';
   $('devBody').innerHTML=

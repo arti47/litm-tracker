@@ -71,7 +71,10 @@
 
   // ---------- Wizard state ----------
   let draft=null, path=null, ti=0, steps=[], stepIdx=0;
-  function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}; }
+  function kitOptions(kits,sel){ const g=[]; kits.forEach(k=>{ const src=k.src||'Core Book'; let o=g.find(x=>x.s===src); if(!o) g.push(o={s:src,k:[]}); o.k.push(k); });
+  const opt=k=>`<option value="${esc(k.name)}" ${sel===k.name?'selected':''}>${esc(k.name)}</option>`;
+  return g.length<2 ? g.map(o=>o.k.map(opt).join('')).join('') : g.map(o=>`<optgroup label="${esc(o.s)}">${o.k.map(opt).join('')}</optgroup>`).join(''); }
+function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}; }
 
   function startCreator(){
     if(typeof closeOverlays==='function') closeOverlays();
@@ -289,7 +292,7 @@
     // kit selector for this type
     const kits=(D.themekits||{})[th.type]||[];
     if(kits.length){
-      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}${k.src?' · '+esc(k.src):''}</option>`).join('')}</select></label>`;
+      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kitOptions(kits,th._kit)}</select></label>`;
     }
     html+=`</div><div id="wz_kitbox"></div>`;
     $b().innerHTML=html;
@@ -350,7 +353,7 @@
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>Theme kit — ready-made tags (${kits.length} for ${esc(th.type)})</span></div>`;
       html+=`<p class="wz-note" style="margin:0 0 6px">Optional: pick a kit to drop in ready-made tags, then tweak using the questions below — or skip and write your own.</p>`;
       html+=`<select id="wz_dkit"><option value="">— choose a kit —</option>`+
-        kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}${k.src?' · '+esc(k.src):''}</option>`).join('')+`</select>`;
+        kitOptions(kits,th._kit)+`</select>`;
       if(kit){
         html+=`<div class="wz-fld" style="margin-top:8px"><span>Power tags · tap to add/remove</span><div class="chips">`+
           kit.power.map(p=>`<button class="chip pw ${th.power.some(x=>(x.text||'').trim().toLowerCase()===p.toLowerCase())?'sel':''}" data-kp="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
