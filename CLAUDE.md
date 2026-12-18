@@ -1176,7 +1176,7 @@ open each scene with two Reactions. Upstream: the false `no-update-prompt` is fi
 - **UX** — tasks repeat ×3 for the learning curve (`u.attempt`; later tries start from the Story); `terms` (owner-confirmed rulebook
   words). All 23 personas (161 runs): **0 fail** after fixes; learning curve fewer taps every task (first roll 8→6→6, Oracle 4→1→1);
   every interruption (reload / week later / call / rotate / offline) carries on with no lost work. Remaining warns: rulebook jargon
-  (explained by ⓘ), `meta-viewport` (owner decision), keyboard Tab distance on Roll/Spend, child reading level in Camp.
+  (explained by ⓘ), keyboard Tab distance on Roll/Spend, child reading level in Camp, Lore tutorial button height — all **owner-accepted 2026-12-18** in `ux.accept`; `meta-viewport` stays an owner decision. Rules without a page number are owner-accepted as-is.
 **Pinned to `v1.3.1`** (2026-12-12, `init --update`): devDep `github:arti47/play-bots#v1.3.1` (`play-bots latest` is a no-op on a
 tag pin; `bots:update` still moves to `main` if wanted). Added scripts `bots:ux` / `bots:ux:all` and `.claude/agents/ux-stranger.md`.
 

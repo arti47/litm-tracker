@@ -132,6 +132,11 @@ module.exports = {
     // After a 7–9 the Story offers the three ways to take the Consequence (Spend Power · Roll a Consequence · Write it) as
     // equal choices on purpose — the rulebook leaves the choice to the player; the composer's Act/Ask/Note are likewise peers.
     { kind: "no-primary", screen: "^journal$", why: "Equal choices by design (take the Consequence; Act/Ask/Note)" },
+    // Owner accepted 2026-12-18 ("consider those all fixed"):
+    { kind: "jargon", why: "Rulebook game words kept on purpose; each is explained by an ⓘ / plain line" },
+    { kind: "reading-level", screen: "Camp", why: "Camp text follows the rulebook's wording" },
+    { kind: "far-by-keyboard", why: "Focus already moves into each step/sheet; remaining Tab distance accepted" },
+    { kind: "out-of-thumb", screen: "^ref$", why: "Lore tutorial button sits under its section on purpose" },
   ],
   quiz: [
     { q: "What do you roll, and what do you add to it?", answer: "() => 'two six-sided dice (2d6) plus Power'" },
