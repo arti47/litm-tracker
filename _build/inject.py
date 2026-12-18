@@ -47,6 +47,19 @@ if os.path.exists(orpath):
 ppath=os.path.join(B,'premades.json')
 if os.path.exists(ppath):
     data['premades']=json.load(open(ppath,encoding='utf-8'))['premades']
+# Supplements: extra theme kits (with their own Special Improvement), faction lore and ready-made Challenges.
+# Beaver Kin (a new faction for Hearts of Ravensdale) — transcribed from the owner's copy.
+for sup in ['beaver-kin.json']:
+    sp=os.path.join(B,sup)
+    if not os.path.exists(sp): continue
+    sd=json.load(open(sp,encoding='utf-8'))
+    for k in sd.get('themekits',[]):
+        lst=data.setdefault('themekits',{}).setdefault(k['type'],[])
+        if not any(x.get('name')==k['name'] for x in lst):
+            lst.append({kk:k[kk] for kk in ('name','power','weak','quest','special','src') if kk in k})
+    data.setdefault('factions',[]).extend(sd.get('factions',[]))
+    for c in sd.get('challenges',[]): data.setdefault('challenges',[]).append(c)
+    if sd.get('challengeNote'): data.setdefault('challengeNotes',[]).append(sd['challengeNote'])
 wiz=open(os.path.join(B,'wizard.js'),encoding='utf-8').read()
 datajs='const LITM_DATA = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n'
 block='\n/* ===== Phase 2: creation data + wizard ===== */\n'+datajs+wiz+'\n'

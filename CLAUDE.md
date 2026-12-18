@@ -53,13 +53,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~5900 lines / ~990 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~5960 lines / ~1007 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~458 KB of it `LITM_DATA`).
-- **`sw.js` `CACHE_VERSION`**: `litm-v83` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v84` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -125,6 +125,13 @@ three sources in `_build/` and injected:
   Improvement), a backpack, and example actions. Parsed from the pack markdown by
   `_build/parse_premades.py`. Merged into `LITM_DATA.premades`; consumed by the wizard's
   **📦 Ready-made Hero** path (`renderPremade`/`commitPremade` in `wizard.js`).
+- `_build/beaver-kin.json` — the **Beaver Kin** supplement (*a new faction for Hearts of Ravensdale*, a separate book, transcribed
+  from the owner's copy — no buyer details): **4 theme kits** (Skill or Trade *Beaver Kin Woodworker*, Devotion *Protect the Colony*,
+  Personality *Industrious Beaver Kin*, Magic *Sanctuary Construction*), each with its own **Special Improvement**; the faction
+  **lore** (intro, motifs, sections, Narrator-secret note); **5 ready-made Challenges** (Leaky Beaver Dam Site, Beaver Kin Defender,
+  Crafty Werefox, Adventurous Little Kit, Indulgent Guests: rating, roles, Limits, tags & statuses, mighty aspect, secrets,
+  threats → consequences). `inject.py` appends the kits to `LITM_DATA.themekits[type]` (`src:'Beaver Kin'`, `special`) and adds
+  `LITM_DATA.factions`, `.challenges`, `.challengeNotes`. More supplements: add the file name to the `for sup in [...]` list.
 - `_build/fonts/cinzel-sub.woff2` — **Cinzel** display font (OFL, `_build/fonts/OFL-Cinzel.txt`), Latin subset,
   wght 600–700 (~21 KB). `inject.py` base64-embeds it at the `__CINZEL_WOFF2_B64__` marker in `base.html`'s
   `@font-face` (headings/titles only; body stays system sans). Offline-safe.
@@ -205,7 +212,10 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
 - `MIGHT_OF` — maps each type → `origin|adventure|greatness|any` for the Might badge.
 - `LITM_DATA` (injected) — the Phase-2 rules dataset consumed by the wizard:
   - `themebooks` — 20 types × {concept, powerQ[], weakQ[], questIdeas[]}
-  - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest}  (**113 kits**)
+  - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 4 Beaver Kin**)
+  - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
+  - `challenges` — ready-made Challenges {name, rating, roles, src, desc, notes[], limits[{name,max,then?}], tags[], statuses[],
+    mighty[], secrets[], threats[{name,desc,cons[]}]} (5 Beaver Kin); `challengeNotes[]`
   - `specials` — 20 types × Special Improvements {name, desc}, **5 per type (complete)**. The
     PDF parser dropped the 5th for five types (Personality, Influence, Destiny, Companion,
     Possessions); those five are now supplied authoritatively by `_build/specials-override.json`
@@ -919,6 +929,18 @@ ellipsizes so the Promise stars always show. **Rulebook words** (owner-confirmed
 the Welcome solo tick and open hero preview (`litm-resume.wc`) and an open Camp Rest picker; **keyboard players** (`_kbMode`, set by
 Tab/arrows, cleared by any pointer) get focus moved into each ACT step (step 3 → *Roll*), the outcome, an opened sheet, the Rest
 picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open Hero" (voice control); *How to run a game* has a top ✕.
+
+### Beaver Kin supplement (2026-12-18) ✅ (data only — no rule changes)
+- **Theme kits** appear in the wizard (Quickest + Detailed) under their types, labelled "· Beaver Kin"; the kit shows its
+  **Special Improvement** with "take it later, when your Improve track fills" (the book's empty checkbox — not granted at creation).
+  The Special Improvement picker (`litmSpecials`) lists a supplement kit's improvement after the 5 Core ones for that type, marked
+  "From the <kit> kit (Beaver Kin)".
+- **Lore tab → Beaver Kin — faction** (`renderFactionRef`, `#refFactions`): the Narrator-secret note, intro, motifs, sections, and a
+  table of the 4 kits.
+- **Oracle → More tools → Ready-made Challenges** (`drawReadyChallenges`, solo): pick a Challenge, see its rating/roles, Limits (with
+  what happens at the Limit), tags & statuses, mighty aspect, secrets and threats; each consequence offers **＋ status** buttons
+  (`chGive`; "(gain …)" lines go to the Challenge as a foe status, others to your Hero) and **✍ Write it**; **👹 Track this Challenge**
+  (`chTrack`) adds its Limits as empty foe tracks (Limit = max) and its starting statuses, like the Profile Builder; **📓 Log**.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of

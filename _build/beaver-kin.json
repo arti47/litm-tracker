@@ -1,0 +1,107 @@
+{
+  "_source": "Legend in the Mist — Beaver Kin (a new faction for Hearts of Ravensdale), Son of Oak Game Studio, 2026. Transcribed from the owner's copy.",
+  "factions": [
+    {
+      "id": "beaver-kin",
+      "name": "Beaver Kin",
+      "src": "Beaver Kin supplement",
+      "secret": "Heroes, read no further! The Beaver Kin are a secret of the Dales, and therefore your Narrator will decide when and how to reveal them. Narrator, see What to Consider with Uncanny Heroes, HoR 212.",
+      "intro": "The Aldenweald’s life-giving lakes and rivers weave throughout the forest like veins from a beating heart, ensuring the woods remain ever verdant. Living along remote waterways and shrouded by the illusory crafts of the Vila are a secret people – the Beaver Kin, animal folk uplifted into sentience by the Emerald Branch. Peaceful, reclusive, yet stalwart and nurturing, the Beaver Kin are born with individual souls and therefore share humanity’s potential to awaken their Acorns and achieve true greatness.",
+      "motifs": ["Industriousness and diligence", "Family", "Reclusiveness", "Home and domestic living", "Lakes, rivers, and wetlands", "Wooden structures and crafts"],
+      "aside": "For a Beaver Kin to look for help outside their borders, a true calamity must threaten them, one that they cannot simply hide from. Adventuring kin may therefore find common ground with the people of the Dales who face a similar test, as their lands are also coming under a growing shadow (The Fraying of the Hem, HoR 194).",
+      "sections": [
+        {"h": "The Beaver Kin", "p": [
+          "Beaver Kin keep to their sanctuaries away from the eyes of outsiders, remaining hidden from the world of humans. Few Dalish ever venture deep enough into the Aldenweald to even have the chance to see one of the Beaver Kin, and in the forest’s phantasmagorical atmosphere it is easy to dismiss such sightings as a trick of the mind. The Beaver Kin, on their part, are content to avoid all contact with the world of the furless ones, willing to ignore just as they are ignored. They keep to their known lands, away from the many dangers that lurk in the rest of the Aldenweald’s dreamlike woods and even more so beyond the treeline.",
+          "Beaver Kin are an industrious folk and take pride in their creations: whether it be a lush garden, a towering lake home, or a dam carved with intricate murals. They believe that a beautiful home is a peaceful one, and have made themselves stewards of the forest around them. They have made great changes to many of the streams of the Aldenweald, diverting them from their original courses so their waters can serve to nourish gardens and defend their lake-based houses, and these engineering works are typically made with careful consideration and proper planning – but not always, because Beaver Kin, just like humans, are prone to mistakes born of overconfidence, recklessness, or jealousy.",
+          "The Beaver Kin welcome into their domain those Twilight Emissaries that have made themselves known to the furred folk, but keep vigilant against violent forces. If a trespasser threatens their dens or a natural calamity looms close to destroying everything they’ve built, their famed dutiful sentries, the Defenders, gather great crowds made of dozens of cousins and siblings to valiantly protect their territories.",
+          "Just as they are protective of their people, so are they warm to each other. Hospitality is among the Beaver Kin’s most valued virtues, and should a human manage to painstakingly gain their trust they will be called to enjoy their amenities just the same. Their waterside lodges are well-equipped to house their humongous extended families (called a colony), with everything they need being found within a short walk of their home – colonies are made self-sufficient to minimize any need to venture out.",
+          "With their reclusive nature, Beaver Kin adventurers are a rare – but not impossible – occurrence."]},
+        {"h": "A Young People", "p": [
+          "Dalish who meet a Beaver Kin would misconceive them as Creatures of Twilight, but they are closer to humanity than they may think. After the War of Thaumaturges, some members of the Burnt Branch (HoR 198) lost faith in humanity’s potential to carry on their dream of bringing balance to the Tree of Stars. Using their wisdom and power over Spryd they turned to other creatures of the natural world and brought them into sentience, granting them the potential to awaken as Acorns. The Beaver Kin are one of these experiments, imbued by the Emissaries with a great love for home and family so that they may act as defenders of one another’s fate and avoid the competitive greed humanity possesses, that which led to the War.",
+          "Unfortunately, this worked too well. The Beaver Kin became recluses, blind to all matters outside of Aldenweald let alone their own home. The only troubles that matter to them are life’s simple bothers; larger threats that they can hide from soon become “someone else’s problem”. Awakening one’s Acorn requires strife and testing, but the Beaver Kin see little reason to face that which they can avoid.",
+          "The Emissaries therefore take it upon themselves to test the Beaver Kin just as they do with humans. They have begun to send thieving Werefoxes to their dens, and even leading Dalish toward the Beaver Kin lands. The furred folk are now being prodded by the Aldenweald, their own home, to realize that they are part of a greater world beyond their lodges."]},
+        {"h": "Beaver Crafts", "p": [
+          "All arts of creation are prized among Beaver Kin. A colony working together, each in their specialty, can turn a wetland into a cozy lodge in record time (and boast extravagant architecture!). Each member of a colony is expected to become an artisan, and crafting skills are passed down from generation to generation. In a stark contrast to the ways of the Dalish, whose reliance on tradition can be stifling, Beaver Kin constantly develop new techniques and seek new solutions, each colony broadening their horizons and gaining a multitude of skills."]},
+        {"h": "Lodges and Dams", "p": [
+          "A lodge built by the Beaver Kin is a breathtaking sight, quaint yet impressive in its scale and hardiness. As the lodge is being erected, a dam is built on a waterway to force a small lake to form around the construction site, an effort that requires great synchronization between skilled engineers. The end result is a wooden, half-submerged house that sits in the middle of a water barrier, an excellent protective measure from any animal or invader.",
+          "The larger the family the bigger the home, and as their family grows new buildings must be constructed. The kin display their penchant for terraforming by deliberately blocking off rivers and streams to enlarge lakes and connect distant pools to one another, using the canals for occasional travel and trade. The oldest Beaver Kin colonies have created some of Aldenweald’s largest waterways."]},
+        {"h": "Craft Magic", "p": [
+          "Early in their awakening into sentience, Emissaries of the Burnt Branch taught the Beaver Kin the very basics of Spryd – and nothing more. This approach was a complete opposite to the one they took with humanity’s education; in the glory days of Gwyrdolin, Emissaries were involved in the cultivation of Thaumaturges as ongoing mentors, helping them develop their inner will through personal, dedicated tutoring. This time, the Beaver Kin were to be set on a path of discovery, and then left alone.",
+          "As a result, the kin developed a limited understanding of Spryd, not much better than that of Oldways practitioners. Recently, their engineering skills have been outpacing their mystical capabilities, and it is becoming clear that their newer innovations don’t really work with the magic they’ve come to rely on. A few rare Beaver Kin are starting to walk down more spiritual paths, moving away from their family to visit godlings and Vila in the deep Aldenweald, while others are gearing up to go out into the world beyond to learn more of the truths they seem to be missing.",
+          "Beaver Kin magic focuses heavily on the domestic arts of Artisanal Magic (HoR 145), Hearth Magic (HoR 150) and Cooking Magic (HoR 152). Unlike the Dalespeople, it is expected for every member of a colony to practice at least the basics of some magic, which is seen as a practical tool. Each clan is jealous of their own special tricks, however, and it is taboo to share this knowledge with members outside of their family, let alone outsiders of the Aldenweald."]},
+        {"h": "Beaver Kin Heroes", "p": [
+          "Though rare, Beaver Kin adventurers do exist. They need a strong enough reason to venture out from their home: perhaps they must save their family from a plight, wish to explore their own magical capabilities, or look for a fulfillment they can’t seem to find among their brethren. For more on how to handle such a character, see Making an Uncanny Hero (HoR 212).",
+          "A Beaver Kin Hero is welcome to use the Beaver Kin People theme kit (CBI 99), and the following are also common among them: a Beaver Kin Woodworker is a common and well-respected profession that excels at turning timber into homes, furniture, or works of art; many furred folk are Industrious Beaver Kin, as their culture encourages each to tirelessly work from the first light of dawn to the shine of the moon; members of the family love one another, and the bravest of them take upon themselves the duty to stand up to threats and Protect the Colony; Sanctuary Construction is the magical art practiced by architects that allows them to build and maintain a safe, hidden home. It is similar to Artisanal Magic if the item being built is an entire house, but also requires the constant application of care seen in Hearth Magic."]}
+      ]
+    }
+  ],
+  "themekits": [
+    {"type": "Skill or Trade", "name": "Beaver Kin Woodworker", "src": "Beaver Kin",
+     "power": ["carve furniture", "handsaw", "my clan members", "beautiful carvings", "together as a team", "draw up plans", "patient process", "my sibling whom I train", "built to last"],
+     "weak": ["non-Beaver designs", "unprepared wood", "fussy with details", "I only like my own tools"],
+     "quest": "Every piece is a work of art that lasts a lifetime.",
+     "special": {"name": "Give It a Shine", "desc": "Once per session, you may give a woodwork you created sturdy-2 or pleasant-looking-2."}},
+    {"type": "Devotion", "name": "Protect the Colony", "src": "Beaver Kin",
+     "power": ["patrol the waters", "responsible adult", "fighting staff", "borders of my home", "packed homemade meals", "stalwart and brave", "stern admonishing", "keep the peace", "search thoroughly"],
+     "weak": ["in-colony tensions", "always out on patrol", "jumpy", "suspicious of newcomers"],
+     "quest": "When my family faces danger, I’ll be there to stop it.",
+     "special": {"name": "Staunch Sentinel", "desc": "While you are actively protecting a member of your colony, you may ignore being Imperiled, or treat being Extremely Imperiled as being Imperiled."}},
+    {"type": "Personality", "name": "Industrious Beaver Kin", "src": "Beaver Kin",
+     "power": ["manual labor", "pull my weight around", "[tool of choice]", "reliable", "practiced methods", "work hard, play hard", "carry others’ weight", "ignore distractions", "tricks of the trade"],
+     "weak": ["first to volunteer", "seeks approval", "workaholic", "slackers"],
+     "quest": "There is ALWAYS something that needs doing.",
+     "special": {"name": "Unshakable Fixation", "desc": "When you start something, you’ll surely finish it. Once per session, while you’re at work, you may gain focused-2 which expires at the end of the scene."}},
+    {"type": "Magic", "name": "Sanctuary Construction", "src": "Beaver Kin",
+     "power": ["obscuring shelters", "create alarm wards", "reinforce against the elements", "always stocked larder", "residential architect", "wood and water", "delicate carving knife", "structural repairs", "respect of the colony"],
+     "weak": ["metal and stone", "lack of water nearby", "new engineering methods", "always a hole to fix"],
+     "quest": "I’ll build the next one grander, and even more protected.",
+     "special": {"name": "Safe Haven", "desc": "You can make any camping spot into a comfortable shelter. When you camp or sojourn, after the Narrator establishes the campsite or place of stay, you may scratch an unwanted environmental tag or make it comfortable for the duration of the stay."}}
+  ],
+  "challenges": [
+    {"name": "Leaky Beaver Dam Site", "rating": 2, "roles": "Countdown", "src": "Beaver Kin",
+     "desc": "The old dam holding up a lodge’s pool has begun to leak, but the kin who built it are no longer with us and none of the new generation agree on how best to fix it. Trickling water gives way to shooting streams. It’s only a matter of time before a deluge sweeps everything away!",
+     "notes": ["If the colony is especially large, this Challenge could also have the mighty aspect a great many conflicting opinions.", "repaired/broken is a polar status."],
+     "limits": [{"name": "repair", "max": 4}, {"name": "break", "max": 4, "then": "A great flood washes over a nearby community or locale (Ill Tidings or New Challenge: Local Disaster, HoR 248)."}],
+     "tags": ["freezing water", "old design", "waterlogged wood"], "statuses": ["builders-infighting-3"], "mighty": [],
+     "threats": [
+       {"name": "Scurry", "desc": "Beaver Kin builders scramble without a unified direction", "cons": ["Grab whatever they can find to plug the holes to no avail (scratch an item tag or reduce a resource status)", "Fell trees without caution, disturbing one of the forest’s denizens (New Challenge: Protective Bear CBII 142, Wrathwood Tree CBII 143, or Vila HoR 297)", "Spread hysteria (panicked-2)", "Get in the way (in-the-way-2)"]},
+       {"name": "Spill", "desc": "The wood groan and creek ominously", "cons": ["More leaks begin to form (gain broken-1)"]},
+       {"name": "", "desc": "", "cons": ["The water is very cold (freezing-2 or sick-2)", "An area becomes inconveniently flooded-2", "Something is swept away by the current (scratch an item tag)", "A Defender arrives and starts bossing everyone (New Challenge: Beaver Kin Defender with opinionated-2)"]}
+     ]},
+    {"name": "Beaver Kin Defender", "rating": 3, "roles": "Watcher, Obstacle", "src": "Beaver Kin",
+     "desc": "Defenders are those brave Beaver Kin who take it upon their shoulders to patrol the lands around the colony and watch for intruders. They are among the few kin trained to fight threats, and are willing to lay down their life for the colony. For this, they are greatly respected among their brethren and their word carries weight.",
+     "limits": [{"name": "harm", "max": 3}, {"name": "reassure", "max": 3}],
+     "tags": ["respected figure", "wooden shield"], "statuses": ["alert-1", "suspicious-of-strangers-2"], "mighty": ["Wetland deftness"],
+     "threats": [
+       {"name": "Guard", "desc": "Stand at attention and sniff the air, ears perked up", "cons": ["Notice something (reduce hidden by 2 tiers)", "Catch an intruder and shout “Halt!” (Exposure)", "Fortify themself behind a spiky wooden barricade (gain fortified-2)"]},
+       {"name": "Threaten", "desc": "Point their spear at an intruder", "cons": ["Completely disregard someone’s title or approach (scratch a tag, or reduce a reputation or confidence status by 2 tiers)", "Refuse to let someone near or across the dam (Blocked)", "Throw a wooden spear (speared-3)", "Blow a whistle for reinforcements (New Challenge: another Defender arrives)"]}
+     ]},
+    {"name": "Crafty Werefox", "rating": 3, "roles": "Sapper, Quarry", "src": "Beaver Kin",
+     "desc": "The Werefoxes are sly humanoid foxes that dwell in the Aldenweald, coming out of the foliage and disappearing back into the shadows with the same eerie ease. They seek out human camps or Beaver Kin lodges to steal valuables and food, but will settle on whatever is not nailed down. Werefoxes enjoy bullying their victims, incensing them as they give chase, mocking and frustrating as they easily escape. No matter how hidden are the Beaver Kin’s caches of food, the Werefoxes always seem to get to them – and then, get away.",
+     "limits": [{"name": "harm", "max": 3}, {"name": "catch / escape", "max": 4}],
+     "tags": ["excellent burglar", "mocking bully"], "statuses": ["cunning-2", "hidden-2"], "mighty": [],
+     "secrets": ["True Nature: Like the Vila (HoR 297), Werefoxes are Incarnations of the Burnt Branch. They bother the Beaver Kin to test them and push them out of their passivity."],
+     "threats": [
+       {"name": "Sneak in", "desc": "A door or window swings a little open despite having been closed, or something in the camp is out of place", "cons": ["Swipe something that will be missed (scratch a tag, short-on-supplies-2, or short-on-coin-2)"]},
+       {"name": "Taunt", "desc": "Throw jeers and insults from far away, dangling any stolen items they have", "cons": ["A remark hits close to home (infuriated-2, upset-2, or distracted-2)", "Lead into a trap (ensnared-2 or trapped-in-a-pit-2)"]},
+       {"name": "Flee", "desc": "Deftly run into the forest", "cons": ["Continue to get away (gain outrun-1)", "Run into the forest depths (lost-2)"]}
+     ]},
+    {"name": "Adventurous Little Kit", "rating": 2, "roles": "Charge, Quarry", "src": "Beaver Kin",
+     "desc": "A young Beaver Kin raised on stories of the famous kin who avoided all dangers by staying home takes the wrong lesson and now dreams of venturing into the unknown. They pester the Fellowship to take them in or wander the wilderness by themself.",
+     "limits": [{"name": "harm", "max": 1, "then": "Returned injured to their home, their parents have a lot to say (shamed-3 and untrusted-4) or the injury turns for the worst (guilty-4)."}, {"name": "catch", "max": 2}, {"name": "convince", "max": 2}],
+     "tags": ["fanciful imagination"], "statuses": ["adventuring-spirit-2"], "mighty": [],
+     "threats": [
+       {"name": "Explore", "desc": "Run into the woods, crying out in excitement for having heard something", "cons": ["Enter unexplored territory (gain lost-2)", "Climb too high or enter a narrow crevice (gain out-of-reach-2)", "Swim across a body of water to see what’s on the other side (Complication)", "Run across dangerous flora (New Challenge: Patch of Poison Vine, HoR 273) or fauna (New Challenge: Monstrous Spider & Web, CBII 141)"]},
+       {"name": "Play hero", "desc": "Wave a toy wooden sword at imaginary monsters", "cons": ["Narrate loudly about their own (fabricated) adventures (Exposure and regain adventuring-spirit-2)", "Join a fight (gain endangered-2)"]}
+     ]},
+    {"name": "Indulgent Guests", "rating": 2, "roles": "Influence, Sapper", "src": "Beaver Kin",
+     "desc": "Beaver Kin hosts are expected to be hospitable and treat their guests well, especially family. Visitors from cousin colonies tend to take advantage of such generosity and will empty out the larder every time they drop by, giving wild demands that the host is expected to fulfill. Attempts to forcibly remove visiting family are highly frowned upon among Beaver Kin; lacking manners is never a reason to become physical. Rumormongering, however, is fair play, and a savvy host can hint severely at the things they might be saying in the future about their guests in order to discourage them from demanding any more.",
+     "limits": [{"name": "satisfy", "max": 3}, {"name": "discourage", "max": 3}],
+     "tags": ["easily offended", "insatiable appetite"], "statuses": ["fussy-1"], "mighty": [],
+     "threats": [
+       {"name": "Demand", "desc": "Look around and mention they are getting peckish, or ask for something", "cons": ["Grow unhappy with the answer they receive (gain grumbling-2)", "Take more than their fair share of food (short-on-supplies-1 and frustrated-1)", "Make a mess (filthy mess and also untended-2 for Hearth Magic purposes)", "Enter a private room unannounced and rummage through (Exposure)"]},
+       {"name": "Cause a stir", "desc": "Make a sarcastic comment about the house or a family member", "cons": ["Announce their dissatisfaction (remove satisfied, if exists)", "Point out a breach in hospitality or make unfair comparisons with their own household (offended-2 or insecure-2)", "Spread rumors later (ill-repute-2)"]}
+     ]}
+  ],
+  "challengeNote": "Challenges appropriate for a Beaver Kin colony include An Honest Day’s Work (CBII 123), Drowned Cellar (HoR 246), Local Disaster (HoR 248), or Common Weal Journey (HoR 254)."
+}

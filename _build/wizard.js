@@ -289,7 +289,7 @@
     // kit selector for this type
     const kits=(D.themekits||{})[th.type]||[];
     if(kits.length){
-      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}</option>`).join('')}</select></label>`;
+      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}${k.src?' · '+esc(k.src):''}</option>`).join('')}</select></label>`;
     }
     html+=`</div><div id="wz_kitbox"></div>`;
     $b().innerHTML=html;
@@ -310,6 +310,7 @@
         kit.power.map(p=>`<button class="chip pw ${th.power.includes(p)?'sel':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
       html+=`<div class="wz-fld"><span>Weakness · choose 1</span><div class="chips" id="wz_wk">`+
         kit.weak.map(p=>`<button class="chip wk ${th.weak.includes(p)?'sel':''}" data-w="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
+      if(kit.special) html+=`<div class="wz-note">Kit Special Improvement — <b>${esc(kit.special.name)}</b>: ${esc(kit.special.desc)} <i>(take it later, when your Improve track fills)</i></div>`;
     } else {
       html+=`<div class="wz-note">No kit selected — you can type tags directly on the sheet after creating, or choose a kit above.</div>`;
     }
@@ -349,13 +350,14 @@
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>Theme kit — ready-made tags (${kits.length} for ${esc(th.type)})</span></div>`;
       html+=`<p class="wz-note" style="margin:0 0 6px">Optional: pick a kit to drop in ready-made tags, then tweak using the questions below — or skip and write your own.</p>`;
       html+=`<select id="wz_dkit"><option value="">— choose a kit —</option>`+
-        kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}</option>`).join('')+`</select>`;
+        kits.map(k=>`<option value="${esc(k.name)}" ${th._kit===k.name?'selected':''}>${esc(k.name)}${k.src?' · '+esc(k.src):''}</option>`).join('')+`</select>`;
       if(kit){
         html+=`<div class="wz-fld" style="margin-top:8px"><span>Power tags · tap to add/remove</span><div class="chips">`+
           kit.power.map(p=>`<button class="chip pw ${th.power.some(x=>(x.text||'').trim().toLowerCase()===p.toLowerCase())?'sel':''}" data-kp="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
         html+=`<div class="wz-fld"><span>Weakness tags · tap to add/remove</span><div class="chips">`+
           kit.weak.map(p=>`<button class="chip wk ${th.weak.some(x=>(x.text||'').trim().toLowerCase()===p.toLowerCase())?'sel':''}" data-kw="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
         if(kit.quest) html+=`<p class="wz-note" style="margin:2px 0 0">Suggested Quest: “${esc(kit.quest)}” — fills the Quest box below if it's empty.</p>`;
+        if(kit.special) html+=`<p class="wz-note" style="margin:4px 0 0">Kit Special Improvement — <b>${esc(kit.special.name)}</b>: ${esc(kit.special.desc)} <i>(take it later, when your Improve track fills)</i></p>`;
       }
       html+=`</div>`;
     }

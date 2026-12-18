@@ -1642,6 +1642,13 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .sheet-hx { display: flex; align-items: center; gap: 8px; }
 .sheet-hx .sheet-x { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--ink); font-size: 18px; cursor: pointer; }
 .act-intent { overflow-wrap: anywhere; min-width: 0; }
+/* Ready-made Challenges (Oracle) */
+.ch-card { border: 1px solid var(--border); border-radius: var(--r-m); padding: 12px; background: var(--card-bg); margin-top: 8px; }
+.ch-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+@media (min-width: 640px) { .ch-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); } }
+.ch-lb { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
+.ch-th { margin: 10px 0 4px; } .ch-con { margin: 0 0 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
+.ch-con .or-acts { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -2091,6 +2098,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     </div>
 
     <div id="refQuint"></div>
+    <div id="refFactions"></div>
 
     <div class="ref-sec">
       <h3>Camping</h3>
@@ -2658,7 +2666,19 @@ function filterRef(){
   });
   const e=$('refEmpty'); if(e) e.style.display=(q && !anyVisible)?'':'none';
 }
-function renderRefData(){ renderQuintRef(); renderMightRef(); attachRefAccordion(); filterRef(); }
+function renderRefData(){ renderQuintRef(); renderMightRef(); renderFactionRef(); attachRefAccordion(); filterRef(); }
+function renderFactionRef(){   // supplement factions (e.g. Beaver Kin): lore, motifs, theme kits
+  const host=$('refFactions'); if(!host) return; let F=[]; try{ F=(LITM_DATA.factions||[]); }catch(e){}
+  host.innerHTML=F.map(f=>{ const kits=[]; try{ Object.entries(LITM_DATA.themekits||{}).forEach(([t,l])=>l.forEach(k=>{ if(k.src && f.name.indexOf(k.src)>=0) kits.push([t,k]); })); }catch(e){}
+    return '<div class="ref-sec" data-bot="faction" data-bot-name="'+esc(f.name)+'"><h3>'+esc(f.name)+' — faction</h3>'
+      +(f.secret?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ Narrator’s secret.</b> '+esc(f.secret)+' (Playing solo, you are your own Narrator.)</p>':'')
+      +'<p class="ref-row" style="line-height:1.45">'+esc(f.intro)+'</p>'
+      +(f.motifs&&f.motifs.length?'<p class="ref-row" style="line-height:1.45"><b>Themes and motifs:</b> '+f.motifs.map(esc).join(' · ')+'</p>':'')
+      +(f.aside?'<p class="ref-row" style="line-height:1.45;font-style:italic">'+esc(f.aside)+'</p>':'')
+      +(f.sections||[]).map(x=>'<div class="ref-row"><h4 style="margin:10px 0 4px">'+esc(x.h)+'</h4>'+x.p.map(t=>'<p style="margin:0 0 8px;line-height:1.45">'+esc(t)+'</p>').join('')+'</div>').join('')
+      +(kits.length?'<div class="ref-row"><h4 style="margin:10px 0 4px">'+esc(f.name)+' theme kits</h4><p class="hint" style="margin:0 0 6px">In the New Hero wizard (Quickest or Detailed) under their theme type.</p><table><tbody>'
+        +kits.map(([t,k])=>'<tr class="ref-row"><td><b>'+esc(k.name)+'</b><br><span class="muted">'+esc(t)+'</span></td><td><b>Power:</b> '+k.power.map(esc).join(', ')+'<br><b>Weakness:</b> '+k.weak.map(esc).join(', ')+'<br><b>Quest:</b> “'+esc(k.quest)+'”'+(k.special?'<br><b>Special Improvement — '+esc(k.special.name)+':</b> '+esc(k.special.desc):'')+'</td></tr>').join('')+'</tbody></table></div>':'')
+      +'</div>'; }).join(''); }
 
 // ----- Tutorial overlay (Phase 7 — the Core Book's Gerrin walkthrough) -----
 let tutStep=0;
@@ -3470,11 +3490,11 @@ let oracleSel='question';
 let _or={ pow:0, role:'Aggressor', act:1, area:null, conflict:{},
   pb:{ adv:1, great:0, aspects:[], phase:'mid', cr:0, might:0, limits:{hard:'',med:'',easy:''}, role:'Aggressor' } };
 function setRes(html, cls){ (_or.res=_or.res||{})[oracleSel]={html,cls}; const r=$('orResult'); if(r) r.innerHTML='<div class="outcome '+(cls||'win')+' or-reveal" style="margin-top:10px">'+html+'</div>'; }
-const ORACLES=[['question','Question'],['conflict','Conflict / Scene'],['premade','Premade Profile'],['builder','Profile Builder'],['action','Challenge Action'],['conseq','Consequences'],['revel','Revelations']];
+const ORACLES=[['question','Question'],['conflict','Conflict / Scene'],['premade','Premade Profile'],['builder','Profile Builder'],['action','Challenge Action'],['conseq','Consequences'],['revel','Revelations'],['ready','Ready-made Challenges']];
 function renderOracle(){
   const O=litmOracle(); const w=$('oracleBody'); if(!w) return;
   if(!O){ w.innerHTML='<p class="hint">Oracle data not loaded.</p>'; return; }
-  const OR_IC={question:'message-circle-question',conflict:'swords',premade:'users',builder:'clipboard-list',action:'skull',conseq:'triangle-alert',revel:'sparkles'};
+  const OR_IC={question:'message-circle-question',conflict:'swords',premade:'users',builder:'clipboard-list',action:'skull',conseq:'triangle-alert',revel:'sparkles',ready:'shield'};
   const tile=o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[0]==='question'?'Ask a question':o[1])+'</span></button>';
   w.innerHTML='<div class="or-tiles or-main">'+tile(ORACLES[0])+'</div>'
     +'<details class="or-more"'+(oracleSel!=='question'?' open':'')+'><summary>More tools — scenes, consequences, challenges, revelations</summary><div class="or-tiles">'+ORACLES.slice(1).map(tile).join('')+'</div></details><div id="orBody"></div>';
@@ -3556,12 +3576,52 @@ function drawOracle(O){
       const btns=real.map(t=>'<div class="sub" style="margin-top:6px"><b>'+esc(t)+'</b></div>'+oracleActsHTML(t)).join('');
       setRes(rows+btns, 'mixed');
       oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
+  } else if(oracleSel==='ready'){ drawReadyChallenges(b);
   } else if(oracleSel==='revel'){
     b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res;
     b.querySelectorAll('#or_act button').forEach(btn=>btn.onclick=()=>{ _or.act=+btn.dataset.a; drawOracle(O); });
     $('or_rev').onclick=()=>{ const r=d66(), row=O.revelations[d66g9(r)], txt=row['act'+_or.act];
       setRes('<b>Act '+['','I','II','III'][_or.act]+' · d66 '+r+'</b><div class="sub">'+esc(txt)+'</div>'); oracleAdd('Revelation · Act '+_or.act, txt); };
   }
+}
+// ----- Ready-made Challenges (supplements, e.g. Beaver Kin) -----
+function litmChallenges(){ try{ return LITM_DATA.challenges||[]; }catch(e){ return []; } }
+function chStatus(x){ const m=String(x).match(/^(.*?)-(\d)$/); return m?{name:m[1],tier:+m[2]}:{name:String(x),tier:1}; }
+function chConsHTML(line, foe){   // a consequence line: each "name-N" in it can be given as a status ("(gain …)" = the Challenge gains it); or write it as a Consequence
+  const k=(window._orActs=window._orActs||[]).push(line)-1; const sts=[...new Set((line.match(/\b[a-z]+(?:-[a-z]+)*-\d\b/g)||[]))];
+  const own=/\((?:re)?gain\b/i.test(line), tg=own?String(foe).replace(/'/g,"\\'"):'';
+  return '<div class="ch-con"><span>'+esc(line)+'</span><div class="or-acts">'
+    +sts.map(t=>{ const x=chStatus(t); return '<button class="btn sm ghost" data-bot="ch-status" data-bot-foe="'+(own?'1':'')+'" onclick="chGive(\''+esc(x.name)+'\','+x.tier+',this,\''+esc(tg)+'\')">＋ '+esc(t)+(own?' (Challenge)':'')+'</button>'; }).join('')
+    +'<button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div></div>'; }
+function chGive(name,tier,el,foe){ if(foe) giveStatusTier(name,tier,'foe',foe); else giveStatusTier(name,tier);
+  const st=S.statuses.find(x=>(x.owner||'me')===(foe?'foe':'me') && (!foe || (x.target||'')===foe) && x.name.trim().toLowerCase()===name.toLowerCase());
+  const msg=(foe||(S.heroName||'Your hero').trim())+' is now '+name+'-'+(st?st.boxes.lastIndexOf(true)+1:tier)+'.'; storyAdd({kind:'conseq',text:msg});
+  const row=el&&el.closest?el.closest('.or-acts'):null; if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
+function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name;
+  c.limits.forEach(l=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===l.name)) return;
+    S.statuses.push({id:uid(),name:l.name,boxes:[false,false,false,false,false,false],limit:Math.min(6,l.max),owner:'foe',target:nm}); });
+  (c.statuses||[]).forEach(t=>{ const x=chStatus(t); if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;
+    const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
+  save(); renderStatuses(); if(typeof renderAll==='function') renderAll(); oracleAdd('Challenge', nm+' ('+c.roles+') enters the scene'); toast(nm+' added — its Limits are tracked on the Scene tab'); }
+function drawReadyChallenges(b){
+  const C=litmChallenges(); if(!C.length){ b.innerHTML='<p class="hint">No ready-made Challenges loaded.</p>'; return; }
+  const sel=Math.min(_or.ch||0,C.length-1), c=C[sel];
+  let h='<h3>Ready-made Challenges</h3><p class="plain" style="margin-top:0">Narrator material from supplements — in solo play you run them yourself. <b>Track this Challenge</b> puts its Limits and starting statuses on the Scene tab.</p>'
+    +'<label class="fld"><span>Challenge</span><select id="ch_sel" aria-label="Ready-made Challenge">'+C.map((x,i)=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(x.name)+' ('+esc(x.src||'')+')</option>').join('')+'</select></label>'
+    +'<div class="ch-card" data-bot="challenge" data-bot-name="'+esc(c.name)+'"><div class="ch-hd"><b>'+esc(c.name)+'</b> <span class="muted">'+'✤'.repeat(c.rating||0)+' · '+esc(c.roles)+'</span></div>'
+    +'<p class="sub" style="margin:6px 0">'+esc(c.desc)+'</p>'
+    +(c.notes||[]).map(n=>'<p class="sub muted" style="margin:0 0 4px">'+esc(n)+'</p>').join('')
+    +'<div class="ch-grid"><div><div class="ch-lb">Limits</div>'+c.limits.map(l=>'<div><b>'+esc(l.name.toUpperCase())+' '+l.max+'</b>'+(l.then?'<div class="sub">'+esc(l.then)+'</div>':'')+'</div>').join('')
+    +'<div class="ch-lb">Tags &amp; statuses</div><div class="sub">'+(c.tags||[]).concat(c.statuses||[]).map(esc).join(' · ')+'</div>'
+    +((c.mighty||[]).length?'<div class="ch-lb">Mighty aspect</div><div class="sub">'+c.mighty.map(esc).join(' · ')+'</div>':'')
+    +((c.secrets||[]).length?'<div class="ch-lb">Secrets</div>'+c.secrets.map(t=>'<div class="sub" style="font-style:italic">'+esc(t)+'</div>').join(''):'')+'</div>'
+    +'<div><div class="ch-lb">Threats &amp; consequences</div>'+c.threats.map(t=>(t.name?'<div class="ch-th"><b>'+esc(t.name.toUpperCase())+'</b> '+esc(t.desc)+'</div>':'<div class="ch-th"></div>')+t.cons.map(x=>chConsHTML(x,c.name)).join('')).join('')+'</div></div>'
+    +'<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="ch_track" data-bot="ch-track">👹 Track this Challenge</button><button class="btn sm ghost" id="ch_log">📓 Log to journal</button></div></div>'
+    +(LITM_DATA.challengeNotes||[]).map(n=>'<p class="hint" style="margin-top:10px">'+esc(n)+'</p>').join('');
+  b.innerHTML=h;
+  $('ch_sel').onchange=e=>{ _or.ch=+e.target.value; drawOracle(litmOracle()); };
+  $('ch_track').onclick=()=>chTrack(sel);
+  $('ch_log').onclick=()=>{ oracleAdd('Challenge', c.name+' — '+c.roles+' · Limits: '+c.limits.map(l=>l.name+' '+l.max).join(', ')); toast('Logged to journal'); };
 }
 // ----- Interactive Challenge Profile Builder (Oracle) -----
 const PB_ASPECTS=['size','numbers','skill','magic','influence','cunning','riches','speed','ferocity','armor'];
@@ -3856,7 +3916,10 @@ function renderCamp(){
 // ============================================================
 let specialCtx = null; // { th, rerender }
 function litmSpecials(type){
-  try { if(typeof LITM_DATA!=='undefined' && LITM_DATA.specials) return LITM_DATA.specials[type]||[]; }
+  try { if(typeof LITM_DATA!=='undefined' && LITM_DATA.specials){
+    const base=LITM_DATA.specials[type]||[];
+    const kits=((LITM_DATA.themekits||{})[type]||[]).filter(k=>k.special).map(k=>({name:k.special.name, desc:k.special.desc, kit:k.name, src:k.src||''}));   // a supplement kit's own Special Improvement
+    return base.concat(kits.filter(x=>!base.some(b=>b.name===x.name))); } }
   catch(e){}
   return [];
 }
@@ -3878,7 +3941,8 @@ function renderSpecialPicker(){
     const on=chosen.indexOf(sp.name)>=0;
     const b=document.createElement('button'); b.className='special-pick'+(on?' sel':'');
     b.innerHTML='<div class="hd"><b>'+esc(sp.name)+'</b><span class="mk">'+(on?'✓ chosen':'＋ add')+'</span></div>'
-      +'<div class="ds">'+esc((sp.desc||'').replace(/\s+/g,' ').trim())+'</div>';
+      +'<div class="ds">'+esc((sp.desc||'').replace(/\s+/g,' ').trim())+'</div>'
+      +(sp.kit?'<div class="ds muted" style="font-style:italic">From the '+esc(sp.kit)+' kit'+(sp.src?' ('+esc(sp.src)+')':'')+'</div>':'');
     b.onclick=()=>toggleSpecial(th, sp);
     w.appendChild(b);
   });
