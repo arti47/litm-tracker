@@ -6,6 +6,29 @@ order numbers printed on the PDFs are **never** copied into the app (checked by 
 
 **Keep this file current.** On every new upload, add a row here in the same commit (see CLAUDE.md).
 
+## Already scanned — do not ask for these again
+
+The full text of every page below is saved, page by page, in the owner's **private** archive: a claude.ai Artifact titled
+**"Mist book archive"** (searchable; `core1` / `core2` / `ravensdale` / `beaver-kin` as `.txt` and `.json`). A new session finds it with
+the Artifact tool (`list`, then `read` with `path`). **This repo is public, so book text must not be committed here** beyond
+what the app already ships; ask the owner first.
+
+| Book | Pages saved | Not in the scans |
+|---|---|---|
+| Core Book Vol. I | 7–236 | 1–6, 70, 71, 142, 143, 174, 196, 197, 226, 230 |
+| Core Book Vol. II | 6–256 | 14–16, 43, 63, 79, 101–103, 175 (in the app from a screenshot), 230–237 |
+| Hearts of Ravensdale | 1–419 (1–17 = opening pages, unnumbered) | 22, 23, 31, 308, 309, 376 |
+| Beaver Kin | all | — |
+| Action Grimoire, The Oracle, Character Pack | complete in the app (see *Supplements*) | — |
+
+21 pages (comic and list pages) use a font that can't be read directly; their text was read from the page picture and may have small errors.
+`_build/extract/` holds the tools: `extract_all.py <pdf folder>` then `merge.py` (needs `pip install pymupdf`); `prof.py` turns Challenge
+pages into data.
+
+**Checked 2026-12-23 against the Vol. I PDF:** every tag, Quest, question and effect text of the 113 theme kits, 100 Special Improvements,
+18 Quintessences, 20 themebooks and 6 Fellowship kits in the app was found word for word in the book. **Gap found:** the extra theme kits in the
+Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are not in the app.
+
 ## Legend in the Mist — Core Book, Vol. I (the player's book)
 
 | Pages | What the app uses | Build file → `LITM_DATA` key |
@@ -20,21 +43,22 @@ order numbers printed on the PDFs are **never** copied into the app (checked by 
 | Gerrin deer-stalker tutorial | 11 steps | `tutorial.json` → `tutorial` |
 | General Store | **Not the book's table.** A curated list of ~217 suggestions in 17 categories | `general-store.json` → `generalStore` |
 
-**Not uploaded yet:** the full Vol. I PDF (needed to check the rules page by page and add missing page numbers).
+**Received 2026-12-23, not in the app yet:** General Store list (pp. 132–137), the Ways of Magic and their kits (pp. 198–229), glossary (pp. 231–233), example of play (pp. 234–236).
 
 ## Legend in the Mist — Core Book, Vol. II (The Narrator)
 
 | Pages | What the app uses | Build file |
 |---|---|---|
 | 8–100 | **Uploaded 2026-12-23, being added** — Narrator chapters: game loop, scenes, Challenges, Consequences, rewards & treasures, difficulty, adventure & series design (The Mountain, The Crossroads), making your own Magic | (pending) |
+| 104–111 | Received; how Challenges, Journeys and roles work (rules text, not in the app yet) | (pending) |
 | 112–193 (ch. V Challenges) | 72 ready-made Challenges · 15 Journeys | `core-challenges.json` → `challenges`, `journeys` |
 | 175 (screenshot) | Noble Banquet's 7 vignettes | `core-challenges.json` |
 | 194–207 | 3 Undertakings (Crafting, Provisioning, Ritual) · 5 vignette sets (Chance Encounters, Environmental Conditions, Mishaps, Locks & Traps, Poignant Moments) · 6 Challenge Add-ons | `core-challenges.json` |
 | 208–225 | *The Heap-Thing of Skunk Glen* starter adventure: full text in Lore (read-aloud boxes, sidebars, ⚠ spoiler marks) · 4 Challenges (Cursed Bonfire, Enchanted Villagers, Animated Effigy, The Heap-Thing) · 2 Journeys (Ceremony Preparations chores, Skunk Glen with 6 vignettes) | `core-narrator.json` → `challenges`, `journeys`, `supLore` |
 | 227 | Adventure Ideas (44, in 4 groups) | `core-narrator.json` → `supLore` |
 | 228–229 | Mountain / Crossroads series maps — blank worksheets, not added | — |
-| 230–240 | The Oracle — the app already has these tables from the Oracle supplement; **not yet compared entry by entry** with this printing | `oracle.json` |
-| 241 | Challenge-by-Rating index — not added (each Challenge already shows its rating) | — |
+| 238–255 | The Oracle — the app already has these tables from the Oracle supplement; **not yet compared entry by entry** with this printing | `oracle.json` |
+| 256 | Challenge-by-Rating index — not added (each Challenge already shows its rating) | — |
 
 ## Hearts of Ravensdale (setting book)
 
@@ -46,7 +70,7 @@ order numbers printed on the PDFs are **never** copied into the app (checked by 
 
 | 310–419 | **Uploaded 2026-12-23, being added** — *Wake of the Oldways* campaign: 7 adventures (A Shadow in the Barley, An Important Letter, A Fox in the Dales, The Green Maiden, The Painted Beast, The Barleytown Fair, The Lost Hermitage) with their Challenges (Waken Sentry, Sorrowbalm, Mireling, Azeria, Ashenepitaph, The Green Maiden, The Painted Beast, …), campaign aftermath, Revelations Oracle, Lore Revelations, Hearts of Ravensdale Premade Profile Oracle, Challenge by Rating | (pending) |
 
-**Not uploaded yet:** pp. 1–17 and pp. 308–309.
+
 
 ## Supplements (separate books)
 

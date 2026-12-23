@@ -16,6 +16,8 @@ rule-correct **2d6 + Power** dice roller.
 
 > ### 📚 Sources
 > Every book, page range and what the app took from it is listed in **`docs/SOURCES.md`**. Add a row there with every new upload.
+> **Never ask the owner to re-upload a listed page**: the full text is in their private Artifact **"Mist book archive"**. This repo is public — don't commit book text
+> to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
