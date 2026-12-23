@@ -83,7 +83,7 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 | **Beaver Kin** (faction for Hearts of Ravensdale) | 4 theme kits · faction lore · 5 Challenges | `beaver-kin.json` |
 
 **The Twilight Deck** (received 2026-12-23, saved in the archive, not in the app yet) compared with the books: only *Harvest Hag* (card 11) is a new
-Challenge. The Limits match the books except **Hexia** (book p. 289: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
+Challenge. The Limits match the books except **Hexia** (book p. 292: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
 **Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
 
 **Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · Winter Creature Pack · any 5E crossover document · any other supplement.
