@@ -19,6 +19,7 @@ what the app already ships; ask the owner first.
 | Core Book Vol. II | 6–256 | 14–16, 43, 63, 79, 101–103, 175 (in the app from a screenshot), 230–237 |
 | Hearts of Ravensdale | 1–419 (1–17 = opening pages, unnumbered) | 22, 23, 31, 308, 309, 376 |
 | Beaver Kin | all | — |
+| The Twilight Deck | all 40 cards (`twilight-deck`, page = card number) | — (art not saved) |
 | Action Grimoire, The Oracle, Character Pack | complete in the app (see *Supplements*) | — |
 
 21 pages (comic and list pages) use a font that can't be read directly; their text was read from the page picture and may have small errors.
@@ -81,7 +82,11 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 | **Character Pack** | 20 ready-made Heroes | `premades.json` → `premades` |
 | **Beaver Kin** (faction for Hearts of Ravensdale) | 4 theme kits · faction lore · 5 Challenges | `beaver-kin.json` |
 
-**Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · The Twilight Deck — **low priority**: by card name, 39 of its 40 Challenges are already covered (27 in the app, 12 in the saved *Wake of the Oldways* pages); only *Harvest Hag* was not found. The card art and quotes are the only other extras · Winter Creature Pack · any 5E crossover document · any other supplement.
+**The Twilight Deck** (received 2026-12-23, saved in the archive, not in the app yet) compared with the books: only *Harvest Hag* (card 11) is a new
+Challenge. The Limits match the books except **Hexia** (book p. 289: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
+**Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
+
+**Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · Winter Creature Pack · any 5E crossover document · any other supplement.
 
 ## Not from a book
 
