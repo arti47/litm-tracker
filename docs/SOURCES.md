@@ -81,7 +81,7 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 | **Character Pack** | 20 ready-made Heroes | `premades.json` → `premades` |
 | **Beaver Kin** (faction for Hearts of Ravensdale) | 4 theme kits · faction lore · 5 Challenges | `beaver-kin.json` |
 
-**Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · The Twilight Deck (40 Challenge cards; some repeat Hearts of Ravensdale / Core Book Challenges) · Winter Creature Pack · any 5E crossover document · any other supplement.
+**Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · The Twilight Deck — **low priority**: by card name, 39 of its 40 Challenges are already covered (27 in the app, 12 in the saved *Wake of the Oldways* pages); only *Harvest Hag* was not found. The card art and quotes are the only other extras · Winter Creature Pack · any 5E crossover document · any other supplement.
 
 ## Not from a book
 
