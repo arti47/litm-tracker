@@ -62,7 +62,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v90` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v91` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -356,9 +356,9 @@ data in `LITM_DATA`. Full-screen stepper with progress bar, Back/Next, light/dar
 > **Data quality:** the 112→**113** theme kits are parsed from the PDF. The power/weakness
 > split is recovered by line-group (power and weakness are separate visual boxes, so a tag
 > never wraps across the boundary), and quests are detected as the trailing prose/quoted-saying
-> line. After the Phase-2 polish pass this is clean across the board — **one** known wrapped-quest
-> artifact remains (Relic → *Heirloom Longsword*, a merged weakness/quest tag), cosmetic and
-> editable on the sheet. Themebooks (Detailed path) are clean. To tweak parsing, edit
+> line. After the Phase-2 polish pass no known artifact remains: the last one (Relic → *Heirloom
+> Longsword*, merged weakness/quest) was corrected from a photo of Core Book p.115 (2026-12-23; also re-applied in `inject.py`, so a
+> re-parse can't bring it back). Themebooks (Detailed path) are clean. To tweak parsing, edit
 > `_build/parse_litm.py` and re-run `inject.py`.
 
 ## Sheet & Play Features (v1)
@@ -1063,7 +1063,7 @@ themebooks, 20 special-improvement sets, 6 fellowship kits — parsed from the C
 - [x] **Polish pass (2026-06-05):** rewrote kit power/weakness parsing in `parse_litm.py`
       (line-group split + glued-marker handling + saying/wrapped-quest detection) — down from
       ~37 artifacts to **1**; added the per-fellow relationship table.
-- [ ] *Remaining follow-ups:* the single *Heirloom Longsword* wrapped-quest artifact; expose
+- [ ] *Remaining follow-up:* expose
       **Special Improvements** (already in `LITM_DATA.specials`) as kit-creation hints.
 
 ### Phase 3 — Theme Special Improvements & Quintessences ✅ DONE (2026-06-06)
@@ -1212,7 +1212,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **75 entries** (67 implemented / 3 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **75 entries** (68 implemented / 2 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1222,7 +1222,7 @@ They are deterministic — **do not** wrap them in a retry loop.
     (new requirements start `unknown` until their marker is found). This proves a *mapping*, not
     correctness — a marker can exist while the code holds wrong values.
   - `partial` entries (each with a note): `quintessence-mechanics` (only Beyond Luck auto-encoded),
-    `creation-theme-kits` (the one *Heirloom Longsword* artifact), `creation-general-store` (curated aid,
+    `creation-general-store` (curated aid,
     not the verbatim book table). `deliberately-omitted`: Narrator challenge profiles, Frames of Play,
     bestiary, 5E crossover (all null-marker, Roadmap Phase 7/8). App-level features (roster, export,
     undo, PWA, onboarding) are intentionally **not** in coverage — they aren't rulebook requirements.

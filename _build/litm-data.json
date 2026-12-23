@@ -1842,15 +1842,15 @@
      "slayer of fiends",
      "vibrate near danger",
      "crackling with destructive force",
-     "fulfill my destiny known far and wide",
-     "betraying my heritage",
-     "innocent blood"
+     "fulfill my destiny"
     ],
     "weak": [
-     "dark legacy of my lineage With this One True Sword",
-     "I will destroy the"
+     "known far and wide",
+     "betraying my heritage",
+     "innocent blood",
+     "dark legacy of my lineage"
     ],
-    "quest": "Lords of Maleficence."
+    "quest": "With this One True Sword, I will destroy the Lords of Maleficence."
    },
    {
     "name": "Cauldron of Conjuration",

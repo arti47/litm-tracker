@@ -49,6 +49,11 @@ if os.path.exists(ppath):
     data['premades']=json.load(open(ppath,encoding='utf-8'))['premades']
 # Supplements: extra theme kits (with their own Special Improvement), faction lore and ready-made Challenges.
 # Beaver Kin (a new faction for Hearts of Ravensdale) — transcribed from the owner's copy.
+# Kit fixes checked against a page photo (survive a re-run of parse_litm.py)
+for _t,_k in [('Relic',{"name": "Heirloom Longsword", "power": ["mastercrafted weapon", "parry anything", "symbol of my lineage", "magic restored in pond water", "swordsmanship", "slayer of fiends", "vibrate near danger", "crackling with destructive force", "fulfill my destiny"], "weak": ["known far and wide", "betraying my heritage", "innocent blood", "dark legacy of my lineage"], "quest": "With this One True Sword, I will destroy the Lords of Maleficence."})]:
+    _L=data['themekits'][_t]
+    for _i,_x in enumerate(_L):
+        if _x['name']==_k['name']: _L[_i]=dict(_x,**_k)
 for sup in ['core-challenges.json','core-narrator.json','ravensdale-challenges.json','ravensdale-kits.json','ravensdale-lore.json','beaver-kin.json']:
     sp=os.path.join(B,sup)
     if not os.path.exists(sp): continue

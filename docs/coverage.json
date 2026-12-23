@@ -270,8 +270,7 @@
       "source": "Core Book — Hero Creation / Theme Kits",
       "summary": "Per-type theme kits: choose 2 power + 1 weakness tag and a suggested Quest.",
       "marker": "function renderKit",
-      "status": "partial",
-      "note": "One known PDF-parser artefact remains: Relic -> 'Heirloom Longsword' has a merged weakness/quest tag (cosmetic, editable on the sheet). Otherwise the 113 kits parse cleanly."
+      "status": "implemented"
     },
     {
       "id": "creation-general-store",
