@@ -14,6 +14,9 @@ rule-correct **2d6 + Power** dice roller.
 > - **Always push to `main`** (also mirror to the session branch). Keep replies short and technical.
 > - **Always keep the app faithful to the Core Rulebook** — UI changes must never alter rule mechanics.
 
+> ### 📚 Sources
+> Every book, page range and what the app took from it is listed in **`docs/SOURCES.md`**. Add a row there with every new upload.
+
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
 > change** — before the work is considered done. This includes new/changed features, the
@@ -53,13 +56,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6060 lines / ~1671 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6064 lines / ~1732 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
-  coach, ~1142 KB of it `LITM_DATA`, incl. the 147 ready-made Challenges, 30 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v89` (bump on every deploy)
+  coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
+- **`sw.js` `CACHE_VERSION`**: `litm-v90` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -142,6 +145,11 @@ three sources in `_build/` and injected:
   **+ 5 vignette sets** (`kind:'Vignettes'`: Chance Encounters, Environmental Conditions, Mishaps, Locks & Traps, Poignant Moments). Listed first in the `for sup in [...]` loop.
   *Noble Banquet's p.175 vignettes were added from a later screenshot (7 vignettes).* The starter adventure *The Heap-Thing
   of Skunk Glen* (p.208+) is not included — the upload stops at p.210, before its Challenge profiles.
+- `_build/core-narrator.json` — **Core Book Vol. II pp.208–227**: *The Heap-Thing of Skunk Glen* starter adventure — **4 Challenges** (The Cursed
+  Bonfire, Enchanted Villagers incl. *The Last of Them* threats, Animated Effigy, The Heap-Thing; area "The Heap-Thing of Skunk Glen"), **2 Journeys** (Ceremony
+  Preparations — the 5 chores as a vignette set; Skunk Glen Landscape + 6 vignettes + Others in the Procession), and `lore` (src "Core Book Vol. II") with the
+  full adventure text (`read:1` read-aloud boxes, `warn:1` ⚠ spoiler headings, `note:1` pointers to where the profiles live, sidebars as `aside`) and
+  **Adventure Ideas** (p.227, 44 ideas). A chapter's `secret` may be a string (custom Narrator warning).
 - `_build/ravensdale-challenges.json` — **Hearts of Ravensdale ch. II Challenges — the Dales** (pp. 244–307, transcribed from the
   owner's copy — no buyer details): **55 Challenges + 8 Add-ons** (`addon:true`, shown "+✤ Add-on": Charms, Cold-Hearted,
   Hearthwitch, Herbalist, Invoker of Spells, Miasmic, Reclusive, Uncanny Awareness) **+ 1 template** (Speaking Beasts, `rating:0`),
@@ -243,8 +251,8 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   - `themekits` — 20 types × ~6 kits × {name, power[], weak[], quest, src?, special?}  (**113 Core kits + 59 Hearts of Ravensdale + 4 Beaver Kin**; `page?`, `art?`)
   - `factions` — supplement factions {id, name, src, secret, intro, motifs[], aside, sections[{h,p[]}]} (Beaver Kin)
   - `challenges` — ready-made Challenges {name, rating, roles, src, page?, area?, desc, notes[], limits[{name,max,then?,immune?}], tags[],
-    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**78 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?` (rating = number of ✤ it adds); `challengeNotes[{src,text}]`
-  - `journeys` — **30** (23 Core Book incl. 5 vignette sets + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking/Vignettes),
+    statuses[], mighty[], specials[]?, secrets[], threats[{name,desc,cons[]}]} (**82 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin**), `addon?` (rating = number of ✤ it adds); `challengeNotes[{src,text}]`
+  - `journeys` — **32** (25 Core Book incl. 5 vignette sets + 7 Hearts of Ravensdale) {name, kind (Landscape/Occasion/Undertaking/Vignettes),
     src, page, area, desc, notes?[], tags[], general[], vignettes[{name,desc,cons[]}]}; used by the Journey montage (`jrReadyHTML`)
   - `supLore` — supplement rules & lore chapters (Hearts of Ravensdale, see Build process); `companions` — 12 Companion story themes;
     `supSpecials` — supplement Special Improvements not tied to one kit (One More Step)
@@ -1006,6 +1014,11 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Lore tab**: 8 *Hearts of Ravensdale — …* accordions (`renderSupLoreRef`, `#refSupLore`, `loreP` bolds "Item (materials)" names and
   turns `•` runs into lists), searchable with the Lore search; the four setting-secret chapters open with a Narrator-secrets warning; the
   Uncanny Hero chapter ends with the Companions table.
+
+### Heap-Thing of Skunk Glen (2026-12-23) ✅ (data only — no rule changes)
+- **Lore → Core Book Vol. II — The Heap-Thing of Skunk Glen**: the whole starter adventure (scenes, read-aloud boxes, sidebars; the book's ⚠ spoiler
+  sections are marked) and **Adventure Ideas**. **Oracle → Ready-made Challenges** gains its 4 Challenges; **Journey montage → Ready-made Journey** gains
+  *Ceremony Preparations* (chores) and *Skunk Glen*. Sources for everything: `docs/SOURCES.md`.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of

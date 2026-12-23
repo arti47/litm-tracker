@@ -49,7 +49,7 @@ if os.path.exists(ppath):
     data['premades']=json.load(open(ppath,encoding='utf-8'))['premades']
 # Supplements: extra theme kits (with their own Special Improvement), faction lore and ready-made Challenges.
 # Beaver Kin (a new faction for Hearts of Ravensdale) — transcribed from the owner's copy.
-for sup in ['core-challenges.json','ravensdale-challenges.json','ravensdale-kits.json','ravensdale-lore.json','beaver-kin.json']:
+for sup in ['core-challenges.json','core-narrator.json','ravensdale-challenges.json','ravensdale-kits.json','ravensdale-lore.json','beaver-kin.json']:
     sp=os.path.join(B,sup)
     if not os.path.exists(sp): continue
     sd=json.load(open(sp,encoding='utf-8'))

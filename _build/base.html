@@ -1662,6 +1662,9 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .lore-sec .lore-ul{margin:0 0 8px 18px;padding:0;line-height:1.45}
 .lore-sec .lore-aside{border-left:3px solid var(--accent,#b0834a);background:var(--card-bg);padding:6px 10px;margin:8px 0;font-style:italic;border-radius:4px}
 .lore-sec .lore-aside b{display:block;font-style:normal;margin-bottom:2px}
+.lore-sec .lore-read{background:var(--card-bg);border:1px solid var(--line,#d8cdb8);border-radius:6px;padding:8px 10px;margin:8px 0;font-family:Georgia,serif;font-weight:600}
+.lore-sec .lore-read .lore-p{margin:0 0 6px}
+.lore-sec .lore-note{margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -2691,11 +2694,15 @@ function renderSupLoreRef(){   // supplement rules & lore chapters (Hearts of Ra
   host.innerHTML=S.map(src=>src.chapters.map(c=>{
     let h='<div class="ref-sec lore-sec" data-bot="sup-lore" data-bot-name="'+esc(c.title)+'"><h3>'+esc(src.src)+' — '+esc(c.title)+'</h3>'
       +'<p class="ref-row muted" style="margin:0 0 8px">'+esc(src.src)+', pp. '+c.from+'–'+c.to+'</p>'
-      +(c.secret?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ Narrator’s secrets.</b> The book says “Heroes, read no further!” — these truths are best revealed during your stories. Playing solo, you are your own Narrator: read on only if you want to know.</p>':'');
+      +(typeof c.secret==='string'?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ For the Narrator.</b> '+esc(c.secret)+'</p>'
+        :c.secret?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ Narrator’s secrets.</b> The book says “Heroes, read no further!” — these truths are best revealed during your stories. Playing solo, you are your own Narrator: read on only if you want to know.</p>':'');
     c.items.forEach(i=>{
-      if(i.h) h+='<div class="ref-row lore-h'+i.h+'" role="heading" aria-level="'+Math.min(6,i.h+2)+'">'+esc(i.t)+'</div>';
+      if(i.h) h+='<div class="ref-row lore-h'+i.h+'" role="heading" aria-level="'+Math.min(6,i.h+2)+'">'+(i.warn?'⚠ ':'')+esc(i.t)+'</div>';
+      else if(i.read) h+='<div class="ref-row lore-read">'+String(i.p).split('\n').map(loreP).join('')+'</div>';
+      else if(i.note) h+='<div class="ref-row hint lore-note">'+loreP(i.p)+'</div>';
       else if(i.aside!==undefined) h+='<div class="ref-row lore-aside">'+(i.aside?'<b>'+esc(i.aside)+'</b>':'')+String(i.p).split('\n').map(loreP).join('')+'</div>';
       else h+='<div class="ref-row">'+loreP(i.p)+'</div>'; });
+    if(c.note) h+='<p class="ref-row hint">'+esc(c.note)+'</p>';
     if(/Uncanny Hero/.test(c.title)){ let C=[]; try{ C=LITM_DATA.companions||[]; }catch(e){}
       if(C.length) h+='<div class="ref-row"><div class="lore-h4">Companions (story themes)</div><table><tbody>'+C.map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.group)+'</span></td><td>'+x.power.map(esc).join(', ')+'<br><span class="muted">weakness:</span> '+x.weak.map(esc).join(', ')+'</td></tr>').join('')+'</tbody></table></div>';
       h+='<p class="ref-row hint">The Uncanny Hero, Oldways and Craggen theme kits are in the New Hero wizard under their theme types (“Hearts of Ravensdale”).</p>'; }
