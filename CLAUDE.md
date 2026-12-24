@@ -20,7 +20,7 @@ rule-correct **2d6 + Power** dice roller.
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### ⚖️ Rules check
-> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, all fixed in v97). Vol. II's Narrator rules: N1–N15, waiting for the owner.
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, all fixed in v97). Vol. II's Narrator rules: N1–N15, all fixed or added in v98.
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6353 lines / ~1772 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6650 lines / ~1828 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v97` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v98` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (8)**:
@@ -297,7 +297,10 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   progress:[{name,goal,cur,max,boxes}],   // Limit 1–6 (older saves keep up to 10); boxes stack like a status, cur = highest marked; complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
-  journey:{dest, max(1–10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
+  threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
+  storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
+  // also: statuses[].grows; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit
+  journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 80
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
     {id,t,kind:'turn'|'oracle'|'note'|'conseq'|'milestone'|'camp', text(editable prose),
@@ -1038,6 +1041,21 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Narrator rules (2026-12-24, v98) ✅ — Core Book Vol. II pp. 8–111 (owner: "Fix all")
+Code block *NARRATOR RULES* in `base.html`; every sheet is `#nsOverlay` (`nsOpen(kind)`/`nsDraw`/`nsClose`, one drawer per kind in `NS_DRAW`). Replaces older notes in this file where they differ.
+- **Threats** (pp. 28, 34): list on the Scene tab (`S.threats`), shown on ACT step 1. After **any** action, even a clean success, the Story asks *Did that deal with the Threat?* (`askHTML`, entry `ask`): Yes · No, it happens (`threatHit` → its Consequences) · Not yet.
+- **Weakness for Consequences** (p. 35): *A weakness gets in the way…* after an action, or from the Scene tab (`weakHit`): marks Improve, once per action, not a tag already used, and it joins `dipped` for the reaction.
+- **Quick / Detailed** (p. 31): switch on step 3 (`rollHow`; Full mode). Quick opens no Spend panel. A Journey vignette's 🎲 starts as Quick; every other action starts Detailed.
+- **Tracked Challenges** (p. 107): *Track this Challenge* also adds its tags (`S.foes`; on the roller as −1 first, never burnable) and its Might (tap it on step 2 → the Might helper). *Make a Threat*, *It strikes* (Attack of Opportunity, p. 36), *Overcome or gone*. The Profile Builder has a tags field.
+- **Story themes** (Vol. I p. 165, Vol. II pp. 38–42): card in the Backpack; blank, from a backpack tag, or one of the 12 Ravensdale companions. Tags count on rolls; scratched = gone; *Replace a theme* can adopt one.
+- **What has passed?** (p. 21): offered at each new scene and on the Scene tab. Camp step 1 now also reviews the backpack, story themes, Challenges and Threats (Vol. I p. 180).
+- **Your series** (☰): act I–III with harder CR dice (`crDice`, p. 71); *End the act* on the Revelations Oracle (3–4 dice, two highest); **Fronts** (pp. 72–75); **Secret Grace** (p. 78, added to a Sacrifice roll, then 0).
+- **Statuses that get worse by themselves** (p. 105): tick on your status; the Story asks after each action.
+- **A Way of Magic** (☰, optional, pp. 82–96): a price status and/or a supply status; tick ✨ above Roll. No supply left, or Power above it when capped, refuses the roll (`wayStop`/`wayPay`).
+- **Display settings → Harder game** (p. 41): at most 3 power tags per roll (`litm-ui.cap3`); Hero Limit 5/4/3 (`litm-ui.hlim`).
+- **Journeys** (p. 109): 1–6 steps (an older longer one keeps its length); *Failed, but you move on*.
+- Also fixed: the Story's chapter heading wore the app header's green bar and stuck over it while scrolling (`header.ch-hd`).
+
 ### Oracle check fixes (2026-12-24, v97) ✅ — tables corrected to Core Book Vol. II pp.248–254 (owner: "Fix all")
 - **Challenge Action**: Aggressor and Countdown have their own six results; every Role except Obstacle and Mystery (none in the book) shows its **Threat** line (`oracle.challengeThreats`, story entry `threat`).
   **Consequences**: Loss of Advantage results 1–6 as printed. **Blighted Badlands** places in the right order.
@@ -1235,8 +1253,7 @@ app rather than bloating this one (cf. the TOR2E Loremaster companion).*
 - [~] **Challenge / adversary profiles** — *(ready-made: all 72 Core Book + 64 Hearts of Ravensdale + 5 Beaver Kin profiles are in Oracle → Ready-made Challenges, 2026-12-18; a Narrator-side editor is still open)* — Might-by-aspect, tags & statuses, Limits, Special
       Features, Vulnerabilities (e.g. the Winter Creature Pack: Wintershade, Mylings, icy
       crossings — already in the notebook).
-- [ ] **Frames of Play** — *The Mountain* (single central Series Challenge) and *The
-      Crossroads* (multiple evolving **Fronts**) campaign trackers.
+- [x] **Frames of Play** (v98) — acts of a solo *Mountain* series and *Crossroads* **Fronts**: ☰ → Your series.
 
 ### Cross-cutting / tech debt
 - [x] **Share / sync a Fellowship** (2026-06-08) — ☰ **Share Fellowship** exports a
@@ -1273,7 +1290,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **96 entries** (89 implemented / 2 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **112 entries** (106 implemented / 2 partial / 3 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1284,7 +1301,7 @@ They are deterministic — **do not** wrap them in a retry loop.
     correctness — a marker can exist while the code holds wrong values.
   - `partial` entries (each with a note): `quintessence-mechanics` (only Beyond Luck auto-encoded),
     `creation-general-store` (curated aid,
-    not the verbatim book table). `deliberately-omitted`: Narrator challenge profiles, Frames of Play,
+    not the verbatim book table). `deliberately-omitted`: Narrator challenge profiles,
     bestiary, 5E crossover (all null-marker, Roadmap Phase 7/8). App-level features (roster, export,
     undo, PWA, onboarding) are intentionally **not** in coverage — they aren't rulebook requirements.
 - **`scripts/reachability.js`** (code → user) — static analysis of `character-tracker.html` for

@@ -49,26 +49,26 @@ Done 2026-12-24, every row; O1–O4 confirmed on the page pictures. All fixed or
 # Narrator rules — app vs Core Book Vol. II pp. 8–111
 
 Done 2026-12-24: read in full pp. 17–42, 51–59, 62, 70–74, 78, 104–111; the rest (advice, examples, map drawing, making Ways of Magic pp. 80–100) scanned for rules only.
-Waiting for the owner's go-ahead (tick when done).
+**All fixed or added in v98** (2026-12-24, owner: "Fix all"). The notes below describe the app before v98.
 
 **Different from the book**
-- [ ] **N1 Journey length** (p. 109) — a Journey has 1–6 steps. The app allows up to 10 legs.
-- [ ] **N11 Failed Vignettes** (p. 109) — some Vignettes count as completed even if you fail; others block the way. The app only says that clearing one advances a leg.
+- [x] **N1 Journey length** (p. 109) — a Journey has 1–6 steps. The app allows up to 10 legs.
+- [x] **N11 Failed Vignettes** (p. 109) — some Vignettes count as completed even if you fail; others block the way. The app only says that clearing one advances a leg.
 
 **In the book, missing from the app** (most useful solo first)
-- [ ] **N2 Threats** (pp. 28, 34, 241) — a Threat you don't deal with brings its Consequence even when your action succeeds. The app has only a free-text threats box, and after a 10+ it moves on.
-- [ ] **N3 Weakness as a Consequence** (pp. 35, 241) — a fitting weakness tag, not already used this turn, can bring a Consequence even on a clean success, and marks Improve. No button for it.
-- [ ] **N4 Quick or Detailed** (pp. 31, 108) — a Quick roll has no Power to spend; Vignettes are meant to be Quick. Every roll opens the Spend panel.
-- [ ] **N5 Story themes and companions** (pp. 38–42; Vol. I p. 165) — a treasure, ally or companion with its own two tags and a flaw. The backpack holds single tags only.
-- [ ] **N6 Solo Mountain series** (p. 71) — Challenge Rating dice per act (Act II 1/2/3, Act III 2/3/4, keep the highest) and closing an act on the Revelations Oracle (3–4 dice, two highest).
-- [ ] **N7 Fronts** (pp. 72–74) — the Crossroads tracker: tiers, a Limit of 3–6, a Threat and Consequence per tier.
-- [ ] **N8 Secret Grace** (p. 78) — a status per Hero, added to a Sacrifice roll and then reset. The Sacrifice screen only has a modifier.
-- [ ] **N9 Statuses that grow by themselves** (p. 105) — drowning, poisoned, on fire: they rise if nobody acts.
-- [ ] **N10 Optional difficulty rules** (p. 41) — at most 3 power tags per roll; lower Hero Limits by default.
-- [ ] **N12 A tracked Challenge's tags and Might** (p. 107) — they should count for or against your rolls. *Track this Challenge* adds only its Limits and statuses.
-- [ ] **N13 Expiring between scenes** (p. 21) — short-lived tags and statuses end when a scene is set again. The app offers this only at Camp.
-- [ ] **N14 Attack of Opportunity** (p. 36) — a Challenge can strike when your action gives it an opening, with or without a Threat first. Not mentioned.
-- [ ] **N15 Making a Way of Magic** (pp. 82–96) — optional rules such as a price after every spell, or a mana or favour status. Can be tracked by hand; nothing automatic.
+- [x] **N2 Threats** (pp. 28, 34, 241) — a Threat you don't deal with brings its Consequence even when your action succeeds. The app has only a free-text threats box, and after a 10+ it moves on.
+- [x] **N3 Weakness as a Consequence** (pp. 35, 241) — a fitting weakness tag, not already used this turn, can bring a Consequence even on a clean success, and marks Improve. No button for it.
+- [x] **N4 Quick or Detailed** (pp. 31, 108) — a Quick roll has no Power to spend; Vignettes are meant to be Quick. Every roll opens the Spend panel.
+- [x] **N5 Story themes and companions** (pp. 38–42; Vol. I p. 165) — a treasure, ally or companion with its own two tags and a flaw. The backpack holds single tags only.
+- [x] **N6 Solo Mountain series** (p. 71) — Challenge Rating dice per act (Act II 1/2/3, Act III 2/3/4, keep the highest) and closing an act on the Revelations Oracle (3–4 dice, two highest).
+- [x] **N7 Fronts** (pp. 72–74) — the Crossroads tracker: tiers, a Limit of 3–6, a Threat and Consequence per tier.
+- [x] **N8 Secret Grace** (p. 78) — a status per Hero, added to a Sacrifice roll and then reset. The Sacrifice screen only has a modifier.
+- [x] **N9 Statuses that grow by themselves** (p. 105) — drowning, poisoned, on fire: they rise if nobody acts.
+- [x] **N10 Optional difficulty rules** (p. 41) — at most 3 power tags per roll; lower Hero Limits by default.
+- [x] **N12 A tracked Challenge's tags and Might** (p. 107) — they should count for or against your rolls. *Track this Challenge* adds only its Limits and statuses.
+- [x] **N13 Expiring between scenes** (p. 21) — short-lived tags and statuses end when a scene is set again. The app offers this only at Camp.
+- [x] **N14 Attack of Opportunity** (p. 36) — a Challenge can strike when your action gives it an opening, with or without a Threat first. Not mentioned.
+- [x] **N15 Making a Way of Magic** (pp. 82–96) — optional rules such as a price after every spell, or a mana or favour status. Can be tracked by hand; nothing automatic.
 
 **Match:** game loop · Simple outcome needs no roll · Effects and costs · Mighty Consequences (3 tiers / 1 tag, 6 / 3) · Challenge profiles, ratings, roles, Special Features · immune Limits · progress Limits ·
 Limits you invent · Journey steps by d6, one Vignette per step · General Dangers · Profile Builder · reactions only lessen Effects.

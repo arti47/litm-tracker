@@ -832,7 +832,7 @@ body.dark .modchip.k-status:not(.help):not(.hind) { border-color: #4e7a4a; }
 .prog-card .sbox.lim { font-size: 0; }
 .prog-card { border-left-color: var(--teal-light); }
 #devOverlay { z-index: 101; } #specialOverlay { z-index: 102; }   /* open on top of the Camp sheet */
-#panel-roll:has(#outcomeBox:not(:empty)) #tradeBox { display: none !important; }   /* only before the roll */
+#panel-roll:has(#outcomeBox:not(:empty)) :is(#tradeBox, #howBox, #magicBox) { display: none !important; }   /* only before the roll */
 .modchip.dipped { opacity: .45; border-style: dashed; }
 .st-polar { flex: 1 1 160px; min-width: 0; font-size: 13px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--mist); border-radius: 7px; background: var(--card-bg); color: var(--ink); }
 .camp-len { margin-bottom: 6px; }
@@ -1482,6 +1482,8 @@ body[data-tab=journal] .roll-fab { display: none !important; }
 .hud-tok.foe { background: var(--bad-bg); color: var(--bad); }
 
 .ch-hd { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; }
+header.ch-hd { position: static; background: none; box-shadow: none; color: inherit; padding: 0; border: 0; z-index: auto; }
+header.ch-hd::after { display: none; }   /* a chapter heading, not the app header */
 .ch-hd:first-child { margin-top: 6px; }
 .ch-orn { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--mist), transparent); }
 .ch-title { font: 700 20px var(--font-display); color: var(--teal); letter-spacing: .06em; text-align: center; outline: none; padding: 0 4px; }
@@ -1536,6 +1538,25 @@ body[data-tab=journal] .roll-fab { display: none !important; }
 .nx-h { font: 700 14px var(--font-display); margin-bottom: 8px; }
 .nx-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .nx-btns button { border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 700; font-size: 13.5px; background: var(--btn); color: #fff; }
+.nr-item { border: 1px solid var(--border); border-radius: var(--r-m); padding: 10px 12px; margin: 0 0 8px; background: var(--card-bg); }
+.nr-item > summary { cursor: pointer; min-height: 28px; }
+.nr-item .sbox { display: inline-flex; align-items: center; justify-content: center; }
+.nr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.nr-tags .modchip { max-width: 100%; white-space: normal; text-align: left; font-family: inherit; min-height: 44px; }
+.nr-tags .modchip button { border: 0; background: transparent; color: inherit; font: inherit; padding: 8px 4px; min-height: 40px; }
+.nr-tags span.modchip:has(button) { padding: 0 10px; }
+.nr-tags span.modchip:not(:has(button)) { min-height: 0; }
+#nsBody .plain { margin-bottom: 10px; }
+.nr-tags .modchip button + button { min-width: 32px; }
+.nr-pick { text-align: left; margin-bottom: 6px; white-space: normal; height: auto; }
+.nr-pick small { display: block; font-weight: 400; opacity: .85; margin-top: 2px; }
+.nx-btns button.gh { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border); }
+.nx-mini { text-align: center; margin: 0 0 10px; }
+.nx-mini button { border: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; text-decoration: underline; padding: 13px 10px; }
+.nx-card { overflow-wrap: anywhere; }
+.st-grow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
+.thr-line { border-left: 3px solid var(--bad); padding-left: 10px; }
+body.dark .nx-mini button { color: var(--ink); }
 .story-tools { display: flex; gap: 8px; justify-content: center; margin: 6px 0 0; }
 .story-tools button { border: 1px solid var(--border); background: var(--card-bg); color: var(--teal); border-radius: 20px; padding: 8px 14px; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
 
@@ -1809,6 +1830,10 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <p class="hint">Temporary <b>story tags</b> — packed items, prepared songs, memorised incantations. You start with one. Tap 🟡/🟠 to flip helpful/hindering; ✓ to scratch (single-use removed).</p>
     <div class="taglist" id="backpackList"></div>
     <button class="addbtn" onclick="addBackpack()">＋ Add story tag</button>
+    <div class="ch-lb">✨ Story themes</div>
+    <p class="plain">A special item, friend or blessing with tags of its own.</p>
+    <div id="stList"></div>
+    <div class="or-acts"><button class="btn sm ghost" data-bot="sth-new" onclick="sthNew()">＋ Story theme</button></div>
   </div>
 
   <div id="themesWrap"></div>
@@ -1871,7 +1896,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       </ul>
       <h4>🎯 Progress &amp; Limits</h4>
       <ul>
-        <li>Add a named track toward a <b>Limit</b> (2–10) for projects, chases, unlocks; the roller's <b>▲ Advance</b> fills it.</li>
+        <li>Add a named track toward a <b>Limit</b> (1–6) for projects, chases, unlocks; the roller's <b>▲ Advance</b> fills it.</li>
       </ul>
       <h4>Scene story tags</h4>
       <ul>
@@ -1909,7 +1934,13 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <button data-step="2">③ Consequences</button>
     </div>
     <label class="fld"><span>Stakes — what's at risk right now</span><input type="text" id="sb_stakes" placeholder="e.g. reach the ford before nightfall"></label>
-    <label class="fld"><span>Challenges &amp; threats in view</span><textarea id="sb_threats" placeholder="Foes, Challenges and looming Threats in view…"></textarea></label>
+    <div class="ch-lb">⚠ Threats</div>
+    <p class="plain">What is about to go wrong? If nobody deals with it, it happens, even after a success.</p>
+    <div id="threatList"></div>
+    <button class="addbtn" data-bot="threat-add" onclick="newThreat()">＋ Add a Threat</button>
+    <div id="foeBox"><div class="ch-lb">Challenges here</div><div id="foeList"></div></div>
+    <label class="fld" style="margin-top:10px"><span>Notes on the scene</span><textarea id="sb_threats" placeholder="Who and what is here…"></textarea></label>
+    <div class="or-acts"><button class="btn sm ghost" onclick="nsOpen('expire')">🎬 What has passed?</button><button class="btn sm ghost" onclick="nsOpen('weak')">⚑ A weakness gets in the way</button></div>
     <button class="btn wide" style="margin-top:6px" onclick="openCamp()">🏕️ Camp / Sojourn…</button>
     <button class="btn wide ghost" style="margin-top:6px" onclick="openJourney()">🧭 Journey montage…</button>
   </div>
@@ -1981,6 +2012,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     </div>
     <p class="hint" id="rollHint">Tap a tag to count it: once = helpful (+1), twice = hindering (−1), again = off. Tap 🔥 on a helpful tag to <b>burn</b> it (+3 instead of +1, scratches the tag). Statuses: only your single highest helpful and highest hindering count.</p>
     <p class="plain act-how">Tap what about your hero helps (+1). Tap again if it gets in the way (−1), once more to clear it.<span class="beg-burn-note"> (Full mode adds 🔥 burning a tag for +3 — ☰ → Display settings.)</span></p>
+    <p class="plain thr-line" id="thrLine" style="display:none"></p>
     <div id="agRoll"></div>
     <div id="rollTags"></div>
     </div>
@@ -1995,6 +2027,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     </div>
     <p class="plain" id="mightReact" style="display:none"></p>
     <p class="plain">Favored = you have the upper hand · Imperiled = you're outmatched · Matched = an even task.</p>
+    <div id="foeMight" style="display:none"></div>
     <details class="might-help adv"><summary>⚖️ Might helper — set it for me</summary>
       <p class="hint" style="margin:6px 0">Pick the <b>Might the task demands</b> and the <b>Might you bring</b> (your relevant theme); the app sets the modifier above.</p>
       <div class="mh-row"><span class="mh-lbl">Task needs</span><div class="seg sm" id="mhTask">
@@ -2023,6 +2056,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <p class="plain" id="tradeOut"></p>
       <p class="hint" style="margin:0">Caution to the wind (Power 2 or less): roll with 1 less, spend 1 more. Hedge (Power 2 or more): roll with 1 more, spend 1 less.</p>
     </details>
+    <div class="adv" id="howBox"><div class="seg sm"><button data-how="detailed" data-bot="roll-how" class="on" onclick="setHow('detailed');computePower()">Detailed</button><button data-how="quick" data-bot="roll-how" onclick="setHow('quick');computePower()">Quick</button></div><p class="plain" id="howTxt" style="text-align:center"></p></div>
+    <label class="dv-trade" id="magicBox" style="display:none"><input type="checkbox" id="magicChk" data-bot="magic" onchange="magicOn=this.checked"> <span id="magicTxt"></span></label>
     <button class="btn wide" id="rollBtn" data-bot="roll-go" style="font-size:17px;padding:14px" onclick="rollDice()">🎲 Roll 2d6 + Power</button>
     <p class="plain rl-dice-plain" style="text-align:center">2d6 = two six-sided dice. Your Power is added to them.</p>
     <div id="outcomeBox"></div>
@@ -2124,6 +2159,17 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>Minimum</td><td>At least 1 Power to spend; at least 2 on a 10+</td></tr>
         <tr class="ref-row"><td>No double dip</td><td>A tag used in an action can't be used in the reaction right after it, in the same turn.</td></tr>
         <tr class="ref-row"><td>Lessen</td><td>Prevent a story tag being added · 2 · Prevent losing a power or story tag · 2 · Avoid an incoming status · 1 per tier · Avoid losing an existing status · 1 per tier</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ref-sec">
+      <h3>Threats &amp; when Consequences come</h3>
+      <table><tbody>
+        <tr class="ref-row"><td>Threat</td><td>Something is about to go wrong. A success or an extra feat aimed at it stops it; otherwise its Consequences follow, even if you succeeded at something else.</td></tr>
+        <tr class="ref-row"><td>Weakness</td><td>A fitting weakness tag you didn't already use this turn can bring Consequences on a clean success. Mark Improve on its theme.</td></tr>
+        <tr class="ref-row"><td>Opening</td><td>Attack of Opportunity: when your action causes Consequences, a Challenge can strike without making a Threat first.</td></tr>
+        <tr class="ref-row"><td>By itself</td><td>Drowning, poisoned, on fire: the status rises if nobody acts on it.</td></tr>
+        <tr class="ref-row"><td>Quick</td><td>A Quick roll only says if it works; there is no Power to spend. Most Vignettes are Quick.</td></tr>
       </tbody></table>
     </div>
 
@@ -2261,6 +2307,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="menu-item" onclick="openCamp()"><span class="em">🏕️</span> Camp / Sojourn</button>
     <button class="menu-item" onclick="openJourney()"><span class="em">🧭</span> Journey montage</button>
     <button class="menu-item" onclick="openSacrifice()"><span class="em">🔥</span> Make a Sacrifice</button>
+    <button class="menu-item" onclick="nsOpen('series')"><span class="em">🎯</span> Your series (acts, Fronts, Secret Grace)</button>
+    <button class="menu-item" onclick="nsOpen('way')"><span class="em">✨</span> A Way of Magic (optional rules)</button>
     <button class="menu-item" onclick="startCoach()"><span class="em">▶</span> Play with me (guided, step by step)</button>
     <button class="menu-item" onclick="toggleSolo()"><span class="em">🔮</span> <span id="soloLbl">Enable Solo Play Mode</span></button>
     <div class="menu-grp">Learn</div>
@@ -2319,6 +2367,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 
     <div class="guide-phase">🔁 Sustaining — one loop, repeated (this <i>is</i> the game)</div>
     <ol class="guide-list">
+      <li>Name a <b>Threat</b>: what is about to go wrong? (Scene tab.) If your next action doesn't deal with it, it happens, even after a success.</li>
       <li>Say what your hero <b>does</b>.</li>
       <li>Risky or uncertain? → <b>Roll</b> tab: tap the tags that help, then Roll. <b>10+</b> clean · <b>7–9</b> it works but something bites · <b>6−</b> it goes wrong.</li>
       <li><b>Spend your Power</b> in the panel that appears — that's how you change the world (give a foe a status, grab a tag, fill a Progress track).</li>
@@ -2337,6 +2386,14 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     </ul>
 
     <button class="btn wide" style="margin-top:14px" onclick="closePlayGuide()">Got it — let's play ✓</button>
+  </div>
+</div>
+
+<!-- NARRATOR-RULES SHEET (Threats, weaknesses, story themes, series, Ways of Magic) -->
+<div class="overlay" id="nsOverlay" onclick="if(event.target===this)nsClose()">
+  <div class="sheet">
+    <h2 class="sheet-hx"><span id="nsTitleT"></span> <button type="button" class="sheet-x" onclick="nsClose()" aria-label="Close">✕</button></h2>
+    <div id="nsBody"></div>
   </div>
 </div>
 
@@ -2515,7 +2572,8 @@ function blankHero() {
     scene: [],
     sceneBoard: { step: -1, stakes: '', threats: '' },
     journey: { dest: '', max: 3, cur: 0, time: 0, vignettes: [] },
-    oracleLog: []
+    oracleLog: [],
+    threats: [], foes: [], storyThemes: [], fronts: [], act: 1, grace: { tier: 0, notes: [] }, way: null
   };
 }
 
@@ -3199,6 +3257,7 @@ function renderAll(){
   renderProgress();
   renderScene();
   renderSceneBoard();
+  renderNarr();
   renderRollHist();
 }
 
@@ -3510,7 +3569,9 @@ function statusCard(st){
       : lim===5 ? '⚠ Tier 5 — Limit reached: overcome by this status.'
       : '⚠ Tier '+tier+' ≥ Limit '+lim+' — taken out.';
     meta.appendChild(warn); }
-  meta.appendChild(pol); wrap.appendChild(meta);
+  meta.appendChild(pol);
+  if((st.owner||'me')==='me'){ const g=document.createElement('label'); g.className='st-grow'+(st.grows||/^(drowning|suffocating|on-?fire|burning|poisoned|sick|falling)$/i.test((st.name||'').trim())?'':' adv'); g.innerHTML='<input type="checkbox" data-bot="st-grows"'+(st.grows?' checked':'')+'> gets worse by itself'; g.firstChild.onchange=e=>{ st.grows=e.target.checked; save(); }; meta.appendChild(g); }   // a condition that is also a Challenge (p.105)
+  wrap.appendChild(meta);
   return wrap;
 }
 function statusLimit(st){ const L=+(st&&st.limit); return (L>=1 && L<=6) ? L : 5; }
@@ -3522,7 +3583,7 @@ function toggleStatusBox(st,t){
 }
 // A quick double tap on an Add button would add two blank rows: the second within 400 ms is ignored.
 let _addAt={}; function addTwice(k){ const n=Date.now(), w=n-(_addAt[k]||0)<400; _addAt[k]=n; if(!w && typeof armTapGuard==='function') armTapGuard(48); return w; }   // the new row appears under the finger: guard that spot too
-function addStatus(){ if(addTwice('addStatus')) return; S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:5,owner:'me',target:''}); renderStatuses(); save(); }
+function addStatus(){ if(addTwice('addStatus')) return; S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:heroLim(),owner:'me',target:''}); renderStatuses(); save(); }
 function addFoeStatus(){ if(addTwice('addFoeStatus')) return; S.statuses.push({id:uid(),name:'',boxes:[false,false,false,false,false,false],limit:4,owner:'foe',target:''}); renderStatuses(); save(); }
 
 // ----- Progress / Limit tracks (gap #4) -----
@@ -3607,7 +3668,7 @@ function renderJourney(){
   const j=S.journey; const w=$('journeyBody'); if(!w||!j) return;
   const max=Math.min(10,Math.max(1,j.max||3)), cur=Math.min(max,Math.max(0,j.cur||0));
   let h=jrReadyHTML(j)+'<label class="fld"><span>Destination</span><input id="jr_dest" placeholder="e.g. the North Slope, above the treeline" value="'+esc(j.dest||'')+'"></label>';
-  h+='<h3 style="margin:12px 0 4px">Legs to arrival</h3><p class="hint" style="margin:0 0 6px">Tap a box to set how far you\'ve come; clearing a vignette also advances one leg.</p><div class="boxes" id="jr_boxes"></div>';
+  h+='<h3 style="margin:12px 0 4px">Legs to arrival</h3><p class="hint" style="margin:0 0 6px">A Journey has 1–6 steps, one Vignette each. Tap a box to set how far you\'ve come; finishing a vignette also moves you on one. Some Vignettes must be overcome before you can go on. Others are over even if you fail and take the Consequences.</p><div class="boxes" id="jr_boxes"></div>';
   h+='<div class="status-meta"><span>Legs</span><select id="jr_max"></select>'+(cur>=max?'<span class="lim-warn" style="color:var(--teal)">✓ Arrived at '+esc(j.dest||'your destination')+'!</span>':'')+'</div>';
   h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — <i>time-passes</i> is a progress status: bump it when a Consequence (or an ignored road Threat) gives time-passes. At tier 4 the Oracle\'s Consequence gets much worse.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>'+((j.time||0)>=4?'<p class="hint" style="color:var(--hind,#b3261e);margin:4px 0 0">⚠ time-passes-4 — things turn much worse.</p>':'');
   h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
@@ -3618,7 +3679,7 @@ function renderJourney(){
   bx.querySelectorAll('[data-leg]').forEach(g=>{ const t=+g.dataset.leg;
     const go=()=>{ const was=j.cur||0; j.cur=(cur===t?t-1:t); save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
     g.addEventListener('click',go); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
-  const sel=$('jr_max'); for(let L=1;L<=10;L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
+  const sel=$('jr_max'); for(let L=1;L<=Math.max(6,max);L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
   sel.onchange=()=>{ j.max=+sel.value; if((j.cur||0)>j.max)j.cur=j.max; save(); renderJourney(); };
   $('jr_dest').oninput=e=>{ j.dest=e.target.value; save(); };
   $('jr_tm').onclick=()=>{ j.time=Math.max(0,(j.time||0)-1); save(); renderJourney(); };
@@ -3629,11 +3690,14 @@ function renderJourney(){
     const row=document.createElement('div'); row.className='tagrow';
     const inp=document.createElement('input'); inp.dataset.bot='jr-vig'; inp.dataset.botI=i; inp.type='text'; inp.placeholder='the challenge this leg (e.g. an icy ford, bandits, a sudden storm)'; inp.value=v.text||''; if(v.done) inp.style.textDecoration='line-through';
     inp.oninput=()=>{ v.text=inp.value; save(); };
-    const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=(v.text||'').trim()||'face this leg of the journey'; startAct(); };
-    const done=document.createElement('button'); done.className='ic'; done.dataset.bot='jr-vig-done'; done.dataset.botI=i; done.dataset.botDone=v.done?'1':''; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'cleared — advance a leg'; done.style.flex='none';
-    done.onclick=()=>{ const was=j.cur||0; if(!v.done){ v.done=true; j.cur=Math.min(max,(j.cur||0)+1); } else v.done=false; save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
+    const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=(v.text||'').trim()||'face this leg of the journey'; startAct(); setHow('quick'); };
+    const done=document.createElement('button'); done.className='ic'; done.dataset.bot='jr-vig-done'; done.dataset.botI=i; done.dataset.botDone=v.done?'1':''; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'overcome — move on a leg'; done.setAttribute('aria-label',done.title); done.style.flex='none';
+    const fin=bad=>{ const was=j.cur||0; if(!v.done){ v.done=true; v.failed=bad; j.cur=Math.min(max,(j.cur||0)+1); } else { v.done=false; v.failed=false; } save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
+    done.onclick=()=>fin(false);
     const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none'; del.onclick=()=>{ j.vignettes.splice(i,1); save(); renderJourney(); };
     row.appendChild(inp); row.appendChild(roll); row.appendChild(done); row.appendChild(del); vw.appendChild(row);
+    if(v.failed) vw.insertAdjacentHTML('beforeend','<p class="sub muted" style="margin:0 0 6px">It went badly, but you moved on.</p>');
+    else if(!v.done && (v.text||'').trim()){ const f=document.createElement('button'); f.className='btn sm ghost'; f.style.marginBottom='6px'; f.dataset.bot='jr-vig-fail'; f.dataset.botI=i; f.textContent='Failed, but you move on'; f.onclick=()=>fin(true); vw.appendChild(f); }
     const rv=v.ref&&jrVig(j,v); if(rv){ const d=document.createElement('details'); d.className='jr-vd'; d.innerHTML='<summary>'+esc(rv.name)+' — what can happen</summary><p class="sub" style="margin:4px 0">'+esc(rv.desc)+'</p>'+rv.cons.map(x=>chConsHTML(x,'')).join(''); vw.appendChild(d); }
   });
   $('jr_addv').onclick=()=>{ (j.vignettes=j.vignettes||[]).push({id:uid(),text:'',done:false}); save(); renderJourney(); };
@@ -3811,8 +3875,11 @@ function drawOracle(O){
       setRes(rows+btns, 'mixed');
       oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
   } else if(oracleSel==='ready'){ drawReadyChallenges(b);
-  } else if(oracleSel==='revel'){
-    b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res;
+  } else if(oracleSel==='revel'){ if(_or.actFor!==S.id){ _or.actFor=S.id; _or.act=actNow(); }
+    b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res+'<div class="ch-lb" style="margin-top:14px">End the act</div><p class="plain">Act '+ROM[_or.act]+' ends when '+ACT_END[_or.act]+'. To close it, roll more dice and keep the two highest.</p><div class="or-acts"><button class="btn sm ghost" data-ea="3">🎲 3 dice</button><button class="btn sm ghost" data-ea="4">🎲 4 dice</button>'+(_or.act<3?'<button class="btn sm ghost" id="or_nextact">Start Act '+ROM[_or.act+1]+'</button>':'')+'</div>';
+    if($('or_nextact')) $('or_nextact').onclick=()=>{ setAct(_or.act+1,true); if(_or.res) delete _or.res.revel; drawOracle(O); toast('Act '+ROM[S.act]+' begins'); };
+    b.querySelectorAll('[data-ea]').forEach(x=>x.onclick=()=>{ const D=Array.from({length:+x.dataset.ea},d6), k=D.slice().sort((p,q)=>q-p), r=''+k[0]+k[1], txt=O.revelations[d66g9(r)]['act'+_or.act];
+      setRes('<b>End of Act '+ROM[_or.act]+' · rolled '+D.join(', ')+' → '+r+'</b><div class="sub">'+esc(txt)+'</div>'); oracleAdd('Revelation · Act '+_or.act, txt); });
     b.querySelectorAll('#or_act button').forEach(btn=>btn.onclick=()=>{ _or.act=+btn.dataset.a; drawOracle(O); });
     $('or_rev').onclick=()=>{ const r=d66(), row=O.revelations[d66g9(r)], txt=row['act'+_or.act];
       setRes('<b>Act '+['','I','II','III'][_or.act]+' · d66 '+r+'</b><div class="sub">'+esc(txt)+'</div>'); oracleAdd('Revelation · Act '+_or.act, txt); };
@@ -3831,18 +3898,18 @@ function chGive(name,tier,el,foe){ if(foe) giveStatusTier(name,tier,'foe',foe); 
   const st=S.statuses.find(x=>(x.owner||'me')===(foe?'foe':'me') && (!foe || (x.target||'')===foe) && x.name.trim().toLowerCase()===name.toLowerCase());
   const msg=(foe||(S.heroName||'Your hero').trim())+' is now '+name+'-'+(st?st.boxes.lastIndexOf(true)+1:tier)+'.'; storyAdd({kind:'conseq',text:msg});
   const row=el&&el.closest?el.closest('.or-acts'):null; if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name;
+function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name; foeAdd(nm,c.src,c.tags||[],c.mighty||[]);
   c.limits.forEach(l=>{ if(l.immune||!l.max) return; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===l.name)) return;
     S.statuses.push({id:uid(),name:l.name,boxes:[false,false,false,false,false,false],limit:Math.min(6,l.max),owner:'foe',target:nm}); });
   (c.statuses||[]).forEach(t=>{ const x=chStatus(t); if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;
     const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
-  save(); renderStatuses(); if(typeof renderAll==='function') renderAll(); oracleAdd('Challenge', nm+' ('+c.roles+') enters the scene'); toast(nm+' added — its Limits are tracked on the Scene tab'); }
+  save(); renderStatuses(); if(typeof renderAll==='function') renderAll(); oracleAdd('Challenge', nm+' ('+c.roles+') enters the scene'); toast(nm+' added — its Limits and tags are on the Scene tab'); }
 function chOptions(C,sel){ const g=[]; C.forEach((x,i)=>{ const k=(x.src||'')+(x.area?' — '+x.area:''); let o=g.find(y=>y.k===k); if(!o) g.push(o={k,i:[]}); o.i.push(i); });
   return g.map(o=>'<optgroup label="'+esc(o.k)+'">'+o.i.map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(C[i].name)+(C[i].addon?' (Add-on)':'')+'</option>').join('')+'</optgroup>').join(''); }
 function drawReadyChallenges(b){
   const C=litmChallenges(); if(!C.length){ b.innerHTML='<p class="hint">No ready-made Challenges loaded.</p>'; return; }
   const sel=Math.min(_or.ch||0,C.length-1), c=C[sel];
-  let h='<h3>Ready-made Challenges</h3><p class="plain" style="margin-top:0">Narrator material from the Core Book and supplements — in solo play you run them yourself. <b>Track this Challenge</b> puts its Limits and starting statuses on the Scene tab.</p>'
+  let h='<h3>Ready-made Challenges</h3><p class="plain" style="margin-top:0">Narrator material from the Core Book and supplements — in solo play you run them yourself. <b>Track this Challenge</b> puts its Limits, tags and starting statuses on the Scene tab; its tags then count on your rolls.</p>'
     +'<label class="fld"><span>Challenge</span><select id="ch_sel" aria-label="Ready-made Challenge">'+chOptions(C,sel)+'</select></label>'
     +'<div class="ch-card" data-bot="challenge" data-bot-name="'+esc(c.name)+'"><div class="ch-hd"><b>'+esc(c.name)+'</b> <span class="muted">'+(c.addon?'+'+'✤'.repeat(c.rating||1)+' Add-on':c.rating?'✤'.repeat(c.rating):'Template')+' · '+esc(c.roles)+'</span></div>'
     +'<div class="sub muted" style="margin-top:2px">'+esc(c.src||'')+(c.page?', p. '+c.page:'')+(c.area?' · '+esc(c.area):'')+'</div>'
@@ -3853,7 +3920,7 @@ function drawReadyChallenges(b){
     +((c.mighty||[]).length?'<div class="ch-lb">Mighty aspect</div><div class="sub">'+c.mighty.map(esc).join(' · ')+'</div>':'')
     +((c.specials||[]).length?'<div class="ch-lb">Special features</div>'+c.specials.map(t=>{ const i=t.indexOf(': '); return '<div class="sub" style="margin-bottom:4px">'+(i>0?'<b>'+esc(t.slice(0,i))+'.</b> '+esc(t.slice(i+2)):esc(t))+'</div>'; }).join(''):'')
     +((c.secrets||[]).length?'<div class="ch-lb">Secrets</div>'+c.secrets.map(t=>'<div class="sub" style="font-style:italic">'+esc(t)+'</div>').join(''):'')+'</div>'
-    +'<div><div class="ch-lb">Threats &amp; consequences</div>'+c.threats.map(t=>(t.name?'<div class="ch-th"><b>'+esc(t.name.toUpperCase())+'</b> '+esc(t.desc)+'</div>':t.desc?'<div class="ch-th"><i>'+esc(t.desc)+'</i></div>':'<div class="ch-th"></div>')+t.cons.map(x=>chConsHTML(x,c.name)).join('')).join('')+'</div></div>'
+    +'<div><div class="ch-lb">Threats &amp; consequences</div>'+c.threats.map((t,ti)=>(t.name?'<div class="ch-th"><b>'+esc(t.name.toUpperCase())+'</b> '+esc(t.desc)+'</div>':t.desc?'<div class="ch-th"><i>'+esc(t.desc)+'</i></div>':'<div class="ch-th"></div>')+(t.desc?'<button class="btn sm ghost" data-bot="ch-threat" onclick="chThreat('+sel+','+ti+')">⚠ Make this Threat</button>':'')+t.cons.map(x=>chConsHTML(x,c.name)).join('')).join('')+'</div></div>'
     +'<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="ch_track" data-bot="ch-track">👹 Track this Challenge</button><button class="btn sm ghost" id="ch_log">📓 Log to journal</button></div></div>'
     +(LITM_DATA.challengeNotes||[]).filter(n=>typeof n==='string'||n.src===c.src).map(n=>'<p class="hint" style="margin-top:10px">'+esc(n.text||n)+'</p>').join('');
   b.innerHTML=h;
@@ -3886,7 +3953,7 @@ function pbAct(cmd,O){ const p=_or.pb;
   else if(cmd==='great+') p.great=Math.min(9,(p.great||0)+1);
   else if(cmd==='great-') p.great=Math.max(0,(p.great||0)-1);
   else if(cmd==='rollcr'){ const r1=()=>1+Math.floor(Math.random()*6);
-      const one=()=> p.phase==='start'?Math.min(r1(),r1()) : p.phase==='end'?Math.max(r1(),r1()) : r1();
+      const act=actNow(), n=crDice(act,p.phase||'mid'); const one=()=> act>1?Math.max(...Array.from({length:n},r1)) : p.phase==='start'?Math.min(r1(),r1()) : p.phase==='end'?Math.max(r1(),r1()) : r1();
       let might=0,cr=0; for(let k=0;k<12;k++){ const r=one(); if(r===6) might++; else { cr=r; break; } } if(!cr) cr=5;
       p.cr=cr; p.might=might; oracleAdd('Profile Builder · CR','CR '+cr+(might?(' (+'+might+' Might)'):'')); }
   else if(cmd==='threat'){ _or.role=p.role; oracleSel='action'; showTab('oracle'); return; }
@@ -3898,7 +3965,8 @@ function pbAct(cmd,O){ const p=_or.pb;
         S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),owner:'foe',target:nm}); });
       pbSts(p).forEach(x=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;   // its own starting condition (not a Limit)
         const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
-      save(); renderStatuses(); toast(nm+' added — its Limits are tracked on the Scene tab'); return; }
+      const tg=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean), mm=pbMighty(p), up=mm.great; foeAdd(nm,'',tg,p.aspects.slice(0,Math.max(mm.total,0)||0).map((a,i)=>(i<up?'Greatness: ':'')+a));
+      save(); renderAll(); toast(nm+' added — its Limits and tags are on the Scene tab'); return; }
   renderPB(O);
 }
 function renderPB(O){
@@ -3917,7 +3985,8 @@ function renderPB(O){
   // 2 · CR
   h+='<div class="pb-card"><div class="fmt-h">2 · Challenge Rating</div>'
     +'<div class="seg sm" id="pb_phase"><button data-ph="start"'+(step==='start'?' class="on"':'')+'>Adventure start</button><button data-ph="mid"'+(step==='mid'?' class="on"':'')+'>Middle</button><button data-ph="end"'+(step==='end'?' class="on"':'')+'>Near end</button></div>'
-    +'<button class="btn sm" data-pb="rollcr" style="margin-top:8px">🎲 Roll CR (d6)</button>'
+    +'<div class="ch-lb">Act of your series</div><div class="seg sm" id="pb_act">'+[1,2,3].map(n=>'<button data-pa="'+n+'"'+(actNow()===n?' class="on"':'')+'>Act '+ROM[n]+'</button>').join('')+'</div><p class="plain">'+(actNow()===1?'Act I rolls as usual.':'Act '+ROM[actNow()]+' is harder: '+crDice(actNow(),step)+(crDice(actNow(),step)>1?' dice here, keep the highest.':' die here.'))+'</p>'
+    +'<button class="btn sm" data-pb="rollcr" style="margin-top:8px">🎲 Roll CR ('+(actNow()>1&&crDice(actNow(),step)>1?crDice(actNow(),step)+'d6, highest':'d6')+')</button>'
     +'<div class="pb-out">'+(cr?('CR <b style="font-size:20px">'+cr+'</b>'+(p.might?(' · +'+p.might+' Might'):'')):'<span class="hint">not rolled yet</span>')+'</div>'
     +pbHelp(pb.steps[1].t)+'</div>';
   // 3 · Limits
@@ -3929,6 +3998,7 @@ function renderPB(O){
   // 4 · Tags & statuses
   h+='<div class="pb-card"><div class="fmt-h">4 · Tags & statuses</div>'
     +(cr?('<div class="pb-out">Give it <b>'+cr+'</b> tag'+(cr===1?'':'s')+' and <b>'+cr+'</b> status tier'+(cr===1?'':'s')+' (its defenses & edge — they weaken Hero actions).</div>'
+      +'<label class="fld" style="margin-top:6px"><span>Its tags (separate with commas)</span><input id="pb_tags" placeholder="e.g. thick hide, keen nose" value="'+esc(p.tags||'')+'"></label>'
       +'<label class="fld" style="margin-top:6px"><span>Its starting statuses (tiers add up to '+cr+')</span><input id="pb_sts" placeholder="e.g. armoured-2, alert-1" value="'+esc(p.sts||'')+'"></label>'
       +'<div class="hint" id="pb_stsum">'+pbStsNote(p)+'</div>'):'<p class="hint">Roll CR first.</p>')
     +pbHelp(pb.steps[3].t)+'</div>';
@@ -3948,6 +4018,8 @@ function renderPB(O){
   if($('pb_name')) $('pb_name').oninput=e=>{ p.name=e.target.value; };
   if($('pb_sts')) $('pb_sts').oninput=e=>{ p.sts=e.target.value; const n=$('pb_stsum'); if(n) n.innerHTML=pbStsNote(p); const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
   b.querySelectorAll('[data-pbasp]').forEach(el=>{ el.onclick=()=>{ const a=el.dataset.pbasp, i=p.aspects.indexOf(a); if(i<0)p.aspects.push(a); else p.aspects.splice(i,1); renderPB(O); }; });
+  b.querySelectorAll('[data-pa]').forEach(el=>{ el.onclick=()=>{ setAct(+el.dataset.pa); renderPB(O); }; });
+  if($('pb_tags')) $('pb_tags').oninput=e=>{ p.tags=e.target.value; };
   b.querySelectorAll('#pb_phase [data-ph]').forEach(el=>{ el.onclick=()=>{ p.phase=el.dataset.ph; renderPB(O); }; });
   b.querySelectorAll('[data-pblim]').forEach(el=>{ el.onchange=()=>{ p.limits[el.dataset.pblim]=el.value; renderPB(O); }; });
   const rs=b.querySelector('[data-pbrole]'); if(rs) rs.onchange=()=>{ p.role=rs.value; const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
@@ -3965,7 +4037,7 @@ function logRollToJournal(){                  // gap #3: log a dice roll into th
   toast('Logged to journal');
 }
 function oracleJump(sel, clickId){           // switch to a given Oracle tool (and optionally fire its roll)
-  oracleSel=sel; showTab('oracle');          // showTab('oracle') re-renders the tab
+  if(ns) nsClose(); oracleSel=sel; showTab('oracle');          // showTab('oracle') re-renders the tab
   if(clickId){ const el=$(clickId); if(el) el.click(); }
 }
 // Turn an Oracle line into something on the sheet: "Hero is X or Y" → a status; an instruction (Scratch…, Create…, ATTACK — …)
@@ -3990,7 +4062,7 @@ function oracleGiveStatus(name, el, tier){
   giveStatusTier(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
   const now=st?st.boxes.lastIndexOf(true)+1:tier, who=(S.heroName||'Your hero').trim(), msg=who+' is now '+name+'-'+now+'.';
   storyAdd({kind:'conseq',text:msg}); if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
+function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } if(ns) nsClose(); showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
 function oracleApplyScene(text){             // gap #5: add a rolled Consequence as a hindering scene tag
   text=(text||'').trim(); if(!text) return;
   S.scene.push({id:uid(),text:text,type:'hindering',scratched:false}); save();
@@ -4084,6 +4156,8 @@ function renderCamp(){
   if(foeSts.length){ h+='<p class="hint" style="margin-top:8px">Foes\' statuses that no longer make sense expire too.</p><div id="camp_foes">'
     +foeSts.map(st=>'<label class="dv-trade"><input type="checkbox" data-fx="'+esc(st.id)+'" aria-label="Expire '+esc(st.name||'status')+'" checked> 👹 '+esc((st.target?st.target+': ':'')+(st.name||'status'))+'-'+(st.boxes.lastIndexOf(true)+1)+'</label>').join('')
     +'</div><button class="btn ghost sm" id="camp_expfoe" style="margin-top:6px">Expire checked statuses</button>'; }
+  const keepG=expirable().filter(g=>/threats|foes|backpack|storyThemes/.test(g[0]));
+  if(keepG.length) h+='<p class="hint" style="margin-top:8px">Used up, worn out or left behind?</p><div id="camp_more">'+keepG.map(g=>g[2].map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+g[0]+'" data-xi="'+esc(a[0])+'"'+(/threats|foes/.test(g[0])?' checked':'')+'> '+esc(a[1])+' <span class="muted">· '+esc(g[1].replace(/ \(.*/,''))+'</span></label>').join('')).join('')+'</div><button class="btn ghost sm" id="camp_expmore" style="margin-top:6px">Expire checked</button>';
   // 2 establish
   h+='<h3 class="camp-h">2 · Establish the place</h3><div class="row" style="align-items:flex-end">'
     +'<label class="fld" style="flex:1;margin:0"><span>A story tag for your camp / haven</span><input id="camp_place" placeholder="e.g. sheltered hollow"></label>'
@@ -4138,6 +4212,8 @@ function renderCamp(){
   };
   if($('camp_expfoe')) $('camp_expfoe').onclick=()=>{ let n=0; body.querySelectorAll('#camp_foes [data-fx]:checked').forEach(cb=>{ const i=S.statuses.findIndex(x=>x.id===cb.dataset.fx); if(i>=0){ S.statuses.splice(i,1); n++; } });
     if(n) campCtx.log.push('Expired '+n+' foe status(es)'); save(); renderAll(); renderCamp(); };
+  if($('camp_expmore')) $('camp_expmore').onclick=()=>{ let n=0; body.querySelectorAll('#camp_more [data-xi]:checked').forEach(c=>{ const k=c.dataset.xk, i=S[k].findIndex(x=>x.id===c.dataset.xi); if(i<0) return; const g=S[k].splice(i,1)[0]; n++; if(k==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===g.name)); });
+    if(n) campCtx.log.push('Expired '+n+' more thing'+(n>1?'s':'')); save(); renderAll(); renderCamp(); };
   $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} const pt={id:uid(),text:v,type:'story',scratched:false}; S.scene.push(pt); (campCtx.placed=campCtx.placed||[]).push(pt.id); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
   $('camp_rest').onclick=campRest;
   if($('camp_restok')) $('camp_restok').onclick=campRestConfirm;
@@ -4324,16 +4400,18 @@ function renderDev(){
     const c=parts.length;
     w.innerHTML=
       '<p class="hint" style="margin:0 0 12px">'+(ex?'“'+esc(th.title||th.type)+'” makes room for a new theme that expands on “'+esc(ex.title||ex.type)+'”: this theme is no more.':devCtx.sac?'The price of your Sacrifice: this theme is <b>replaced</b>. It is no more.':'You betrayed or abandoned this theme\'s Quest, so the theme is <b>replaced</b>: this theme is no more.')+' You <b>mark Promise</b> once'+(c?', plus once for each extra part below':'')+'. The new theme starts <b>nascent</b>: one title tag, a weakness tag and a Quest. The next two times you mark Improve on it, it gains a power tag.</p>'
-      +trade+'<label class="fld" style="margin-top:10px"><span>New theme title (its one power tag for now)</span><input id="dv_ntitle" placeholder="e.g. Searching for a new purpose"></label>'
+      +trade+(S.storyThemes.length?'<label class="fld" style="margin-top:10px"><span>Make a story theme one of your four?</span><select id="dv_adopt"><option value="">No, a brand-new theme</option>'+S.storyThemes.map((x,i)=>'<option value="'+i+'">'+esc(x.name||'Story theme')+'</option>').join('')+'</select></label>':'')+'<label class="fld" style="margin-top:10px"><span>New theme title (its one power tag for now)</span><input id="dv_ntitle" placeholder="e.g. Searching for a new purpose"></label>'
       +'<label class="fld"><span>Theme type / Might</span><select id="dv_ntype">'+typeOptionsHTML(th.type)+'</select></label>'
       +'<label class="fld"><span>Weakness tag</span><input id="dv_nweak" placeholder="e.g. Easily discouraged"></label>'
       +'<label class="fld"><span>Quest</span><input id="dv_nquest" placeholder="A goal, belief, or journey…"></label>'
       +'<div class="dv-gain">Promise to mark: +'+(1+c)+'</div>'
       +'<button class="btn wide" id="dv_replace" style="margin-top:12px">♻ Replace — mark Promise (+'+(1+c)+')</button>';
+    if($('dv_adopt')) $('dv_adopt').onchange=e=>{ const x=S.storyThemes[+e.target.value]; if(e.target.value==='') return; $('dv_ntitle').value=x.name; $('dv_nweak').value=(x.tags.find(t=>t.type==='hindering')||{}).text||''; };
     $('dv_replace').onclick=()=>{
+      const ad=$('dv_adopt')&&$('dv_adopt').value!==''?S.storyThemes[+$('dv_adopt').value]:null;
       const old=th.title||th.type||'A theme';
       const fresh=blankTheme(); fresh.id=th.id;          // keep id so roller references stay valid
-      fresh.title=($('dv_ntitle').value||'').trim(); fresh.power=[]; fresh.nascent=2;   // nascent theme (p.192): title tag, weakness tag and Quest
+      fresh.title=($('dv_ntitle').value||'').trim(); fresh.power=ad?ad.tags.filter(t=>t.type!=='hindering'&&(t.text||'').trim()).map(t=>({id:uid(),text:t.text,scratched:false})):[]; fresh.nascent=2; if(ad) S.storyThemes.splice(S.storyThemes.indexOf(ad),1);   // nascent theme (p.192): title tag, weakness tag and Quest
       fresh.type=$('dv_ntype').value||fresh.type; fresh.weak[0].text=($('dv_nweak').value||'').trim(); fresh.quest=($('dv_nquest').value||'').trim();
       if(ex){ ex.milestone=0; ex.quest=devCtx.expandQuest||ex.quest; }
       devCard('abandon',ex?(ex.title||ex.type)+' expands — “'+(fresh.title||fresh.type)+'” replaces '+old+' (+'+(1+c)+' Promise)':old+(devCtx.sac?' is sacrificed':' is abandoned')+(fresh.title?' — replaced by “'+fresh.title+'”':'')+' (+'+(1+c)+' Promise)');
@@ -4361,19 +4439,19 @@ function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textCon
       +'<div class="seg" id="sac_lvl">'+[1,2,3].map(n=>'<button data-l="'+n+'"'+(f.lvl===n?' class="on"':'')+'>'+SAC[n][0]+'</button>').join('')+'</div>'
       +'<p class="plain" style="margin:8px 0"><b>You pay:</b> '+SAC[f.lvl][1]+'<br><b>You could achieve:</b> '+SAC[f.lvl][2]+'</p>'+(f.lvl<3?thSel:'')
       +'<div class="row" style="align-items:center;gap:10px;margin:8px 0"><span class="muted">Narrator\'s modifier (optional)</span><div class="stepper"><button id="sac_m" aria-label="Lower">−</button><b style="min-width:26px;text-align:center">'+(f.mod>0?'+':'')+f.mod+'</b><button id="sac_p" aria-label="Higher">+</button></div></div>'
-      +'<button class="btn wide" id="sac_roll">🎲 Make the Sacrifice</button><button class="btn ghost wide" id="sac_no" style="margin-top:8px">Walk away</button>';
+      +(S.grace.tier?'<p class="plain">✨ Secret Grace adds +'+S.grace.tier+' to this roll, then starts again.</p>':'')+'<button class="btn wide" id="sac_roll">🎲 Make the Sacrifice</button><button class="btn ghost wide" id="sac_no" style="margin-top:8px">Walk away</button>';
     $('sac_what').oninput=e=>f.what=e.target.value; w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ f.lvl=+b.dataset.l; renderSac(); });
     if($('sac_th')) $('sac_th').onchange=e=>f.th=+e.target.value;
     $('sac_m').onclick=()=>{ f.mod=Math.max(-6,f.mod-1); renderSac(); }; $('sac_p').onclick=()=>{ f.mod=Math.min(6,f.mod+1); renderSac(); };
     $('sac_no').onclick=closeDev;
-    $('sac_roll').onclick=()=>{ const a=d6(), b=d6(), t=a+b+f.mod, k=a===1&&b===1?2:a===6&&b===6?0:t>=10?0:t>=7?1:2;
-      f.res={a,b,t,k,pay:k===0?f.lvl-1:f.lvl,done:false}; const nm=['Miracle','Fate','In Vain'][k];
-      storyAdd({kind:'milestone',icon:'flame',text:(S.heroName||'The Hero')+' makes a '+SAC[f.lvl][0]+' Sacrifice'+(f.what?' to '+f.what:'')+' — '+nm+' ('+a+' + '+b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+' = '+t+')'}); renderSac(); };
+    $('sac_roll').onclick=()=>{ const a=d6(), b=d6(), gr=S.grace.tier, t=a+b+f.mod+gr, k=a===1&&b===1?2:a===6&&b===6?0:t>=10?0:t>=7?1:2;
+      S.grace.tier=0; f.res={a,b,t,k,gr,pay:k===0?f.lvl-1:f.lvl,done:false}; const nm=['Miracle','Fate','In Vain'][k];
+      storyAdd({kind:'milestone',icon:'flame',text:(S.heroName||'The Hero')+' makes a '+SAC[f.lvl][0]+' Sacrifice'+(f.what?' to '+f.what:'')+' — '+nm+' ('+a+' + '+b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+(gr?' + '+gr+' Secret Grace':'')+' = '+t+')'}); renderSac(); };
     return; }
   const R=f.res, nm=['It is a Miracle','It is Fate','In Vain'][R.k], sub=['You succeed, and the price is one level lighter.','You succeed, and pay the full price.','You pay the full price, and nothing comes of it — or it goes terribly wrong.'][R.k];
   const pay=R.pay===0?'<p class="plain">The price: scratch <b>one</b> tag in the relevant theme.</p>':'<p class="plain">The price ('+SAC[R.pay][0]+'): '+SAC[R.pay][1]+'</p>';
   const th=S.themes[f.th]||S.themes[0], tags=[]; if((th.title||'').trim()&&!th._titleScr) tags.push(['tt_'+th.id,th.title]); th.power.forEach(t=>{ if((t.text||'').trim()&&!t.scratched) tags.push([t.id,t.text]); });
-  w.innerHTML='<div class="outcome '+['win','mixed','lose'][R.k]+'"><div class="big">'+nm+'</div><div class="sub">Rolled '+R.a+' + '+R.b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+' = <b>'+R.t+'</b></div><div class="sub">'+sub+'</div></div>'
+  w.innerHTML='<div class="outcome '+['win','mixed','lose'][R.k]+'"><div class="big">'+nm+'</div><div class="sub">Rolled '+R.a+' + '+R.b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+(R.gr?' + '+R.gr+' Secret Grace':'')+' = <b>'+R.t+'</b></div><div class="sub">'+sub+'</div></div>'
     +(R.done?'<p class="plain" style="margin-top:10px">✓ '+esc(R.done)+'</p>':pay
       +(R.pay<3?thSel:'<label class="fld"><span>Name the tier-6 status</span><input id="sac_st" value="'+esc(f.st)+'" placeholder="e.g. killed, transformed, exiled"></label>')
       +(R.pay===0?'<div class="chips" id="sac_one">'+(tags.map(t=>'<button class="chip" data-one="'+esc(t[0])+'">'+esc(t[1])+'</button>').join('')||'<span class="muted">No unscratched tags in this theme — choose another.</span>')+'</div>':'<button class="btn wide" id="sac_pay" style="margin-top:8px">'+(R.pay===1?'Scratch every tag in this theme':R.pay===2?'Replace this theme':'Take the tier-6 status')+'</button>'))
@@ -4461,6 +4539,8 @@ function availableTags(){
   // backpack + scene story tags
   S.backpack.forEach(t=>{ if(t.text.trim() && !t.scratched) out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,single:!!t.single,...BG}); });
   S.scene.forEach(t=>{ if(t.text.trim()) out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,...SG}); });
+  S.storyThemes.forEach(x=>{ const g={grp:'sy'+x.id,gl:x.name||'Story theme',gi:'sparkles'}; if((x.name||'').trim()&&!x.used) out.push({id:x.id,label:x.name,kind:'story',base:1,...g}); x.tags.forEach(t=>{ if((t.text||'').trim()) out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,...g}); }); });
+  S.foes.forEach(f=>f.tags.forEach(t=>out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,foeTag:true,grp:'fo'+f.id,gl:f.name,gi:'skull'})));   // a Challenge's tags usually hinder you (p.107)
   // statuses (your own + foes'; foe ones are marked and only count when tapped)
   S.statuses.forEach(st=>{ const tier=st.boxes.lastIndexOf(true)+1; if(st.name.trim() && tier>0) out.push({id:st.id,label:st.name,kind:'status',tier,foe:(st.owner||'me')==='foe',target:(st.target||'').trim(),...TG}); });
   return out;
@@ -4510,13 +4590,13 @@ function renderRoller(){
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
     if(t.foe) chip.title='Foe status — counts only if you tap it (helpful when it works for your action, hindering when against you).';
     chip.dataset.bot='roll-tag'; chip.dataset.botId=t.id; chip.dataset.botKind=t.kind; chip.dataset.botBase=t.base||0; chip.dataset.botTier=t.tier||0;
-    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botTh=t.thId||''; chip.dataset.botLabel=t.label; chip.dataset.botDipped=isDipped(t)?'1':'';
+    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botTh=t.thId||''; chip.dataset.botLabel=t.label; chip.dataset.botDipped=isDipped(t)?'1':''; chip.dataset.botFoetag=t.foeTag?'1':'';
     chip.setAttribute('role','button'); chip.tabIndex=0; chip.setAttribute('aria-pressed', sel?'true':'false');
     chip.setAttribute('aria-label', t.label+(t.kind==='status'?' (status, tier '+t.tier+')':t.kind==='weak'?' (weakness)':'')+': '+(sel==='help'?(burnId===t.id?'burned, +3':'helpful'):sel==='hind'?'hindering':'not invoked'));
     chip.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleMod(t); } };
     chip.onclick=()=>{ cycleMod(t); };
     // burn flame for helpful non-status tags
-    if(t.kind!=='status' && sel==='help' && !t.single){   // single-use tags can't be burned for Power
+    if(t.kind!=='status' && sel==='help' && !t.single && !t.foeTag){   // single-use tags can't be burned for Power
       const fl=document.createElement('button'); fl.className='burn'; fl.style.cssText='border:none;background:transparent;font-size:14px;padding:13px 13px 13px 15px;margin:-13px -13px -13px -13px';
       fl.textContent = burnId===t.id?'🔥':'🪵'; fl.setAttribute('aria-label',(burnId===t.id?'Unburn ':'Burn ')+t.label+' for +3'); fl.dataset.bot='roll-burn'; fl.dataset.botId=t.id; fl.title='Burn this tag for +3';
       fl.onclick=(e)=>{ e.stopPropagation(); burnId = burnId===t.id?null:t.id; renderRoller(); };
@@ -4535,6 +4615,10 @@ function cycleMod(t){
   const cur=rollMods[t.id];
   if(t.kind==='weak'){ // weakness: off -> hind -> off (it's a penalty)
     rollMods[t.id] = cur==='hind' ? undefined : 'hind';
+  } else if(t.foeTag && t.base<0){
+    rollMods[t.id] = cur==='hind' ? 'help' : cur==='help' ? undefined : 'hind';
+  } else if(t.kind==='power' && t.grp!=='rel' && !cur && powerCapHit()){
+    toast('Only 3 power tags can help one roll (your optional rule)'); return;
   } else if(t.kind==='status'){
     rollMods[t.id] = cur==='help' ? 'hind' : cur==='hind' ? undefined : 'help';
   } else {
@@ -4561,7 +4645,7 @@ function computePower(){
   $('powerNum').textContent=p;
   { const pd=$('powerNum').dataset; pd.botPower=p; pd.botMight=might; pd.botSit=sit; pd.botHelp=helpTags.reduce((a,h)=>a+(h.val||0),0);
     pd.botAg=agAction?(agAction.help.filter(x=>x.on).length-agAction.hind.filter(x=>x.on).length):0; pd.botMode=rollMode; }
-  $('powerNum')._val=p; syncMightMode(); syncTrade(p);
+  $('powerNum')._val=p; syncMightMode(); syncTrade(p); syncHow(); syncMagic();
   const pn=$('powerNum'); if(pn._shown!==undefined && pn._shown!==p){ pn.classList.remove('bump'); void pn.offsetWidth; pn.classList.add('bump'); }
   pn._shown=p; pn.classList.toggle('pos',p>0); pn.classList.toggle('neg',p<0);
   const dp=$('dockPow'); if(dp){ dp.textContent=(p>0?'+':'')+p; dp.className=p>0?'pos':p<0?'neg':''; }
@@ -4580,8 +4664,8 @@ function mightConseq(m){ if(!m) return ''; const x=Math.abs(m)===6; return (m<0?
 function syncMightMode(){ const re=rollMode==='reaction', n=$('mightReact'); if(!n) return; n.style.display=re?'':'none';
   n.innerHTML=re?('In a reaction, Might <b>does not change your Power</b> — it changes the Consequences coming at you. '+(might?mightConseq(might):'Pick a level to see how.')):'';
   document.querySelectorAll('#mightSeg button').forEach(b=>{ const m=+b.dataset.m; b.firstElementChild.textContent=(re?-m:m)>0?'+'+Math.abs(m):m?'−'+Math.abs(m):'0'; }); }
-function syncTrade(p){ const w=$('tradeBox'); if(!w) return; w.style.display=rollMode==='reaction'?'none':'';
-  if(trade<0&&p>2 || trade>0&&p<2 || rollMode==='reaction') trade=0;
+function syncTrade(p){ const w=$('tradeBox'); if(!w) return; w.style.display=rollMode==='reaction'||rollHow==='quick'?'none':'';
+  if(trade<0&&p>2 || trade>0&&p<2 || rollMode==='reaction' || rollHow==='quick') trade=0;
   w.querySelectorAll('[data-tp]').forEach(b=>{ const v=+b.dataset.tp; b.classList.toggle('on',v===trade); b.disabled=v<0?p>2:v>0?p<2:false; });
   $('tradeOut').textContent=trade?'Roll with '+(p+trade)+' Power; on a success spend '+Math.max(1,p-trade)+'.':'Roll and spend the same Power.'; }
 function setTrade(v){ trade=v; computePower(); }
@@ -4609,7 +4693,8 @@ function rollDice(){
   const _usedIds=availableTags().filter(t=>rollMods[t.id]&&t.kind!=='status').map(t=>t.id);
   const _invoked=availableTags().filter(t=>rollMods[t.id]).map(t=>(rollMods[t.id]==='help'?(burnId===t.id?'🔥 ':'+ '):'− ')+t.label);
   const reaction = rollMode==='reaction';
-  const tr=reaction?0:trade, power=computePower()+tr;   // Trade Power: roll with one more/less, spend one less/more (p.158)
+  const tr=reaction?0:trade, power=computePower()+tr, quick=!reaction&&rollHow==='quick';   // Trade Power: roll with one more/less, spend one less/more (p.158)
+  { const no=wayStop(power); if(no){ toast(no); return; } }
   spend=null; $('spendBox').innerHTML='';
   const d1=$('die1'), d2=$('die2');
   d1.classList.add('rolling'); d2.classList.add('rolling');
@@ -4646,7 +4731,8 @@ function rollDice(){
       else if(total>=10){ big='10+ Success'; sub='No Consequences.'; }
       else if(total>=7){ big='7–9 Success & Consequences'; sub='You succeed, but take a hit too.'; }
       else { big='6− Consequences'; sub='The action fails and you take the hit.'; }
-      if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
+      if(quick) detail='<div class="sub">Quick outcome — no Power to spend.</div>';
+      else if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
         detail='<div class="sub"><b>'+sp+' Power</b> to spend on Effects'+(power-2*tr<=0?' (Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
         if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck — accept Consequences for +1 Power</button></div>';
         openSpend(sp,false); }
@@ -4680,14 +4766,15 @@ function rollDice(){
     if(dbl6) setTimeout(()=>celebrate($('outcomeBox')),60);
     const ocIc = {win: reaction?'shield':'trophy', mixed:'scale', lose:'triangle-alert'}[cls];
     bridge+='<button class="btn wide back-story" data-bot="back-to-story" onclick="showTab(\'journal\')">📜 Back to the story</button>';
-    $('outcomeBox').innerHTML = '<div class="outcome '+cls+crit+'" data-bot="roll-result" data-bot-d1="'+r1+'" data-bot-d2="'+r2+'" data-bot-power="'+power+'" data-bot-total="'+total+'" data-bot-tier="'+tier+'" data-bot-reaction="'+(reaction?'1':'')+'" data-bot-trade="'+tr+'" data-bot-spend="'+(spend?spend.total:0)+'" data-bot-beyondluck="'+(hasQuintessence('Beyond Luck')?'1':'')+'" data-bot-burned="'+esc(_burnedId||'')+'"><div class="oc-ic">'+icoSVG(ocIc)+'</div><div class="big">'+big+'</div>'
+    $('outcomeBox').innerHTML = '<div class="outcome '+cls+crit+'" data-bot="roll-result" data-bot-d1="'+r1+'" data-bot-d2="'+r2+'" data-bot-power="'+power+'" data-bot-total="'+total+'" data-bot-tier="'+tier+'" data-bot-reaction="'+(reaction?'1':'')+'" data-bot-trade="'+tr+'" data-bot-quick="'+(quick?'1':'')+'" data-bot-spend="'+(spend?spend.total:0)+'" data-bot-beyondluck="'+(hasQuintessence('Beyond Luck')?'1':'')+'" data-bot-burned="'+esc(_burnedId||'')+'"><div class="oc-ic">'+icoSVG(ocIc)+'</div><div class="big">'+big+'</div>'
       + '<div class="sub">Rolled '+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' Power = <b>'+total+'</b></div>'
       + '<div class="sub">'+sub+'</div>'+detail+weakNote+blNote+agNote+burnNote+bridge+'</div>';
     rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero'});
-    const _te=storyAdd({kind:'turn', reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
+    const paid=wayPay(power); if(paid) $('outcomeBox').querySelector('.sub').insertAdjacentHTML('afterend','<div class="sub">✨ '+esc(paid)+'</div>');
+    const _te=storyAdd({kind:'turn', quick, magic:paid, used:_usedIds, ask:reaction?[]:S.threats.filter(t=>(t.text||'').trim()).map(t=>t.id).concat(S.statuses.filter(x=>x.grows&&(x.owner||'me')==='me'&&x.boxes.some(Boolean)).map(x=>x.id)), reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
     _te.text=draftProse(_te); _pendingIntent=''; if(spend) spend._entryId=_te.id; save();
     rolls=rolls.slice(0,40); saveRolls(); renderRollHist();
-    if(burnNote){ save(); renderThemes(); renderFellowship(); renderRel(); renderBackpack(); renderScene(); renderRoller(); }
+    if(burnNote){ save(); renderThemes(); renderFellowship(); renderRel(); renderBackpack(); renderScene(); renderNarr(); renderRoller(); }
     wirePushLuck();
     $('outcomeBox').querySelectorAll('[data-markimp]').forEach(b=>b.onclick=()=>{ const id=b.dataset.markimp, th=id==='fel'?S.fellowship:S.themes.find(x=>x.id===id); if(!th) return;
       if(th.grow>0){ if(th.grow<2 && (th.improve||0)<3) b.disabled=true; openDev(th,'grow',()=>{ renderThemes(); renderFellowship(); }); return; }
@@ -4696,7 +4783,7 @@ function rollDice(){
     const of=$('outcomeFlash'); if(of){ of.className='oc-flash '+cls+(crit||''); of.innerHTML='<div class="ocf-in"><div class="ocf-ic">'+icoSVG(ocIc)+'</div><div class="ocf-big">'+big+'</div><div class="ocf-sub">'+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' = '+total+'</div></div>';
       requestAnimationFrame(()=>of.classList.add('show')); clearTimeout(of._t); of._t=setTimeout(()=>of.classList.remove('show'), document.body.classList.contains('rm')?900:1500); }
     dipped=reaction?[]:_usedIds; trade=0;
-    rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; renderRoller();   // the next action starts fresh
+    rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; rollHow='detailed'; renderRoller();   // the next action starts fresh
     if(typeof tourOnRoll==='function') tourOnRoll(tier);
     if(typeof coachOnRoll==='function') coachOnRoll(tier);
     kbFocusIn($('outcomeBox'));
@@ -4712,6 +4799,7 @@ function scratchTagById(id){
   if(!label){ const t=S.fellowship.power.find(x=>x.id===id); if(t){ t.scratched=true; label=t.text; } }
   if(!label){ const i=S.backpack.findIndex(x=>x.id===id); if(i>=0){ label=S.backpack[i].text; S.backpack.splice(i,1); } }   // a scratched story tag is removed (p.76)
   if(!label){ const i=S.scene.findIndex(x=>x.id===id); if(i>=0){ label=S.scene[i].text; S.scene.splice(i,1); } }
+  if(!label) S.storyThemes.forEach(x=>{ if(x.id===id){ x.used=true; label=x.name; } const i=x.tags.findIndex(t=>t.id===id); if(i>=0) label=x.tags.splice(i,1)[0].text; });
   if(!label){ const r=(S.relationships||[]).find(x=>x.id===id); if(r){ r.scratched=true; label=r.tag; } }
   return label;
 }
@@ -4747,7 +4835,7 @@ function giveStatusTier(name,tier,owner,target,exact){
   // and a foe's 'wounded' — and two different foes' — stay distinct.
   let st=S.statuses.find(s=>s.name.trim().toLowerCase()===name.trim().toLowerCase()
     && (s.owner||'me')===owner && (owner!=='foe' || (s.target||'').trim().toLowerCase()===target.toLowerCase()));
-  if(!st){ st={id:uid(),name:name,boxes:[false,false,false,false,false,false],limit:owner==='foe'?4:5,owner:owner,target:target}; S.statuses.push(st); }
+  if(!st){ st={id:uid(),name:name,boxes:[false,false,false,false,false,false],limit:owner==='foe'?4:heroLim(),owner:owner,target:target}; S.statuses.push(st); }
   let b=tier-1; while(b<6 && st.boxes[b]) b++;   // spill right if the box is taken
   if(b<6) st.boxes[b]=true;
   renderStatuses(); save();
@@ -5355,7 +5443,7 @@ function curScene(){ if(!S) return null; const ch=curChapter(); if(!ch.scenes.le
 function storyFind(id){ for(const ch of storyEnsure().chapters) for(const sc of ch.scenes) for(const e of sc.entries) if(e.id===id) return e; return null; }
 function storyAdd(e, quiet){ if(!S) return e; e.id=e.id||uid(); e.t=e.t||Date.now(); curScene().entries.push(e); if(!quiet) save(); renderStory(); return e; }
 function storyNewScene(){ const ch=curChapter(); const n=ch.scenes.length+1;
-  ch.scenes.push({id:uid(),title:'Scene '+n,stakes:'',t:Date.now(),entries:[]});
+  ch.scenes.push({id:uid(),title:'Scene '+n,stakes:'',t:Date.now(),entries:[],askExp:expirable().some(g=>/threats|foes|scene|statuses/.test(g[0]))});
   if(S.sceneBoard){ S.sceneBoard.stakes=''; S.sceneBoard.step=0; } save(); renderStory(); renderSceneBoard();
   setTimeout(()=>{ const h=document.querySelector('#storyFeed .sc-hd:last-of-type .sc-title'); if(h){ h.focus(); try{ document.execCommand('selectAll',false,null); }catch(e){} } },60); }
 function storyNewChapter(){ const st=storyEnsure(); const n=st.chapters.filter(c=>/^Chapter \d+$/.test(c.title)).length+1;
@@ -5378,10 +5466,12 @@ function storyNextHTML(){
     h='<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
       +((spend && spend.remaining>0 && !spend._camp)?'<button data-bot="next-spend" onclick="storyGoSpend()">✨ Spend '+spend.remaining+' Power</button>':'')
       +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>'
-      +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button></div></div>';
+      +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'</div></div>';
   } else if(last && last.kind==='turn' && spend && spend.remaining>0 && !spend._camp){
     h='<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button></div></div>';
   }
+  h+=askHTML();
+  if(sc && sc.askExp && !ents.length && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
   if(_campConseq) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
     +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
@@ -5406,7 +5496,7 @@ function entryHTML(e){
       +'<div class="se-mech"><span class="se-dice">'+(e.dice||[]).map(dieSVG).join('')+'</span><b>'+(e.total!=null?e.total:'')+'</b>'
       +'<span class="se-tier">'+(e.reaction?'🛡 ':'')+esc(e.big||tierLbl)+'</span></div>'
       +((e.tags&&e.tags.length)?'<div class="se-tags">'+e.tags.map(t=>'<span class="'+(t[0]==='−'?'h':'')+'">'+esc(t)+'</span>').join('')+'</div>':'')
-      +((e.effects&&e.effects.length)?'<div class="se-fx">✨ '+e.effects.map(esc).join(' · ')+'</div>':'')+'</article>';
+      +(e.magic?'<div class="se-fx">✨ '+esc(e.magic)+'</div>':'')+((e.effects&&e.effects.length)?'<div class="se-fx">✨ '+e.effects.map(esc).join(' · ')+'</div>':'')+'</article>';
   }
   if(e.kind==='oracle'){
     const parts=String(e.result||'').split(' | ');
@@ -5479,6 +5569,184 @@ function cmpAsk(){
 }
 (function(){ const t=$('cmpText'); if(t){ t.addEventListener('input',cmpGrow); t.addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); cmpAct(); } }); } })();
 
+// ============================================================
+//  NARRATOR RULES (Core Book Vol. II) — Threats, weaknesses as Consequences, tracked Challenges, story themes,
+//  expiring between scenes, the series (acts, Fronts, Secret Grace) and Ways of Magic. One sheet, #nsOverlay, drawn by kind.
+// ============================================================
+let ns=null, rollHow='detailed', magicOn=false;
+const NS_DRAW={};   // kind -> draws the sheet and returns {t:title, h:html, wire?:fn}
+function nsOpen(k,o){ closeOverlays(); ns=Object.assign({k},o||{}); nsDraw(); $('nsOverlay').classList.add('show'); }
+function nsClose(){ $('nsOverlay').classList.remove('show'); if(!ns) return; ns=null; renderAll(); }
+function nsDraw(){ if(!ns) return; const r=NS_DRAW[ns.k](); $('nsTitleT').textContent=r.t; $('nsBody').innerHTML=r.h; if(r.wire) r.wire($('nsBody')); }
+const jq=s=>"'"+esc(String(s)).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
+function renderNarr(){ renderThreats(); renderFoes(); renderStoryThemes(); syncMagic(); }
+
+// ----- Threats (pp.28, 34): dealt with, or they happen — even after a success -----
+function addThreat(text,from,cons){ S.threats.push({id:uid(),text:text||'',from:from||'',cons:cons||[]}); save(); renderThreats(); renderStage(); }
+function newThreat(){ if(addTwice('newThreat')) return; addThreat(''); const r=$('threatList').querySelectorAll('input'); if(r.length) r[r.length-1].focus(); }
+function renderThreats(){ const w=$('threatList'); if(!w) return;
+  w.innerHTML=S.threats.map(t=>'<div class="nr-item" data-bot="threat" data-bot-id="'+t.id+'" data-bot-text="'+esc(t.text)+'"><input type="text" data-thr="'+t.id+'" aria-label="Threat" placeholder="what is about to happen? (e.g. the bridge is giving way)" value="'+esc(t.text)+'">'+(t.from?'<div class="sub muted">'+esc(t.from)+'</div>':'')
+    +'<div class="or-acts"><button class="btn sm ghost" data-bot="threat-done" data-bot-id="'+t.id+'" onclick="threatDone('+jq(t.id)+')">✓ Dealt with</button><button class="btn sm ghost" data-bot="threat-hit" data-bot-id="'+t.id+'" onclick="threatHit('+jq(t.id)+')">⚡ It happens</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">No Threats right now.</p>';
+  w.querySelectorAll('[data-thr]').forEach(i=>i.oninput=()=>{ const t=S.threats.find(x=>x.id===i.dataset.thr); if(t){ t.text=i.value; save(); } });
+  const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Threat'+(T.length>1?'s':'')+':</b> '+T.map(t=>esc(t.text)).join(' · ')+'<br>If your action doesn\'t deal with it, it happens — even if you succeed.':''; } }
+function threatDone(id){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0]; save(); renderThreats(); renderStage(); renderStory(); toastUndo('Threat dealt with'+(t.text?': “'+t.text+'”':'')+'.'); }
+function threatHit(id){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0];
+  storyAdd({kind:'conseq',text:(t.text||'A Threat')+(/[.!?…]$/.test(t.text)?'':' —')+' nobody stopped it.'}); renderStage(); nsOpen('conseq',{title:'The Threat happens',from:t.from,cons:t.cons,intro:'“'+(t.text||'The Threat')+'” What does it do?'}); }
+// what a Challenge can do: its own Consequences, or roll / write one
+NS_DRAW.conseq=()=>({t:ns.title, h:'<p class="plain" style="margin-top:0">'+esc(ns.intro)+'</p>'+(ns.cons||[]).map(x=>chConsHTML(x,ns.from||'')).join('')
+  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>':'')+'<button class="btn sm ghost" onclick="nsClose();showTab(\'journal\');cmpPrime(\'conseq\')">✍ Write it</button></div>'
+  +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, roll a 🛡 Reaction to lessen it.</p><button class="btn wide" style="margin-top:10px" onclick="nsClose()">Done</button>'});
+
+// after an action: what was still hanging over you?
+function lastTurn(){ const E=(curScene()||{entries:[]}).entries; for(let i=E.length-1;i>=0;i--) if(E[i].kind==='turn') return E[i].reaction?null:E[i]; return null; }
+function askDrop(id){ const e=lastTurn(); if(e&&e.ask) e.ask=e.ask.filter(x=>x!==id); save(); renderStory(); }
+function growUp(id){ const st=S.statuses.find(x=>x.id===id); if(!st) return; const t=st.boxes.lastIndexOf(true)+1; if(t<6) st.boxes[t]=true; const n=Math.min(6,t+1);
+  storyAdd({kind:'conseq',text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>=statusLimit(st)?' — Limit reached':'')); }
+function askHTML(){ const e=lastTurn(); if(!e) return ''; let h='';
+  (e.ask||[]).forEach(id=>{ const t=S.threats.find(x=>x.id===id), st=S.statuses.find(x=>x.id===id), n=st?st.boxes.lastIndexOf(true)+1:0;
+    if(t) h+='<div class="nx-card" data-bot="ask-threat"><div class="nx-h">⚠️ Did that deal with the Threat?</div><p class="plain" style="margin:0 0 8px">“'+esc(t.text||'…')+'”'+(e.tier!=='lose'?' — a success aimed at it stops it; so does an extra feat.':'')+'</p><div class="nx-btns"><button onclick="threatDone('+jq(id)+')">✓ Yes</button><button data-bot="ask-hit" onclick="threatHit('+jq(id)+')">⚡ No, it happens</button><button class="gh" onclick="askDrop('+jq(id)+')">Not yet</button></div></div>';
+    else if(st && n) h+='<div class="nx-card" data-bot="ask-grow"><div class="nx-h">⏳ '+esc(st.name)+'-'+n+' gets worse by itself</div><div class="nx-btns"><button data-bot="grow-up" onclick="growUp('+jq(id)+')">It rises to '+Math.min(6,n+1)+'</button><button class="gh" onclick="askDrop('+jq(id)+')">I acted on it</button></div></div>'; });
+  const E=curScene().entries, last=E.filter(x=>x.kind!=='milestone').pop();
+  if(last===e && !e.weakHit && weakTags().length) h+='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
+  return h; }
+
+// ----- A weakness tag invoked for Consequences (p.35) -----
+function weakTags(){ const out=[]; S.themes.concat([S.fellowship]).forEach(th=>(th.weak||[]).forEach(w=>{ if((w.text||'').trim()) out.push({id:w.id,text:w.text,th}); })); return out; }
+NS_DRAW.weak=()=>{ const e=lastTurn(), used=(e&&e.used)||[], W=weakTags();
+  return {t:'A weakness gets in the way', h:'<p class="plain" style="margin-top:0">One of your weaknesses explains why things go wrong — even if you just succeeded. Pick one that fits. Its theme <b>marks Improve</b>. (An extra feat could have prevented it.)</p>'
+    +(W.length?W.map(w=>{ const u=used.indexOf(w.id)>=0; return '<button class="btn wide ghost nr-pick" data-bot="weak-pick" data-bot-id="'+w.id+'"'+(u?' disabled':'')+' onclick="weakHit('+jq(w.id)+')">▼ '+esc(w.text)+'<small>'+esc(w.th.title||w.th.type)+(u?' · already counted in that roll':'')+'</small></button>'; }).join(''):'<p class="muted">Your Hero has no weakness tags yet.</p>')
+    +'<button class="btn ghost wide" style="margin-top:10px" onclick="nsClose()">Never mind</button>'}; };
+function weakHit(id){ const w=weakTags().find(x=>x.id===id); if(!w) return; const e=lastTurn(), mk=markImprove(w.th); if(e) e.weakHit=id; if(dipped.indexOf(id)<0) dipped.push(id);
+  storyAdd({kind:'conseq',text:'▼ '+w.text+' gets in the way.'}); renderThemes(); renderFellowship();
+  const go=()=>nsOpen('conseq',{title:'▼ '+w.text,from:'',cons:[],intro:'Improve marked on “'+(w.th.title||w.th.type)+'”. What goes wrong because of it?'});
+  if(mk){ nsClose(); openDev(w.th,mk==='grow'?'grow':'improve',renderAll); } else go(); }
+
+// ----- Challenges in the scene (p.107): their tags count on your rolls, their Might sets Favored / Imperiled -----
+function foeProfile(f){ return litmChallenges().find(c=>c.name===f.name && (c.src||'')===(f.src||'')); }
+function mightAspect(m){ const g=/^Greatness:\s*/.test(m), t=m.replace(/^Greatness:\s*/,''), v=/^(.*?)\s*\((.+)\)\s*$/.exec(t); return {lvl:g?3:2,name:v?v[1]:t,vul:v?v[2]:''}; }
+function foeAdd(name,src,tags,mighty){ let f=S.foes.find(x=>x.name===name); if(f) return f;
+  f={id:uid(),name,src:src||'',tags:tags.map(t=>({id:uid(),text:t,type:'hindering'})),might:mighty||[]}; S.foes.push(f); return f; }
+function renderFoes(){ const w=$('foeList'); if(!w) return; $('foeBox').style.display=S.foes.length?'':'none';
+  w.innerHTML=S.foes.map(f=>{ const c=foeProfile(f); return '<div class="nr-item" data-bot="foe" data-bot-name="'+esc(f.name)+'" data-bot-tags="'+f.tags.length+'"><b>👹 '+esc(f.name)+'</b>'
+    +'<div class="nr-tags">'+f.tags.map(t=>'<span class="modchip '+(t.type==='hindering'?'hind':'help')+'"><button type="button" onclick="foeFlip('+jq(f.id)+','+jq(t.id)+')" aria-label="'+esc(t.text)+': '+(t.type==='hindering'?'hinders you':'helps you')+' — flip">'+esc(t.text)+' '+(t.type==='hindering'?'−1':'+1')+'</button><button type="button" aria-label="Remove '+esc(t.text)+'" onclick="foeCut('+jq(f.id)+','+jq(t.id)+')">✕</button></span>').join('')
+    +'<button class="modchip" type="button" onclick="foeTag('+jq(f.id)+')">＋ tag</button></div>'
+    +(f.might.length?'<div class="sub"><b>Mighty:</b> '+f.might.map(m=>{ const a=mightAspect(m); return esc(a.name)+' ('+MIGHT_NAMES[a.lvl]+(a.vul?'; vulnerable: '+esc(a.vul):'')+')'; }).join(' · ')+'</div>':'')
+    +'<div class="or-acts"><button class="btn sm ghost" data-bot="foe-threat" onclick="nsOpen(\'foethreat\',{id:'+jq(f.id)+'})">⚠ Make a Threat</button>'+(c?'<button class="btn sm ghost" onclick="foeStrike('+jq(f.id)+')">⚡ It strikes</button>':'')+'<button class="btn sm ghost" data-bot="foe-gone" onclick="foeGone('+jq(f.id)+')">✓ Overcome or gone</button></div></div>'; }).join('');
+  const m=$('foeMight'), A=[]; S.foes.forEach(f=>f.might.forEach(x=>A.push([f,mightAspect(x)]))); if(!m) return; m.style.display=A.length?'':'none';
+  m.innerHTML=A.length?'<p class="plain">Does your action go up against one of these? Tap it, then say what Might you bring.</p><div class="nr-tags">'+A.map(([f,a])=>'<button type="button" class="modchip" onclick="foeTask('+a.lvl+')">👹 '+esc(f.name)+': '+esc(a.name)+' — '+MIGHT_NAMES[a.lvl]+(a.vul?' <small>(not if: '+esc(a.vul)+')</small>':'')+'</button>').join('')+'</div>':''; }
+function foeTask(l){ mightCmp.task=l; computeMightCmp(); const d=$('mhTask').closest('details'); d.classList.add('has'); d.open=true; try{ d.scrollIntoView({block:'center'}); }catch(e){} }
+function foeFlip(f,t){ const x=S.foes.find(a=>a.id===f), y=x&&x.tags.find(a=>a.id===t); if(!y) return; y.type=y.type==='hindering'?'story':'hindering'; save(); renderFoes(); }
+function foeCut(f,t){ const x=S.foes.find(a=>a.id===f), i=x?x.tags.findIndex(a=>a.id===t):-1; if(i<0) return; const g=x.tags.splice(i,1)[0]; save(); renderFoes(); toastUndo('“'+g.text+'” removed.'); }
+function foeTag(f){ nsOpen('foetag',{id:f}); }
+NS_DRAW.foetag=()=>({t:'New tag on this Challenge', h:'<label class="fld"><span>Tag</span><input id="ns_ft" placeholder="e.g. behind a shield wall"></label><button class="btn wide" id="ns_fa">Add</button>',
+  wire:()=>{ $('ns_ft').focus(); $('ns_fa').onclick=()=>{ const v=$('ns_ft').value.trim(), f=S.foes.find(x=>x.id===ns.id); if(!v||!f){ $('ns_ft').focus(); return; } f.tags.push({id:uid(),text:v,type:'hindering'}); save(); nsClose(); }; }});
+function foeGone(id){ const i=S.foes.findIndex(x=>x.id===id); if(i<0) return; const f=S.foes.splice(i,1)[0]; S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&(s.target||'')===f.name)); S.threats=S.threats.filter(t=>t.from!==f.name);
+  storyAdd({kind:'milestone',icon:'flag',text:f.name+' is out of the scene'}); renderAll(); toastUndo(f.name+' is out of the scene.'); }
+function foeCons(f){ const c=foeProfile(f); return c?[].concat(...c.threats.map(t=>t.cons)):[]; }
+function foeStrike(id){ const f=S.foes.find(x=>x.id===id); if(!f) return; nsOpen('conseq',{title:'👹 '+f.name+' strikes',from:f.name,cons:foeCons(f),intro:'Attack of Opportunity: your action gave it an opening, so it can hit back even without a Threat first. Pick what it does.'}); }
+NS_DRAW.foethreat=()=>{ const f=S.foes.find(x=>x.id===ns.id)||{name:'',tags:[]}, c=foeProfile(f), T=c?c.threats.filter(t=>t.desc):[];
+  return {t:'⚠ '+f.name+' makes a Threat', h:'<p class="plain" style="margin-top:0">What is it about to do? Your next action can stop it. If nothing does, its Consequences follow.</p>'
+    +T.map((t,i)=>'<button class="btn wide ghost nr-pick" data-bot="threat-pick" data-i="'+i+'">'+esc(t.desc)+(t.name?'<small>'+esc(t.name)+'</small>':'')+'</button>').join('')
+    +(T.length>1?'<button class="btn wide" id="ns_tr">🎲 Pick one for me</button>':'')
+    +'<label class="fld" style="margin-top:12px"><span>Or write your own</span><input id="ns_tt" placeholder="e.g. it lowers its horns and charges"></label><button class="btn wide ghost" id="ns_ta">Make this Threat</button>',
+    wire:w=>{ const mk=t=>{ addThreat(t.desc,f.name,t.cons); nsClose(); toast('Threat made: '+t.desc); };
+      w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>mk(T[+b.dataset.i])); if($('ns_tr')) $('ns_tr').onclick=()=>mk(T[Math.floor(Math.random()*T.length)]);
+      $('ns_ta').onclick=()=>{ const v=$('ns_tt').value.trim(); if(!v){ $('ns_tt').focus(); return; } mk({desc:v,cons:[]}); }; }}; };
+function chThreat(i,j){ const c=litmChallenges()[i], t=c&&c.threats[j]; if(!t) return; addThreat(t.desc||t.name,c.name,t.cons); toast('Threat made — it is on the Scene tab and in your next action'); }
+
+// ----- Story themes (Vol. I p.165, Vol. II pp.38–42): story tags kept together -----
+function renderStoryThemes(){ const w=$('stList'); if(!w) return;
+  w.innerHTML=S.storyThemes.map(x=>'<div class="nr-item" data-bot="story-theme" data-bot-name="'+esc(x.name)+'"><div class="nr-tags"><button type="button" class="modchip help'+(x.used?' dipped':'')+'" onclick="sthEdit('+jq(x.id)+')"><b>'+esc(x.name||'Unnamed')+'</b></button>'
+    +x.tags.map(t=>'<span class="modchip '+(t.type==='hindering'?'hind':'help')+'">'+(t.type==='hindering'?'▼ ':'')+esc(t.text)+'</span>').join('')+'</div><div class="or-acts"><button class="btn sm ghost" onclick="sthEdit('+jq(x.id)+')">✎ Edit</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">None yet.</p>'; }
+function sthEdit(id){ nsOpen('sth',{id}); }
+function sthNew(){ nsOpen('sthnew'); }
+NS_DRAW.sthnew=()=>{ const C=((typeof LITM_DATA!=='undefined'&&LITM_DATA.companions)||[]), B=S.backpack.filter(t=>(t.text||'').trim());
+  return {t:'New story theme', h:'<p class="plain" style="margin-top:0">A special item, friend or blessing with details of its own. Usually a name, two good tags and one flaw. Each tag counts on your rolls.</p><button class="btn wide" data-mk="n">Start blank</button>'
+    +(B.length?'<div class="ch-lb">Build on something in your backpack</div>'+B.map((t,i)=>'<button class="btn wide ghost nr-pick" data-mk="b'+i+'">'+esc(t.text)+'</button>').join(''):'')
+    +(C.length?'<div class="ch-lb">Or take a companion (Hearts of Ravensdale)</div>'+C.map((c,i)=>'<button class="btn wide ghost nr-pick" data-mk="c'+i+'">'+esc(c.name)+'<small>'+esc(c.power.join(' · '))+' · ▼ '+esc(c.weak.join(', '))+'</small></button>').join(''):''),
+    wire:w=>w.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mk, i=+k.slice(1), T=(t,ty)=>({id:uid(),text:t,type:ty||'story'}); let x={id:uid(),name:'',tags:[T(''),T(''),T('','hindering')]};
+      if(k[0]==='b'){ const t=B[i]; x.name=t.text; S.backpack.splice(S.backpack.indexOf(t),1); } if(k[0]==='c'){ const c=C[i]; x={id:uid(),name:c.name,tags:c.power.map(t=>T(t)).concat(c.weak.map(t=>T(t,'hindering')))}; }
+      S.storyThemes.push(x); save(); ns={k:'sth',id:x.id}; nsDraw(); })}; };
+NS_DRAW.sth=()=>{ const x=S.storyThemes.find(a=>a.id===ns.id)||{name:'',tags:[]};
+  return {t:x.name||'Story theme', h:'<label class="fld"><span>What is it?</span><input id="ns_sn" value="'+esc(x.name)+'" placeholder="e.g. Old lantern"></label>'+(x.used?'<div class="or-acts"><button class="btn sm ghost" id="ns_su">The name tag is scratched — recreate it</button></div>':'')+'<div class="ch-lb">Its tags</div><div id="ns_sl" class="taglist"></div><div class="row" style="gap:8px"><button class="btn sm ghost" id="ns_sp">＋ Good tag</button><button class="btn sm ghost" id="ns_sf">＋ Flaw</button></div>'
+    +'<p class="hint" style="margin-top:12px">These are story tags: scratched means gone, and they can expire at Camp. The next time you replace one of your four themes, this can take its place.</p><button class="btn wide" style="margin-top:8px" onclick="nsClose()">Done</button><button class="btn wide ghost danger-text" id="ns_sd" style="margin-top:8px">Remove this story theme</button>',
+    wire:()=>{ const L=$('ns_sl'); x.tags.forEach((t,i)=>L.appendChild(tagRow(t,'story',null,()=>{ t.type=t.type==='hindering'?'story':'hindering'; save(); nsDraw(); },()=>{ x.tags.splice(i,1); save(); nsDraw(); },v=>{ t.text=v; save(); })));
+      $('ns_sn').oninput=e=>{ x.name=e.target.value; save(); }; const ad=ty=>{ x.tags.push({id:uid(),text:'',type:ty}); save(); nsDraw(); };
+      $('ns_sp').onclick=()=>ad('story'); $('ns_sf').onclick=()=>ad('hindering'); if($('ns_su')) $('ns_su').onclick=()=>{ x.used=false; save(); nsDraw(); };
+      $('ns_sd').onclick=()=>{ S.storyThemes.splice(S.storyThemes.indexOf(x),1); save(); nsClose(); toastUndo('“'+(x.name||'Story theme')+'” removed.'); }; }}; };
+
+// ----- Short-lived things expire when a scene is set again (p.21) -----
+function expirable(){ const tr=st=>st.boxes.lastIndexOf(true)+1;
+  return [['threats','Threats',S.threats.map(t=>[t.id,t.text||'Threat'])],['foes','Challenges (with their Limits and statuses)',S.foes.map(f=>[f.id,f.name])],['scene','Scene tags',S.scene.filter(t=>(t.text||'').trim()).map(t=>[t.id,t.text])],
+    ['statuses','Statuses',S.statuses.filter(s=>(s.name||'').trim()&&!S.foes.some(f=>(s.owner||'me')==='foe'&&f.name===s.target)).map(s=>[s.id,((s.owner||'me')==='foe'?'👹 '+(s.target?s.target+': ':''):'')+s.name+(tr(s)?'-'+tr(s):'')])],['backpack','Backpack',S.backpack.filter(t=>(t.text||'').trim()).map(t=>[t.id,t.text])],['storyThemes','Story themes',S.storyThemes.map(t=>[t.id,t.name||'Story theme'])]].filter(g=>g[2].length); }
+NS_DRAW.expire=()=>{ const G=expirable().filter(g=>!/backpack|storyThemes/.test(g[0]));   // those are reviewed at Camp (Vol. I p.180)
+  return {t:'What has passed?', h:'<p class="plain" style="margin-top:0">Tick what no longer makes sense: the fog has lifted, you got back on your feet, the danger is behind you.</p>'
+    +(G.map(([k,l,A])=>'<div class="ch-lb">'+l+'</div>'+A.map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+k+'" data-xi="'+esc(a[0])+'"'+(k==='threats'?' checked':'')+'> '+esc(a[1])+'</label>').join('')).join('')||'<p class="muted">Nothing here can expire.</p>')
+    +'<button class="btn wide" id="ns_xo" data-bot="expire-ok" style="margin-top:12px">Let the ticked ones go</button><button class="btn wide ghost" style="margin-top:8px" onclick="nsClose()">Keep everything</button>',
+    wire:w=>$('ns_xo').onclick=()=>{ let n=0; w.querySelectorAll('[data-xi]:checked').forEach(c=>{ const k=c.dataset.xk, i=S[k].findIndex(x=>x.id===c.dataset.xi); if(i<0) return; const g=S[k].splice(i,1)[0]; n++; if(k==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===g.name)); });
+      const sc=curScene(); if(sc) sc.askExp=false; save(); nsClose(); if(n) toastUndo(n+' thing'+(n>1?'s':'')+' expired.'); }}; };
+function expLater(){ const sc=curScene(); if(sc) sc.askExp=false; save(); renderStory(); }
+
+// ----- The series: acts of a solo Mountain series (p.71), Fronts (pp.72–75), Secret Grace (p.78) -----
+const ACT_END=['','you leave your familiar, ordinary world','you know about half of the Great Danger\'s plans, and it sets its final goal in motion','your Hero makes the last attempt to stop the Great Danger'], ROM=['','I','II','III'];
+function actNow(){ return Math.min(3,Math.max(1,S.act||1)); }
+function setAct(n,say){ S.act=n; _or.act=n; save(); if(say) storyAdd({kind:'milestone',icon:'map',text:'Act '+ROM[n]+' begins'}); if(ns) nsDraw(); }
+function crDice(act,phase){ return act===1?1:act-1+({start:0,mid:1,end:2}[phase]||0); }   // Acts II and III: how many dice, highest kept
+NS_DRAW.series=()=>{ const a=actNow(), g=S.grace;
+  return {t:'Your series', h:'<div class="ch-lb">Act</div><div class="seg">'+[1,2,3].map(n=>'<button data-bot="series-act"'+(n===a?' class="on"':'')+' onclick="setAct('+n+',true)">Act '+ROM[n]+'</button>').join('')+'</div><p class="plain">Act '+ROM[a]+' ends when '+ACT_END[a]+'. New Challenges get '+(a===1?'the usual Challenge Rating':'a tougher Challenge Rating')+' in the Profile Builder.</p>'
+    +'<div class="ch-lb">Fronts</div><p class="plain">A Front is a force that keeps moving while you look away: a cult, a war, a plague. Each step has a Threat. Ignore it, or fail to stop it, and the Front moves up a tier. A scene that goes well holds it, or pushes it back one.</p>'
+    +S.fronts.map((f,i)=>{ const m=f.max, up=f.tiers[f.cur]||{};
+      return '<details class="nr-item" data-front="'+i+'" data-bot="front" data-bot-cur="'+f.cur+'" data-bot-max="'+m+'"'+(ns.open===f.id?' open':'')+'><summary><b>'+esc(f.name||'Unnamed Front')+'</b> <span class="muted">'+f.cur+' / '+m+'</span></summary>'
+      +'<div class="boxes" style="margin:8px 0">'+Array.from({length:m},(_,k)=>'<span class="sbox'+(k+1===f.cur?' on tier':k<f.cur?' thru':'')+(k+1===m?' lim':'')+'">'+(k+1)+'</span>').join('')+'</div>'
+      +(f.cur<m?'<p class="plain"><b>Next Threat:</b> '+(esc(up.t||'')||'<i>write it below</i>')+'</p>':'<p class="plain"><b>It has reached its Limit.</b> Its final Consequence happens. It may set a new, bigger goal.</p>')
+      +'<div class="or-acts"><button class="btn sm" data-bot="front-up" onclick="frontStep('+i+',1)"'+(f.cur>=m?' disabled':'')+'>▶ It moves up</button><button class="btn sm ghost" data-bot="front-down" onclick="frontStep('+i+',-1)"'+(f.cur<1?' disabled':'')+'>Pushed back one</button><button class="btn sm ghost" onclick="frontThreat('+i+')"'+(f.cur>=m?' disabled':'')+'>⚠ Make its next Threat</button></div>'
+      +'<label class="fld" style="margin-top:10px"><span>Name</span><input data-ff="name" value="'+esc(f.name)+'" placeholder="e.g. The marsh sickness"></label><label class="fld"><span>What it wants, why, and how</span><textarea data-ff="goal">'+esc(f.goal)+'</textarea></label>'
+      +'<label class="fld"><span>Limit (3 fast – 6 slow)</span><select data-ff="max">'+[3,4,5,6].map(n=>'<option'+(n===m?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'
+      +Array.from({length:m},(_,k)=>{ const t=f.tiers[k]||{}; return '<div class="ch-lb">Tier '+(k+1)+(k+1===m?' — the Limit':'')+'</div><input data-ft="'+k+'" data-w="t" aria-label="Tier '+(k+1)+' Threat" placeholder="Threat: the warning sign" value="'+esc(t.t||'')+'"><input style="margin-top:6px" data-ft="'+k+'" data-w="c" aria-label="Tier '+(k+1)+' Consequence" placeholder="'+(k+1===m?'The final loss if it wins':'Consequence: what changes')+'" value="'+esc(t.c||'')+'">'; }).join('')
+      +'<label class="fld" style="margin-top:10px"><span>People, places, secrets, Challenges</span><textarea data-ff="notes">'+esc(f.notes)+'</textarea></label><button class="btn sm ghost danger-text" onclick="frontEnd('+i+')">✓ Resolved — remove it</button></details>'; }).join('')
+    +'<div class="or-acts"><button class="btn sm" data-bot="front-add" onclick="frontAdd()">＋ New Front</button>'+(S.fronts.length>1?'<button class="btn sm ghost" id="ns_fr">🎲 Which Front next?</button>':'')+(soloOn()?'<button class="btn sm ghost" onclick="nsClose();oracleJump(\'conflict\',\'or_call\')">🔮 Roll an idea for one</button>':'')+'</div>'
+    +'<div class="ch-lb" style="margin-top:16px">Secret Grace <span data-bot="grace" data-bot-tier="'+g.tier+'">'+g.tier+' / 6</span></div><p class="plain">For the Narrator (or playing alone): mark one when the Hero does something truly kind or brave against their own habit. Its tier is added to their next Sacrifice roll, then it starts again from 0. It can also send unexpected help.</p>'
+    +'<label class="fld"><span>What happened?</span><input id="ns_gn" placeholder="e.g. spared the wolf that bit them"></label><div class="or-acts"><button class="btn sm" id="ns_ga" data-bot="grace-add"'+(g.tier>=6?' disabled':'')+'>✨ Mark a moment of grace</button>'+(g.tier?'<button class="btn sm ghost" id="ns_gr">Spent as help — back to 0</button>':'')+'</div>'
+    +(g.notes.length?'<ul class="camp-log">'+g.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<button class="btn wide" style="margin-top:14px" onclick="nsClose()">Done</button>',
+    wire:w=>{ w.querySelectorAll('[data-front]').forEach(d=>{ const f=S.fronts[+d.dataset.front]; d.ontoggle=()=>{ if(ns) ns.open=d.open?f.id:ns.open===f.id?'':ns.open; };
+        d.querySelectorAll('[data-ff]').forEach(x=>x.onchange=x.oninput=()=>{ const k=x.dataset.ff; f[k]=k==='max'?+x.value:x.value; if(k==='max'){ f.cur=Math.min(f.cur,f.max); ns.open=f.id; nsDraw(); } save(); });
+        d.querySelectorAll('[data-ft]').forEach(x=>x.oninput=()=>{ const k=+x.dataset.ft; (f.tiers[k]=f.tiers[k]||{})[x.dataset.w]=x.value; save(); }); });
+      if($('ns_fr')) $('ns_fr').onclick=()=>{ const f=S.fronts[Math.floor(Math.random()*S.fronts.length)]; ns.open=f.id; nsDraw(); toast('🎲 '+(f.name||'Unnamed Front')); };
+      $('ns_ga').onclick=()=>{ const v=$('ns_gn').value.trim(); if(!v){ toast('Note the moment first'); $('ns_gn').focus(); return; } g.tier=Math.min(6,g.tier+1); g.notes.push(v); save(); nsDraw(); };
+      if($('ns_gr')) $('ns_gr').onclick=()=>{ g.tier=0; save(); nsDraw(); }; }}; };
+function frontAdd(){ const f={id:uid(),name:'',goal:'',max:4,cur:0,tiers:[],notes:''}; S.fronts.push(f); save(); ns.open=f.id; nsDraw(); }
+function frontStep(i,d){ const f=S.fronts[i]; if(!f) return; f.cur=Math.max(0,Math.min(f.max,f.cur+d)); const c=((f.tiers[f.cur-1]||{}).c||'').trim(); ns.open=f.id;
+  storyAdd({kind:'milestone',icon:'flag',text:(f.name||'A Front')+(d>0?(f.cur>=f.max?' reaches its Limit':' moves up to tier '+f.cur):' is pushed back to tier '+f.cur)+(d>0&&c?' — '+c:'')}); nsDraw(); }
+function frontThreat(i){ const f=S.fronts[i], t=f.tiers[f.cur]||{}; if(!(t.t||'').trim()){ toast('Write its Threat for tier '+(f.cur+1)+' first'); return; } addThreat(t.t,f.name||'Front',(t.c||'').trim()?[t.c]:[]); toast('Threat made — it is on the Scene tab'); }
+function frontEnd(i){ const f=S.fronts.splice(i,1)[0]; storyAdd({kind:'milestone',icon:'trophy',text:(f.name||'A Front')+' is resolved'}); nsDraw(); toastUndo('Front resolved.'); }
+
+// ----- A Way of Magic of your own (pp.82–96, optional): a price, a supply -----
+function syncMagic(){ const b=$('magicBox'), w=S.way; if(!b) return; const on=!!(w&&(w.price||w.supply)); b.style.display=on?'':'none'; if(!on) magicOn=false; const c=$('magicChk'); if(c) c.checked=magicOn;
+  if(on) $('magicTxt').innerHTML='✨ This is <b>'+(esc(w.name)||'magic')+'</b>'+(w.price?' — costs '+esc(w.price)+'-'+(w.ptier==='p'?'(Power)':w.ptier):'')+(w.supply?' — uses '+(w.scost==='p'?'its Power in':'1')+' '+esc(w.supply)+' ('+wayLeft()+' left)':''); }
+function waySt(){ const w=S.way; return w&&w.supply?S.statuses.find(s=>(s.owner||'me')==='me'&&(s.name||'').trim().toLowerCase()===w.supply.trim().toLowerCase()):null; }
+function wayLeft(){ const s=waySt(); return s?s.boxes.lastIndexOf(true)+1:0; }
+function wayStop(p){ const w=S.way; if(!magicOn||!w||!w.supply) return ''; const l=wayLeft(); return l<1?'No '+w.supply+' left — this magic can\'t be used until it is restored':w.cap&&p>l?'This spell\'s Power ('+p+') is more than your '+w.supply+' ('+l+')':''; }
+function wayPay(p){ const w=S.way, out=[]; if(!magicOn||!w) return ''; magicOn=false; const n=Math.max(1,Math.min(6,p));
+  if(w.supply){ const s=waySt(), k=w.scost==='p'?n:1; if(s) reduceStatusByAmt(s,k); out.push('−'+k+' '+w.supply+' ('+wayLeft()+' left)'); }
+  if(w.price){ const t=w.ptier==='p'?n:+w.ptier; giveStatusTier(w.price,t); out.push(w.price+'-'+t); } return out.join(' · '); }
+NS_DRAW.way=()=>{ const w=S.way=S.way||{name:'',rules:'',price:'',ptier:'1',supply:'',scost:'1',cap:false}; const o=(v,L)=>L.map(x=>'<option value="'+x[0]+'"'+(String(v)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');
+  return {t:'A Way of Magic', h:'<p class="plain" style="margin-top:0">Optional, and agreed with your Narrator. Give your magic a rule or two. Then tick <b>✨</b> above the Roll button when you cast, and the app applies them.</p>'
+    +'<label class="fld"><span>Name</span><input data-wy="name" value="'+esc(w.name)+'" placeholder="e.g. Hedge magic"></label>'
+    +'<div class="ch-lb">A price every time</div><div class="row" style="gap:8px"><label class="fld" style="flex:1"><span>Status you take</span><input data-wy="price" value="'+esc(w.price)+'" placeholder="e.g. fatigued"></label><label class="fld" style="flex:1"><span>Tier</span><select data-wy="ptier">'+o(w.ptier,[['1','1'],['2','2'],['3','3'],['p','Same as the Power']])+'</select></label></div>'
+    +'<div class="ch-lb">A supply that runs out</div><div class="row" style="gap:8px"><label class="fld" style="flex:1"><span>Status it uses</span><input data-wy="supply" value="'+esc(w.supply)+'" placeholder="e.g. mana"></label><label class="fld" style="flex:1"><span>Each spell uses</span><select data-wy="scost">'+o(w.scost,[['1','1 tier'],['p','Its Power']])+'</select></label></div>'
+    +'<label class="dv-trade"><input type="checkbox" id="ns_wc"'+(w.cap?' checked':'')+'> A spell\'s Power can\'t be higher than the supply</label><div class="or-acts" style="align-items:center"><span class="sub">Fill the supply to</span>'+[2,3,4,5,6].map(n=>'<button class="btn sm ghost" data-wf="'+n+'">'+n+'</button>').join('')+'</div>'
+    +'<label class="fld" style="margin-top:12px"><span>Other rules, taboos, how to refill</span><textarea data-wy="rules">'+esc(w.rules)+'</textarea></label><p class="hint">A favour that can turn on you works as two opposite statuses: use the status\'s own “opposite” field on the Scene tab. The Narrator may let you react to lessen a price.</p>'
+    +'<button class="btn wide" style="margin-top:8px" onclick="nsClose()">Done</button><button class="btn wide ghost danger-text" style="margin-top:8px" onclick="S.way=null;save();nsClose()">Remove this Way</button>',
+    wire:b=>{ b.querySelectorAll('[data-wy]').forEach(x=>x.oninput=x.onchange=()=>{ w[x.dataset.wy]=x.value; save(); }); $('ns_wc').onchange=e=>{ w.cap=e.target.checked; save(); };
+      b.querySelectorAll('[data-wf]').forEach(x=>x.onclick=()=>{ if(!w.supply.trim()){ toast('Name the supply first'); return; } let s=waySt(); if(!s){ s={id:uid(),name:w.supply.trim(),boxes:[],limit:6,owner:'me',target:''}; S.statuses.push(s); } s.limit=6; s.boxes=[1,2,3,4,5,6].map(i=>i===+x.dataset.wf); save(); toast(w.supply+'-'+x.dataset.wf); }); }}; };
+
+// ----- Quick or Detailed (p.31) and the optional difficulty rules (p.41) -----
+function setHow(h){ rollHow=h; syncHow(); }
+function syncHow(){ const b=$('howBox'); if(!b) return; const re=rollMode==='reaction'; if(re) rollHow='detailed'; b.style.display=re?'none':''; b.classList.toggle('has',rollHow==='quick');
+  b.querySelectorAll('[data-how]').forEach(x=>x.classList.toggle('on',x.dataset.how===rollHow)); $('howTxt').textContent=rollHow==='quick'?'Quick: the dice only say whether it works. No Power to spend.':'Detailed: on a success you spend your Power on Effects.'; }
+function heroLim(){ const n=+uiPrefs().hlim; return n>=1&&n<=6?n:5; }
+function powerCapHit(){ return uiPrefs().cap3==='on' && availableTags().filter(t=>t.kind==='power'&&t.grp!=='rel'&&rollMods[t.id]==='help').length>=3; }
+
 // ----- Redesign: ACT flow (one step at a time on phones; all visible ≥900px) -----
 function actWide(){ return window.matchMedia && matchMedia('(min-width: 900px)').matches; }
 function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n; if(typeof saveResume==='function') setTimeout(saveResume,0);
@@ -5493,7 +5761,7 @@ function renderStage(){
   const sb=S.sceneBoard||{}; const st=$('psStakes');
   st.textContent=(sb.stakes||'').trim(); st.classList.toggle('empty', !(sb.stakes||'').trim());
   if(!(sb.stakes||'').trim()) st.innerHTML='<button class="ps-set" onclick="focusStakes()">＋ What\'s at stake?</button>';
-  $('psTags').innerHTML=(S.scene||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag'+(t.type==='hindering'?' h':'')+'">'+esc(t.text)+'</span>').join('');
+  $('psTags').innerHTML=(S.scene||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag'+(t.type==='hindering'?' h':'')+'">'+esc(t.text)+'</span>').join('')+(S.threats||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag h">⚠ '+esc(t.text)+'</span>').join('');
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean));
   $('psTokens').innerHTML=toks.map(x=>{ const tier=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe', lim=statusLimit(x);
     return '<button class="ps-tok'+(foe?' foe':'')+(tier>=lim?' out':'')+'" onclick="focusStatus(\''+x.id+'\')" title="'+esc(x.name)+'-'+tier+(foe&&x.target?' ('+esc(x.target)+')':'')+'">'
@@ -5503,7 +5771,7 @@ function focusStakes(){ const i=$('sb_stakes'); if(i){ try{ i.scrollIntoView({bl
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
 function renderJournal(){ if(typeof renderStory==='function') renderStory(); }
-function startAct(){ if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
+function startAct(){ rollHow='detailed'; if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
   showTab('roll'); if(typeof actGo==='function') actGo(1); const b=$('actIntent'); if(b){ b.textContent=_pendingIntent?('“'+_pendingIntent+'”'):''; b.style.display=_pendingIntent?'':'none'; } }
 
 // ----- UI refresh R7: scratch embers, tag drag-reorder, display settings -----
@@ -5547,10 +5815,12 @@ function renderUISettings(){ const u=uiPrefs(), b=$('uiBody'); if(!b) return;
     +'<h3 class="ui-h">'+icoSVG('type')+' Text size</h3>'+seg('size',[['s','S'],['m','M'],['l','L'],['xl','XL']],u.size)
     +'<h3 class="ui-h">'+icoSVG('sun-moon')+' Theme</h3>'+seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],th)
     +'<h3 class="ui-h">'+icoSVG('sparkles')+' Motion</h3>'+seg('motion',[['auto','Follow device'],['reduce','Reduce']],u.motion)
-    +'<h3 class="ui-h">'+icoSVG('vibrate')+' Haptics</h3>'+seg('haptics',[['true','On'],['false','Off']],String(u.haptics!==false));
+    +'<h3 class="ui-h">'+icoSVG('vibrate')+' Haptics</h3>'+seg('haptics',[['true','On'],['false','Off']],String(u.haptics!==false))
+    +'<h3 class="ui-h">'+icoSVG('scale')+' Harder game (optional rules)</h3><p class="plain" style="margin:0 0 4px">At most 3 power tags can help one roll</p>'+seg('cap3',[['off','Off'],['on','On']],u.cap3||'off')+'<p class="plain" style="margin:8px 0 4px">Your Hero\'s Limit</p>'+seg('hlim',[['5','5 (normal)'],['4','4'],['3','3']],String(u.hlim||5));
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ const k=x.dataset.k, v=x.dataset.v;
     if(k==='theme'){ if(v==='auto') localStorage.removeItem(LS_THEME); else localStorage.setItem(LS_THEME,v); document.body.classList.remove('dark'); applyTheme(); renderUISettings(); return; }
-    setUIPref(k, k==='haptics'? v==='true' : v); });
+    if(k==='hlim'){ const was=heroLim(); S.statuses.forEach(s=>{ if((s.owner||'me')==='me' && statusLimit(s)===was) s.limit=+v; }); }
+    setUIPref(k, k==='haptics'? v==='true' : v); if(k==='hlim'){ renderStatuses(); save(); } });
 }
 (function(){ try{ const nv=navigator.vibrate && navigator.vibrate.bind(navigator); if(nv) navigator.vibrate=p=>document.body.classList.contains('no-hap')?false:nv(p); }catch(e){} })();
 

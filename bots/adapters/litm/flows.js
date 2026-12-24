@@ -69,7 +69,7 @@ async function act(ctx, bot, intent, opts = {}) {
     await ctx.screen.tap("roll-tag", { where: { id: c.id } });
     if (c.kind !== "weak" && r.chance(c.kind === "status" ? 0.3 : 0.12)) await ctx.screen.tap("roll-tag", { where: { id: c.id } });   // hindering
   }
-  const helpful = (await ctx.screen.all("roll-tag")).filter((c) => c.sel === "help" && c.kind !== "status" && c.single !== "1");
+  const helpful = (await ctx.screen.all("roll-tag")).filter((c) => c.sel === "help" && c.kind !== "status" && c.single !== "1" && c.foetag !== "1");
   for (const c of (await ctx.screen.all("roll-tag")).filter((x) => x.sel === "help" && x.single === "1"))
     if (await ctx.screen.has("roll-burn", { id: c.id })) { await bad(ctx, bot, "single-use-no-burn", "rules", `Single-use tag "${c.label}" offers a burn — single-use tags can't be burned (p.158, p.165)`, ""); } else await ok(ctx, bot, "single-use-no-burn");
   let burned = null;

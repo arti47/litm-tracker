@@ -402,14 +402,6 @@
       "note": "This is a player-facing app; Narrator-side content is intentionally out of scope (CLAUDE.md Roadmap Phase 8). The Oracle's Profile Builder provides a light player-side approximation only."
     },
     {
-      "id": "frames-of-play",
-      "source": "Core Book — Frames of Play",
-      "summary": "The Mountain (single Series Challenge) and The Crossroads (evolving Fronts) campaign frames.",
-      "marker": null,
-      "status": "deliberately-omitted",
-      "note": "Narrator-side campaign structure; CLAUDE.md Roadmap Phase 8, not implemented."
-    },
-    {
       "id": "bestiary-creature-packs",
       "source": "Core Book / packs — Bestiary (Narrator)",
       "summary": "Statted adversaries and creature packs (e.g., the Winter Creature Pack).",
@@ -696,6 +688,125 @@
       "source": "Core Book Vol. II — p.248",
       "summary": "Vignette 6 picks from a random Journey.",
       "marker": "function drawVig",
+      "status": "implemented"
+    },
+    {
+      "id": "journey-1-6-steps",
+      "source": "Core Book Vol. II — p.109",
+      "summary": "A Journey has 1–6 steps (older longer ones keep their length).",
+      "marker": "L<=Math.max(6,max);L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected",
+      "status": "implemented"
+    },
+    {
+      "id": "journey-failed-vignette",
+      "source": "Core Book Vol. II — p.109",
+      "summary": "A Vignette can be finished even when it failed.",
+      "marker": "Failed, but you move on",
+      "status": "implemented"
+    },
+    {
+      "id": "threats-ignored",
+      "source": "Core Book Vol. II — p.28, 34",
+      "summary": "A Threat not dealt with happens, even after a success.",
+      "marker": "function threatHit",
+      "status": "implemented"
+    },
+    {
+      "id": "weakness-for-consequences",
+      "source": "Core Book Vol. II — p.35",
+      "summary": "A weakness tag not used in the action can bring Consequences and marks Improve; not usable in the reaction.",
+      "marker": "function weakHit",
+      "status": "implemented"
+    },
+    {
+      "id": "quick-outcome",
+      "source": "Core Book Vol. II — p.31",
+      "summary": "A Quick roll has no Power to spend; Vignettes default to it.",
+      "marker": "Quick outcome — no Power to spend.",
+      "status": "implemented"
+    },
+    {
+      "id": "story-themes",
+      "source": "Core Book Vol. II — p.38–42 (Vol. I p.165)",
+      "summary": "Story themes and companions: their tags count on rolls; one can replace a Hero theme.",
+      "marker": "function renderStoryThemes",
+      "status": "implemented"
+    },
+    {
+      "id": "series-act-cr",
+      "source": "Core Book Vol. II — p.71",
+      "summary": "Challenge Rating dice by act, highest kept.",
+      "marker": "function crDice",
+      "status": "implemented"
+    },
+    {
+      "id": "series-end-act",
+      "source": "Core Book Vol. II — p.71",
+      "summary": "Closing an act: 3–4 dice, two highest, on the Revelations Oracle.",
+      "marker": "End of Act ",
+      "status": "implemented"
+    },
+    {
+      "id": "fronts",
+      "source": "Core Book Vol. II — p.72–75",
+      "summary": "Fronts: tiers, Limit 3–6, a Threat and Consequence per tier.",
+      "marker": "function frontStep",
+      "status": "implemented"
+    },
+    {
+      "id": "secret-grace",
+      "source": "Core Book Vol. II — p.78",
+      "summary": "Secret Grace tier is added to a Sacrifice roll, then reset.",
+      "marker": "S.grace.tier=0; f.res=",
+      "status": "implemented"
+    },
+    {
+      "id": "growing-status",
+      "source": "Core Book Vol. II — p.105",
+      "summary": "Drowning, poisoned… rise if nobody acts on them.",
+      "marker": "function growUp",
+      "status": "implemented"
+    },
+    {
+      "id": "optional-tag-cap",
+      "source": "Core Book Vol. II — p.41",
+      "summary": "Optional: at most 3 power tags per roll.",
+      "marker": "function powerCapHit",
+      "status": "implemented"
+    },
+    {
+      "id": "optional-hero-limit",
+      "source": "Core Book Vol. II — p.41",
+      "summary": "Optional: a lower Hero Limit.",
+      "marker": "function heroLim",
+      "status": "implemented"
+    },
+    {
+      "id": "challenge-tags-might",
+      "source": "Core Book Vol. II — p.107",
+      "summary": "A tracked Challenge's tags count on rolls; its Might is offered on the Might step.",
+      "marker": "function foeAdd",
+      "status": "implemented"
+    },
+    {
+      "id": "expire-between-scenes",
+      "source": "Core Book Vol. II — p.21",
+      "summary": "Short-lived tags and statuses expire when a scene is set again.",
+      "marker": "NS_DRAW.expire",
+      "status": "implemented"
+    },
+    {
+      "id": "attack-of-opportunity",
+      "source": "Core Book Vol. II — p.36",
+      "summary": "A Challenge can strike on an opening without a Threat.",
+      "marker": "function foeStrike",
+      "status": "implemented"
+    },
+    {
+      "id": "way-of-magic",
+      "source": "Core Book Vol. II — p.82–96",
+      "summary": "Optional: a Way of Magic with a price and a supply.",
+      "marker": "function wayPay",
       "status": "implemented"
     }
   ]
