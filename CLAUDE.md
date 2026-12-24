@@ -58,7 +58,7 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6064 lines / ~1732 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6122 lines / ~1738 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
@@ -1029,10 +1029,11 @@ Owner: "Add everything to app". The repo and site are public, so the full book t
 start by `booksBoot` → `applyBooks` (adds by name + src; a Lore chapter with the same src + title is replaced; chapters sort by page).
 - **Contents**: theme kits (7 Core Book kits the public data lacks — *Forged in War*, five Prodigious Ability kits, *Mastermind General*; 48 Dalish; 12 valley People
   kits; 32 Ways of Magic kits, `might`; Peddler's Cart), Dalish + Cart tropes (with `desc`, `src`), the 18 *Wake of the Oldways* Challenges, *Harvest Hag*, Cart
-  Challenges, Journeys / vignette sets, the books' General Stores, and full-text Lore chapters of Core Book Vol. I and II, Hearts of Ravensdale and the Cart.
+  Challenges (12), Journeys / vignette sets (12 in all), the books' General Stores, and full-text Lore chapters of Core Book Vol. I and II, Hearts of Ravensdale and the Cart.
 - **Lore is lazy**: a supplement chapter's text is only drawn when opened or when the search (2+ letters) finds it (`sec._lz`, `loreText`, `loreBuild`, `loreBody`).
 - **Wizard**: tropes grouped by book with their description; a kit's Might shows in the kit list ("Greenkeeper · Origin").
-- **Rebuild the pack**: `_build/extract/mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored).
+- **Rebuild the pack**: `_build/extract/mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored). A copy is in the private
+  *Mist book archive* Artifact. Totals 2026-12-24: 108 theme kits, 42 tropes, 31 Challenges, 12 Journeys, 51 Lore chapters. *Dwarf* (from the 5e crossover) is the only kit a trope names that no book has.
 - Kit tag fixes in the public data (checked against the book): *Skirmisher*, *Dockmaster*, *Archfiend of Bedlam* each had one tag split in two.
 
 ### App-level

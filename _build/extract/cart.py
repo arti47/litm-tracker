@@ -1,16 +1,22 @@
-import pymupdf,glob,re,json,sys
+import pymupdf,glob,re,json,sys,os,pickle,concurrent.futures as cf
 import conv,prof,pack
 from conv import page,learn
 def num(pg):
     c=[int(s['text']) for b in pg.get_text('dict')['blocks'] for l in b.get('lines',[]) for s in l['spans'] if re.fullmatch(r'\s*\d{1,3}\s*',s['text']) and s['origin'][1]>735]
     return c[-1] if c else None
+def _one(f):
+    c=f.replace('in.pdf','c.pkl'); src=max(os.path.getmtime(x) for x in (f,'conv.py','xt.py'))
+    if os.path.exists(c) and os.path.getmtime(c)>src: return pickle.load(open(c,'rb'))
+    learn(f); d=pymupdf.open(f); r=([num(p) for p in d],[page(p,0) for p in d]); pickle.dump(r,open(c,'wb')); return r
 def load():
     P={}
-    for f in sorted(glob.glob('cart*/in.pdf')):
-        learn(f); d=pymupdf.open(f); ns=[num(p) for p in d]; k=next((i for i,n in enumerate(ns) if n),None)
-        for i,pg in enumerate(d):
+    fs=sorted(glob.glob('cart*/in.pdf'))
+    with cf.ProcessPoolExecutor(3) as ex: R=list(ex.map(_one,fs))
+    for ns,pgs in R:
+        k=next((i for i,n in enumerate(ns) if n),None)
+        for i,pg in enumerate(pgs):
             n=ns[i] if ns[i] else (ns[k]-k+i if k is not None else i+1)
-            if n not in P: P[n]=page(pg,n)
+            if n not in P: P[n]=pg
     A={n:dict(page=n,items=[{k:x[k] for k in('k','t')} for x in it],profiles=[[l['t'] for l in p] for p in pr],asides=[dict(title=a,text=b) for a,b in asd]) for n,(it,pr,asd) in P.items()}
     pack.A['cart']=A; lo,hi=min(A),max(A); SRC='The Peddler’s Cart'
     K=[k for k in pack.kits('cart',lo,hi,SRC) if len(k['weak'])>=2 and len(k['power'])>=5]

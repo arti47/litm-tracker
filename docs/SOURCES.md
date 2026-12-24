@@ -9,7 +9,8 @@ order numbers printed on the PDFs are **never** copied into the app (checked by 
 ## Already scanned — do not ask for these again
 
 The full text of every page below is saved, page by page, in the owner's **private** archive: a claude.ai Artifact titled
-**"Mist book archive"** (searchable; `core1` / `core2` / `ravensdale` / `beaver-kin` as `.txt` and `.json`). A new session finds it with
+**"Mist book archive"** (searchable; `core1` / `core2` / `ravensdale` / `beaver-kin` / `twilight-deck` / `peddlers-cart` as `.txt` and `.json`; it also holds the
+finished book pack `mist-books.json`). A new session finds it with
 the Artifact tool (`list`, then `read` with `path`). **This repo is public, so book text must not be committed here** beyond
 what the app already ships; ask the owner first.
 
@@ -19,6 +20,7 @@ what the app already ships; ask the owner first.
 | Core Book Vol. II | 6–256 | 14–16, 43, 63, 79, 101–103, 175 (in the app from a screenshot), 230–237 |
 | Hearts of Ravensdale | 1–419 (1–17 = opening pages, unnumbered) | 22, 23, 31, 308, 309, 376 |
 | Beaver Kin | all | — |
+| The Peddler's Cart | 5–61 (complete, `peddlers-cart`) | — |
 | The Twilight Deck | all 40 cards (`twilight-deck`, page = card number) | — (art not saved) |
 | Action Grimoire, The Oracle, Character Pack | complete in the app (see *Supplements*) | — |
 
@@ -87,10 +89,9 @@ Three kits had one tag split in two (*Skirmisher*, *Dockmaster*, *Archfiend of B
 Challenge. The Limits match the books except **Hexia** (book p. 292: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
 **Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
 
-**The Peddler's Cart** — pp. 5–46 received 2026-12-24, **in the private book pack** (tropes, kits, Challenges, Journeys, recipes, full text). Later pages: add each file as `cartN/in.pdf`
-and re-run `mkpack.py`.
+**The Peddler's Cart** — complete, pp. 5–61 (8 weeks), received 2026-12-24, **in the private book pack** (tropes, kits, Challenges, Journeys, recipes, full text).
 
-**Not uploaded yet:** The Peddler's Cart from p. 47 on · Winter Creature Pack · any 5E crossover document · any other supplement.
+**Not uploaded yet (optional):** Winter Creature Pack · any 5E crossover document · any other supplement.
 
 ## Not from a book
 

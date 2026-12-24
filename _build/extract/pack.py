@@ -3,6 +3,7 @@ A={k:{p['page']:p for p in json.load(open(f'arc/out/{k}.json'))['pages']} for k 
 TYPES=['Circumstance','Devotion','Past','People','Personality','Skill or Trade','Trait','Duty','Influence','Knowledge','Prodigious Ability','Relic','Uncanny Being','Destiny','Dominion','Mastery','Monstrosity','Companion','Magic','Possessions']
 TY={re.sub(r'\W','',t.upper()):t for t in TYPES}; TY['POSSESSION']='Possessions'
 for _w in ('ALCHEMYHERBALISM','FEYPATRONAGE','LANDSHAPING','RUNICINVOCATION','SHAPESHIFTING','SORCERY','SPIRITBINDING','WITCHCRAFT'): TY[_w]='Magic'
+TY['RENAMETOIMP']='Companion'   # the Cart prints the kit as (Rename to Imp, CBI 127)
 def tags(t): return [x.strip(' .') for x in re.split(r'\s*,\s*',t) if x.strip(' .,')]
 def seq(b,a,z): return [(p,i) for p in range(a,z+1) if p in A[b] for i in A[b][p]['items']]
 def kits(b,a,z,src,magic=False):

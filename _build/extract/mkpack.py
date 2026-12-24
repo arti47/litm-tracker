@@ -73,7 +73,9 @@ J=[dict(name='Cooking the Sapsauce',kind='Undertaking',src=HR,page=317,area='Wak
  dict(name='Deep Aldenweald',kind='Landscape',src=HR,page=371,area='Wake of the Oldways: The Green Maiden',desc='This part of the forest is thick with magical air, which empowers any kind of magic, even the simplest Oldways practices. Play a few vignettes in order of appearance.',tags=[],general=['Your very presence offends the Aldenweald (waking-dreams-1).','You slowly lose touch with your real self (scratch a power tag).'],vignettes=vigs(371,371))]
 # ---- The Peddler's Cart (whatever pages have been received)
 import cart; CA,CK,CT,CC,CJ=cart.load(); CS_='The Peddler’s Cart'
-for t in CT: t['backpack']=[re.sub(r'\s+Tropes$','',b) for b in t['backpack']]
+for t in CT:
+    for x in t['themes']+t['fourth']: x['tag']=x['tag'].replace("'",'’')
+    t['backpack']=[re.sub(r'\s+Tropes$','',b) for b in t['backpack']]
 for c in CC:
     if '(' in c['name']: c['name']=re.sub(r'\s*\(\s*\)','',c['name']).strip()   # optional crosses in brackets
     c['name']=title(c['name'])
@@ -82,6 +84,7 @@ for c in CC:
 for j in CJ:
     j['name']=title(j['name'].replace("'",'’'))
     for v in j['vignettes']: v['name']=title(v['name'])
+assert all(len(t['backpack'])==3 for t in CT),[(t['name'],t['backpack']) for t in CT if len(t['backpack'])!=3]
 K0=len(K); K=K+CK; T=T+CT; out+=CC; J+=CJ
 import difflib   # a trope names its kits by hand in the books, with small spelling slips: point them at the real kit
 _all={}
@@ -93,6 +96,9 @@ for t in T:
         if x['tag'] not in _all[x['type']]:
             c=difflib.get_close_matches(x['tag'],_all[x['type']],1,.8); print('kit name',t['name'],x['tag'],'->',c)
             if c: x['tag']=c[0]
+            else:   # right name, any type
+                o=[ty for ty,l in _all.items() if x['tag'] in l]; print('   any type',o)
+                if o: x['type']=o[0]
 COMP=[dict(name='Retired Grizzled Adventurer',group='The Peddler’s Cart, p. 8 (Adventure)',power=['wise advice','been here before'],weak=['jaded worldview'],src=CS_)]
 # ---- lore
 def items(b,a,z,skip=()):
@@ -135,6 +141,12 @@ R=[ch('Welcome to the Dales','ravensdale',18,25),ch('Familiar Places','ravensdal
 CS='This is the Narrator’s campaign text and it contains the story’s secrets. Playing it solo or co-op, skip the parts the book marks as spoilers until a SOLO instruction sends you there.'
 R+=[ch('Wake of the Oldways — the campaign','ravensdale',310,314,CS)]+[ch(f'Wake of the Oldways {n+1}: {t}','ravensdale',a,z,CS) for n,(a,z,t) in enumerate(ADV)]+[ch('Wake of the Oldways — aftermath & Revelations','ravensdale',414,417,CS),ch('Premade Profile Oracle (the Dales)','ravensdale',418,418)]
 CL=[ch('The Peddler’s Cart (pp. %d–%d)'%(min(CA),max(CA)),'cart',min(CA),max(CA))]
+# one chapter per week
+W=[];_st=[p for p in sorted(CA) if any(re.match(r'Week \d+',i['t']) for i in CA[p]['items'])]
+for n,p in enumerate(_st):
+    z=(_st[n+1]-1) if n+1<len(_st) else max(CA); I=items('cart',p,z); k=next(i for i,x in enumerate(I) if re.match(r'Week \d+',x.get('t','')))
+    W.append({'title':re.sub(r'\s+',' ',I[k]['t']+' '+I[k+1].get('t','')),'from':p,'to':z,'secret':False,'items':I[:k]+I[k+2:]})
+CL=[ch('About the Cart','cart',min(CA),_st[0]-1)]+W
 def storelist(b,a,z):
     o={};cat=None
     for p,i in seq(b,a,z):
