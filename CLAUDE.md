@@ -58,13 +58,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6122 lines / ~1738 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6125 lines / ~1738 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v92` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v93` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -623,7 +623,7 @@ Oracle for consequence → log it → camp; all seven Oracle tools described; jo
 builds the data-driven sections (`renderQuintRef` + `renderMightRef`) at runtime, then
 `attachRefAccordion` + `filterRef`. The Core-Book's verbatim **worked examples** (`LITM_DATA.grimoire`,
 grouped by scenario via `grimoireExamplesHTML`) now render **inside the Action Grimoire browser**.
-*(The 5E crossover is deferred — it needs a source not reachable here; see Roadmap Phase 7.)*
+*(5E crossover: in the private book pack since 2026-12-24.)*
 
 ### Tutorial — interactive guided tour + Gerrin walkthrough (Phase 7, reworked 2026-06-08) ✅
 Opening the tutorial (**📖 Tutorial** ☰ menu item / the Getting-started button) now shows an
@@ -1032,8 +1032,11 @@ start by `booksBoot` → `applyBooks` (adds by name + src; a Lore chapter with t
   Challenges (12), Journeys / vignette sets (12 in all), the books' General Stores, and full-text Lore chapters of Core Book Vol. I and II, Hearts of Ravensdale and the Cart.
 - **Lore is lazy**: a supplement chapter's text is only drawn when opened or when the search (2+ letters) finds it (`sec._lz`, `loreText`, `loreBuild`, `loreBody`).
 - **Wizard**: tropes grouped by book with their description; a kit's Might shows in the kit list ("Greenkeeper · Origin").
-- **Rebuild the pack**: `_build/extract/mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored). A copy is in the private
-  *Mist book archive* Artifact. Totals 2026-12-24: 108 theme kits, 42 tropes, 36 Challenges (incl. 5 from the Winter Creature Pack), 12 Journeys, 52 Lore chapters. *Dwarf* (from the 5e crossover) is the only kit a trope names that no book has.
+- **5e Crossover Tool** (D&D 5e → Hero): class / spell-list / race / ability / background theme kits. A kit may carry `pick` (power tags to choose, default 2) and
+  `note` (shown in the wizard); spell lists use `pick:3` and leave the title empty, as the book says (p. 4). A theme with power tags but no title shows its type.
+- Wizard: changing kit or type now also drops a Quest that came from the previous kit (one you typed stays).
+- **Rebuild the pack**: run `_build/extract/xover.py`, then `mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored). A copy is in the private
+  *Mist book archive* Artifact. Totals 2026-12-24: 145 theme kits, 42 tropes, 40 Challenges (incl. 5 Winter + 5 Halloween Creature Pack), 12 Journeys, 58 Lore chapters. Every kit a trope names now exists.
 - Kit tag fixes in the public data (checked against the book): *Skirmisher*, *Dockmaster*, *Archfiend of Bedlam* each had one tag split in two.
 
 ### App-level
@@ -1170,8 +1173,7 @@ remaining items need Core-Book/notebook source text not reachable in this enviro
       then restores your Hero; `#tourLayer`/`TOUR_STEPS`/`startTour`/`finishTour`) and the original
       **📖 paginated reader** (`renderTutorial`, `LITM_DATA.tutorial`). *(Follow-up: optional
       auto-open on first run.)*
-- [ ] **5E D&D crossover** quick-reference (class/race → theme-kit hints).
-      *(Blocked: needs the notebook's crossover source.)*
+- [x] **5E D&D crossover** (2026-12-24) — the 5e Crossover Tool's kits and text, in the private book pack.
 - [x] ✅ **Action Grimoire supplement** browser (`#agOverlay`/`renderAG`) — the standalone book's
       full action catalog, searchable. **Complete** (2026-06-06, full PDF extraction via Gemini):
       all **19 leaf action sections (101 entries)** + the **Common Consequences** & **General

@@ -423,7 +423,7 @@
       "summary": "Class/race -> theme-kit hints for players coming from D&D 5E.",
       "marker": null,
       "status": "deliberately-omitted",
-      "note": "Blocked: needs the notebook's crossover source, which is not reachable in this environment (CLAUDE.md Roadmap Phase 7)."
+      "note": "In the owner's private book pack (mist-books.json, 5e Crossover Tool), not in the public app data."
     },
     {
       "id": "fellowship-single-use",

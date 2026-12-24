@@ -55,7 +55,7 @@ for c in C:
     c['area']='Wake of the Oldways: '+next(a[2] for a in ADV if a[0]<=c['page']<=a[1]); c.pop('unk',None); out.append(c)
 h=D['HARVEST HAG']; h.update(name='Harvest Hag',src='The Twilight Deck',area='Challenge cards',page=11,tags=['keen sense of smell','volatile temperament']); h['specials']=[h['specials'][0].replace('GUARDED ','Guarded: ')]
 for k in('card','quote'): h.pop(k,None)
-out.append(h)
+# (the card's Harvest Hag is left out: the Halloween Creature Pack prints the full version)
 # ---- journeys
 def vigs(a,b):
     V=[]
@@ -85,7 +85,8 @@ for j in CJ:
     j['name']=title(j['name'].replace("'",'’'))
     for v in j['vignettes']: v['name']=title(v['name'])
 assert all(len(t['backpack'])==3 for t in CT),[(t['name'],t['backpack']) for t in CT if len(t['backpack'])!=3]
-K0=len(K); K=K+CK; T=T+CT; out+=CC; J+=CJ
+XR=json.load(open('arc/xover_raw.json')); XK=XR['kits']; A['xover']={p['page']:p for p in XR['pages']}; assert len(XK)==37,len(XK)   # from xover.py, run first and on its own (it changes how icons are read)
+K0=len(K); K=K+CK+XK; T=T+CT; out+=CC; J+=CJ
 import difflib   # a trope names its kits by hand in the books, with small spelling slips: point them at the real kit
 _all={}
 for t,l in json.load(open('_build/litm-data.json'))['themekits'].items(): _all.setdefault(t,[]).extend(k['name'] for k in l)
@@ -142,6 +143,8 @@ CS='This is the Narrator’s campaign text and it contains the story’s secrets
 R+=[ch('Wake of the Oldways — the campaign','ravensdale',310,314,CS)]+[ch(f'Wake of the Oldways {n+1}: {t}','ravensdale',a,z,CS) for n,(a,z,t) in enumerate(ADV)]+[ch('Wake of the Oldways — aftermath & Revelations','ravensdale',414,417,CS),ch('Premade Profile Oracle (the Dales)','ravensdale',418,418)]
 CL=[ch('The Peddler’s Cart (pp. %d–%d)'%(min(CA),max(CA)),'cart',min(CA),max(CA))]
 import winter; out+=winter.CH; A['winter']={p['page']:p for p in winter.pages()}; WL=[ch('Winter is Here','winter',1,7)]
+import halloween; out+=halloween.CH; A['halloween']={p['page']:p for p in halloween.pages()}; HL=[ch('Halloween','halloween',1,7)]
+XS='5e Crossover Tool'; XL=[ch('Turning a D&D 5e character into a Hero','xover',3,6,note='Every class, race, ability, background and spell list of this book is a theme kit in the New Hero wizard (look for “5e Crossover Tool” in the kit list).'),ch('Classes & their Rotes','xover',7,15),ch('Races, Abilities & Backgrounds','xover',16,20),ch('Ki & Spellcasting as Ways of Magic','xover',21,23),ch('Sample Heroes','xover',24,24)]
 # one chapter per week
 W=[];_st=[p for p in sorted(CA) if any(re.match(r'Week \d+',i['t']) for i in CA[p]['items'])]
 for n,p in enumerate(_st):
@@ -161,7 +164,7 @@ for pre,(b,a,z) in {'Core Book':('core1',132,137),'Dales':('ravensdale',126,129)
     for k,v in storelist(b,a,z).items(): ST[f'{pre} — {k}']=v
 for k in K+M: 
     for f in('power','weak'): k[f]=[x for x in k[f] if x]
-PK=dict(_litm='books',v=1,made='2026-12-24',themekits=K+M,tropes=T,challenges=out,journeys=J,generalStore=ST,companions=COMP,lore=[dict(src=V1,chapters=L1),dict(src=V2,chapters=L2),dict(src=HR,chapters=R),dict(src=CS_,chapters=CL),dict(src=winter.SRC,chapters=WL)])
+PK=dict(_litm='books',v=1,made='2026-12-24',themekits=K+M,tropes=T,challenges=out,journeys=J,generalStore=ST,companions=COMP,lore=[dict(src=V1,chapters=L1),dict(src=V2,chapters=L2),dict(src=HR,chapters=R),dict(src=CS_,chapters=CL),dict(src=winter.SRC,chapters=WL),dict(src=halloween.SRC,chapters=HL),dict(src=XS,chapters=XL)])
 for c in PK['challenges']:   # long consequence = something bled in
     for t in c['threats']:
         for x in t['cons']: assert len(x)<330,(c['name'],x)

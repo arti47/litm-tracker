@@ -9,7 +9,7 @@ order numbers printed on the PDFs are **never** copied into the app (checked by 
 ## Already scanned — do not ask for these again
 
 The full text of every page below is saved, page by page, in the owner's **private** archive: a claude.ai Artifact titled
-**"Mist book archive"** (searchable; `core1` / `core2` / `ravensdale` / `beaver-kin` / `twilight-deck` / `peddlers-cart` as `.txt` and `.json`; it also holds the
+**"Mist book archive"** (searchable; `core1` / `core2` / `ravensdale` / `beaver-kin` / `twilight-deck` / `peddlers-cart` / `winter-pack` / `halloween-pack` / `5e-crossover` as `.txt` and `.json`; it also holds the
 finished book pack `mist-books.json`). A new session finds it with
 the Artifact tool (`list`, then `read` with `path`). **This repo is public, so book text must not be committed here** beyond
 what the app already ships; ask the owner first.
@@ -22,6 +22,8 @@ what the app already ships; ask the owner first.
 | Beaver Kin | all | — |
 | The Peddler's Cart | 5–61 (complete, `peddlers-cart`) | — |
 | Winter Creature Pack | 1, 3, 5, 6, 7 (`winter-pack`) | — (2 and 4 are pictures only) |
+| Halloween Creature Pack | 1–7 (`halloween-pack`) | — (6 is a picture only) |
+| 5e Crossover Tool | 3–24 (`5e-crossover`) | — (1–2 are cover pages) |
 | The Twilight Deck | all 40 cards (`twilight-deck`, page = card number) | — (art not saved) |
 | Action Grimoire, The Oracle, Character Pack | complete in the app (see *Supplements*) | — |
 
@@ -90,13 +92,20 @@ Three kits had one tag split in two (*Skirmisher*, *Dockmaster*, *Archfiend of B
 Visit of the Merry Magician p. 7), typed from page photos (obvious misprints corrected) + the introduction. Complete: pages 2 and 4 are only pictures. The typed text
 (`winter.py`) is in the private archive zip, not in this public repo.
 
-**The Twilight Deck** (received 2026-12-23, saved in the archive; *Harvest Hag* is in the private pack) compared with the books: only *Harvest Hag* (card 11) is a new
+**The Twilight Deck** (received 2026-12-23, saved in the archive; *Harvest Hag* is in the private pack, now in its full Halloween Creature Pack version) compared with the books: only *Harvest Hag* (card 11) is a new
 Challenge. The Limits match the books except **Hexia** (book p. 292: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
 **Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
 
 **The Peddler's Cart** — complete, pp. 5–61 (8 weeks), received 2026-12-24, **in the private book pack** (tropes, kits, Challenges, Journeys, recipes, full text).
 
-**Not uploaded yet (optional):** any 5E crossover document · any other supplement.
+**5e Crossover Tool** — received 2026-12-24, **in the private book pack**: 37 theme kits (12 classes pp. 7–15, 8 … Spellcasting Themes, 7 races p. 16,
+6 abilities p. 18, 4 backgrounds p. 19) + full text of pp. 3–24 in Lore (rotes, tag alternatives, Ki & Spellcasting as Ways of Magic, 3 sample Heroes).
+The book gives a spell list no title tag and **three** spells (p. 4); the kits carry `pick:3` + `note` so the wizard does that.
+
+**Halloween Creature Pack (2025)** — received 2026-12-24, **in the private book pack**: 5 Challenges (Black Cat p. 3, Corn Maze and Haunting Lantern p. 4, Witch Trial
+p. 5, Harvest Hag p. 7; obvious misprints corrected) + the introduction (p. 2).
+
+**Nothing left to upload:** the owner confirmed on 2026-12-24 that these are all their books.
 
 ## Not from a book
 

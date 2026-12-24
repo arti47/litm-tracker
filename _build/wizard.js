@@ -299,9 +299,10 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     html+=`</div><div id="wz_kitbox"></div>`;
     $b().innerHTML=html;
     const tsel=document.getElementById('wz_type');
-    tsel.onchange=()=>{ th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
+    const dropQuest=()=>{ const o=findKit(th.type,th._kit); if(o&&th.quest===o.quest) th.quest=''; };   // a Quest that came with the old kit goes with it
+    tsel.onchange=()=>{ dropQuest(); th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
     const ksel=document.getElementById('wz_kit');
-    if(ksel) ksel.onchange=()=>{ th._kit=ksel.value||null; th.power=[];th.weak=[]; th.title=th._kit||th.title; drawKitBox(th); };
+    if(ksel) ksel.onchange=()=>{ dropQuest(); th._kit=ksel.value||null; th.power=[];th.weak=[]; { const k=findKit(th.type,th._kit); th.title=(k&&k.pick)?'':(th._kit||th.title); } drawKitBox(th); };
     drawKitBox(th);
   }
   function drawKitBox(th){
@@ -310,8 +311,9 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     let html='';
     html+=`<div class="wz-card"><label class="wz-fld"><span>Theme title (main power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
     if(kit){
-      html+=`<div class="wz-note">Pick <b>2 power tags</b> and <b>1 weakness</b> from the ${esc(kit.name)} kit (tap to toggle). Edit later on the sheet.</div>`;
-      html+=`<div class="wz-fld"><span>Power tags · choose 2</span><div class="chips" id="wz_pw">`+
+      html+=`<div class="wz-note">Pick <b>${kit.pick||2} power tags</b> and <b>1 weakness</b> from the ${esc(kit.name)} kit (tap to toggle). Edit later on the sheet.</div>`;
+      if(kit.note) html+=`<div class="wz-note">${esc(kit.note)}</div>`;
+      html+=`<div class="wz-fld"><span>Power tags · choose ${kit.pick||2}</span><div class="chips" id="wz_pw">`+
         kit.power.map(p=>`<button class="chip pw ${th.power.includes(p)?'sel':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
       html+=`<div class="wz-fld"><span>Weakness · choose 1</span><div class="chips" id="wz_wk">`+
         kit.weak.map(p=>`<button class="chip wk ${th.weak.includes(p)?'sel':''}" data-w="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
@@ -325,7 +327,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     const q=document.getElementById('wz_quest'); q.value=th.quest|| (kit?kit.quest:'') ||''; if(!th.quest&&kit)th.quest=kit.quest||''; q.oninput=()=>th.quest=q.value;
     box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
       const p=b.dataset.p, i=th.power.indexOf(p);
-      if(i>=0) th.power.splice(i,1); else { if(th.power.length>=2) th.power.shift(); th.power.push(p); }
+      if(i>=0) th.power.splice(i,1); else { if(th.power.length>=(kit.pick||2)) th.power.shift(); th.power.push(p); }
       drawKitBox(th);
     });
     box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
@@ -361,6 +363,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
           kit.power.map(p=>`<button class="chip pw ${th.power.some(x=>(x.text||'').trim().toLowerCase()===p.toLowerCase())?'sel':''}" data-kp="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
         html+=`<div class="wz-fld"><span>Weakness tags · tap to add/remove</span><div class="chips">`+
           kit.weak.map(p=>`<button class="chip wk ${th.weak.some(x=>(x.text||'').trim().toLowerCase()===p.toLowerCase())?'sel':''}" data-kw="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
+        if(kit.note) html+=`<p class="wz-note" style="margin:2px 0 0">${esc(kit.note)}</p>`;
         if(kit.quest) html+=`<p class="wz-note" style="margin:2px 0 0">Suggested Quest: “${esc(kit.quest)}” — fills the Quest box below if it's empty.</p>`;
         if(kit.special) html+=`<p class="wz-note" style="margin:4px 0 0">Kit Special Improvement — <b>${esc(kit.special.name)}</b>: ${esc(kit.special.desc)} <i>(take it later, when your Improve track fills)</i></p>`;
       }
@@ -388,9 +391,9 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     $b().innerHTML=html;
     $b().querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{ if(th.type===b.dataset.tb) return; th.type=b.dataset.tb; th._kit=null; renderDetail(idx); });
     const dk=document.getElementById('wz_dkit');
-    if(dk) dk.onchange=()=>{ const prevKit=th._kit; th._kit=dk.value||null; const k=kits.find(x=>x.name===th._kit);
+    if(dk) dk.onchange=()=>{ const prevKit=th._kit; th._kit=dk.value||null; const k=kits.find(x=>x.name===th._kit), o=kits.find(x=>x.name===prevKit); if(o&&th.quest===o.quest) th.quest='';
       if(k){ // set the title to the kit name if empty, or if it still holds the previous kit's name (auto-set, not user-typed)
-        if(!(th.title||'').trim() || (prevKit && th.title===prevKit)) th.title=k.name;
+        if(!(th.title||'').trim() || (prevKit && th.title===prevKit)) th.title=k.pick?'':k.name;
         if(!(th.quest||'').trim()) th.quest=k.quest||''; }
       renderDetail(idx); };
     $b().querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>{ toggleDetailTag(th,'power',b.dataset.kp); renderDetail(idx); });

@@ -7,10 +7,14 @@ os.makedirs('arc/out',exist_ok=True); man=[]
 B['twilight-deck']=('The Twilight Deck (page = card number)',[])
 B['peddlers-cart']=('The Peddler’s Cart',[])
 B['winter-pack']=('Winter Creature Pack',[])
+B['halloween-pack']=('Halloween Creature Pack',[])
+B['5e-crossover']=('5e Crossover Tool',[])
 for key,(title,fs) in B.items():
     P={}
     if key=='peddlers-cart': P={x['page']:x for x in json.load(open('arc/cart_raw.json'))['pages']}
     if key=='winter-pack': P={x['page']:x for x in json.load(open('arc/winter_raw.json'))['pages']}
+    if key=='halloween-pack': P={x['page']:x for x in json.load(open('arc/halloween_raw.json'))['pages']}
+    if key=='5e-crossover': P={x['page']:x for x in json.load(open('arc/xover_raw.json'))['pages']}
     if key=='twilight-deck': P={x['page']:x for x in json.load(open('arc/deck_raw.json'))['pages']}
     for f in fs:
         o=json.load(open(f'arc/pages/{f}.json'))
@@ -47,5 +51,5 @@ for key,(title,fs) in B.items():
 json.dump(man,open('arc/out/manifest.json','w'),ensure_ascii=False,indent=1)
 z=zipfile.ZipFile('arc/litm-book-archive.zip','w',zipfile.ZIP_DEFLATED)
 for f in sorted(glob.glob('arc/out/*')): z.write(f,os.path.basename(f))
-for f in ['xt.py','conv.py','prof.py','arc.py','merge.py','deck.py','pack.py','mkpack.py','cart.py','winter.py']: z.write(f,'scripts/'+f)
+for f in ['xt.py','conv.py','prof.py','arc.py','merge.py','deck.py','pack.py','mkpack.py','cart.py','winter.py','halloween.py','xover.py']: z.write(f,'scripts/'+f)
 z.write('mist-books.json'); z.write('camp_prof.json','scripts/camp_prof.json'); z.write('deck_prof.json','scripts/deck_prof.json'); z.close(); print(os.path.getsize('arc/litm-book-archive.zip')//1024,'KB',[ (os.path.basename(f),os.path.getsize(f)//1024) for f in glob.glob('arc/out/*')])

@@ -1,6 +1,9 @@
 import pymupdf,math,sys,re,json
 IC=[((.31,.19,.11),(90,200),'✤'),((.23,.19,.35),(50,90),'•'),((.3,.5,.38),(40,99),'‹O›'),((.49,.24,.24),(50,90),'‹A›'),((.36,.36,.57),(80,140),'‹G›'),
     ((.58,.4,.21),(50,63),'‹W›'),]
+import os
+XO=bool(os.environ.get('LITM_XO'))   # 5e Crossover Tool: keep the Effect star and Consequence skull inline
+if XO: IC=[((.87,.58,.16),(50,75),'✦')]+[(c,r,'☠' if k=='•' else k) for c,r,k in IC]
 def near(a,b): return all(abs(x-y)<.035 for x,y in zip(a,b))
 def lig(t): return t.replace('ﬁ','fi').replace('ﬂ','fl').replace('ﬀ','ff').replace('ﬃ','ffi').replace('ﬄ','ffl').replace('\xa0',' ').replace('\u2028',' ').replace('\xad','')
 def page_lines(pg,rawicons=False):
