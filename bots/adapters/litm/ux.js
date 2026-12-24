@@ -8,7 +8,7 @@
 // Hero already picked, so the Welcome steps are skipped and the task starts from the Story screen.
 async function firstRun(u, { solo = false } = {}) {
   if (u.attempt > 1) { if (!(await u.sees("What do you do?")) && !(await u.sees("What now?"))) await u.tap("Story"); return; }
-  if (solo) await u.tap({ css: "#wc_solo", label: "I'm playing solo" });
+  if (solo) await u.tap("Yes, alone");
   await u.tap("Gerrin The Deerstalker");             // the first tap previews the hero
   if (await u.sees("Play as Gerrin")) await u.tap("Play as Gerrin");   // a quick double tap on the card already plays
 }
@@ -80,8 +80,8 @@ module.exports = {
       async run(u) {
         await firstRun(u);
         await u.tap("End chapter");
-        await u.tap("Rest");
-        await u.tap("Confirm Rest");
+        await u.tap("Sleep and heal");
+        await u.tap({ css: "#camp_restok", label: "Sleep" });
         await u.tap("Finish camp");
         await u.expect("Chapter " + ((u.attempt || 1) + 1), "A new chapter begins after camp");
       } },

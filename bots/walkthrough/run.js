@@ -142,11 +142,11 @@ async function main() {
   /* ============================ PART 1 — Gerrin ============================ */
   part = "Part 1 · Meet Gerrin";
   await step({ title: "Choose Gerrin, playing solo", hl: "#storyHud",
-    do: "Close the wizard (✕ → Discard). On the Welcome sheet tick “I’m playing solo”, then tap Gerrin the Deerstalker.",
+    do: "Close the wizard (✕ → Discard). On the Welcome sheet answer “Are you playing alone?” with Yes, then tap Gerrin the Deerstalker.",
     why: "Solo Play turns on the 🔮 Oracle, which answers the questions a Narrator would. Gerrin is the hero of the Core Book’s own tutorial.",
     story: "Gerrin, a young deerstalker of the Dales, has lost the trail of the great white stag his father once hunted." },
     async () => { await page.locator("#wzClose").click(); await sleep(300); await ev(() => { if (!document.getElementById("welcomeOverlay").classList.contains("show")) { localStorage.removeItem("litm-seen"); maybeWelcome(); } }); await sleep(400);
-      await page.locator("#wc_solo").check(); await tap('[data-bot="wc-hero"][data-bot-name="Gerrin The Deerstalker"]'); await tap('[data-bot="wc-play"]'); await sleep(500);
+      await tap('[data-bot="wc-alone"]'); await tap('[data-bot="wc-hero"][data-bot-name="Gerrin The Deerstalker"]'); await tap('[data-bot="wc-play"]'); await sleep(500);
       return [ok("Gerrin is the active Hero", (await ev(() => S.heroName)).includes("Gerrin")), ok("Solo Play on", await ev(() => soloOn()))]; });
   await step({ title: "The Hero card", hl: "#heroIdent",
     do: "Open the Hero tab. The crest is ringed by 5 Promise stars; below are Fulfillments, Quintessences and an ✎ Edit sheet button.",
@@ -242,7 +242,7 @@ async function main() {
     do: "Tap Done. Back on the Story, the next prompt asks you to take the Consequence you accepted. Tap ✍ Write it: “A branch snaps — the stag’s guardian, a grey wolf, has noticed me.”",
     why: "Pushing your luck means accepting Consequences — in solo play you decide them, or roll them on the Consequences oracle.", ref: "Core Book p.158 · p.160",
     story: "A branch snaps under the snow. On the ridge, a grey wolf lifts its head." },
-    async () => { await tap('[data-bot="spend-done"]'); await sleep(300); const has = /Take the Consequence/.test(await page.locator("#storyNext").innerText()); await tap('[data-bot="next-write-conseq"]'); await fill("#cmpText", "A branch snaps — the stag’s guardian, a grey wolf, has noticed me."); await tap('[data-bot="cmp-note"]');
+    async () => { await tap('[data-bot="spend-done"]'); await sleep(300); const has = /Something goes wrong/.test(await page.locator("#storyNext").innerText()); await tap('[data-bot="next-write-conseq"]'); await fill("#do_line", "A branch snaps — the stag’s guardian, a grey wolf, has noticed me."); await tap('[data-bot="do-use"]'); await sleep(700);
       return [ok("Story prompts the Consequence", has), ok("Consequence entry written", (await readAll("story-entry", { kind: "conseq" })).length >= 1)]; });
 
   // ---- Action 2: 7–9 with a Grimoire action, Consequence oracle, status stacking ----
@@ -259,7 +259,7 @@ async function main() {
   await step({ title: "Spend first, then the Consequence", hl: "#storyNext",
     do: "Spend 1 on a detail, tap Done, and the Story offers ✨ Spend N Power (if any is left) next to 🔮 Roll a Consequence and ✍ Write it.",
     why: "On a 7–9 you get both: your Effects and the Consequences.", ref: "Core Book p.151" },
-    async () => { if (await page.locator('[data-bot="spend-effect"][data-bot-e="detail"]').count()) await tap('[data-bot="spend-effect"][data-bot-e="detail"]'); await tap('[data-bot="spend-done"]'); return [ok("Consequence prompt shown", /Consequence/.test(await page.locator("#storyNext").innerText()))]; });
+    async () => { if (await page.locator('[data-bot="spend-effect"][data-bot-e="detail"]').count()) await tap('[data-bot="spend-effect"][data-bot-e="detail"]'); await tap('[data-bot="spend-done"]'); return [ok("Consequence prompt shown", /goes wrong/.test(await page.locator("#storyNext").innerText()))]; });
   await step({ title: "🔮 Roll a Consequence", hl: "#orResult",
     do: "Tap 🔮 Roll a Consequence: the Consequences oracle rolls d66 for a category and d6 for a specific consequence. “Hero is …” results get a ＋ status button; instructions get ✍ Write it.",
     why: "Solo, the Consequences oracle decides what goes wrong. “Roll again twice” isn’t explained by the book; the app rolls twice more and lists both.", ref: "Core Book Vol. II · The Consequence Oracle (p.254)" },
@@ -279,9 +279,9 @@ async function main() {
     async () => { await act("wrestle free of the wolf’s grip"); await chip("we watch each other's backs"); await chip("wounded"); await chip("wounded"); await nextStepTo(3); const pw = await powerCheck(); await stage(2, 1); await tap("#rollBtn"); const { checks } = await rollChecks();
       const t = await readAll("roll-tag"); return [...pw, ...checks, ok("single-use Fellowship tag scratched", !t.some((c) => c.label === "we watch each other's backs"))]; });
   await step({ title: "Write the Consequence", hl: '[data-bot="story-entry"][data-bot-kind="conseq"]',
-    do: "Back on the Story, tap ✍ Write it: “My bow arm is torn — wounded, and the wolf has my scent.”",
+    do: "Back on the Story, tap ✍️ Write my own: “My bow arm is torn — wounded, and the wolf has my scent.”",
     why: "In solo play you decide (or roll) the Consequence and record it." },
-    async () => { await tap('[data-bot="back-to-story"]'); await tap('[data-bot="next-write-conseq"]'); await fill("#cmpText", "My bow arm is torn — wounded, and the wolf has my scent."); await tap('[data-bot="cmp-note"]'); return [ok("Consequence written", true)]; });
+    async () => { await tap('[data-bot="back-to-story"]'); await tap('[data-bot="next-write-conseq"]'); await fill("#do_line", "My bow arm is torn — wounded, and the wolf has my scent."); await tap('[data-bot="do-use"]'); await sleep(700); return [ok("Consequence written", true)]; });
   await step({ title: "Rule of Minimum One", staged: "dice staged at 4 + 4", hl: '[data-bot="roll-result"]',
     do: "Act: “scramble up an oak”. wounded-3 hinders (−3) and the low branches help (+2 situational): Power −1. Roll: the total reaches 7 — a success, though Power is below 1.",
     why: "When you succeed you always have at least 1 Power to spend, even if your Power was zero or less.", ref: "Core Book · Rule of Minimum One (p.154)" },
@@ -389,28 +389,28 @@ async function main() {
   /* ============================ PART 5 — Camp ============================ */
   part = "Part 5 · Camp at the Hollow";
   await step({ title: "End the chapter → Camp", hl: "#campOverlay .sheet",
-    do: "Story → 🏕️ End chapter opens Camp. Step 1 expires scene tags and foes’ statuses that no longer make sense (the wolf is gone). Step 2 establishes the place: “sheltered hollow”.",
+    do: "Story → 🏕️ End chapter opens Camp. Step 1: tick what is over (the wolf is gone), then Next. Open “Give this place a name”: “sheltered hollow”.",
     why: "At the start of a camp, impermanent tags and statuses expire.", ref: "Core Book · Camping & Sojourns (p.179–180) · Glossary: Expire (p.240)" },
-    async () => { await tap('[data-bot="spend-done"]').catch(() => {}); await tap('[data-bot="tab"][data-bot-tab="journal"]'); await tap('[data-bot="story-end-chapter"]'); await tap("#camp_expire").catch(() => {}); await fill("#camp_place", "sheltered hollow"); await tap("#camp_addplace");
+    async () => { await tap('[data-bot="spend-done"]').catch(() => {}); await tap('[data-bot="tab"][data-bot-tab="journal"]'); await tap('[data-bot="story-end-chapter"]'); await tap("#camp_expire").catch(() => {}); await ev(() => { (campCtx.open = campCtx.open || {}).place = true; renderCamp(); }); await fill("#camp_place", "sheltered hollow"); await tap("#camp_addplace");
       return [ok("foes’ statuses expired", !(await readAll("status")).some((s) => s.owner === "foe"))]; });
   await step({ title: "Rest", hl: ".camp-log",
-    do: "Tap 💤 Rest. Scratched power tags that would naturally recover are pre-ticked; each of Gerrin’s statuses gets Expires / Partly recovers / Persists. wounded-3 → Partly recovers (a short rest), on-the-trail → Expires. Confirm Rest.",
+    do: "Tap 💤 Sleep and heal. Used-up power tags are ready again; for each status say Gone, A little less or Still there. wounded-3 → A little less (a short rest). Tap Sleep.",
     why: "Rest restores power tags that naturally recover; most statuses are as good as gone, some persist or only partly recover. Scratched story tags are gone for good.", ref: "Core Book · Rest (p.180) · Scratched tags (p.154)" },
     async () => { await tap("#camp_rest"); const w = (await readAll("status")).find((s) => s.name === "wounded"); if (w) await page.selectOption(`select[data-rst="${w.id}"]`, "part"); await tap("#camp_restok"); const a = (await readAll("status")).find((s) => s.name === "wounded");
       return w ? fromRef("partly recovers = −1 tier", ref.statusAfter("wounded rest", ref.reduceBoxes(w.boxes, 1), a)) : [ok("rest done", true)]; });
   await step({ title: "Camp Action: spend half without rolling", hl: ".camp-log",
-    do: "Tap ⚔️ Camp Action: “fletch new arrows”, Power 3. Spend ⌈3/2⌉ = 2 without rolling — the Spend panel opens inside the camp: ＋ Backpack “fresh arrows”.",
+    do: "Tap ⚒️ Do something useful: “fletch new arrows”, Power 3. Tap Play it safe: half of 3, rounded up, is 2 — the Spend panel opens inside the camp: ＋ Backpack “fresh arrows”.",
     why: "Count Power as for any action. Roll and risk Consequences, or with 1+ Power spend half, rounded up, without rolling.", ref: "Core Book · Take a Camp Action (p.180)" },
-    async () => { await tap("#camp_action"); await fill("#camp_atext", "fletch new arrows"); await tap("#camp_app"); await tap("#camp_app"); await tap("#camp_ahalf"); const sp = await read1("spend"); await tap('[data-bot="spend-effect"][data-bot-e="bag"]'); await fill("#sp_bt", "fresh arrows"); await tap("#sp_apply"); await tap('[data-bot="spend-done"]');
+    async () => { await tap("#camp_action"); await fill("#camp_atext", "fletch new arrows"); await tap("#camp_app"); await tap("#camp_app"); await tap("#camp_app"); await tap("#camp_ahalf"); const sp = await read1("spend"); await tap('[data-bot="spend-effect"][data-bot-e="bag"]'); await fill("#sp_bt", "fresh arrows"); await tap("#sp_apply"); await tap('[data-bot="spend-done"]');
       return [ok("half of 3 rounded up = 2", sp && sp.total === String(ref.campHalf(3)))]; });
   await step({ title: "A third activity, at a cost · Reflect", hl: "#camp_conseq",
-    do: "Tick “Take a 3rd activity (accept Consequences)”, then 🤔 Reflect on Keeper of Father’s Hunt (marks Improve). All activity buttons now lock.",
+    do: "Open “Stay longer, or do one thing more” and tick “Do a third thing”. Then 🤔 Think about what happened, on Keeper of Father’s Hunt (marks Improve). All activity buttons now lock.",
     why: "Each Hero takes 2 activities; a 3rd is possible at the expense of Consequences.", ref: "Core Book p.180" },
-    async () => { await page.locator("#camp_conseq").check(); await sleep(200); await tap("#camp_reflect"); const c = await read1("camp"); return [...fromRef("activity limit", ref.campActivities(c)), ok("3 of 3 used, buttons locked", c.used === "3" && await page.locator("#camp_action").isDisabled())]; });
+    async () => { await ev(() => { (campCtx.open = campCtx.open || {}).more = true; renderCamp(); }); await page.locator("#camp_conseq").check(); await sleep(200); await tap("#camp_reflopen"); await tap("#camp_reflect"); const c = await read1("camp"); return [...fromRef("activity limit", ref.campActivities(c)), ok("3 of 3 used, buttons locked", c.used === "3" && await page.locator("#camp_action").isDisabled())]; });
   await step({ title: "One Fellowship part", hl: ".camp-relnew, .camp-feldone",
-    do: "Step 4: recover the scratched Fellowship tag “we watch each other’s backs”. The step then locks — one Fellowship choice per camp.",
+    do: "Open “A moment with companions” and get back the used Fellowship tag “we watch each other’s backs”. The step then locks — one Fellowship choice per camp.",
     why: "At camp each Hero recovers a Fellowship power tag or creates/updates a relationship tag — one choice.", ref: "Core Book · The Fellowship Theme (p.140) · Camping (p.179)" },
-    async () => { if (await page.locator("#camp_frec").count()) await tap("#camp_frec"); else { await fill("#camp_reltag", "saved my life"); await tap("#camp_relset"); } const c = await read1("camp"); return [ok("step 4 locked after one choice", c.fel === "1")]; });
+    async () => { await ev(() => { (campCtx.open = campCtx.open || {}).fel = true; renderCamp(); }); if (await page.locator("#camp_frec").count()) await tap("#camp_frec"); else { await fill("#camp_reltag", "saved my life"); await tap("#camp_relset"); } const c = await read1("camp"); return [ok("step 4 locked after one choice", c.fel === "1")]; });
   await step({ title: "Finish camp → Chapter 2", hl: "#storyNext",
     do: "Tap 🏕️ Finish camp. The camp is summarised in the Story, Chapter 2 begins, and because a 3rd activity was taken the Story asks you to take its Consequences.",
     why: "The third activity came at the expense of Consequences — the book leaves their timing open; the app prompts right after camp.",
@@ -424,7 +424,7 @@ async function main() {
     do: "First write the Consequence your third camp activity cost you. Then Oracle → More tools → Ready-made Challenges. Pick one with tags and a Mighty aspect, then tap 👹 Track this Challenge. On the Scene tab it now has a card: its tags, its Might and its Limits.",
     why: "A Challenge’s tags count on your rolls, usually against you. Its Might decides when you are Favored or Imperiled.", ref: N2 + "Challenge Profiles (p.106–107)",
     story: "At the edge of the Hollow, someone is already waiting." },
-    async () => { await tap('[data-bot="camp-conseq-write"]'); await fill("#cmpText", "The fire drew eyes from across the Hollow."); await tap('[data-bot="cmp-note"]'); await scrollTab("oracle"); await ev(() => { _or.ch = litmChallenges().findIndex((c) => c.tags.length > 1 && c.mighty.length && c.threats.filter((t) => t.desc && t.cons.length).length > 1); oracleSel = "ready"; renderOracle(); }); await tap('[data-bot="ch-track"]'); await scrollTab("track");
+    async () => { await tap('[data-bot="camp-conseq-write"]'); await fill("#do_line", "The fire drew eyes from across the Hollow."); await tap('[data-bot="do-use"]'); await sleep(700); await scrollTab("oracle"); await ev(() => { _or.ch = litmChallenges().findIndex((c) => c.tags.length > 1 && c.mighty.length && c.threats.filter((t) => t.desc && t.cons.length).length > 1); oracleSel = "ready"; renderOracle(); }); await tap('[data-bot="ch-track"]'); await scrollTab("track");
       const f = (await readAll("foe")).pop(); return [ok("Challenge card with its tags", f && +f.tags > 1)]; });
   await step({ title: "Make a Threat", hl: '[data-bot="threat"]',
     do: "On the Challenge’s card tap ⚠ Make a Threat and pick what it is about to do. It joins the Threats list on the Scene tab. You can also write your own.",
@@ -496,13 +496,13 @@ async function main() {
     why: "With your Narrator you can give magic its own rules, such as a price or a limited supply.", ref: N2 + "Ways of Magic (p.82–96)" },
     async () => { await ev(() => closeDev()); await sleep(300); await ev(() => nsOpen("way")); await fill("[data-wy=name]", "Hedge magic"); await fill("[data-wy=price]", "fatigued"); await fill("[data-wy=supply]", "mana"); await tap('[data-wf="3"]'); return [ok("supply filled to 3", (await ev(() => wayLeft())) === 3)]; });
   await step({ title: "A long stay: Sojourn", hl: ".camp-len",
-    do: "Tap End chapter, then ⏳ Sojourn → Weeks. The village lets Gerrin stay until the marsh clears.",
+    do: "Tap End chapter, then open “Stay longer” → Weeks. The village lets Gerrin stay until the marsh clears.",
     why: "A sojourn is a camp that lasts days, weeks or months. Reflect then gives a whole improvement instead of one mark, and Camp Actions get extra Power: +1 for days, +2 for weeks, +3 for months.", ref: "Core Book · Sojourn (p.181)" },
-    async () => { await ev(() => { nsClose(); showTab("journal"); }); await sleep(700); await tap('[data-bot="story-end-chapter"]'); await sleep(400); await tap('[data-soj="1"]'); await tap('[data-soj="2"]'); return [ok("a stay of weeks", (await ev(() => campCtx.soj)) === 2)]; });
+    async () => { await ev(() => { nsClose(); showTab("journal"); }); await sleep(700); await tap('[data-bot="story-end-chapter"]'); await sleep(400); await ev(() => campGo(2)); await ev(() => { (campCtx.open = campCtx.open || {}).more = true; renderCamp(); }); await tap('[data-soj="1"]'); await tap('[data-soj="2"]'); return [ok("a stay of weeks", (await ev(() => campCtx.soj)) === 2)]; });
   await step({ title: "Reflect on a long stay", hl: "#devBody",
-    do: "Tap 🤔 Reflect. Because it’s a sojourn, you choose a whole improvement right away. Pick a reward here, or close it and take it from the theme card later.",
+    do: "Tap 🤔 Think about what happened, then Mark it. Because it’s a sojourn, you choose a whole improvement right away. Pick a reward here, or close it and take it from the theme card later.",
     why: "The theme’s Improve marks stay as they are: this improvement is extra.", ref: "Core Book · Sojourn (p.181)" },
-    async () => { const b = await ev(() => S.themes.map((t) => t.improve || 0).join()); await tap("#camp_reflect"); await sleep(500); return [ok("a whole improvement is offered", await ev(() => document.getElementById("devOverlay").classList.contains("show"))), ok("Improve marks unchanged", (await ev(() => S.themes.map((t) => t.improve || 0).join())) === b)]; });
+    async () => { const b = await ev(() => S.themes.map((t) => t.improve || 0).join()); await tap("#camp_reflopen"); await tap("#camp_reflect"); await sleep(500); return [ok("a whole improvement is offered", await ev(() => document.getElementById("devOverlay").classList.contains("show"))), ok("Improve marks unchanged", (await ev(() => S.themes.map((t) => t.improve || 0).join())) === b)]; });
   await step({ title: "Chapter 3 begins", hl: ".story-feed .chapter:last-child, #storyNext",
     do: "Tap 🏕️ Finish camp. The Story notes “A sojourn of weeks”, and a new chapter opens. If something expired by mistake, tap Undo: only that comes back.",
     why: "What no longer makes sense ends when time passes; everything else stays.", ref: "Core Book · Camping (p.179–181)" },

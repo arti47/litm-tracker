@@ -35,7 +35,7 @@ const HARMS = ["wounded", "tired", "scared", "soaked", "bruised"];
 // ---------- the start: pick a Hero from the welcome gallery ----------
 async function pickHero(ctx, bot, solo) {
   if (!(await ctx.screen.waitFor("wc-hero", null, 4000))) return ctx.find("stall", "The welcome gallery shows no Heroes to pick", "", bot);
-  await ctx.screen.check("wc-solo", !!solo);
+  await ctx.need(bot, solo ? "wc-alone" : "wc-together", null, "Are you playing alone?");
   const heroes = await ctx.screen.all("wc-hero");
   const h = bot.rng.pick(heroes);
   await ctx.need(bot, "wc-hero", { where: { name: h.name } }, "Pick a Hero:");
@@ -227,8 +227,9 @@ async function writeConsequence(ctx, bot) {
   await ctx.screen.tap("tab", { where: { tab: "journal" } });
   const n = (await readAny(ctx, "story-entry", { kind: "conseq" })).length;
   if (!(await ctx.need(bot, "next-write-conseq", null, "Take the Consequence:"))) return;
-  await ctx.screen.type("cmp-text", bot.rng.pick(["The rope snaps and I fall hard.", "They spot me and raise the alarm.", "My torch gutters out.", "A blade nicks my arm."]));
-  await ctx.need(bot, "cmp-note", null, "Consequence note:");
+  await ctx.screen.waitFor("do-line");
+  await ctx.screen.type("do-line", bot.rng.pick(["The rope snaps and I fall hard.", "They spot me and raise the alarm.", "My torch gutters out.", "A blade nicks my arm."]));
+  await ctx.need(bot, "do-use", null, "Write what goes wrong:");
   if ((await readAny(ctx, "story-entry", { kind: "conseq" })).length !== n + 1) { await bad(ctx, bot, "story-conseq", "consistency", "Wrote a Consequence but no Consequence entry appeared in the story", ""); } else await ok(ctx, bot, "story-conseq");
 }
 // The Narrator (or the player, solo) gives the Hero a status as a Consequence.
@@ -271,7 +272,8 @@ async function camp(ctx, bot, tookConsequences) {
   const campsBefore = (await readAny(ctx, "story-entry", { kind: "camp" })).length;
   if (!(await ctx.need(bot, "story-end-chapter", null, "End chapter (camp):"))) return;
   if (!(await ctx.screen.waitFor("camp"))) return ctx.find("stall", "Ended the chapter but the camp sheet did not open", "", bot);
-  if (tookConsequences) await ctx.screen.check("camp-conseq", true);
+  if ((await ctx.screen.read("camp")).step === "1") await ctx.need(bot, "camp-next", null, "Camp: what is over, Next");
+  if (tookConsequences) { await ctx.need(bot, "camp-fold", { where: { k: "more" } }, "Camp: do one thing more"); await ctx.screen.check("camp-conseq", true); }
   const lim = ref.num((await ctx.screen.read("camp")).limit);
   // Rest: power tags come back; the player (as Narrator, solo) rules each status expired / partly recovered / persisting.
   await ctx.need(bot, "camp-rest", null, "Camp: Rest");
@@ -304,7 +306,7 @@ async function camp(ctx, bot, tookConsequences) {
     await ctx.need(bot, "camp-action", null, "Camp: Camp Action");
     await ctx.screen.type("camp-act-text", bot.rng.pick(["mend my cloak", "scout the ridge", "cook a hare stew"]));
     const pow = bot.rng.int(1, 5);
-    for (let i = 1; i < pow; i++) await ctx.screen.tap("camp-act-plus");
+    for (let i = 0; i < pow; i++) await ctx.screen.tap("camp-act-plus");
     const shown = ref.num((await ctx.screen.read("camp-act-power") || {}).power);
     if (shown !== pow) { await bad(ctx, bot, "camp-action-power", "consistency", `Camp Action Power shows ${shown} after setting ${pow}`, ""); } else await ok(ctx, bot, "camp-action-power");
     await ctx.need(bot, "camp-act-half", null, "Camp Action: spend half");

@@ -1556,7 +1556,7 @@ header.ch-hd::after { display: none; }   /* a chapter heading, not the app heade
 .nx-btns button.gh { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border); }
 .nx-mini { text-align: center; margin: 0 0 10px; }
 .nx-mini button { border: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; text-decoration: underline; padding: 13px 10px; }
-.nx-card { overflow-wrap: anywhere; } .nx-turn { border-style: solid !important; border-color: var(--teal) !important; background: var(--card-bg); } .nx-turn p.plain { margin: 0 0 6px; } .nx-turn .nx-btns { margin-top: 10px; } .nx-card p.nx-l { margin: 0 0 6px; text-align: left; } .nx-col { flex-direction: column; margin-top: 10px; } .nx-col button { width: 100%; text-align: left; padding: 11px 14px; min-height: 48px; font-size: 15px; } .nx-col small { display: block; font-weight: 500; font-size: 12.5px; line-height: 1.4; margin-top: 2px; } .nx-card p.nx-foot { margin: 10px 0 0; font-size: 12px; }
+.nx-card { overflow-wrap: anywhere; } .nx-turn { border-style: solid !important; border-color: var(--teal) !important; background: var(--card-bg); } .nx-turn p.plain { margin: 0 0 6px; } .nx-turn .nx-btns { margin-top: 10px; } .camp-st { flex-wrap: wrap; } .camp-st > span { flex: 1 1 90px; } .camp-st > select { flex: 0 1 170px; width: auto; } .camp-fold > summary { gap: 6px; } .camp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; } .camp-tags .modchip { min-height: 40px; } .camp-fold { border: 1px solid var(--border); border-radius: var(--r-m); padding: 0 12px; margin: 8px 0; } .camp-fold > summary { min-height: 46px; display: flex; align-items: center; font-weight: 600; cursor: pointer; } .camp-fold[open] { padding-bottom: 12px; } .stk-card:disabled { opacity: .6; } .stk-cards > .camp-restpick { margin: 0 0 4px; } .wc-alone { margin: 4px 0; } .read-story { font-family: Georgia, 'Iowan Old Style', serif; font-size: 16.5px; line-height: 1.65; } .read-story h3 { text-align: center; } .read-story h4 { margin: 14px 0 4px; font-size: 14px; } .read-story p { margin: 0 0 10px; } .read-story .read-st { font-style: italic; opacity: .85; } .nx-card p.nx-l { margin: 0 0 6px; text-align: left; } .nx-col { flex-direction: column; margin-top: 10px; } .nx-col button { width: 100%; text-align: left; padding: 11px 14px; min-height: 48px; font-size: 15px; } .nx-col small { display: block; font-weight: 500; font-size: 12.5px; line-height: 1.4; margin-top: 2px; } .nx-card p.nx-foot { margin: 10px 0 0; font-size: 12px; }
 .st-grow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
 .btn:disabled { opacity: .45; }
 #menuBtn { position: relative; }
@@ -1787,7 +1787,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <div class="cmp-btns">
     <button class="cmp-act" data-bot="cmp-act" onclick="cmpAct()">⚔️ Act</button>
     <button class="cmp-ask solo-only" data-bot="cmp-ask" onclick="cmpAsk()">🔮 Ask</button>
-    <select id="cmpPow" class="cmp-pow solo-only" data-bot="cmp-pow" aria-label="Power swaying the answer (tags toward Yes +, toward No −)" title="Power: tags & statuses swaying the answer toward Yes (+) or No (−)"><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>±0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select>
+    <select id="cmpPow" class="cmp-pow solo-only" data-bot="cmp-pow" aria-label="How likely is a yes? (Power from −3 to +3)" title="How likely is a yes? Each step is 1 Power, for tags and statuses that sway the answer"><option value="-3">Very unlikely</option><option value="-2">Unlikely</option><option value="-1">A bit unlikely</option><option value="0" selected>Could be</option><option value="1">A bit likely</option><option value="2">Likely</option><option value="3">Very likely</option></select>
     <button class="cmp-note" data-bot="cmp-note" onclick="cmpNote()">✍️ Note</button>
   </div>
 </div>
@@ -1812,49 +1812,17 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <details class="howto" id="howtoPlay">
     <summary>🎲 How to play</summary>
     <div class="howto-body">
-      <h4>The game in one line</h4>
-      <ul>
-        <li>Describe what your Hero does → if it's risky, <b>roll 2d6 + Power</b> → read the outcome → <b>spend Power</b> on Effects → take any Consequences → repeat.</li>
-      </ul>
-      <h4>Building Power (before you roll)</h4>
-      <ul>
-        <li><b>Tags</b> — tap each tag that helps (+1) or hinders (−1): your theme power tags, backpack, scene tags, the Fellowship.</li>
-        <li><b>Burn</b> a tag 🔥 for +3 instead of +1 (it gets scratched).</li>
-        <li><b>Status</b> — your single highest helpful and single highest hindering status count.</li>
-        <li><b>Might</b> — set Favored (+3/+6) or Imperiled (−3/−6) when the task is below/above your theme's Might.</li>
-      </ul>
-      <h4>Reading the dice</h4>
-      <ul>
-        <li><b>10+</b> — success, no consequences.</li>
-        <li><b>7–9</b> — success, but with a consequence/cost.</li>
-        <li><b>6 or less</b> — it goes wrong; take the consequences.</li>
-      </ul>
-      <h4>Growing your Hero</h4>
-      <ul>
-        <li>Invoke a <b>weakness</b> → mark <b>Improve</b>. Achieve a Quest → <b>Milestone</b>. Betray one → <b>Abandon</b>. Fill a track (3) to develop the theme.</li>
-        <li>Evolving/replacing a theme marks <b>Promise</b>; fill 5 Promise → a <b>Moment of Fulfillment</b> (gain a Quintessence).</li>
-        <li><b>Camp</b> (☰ menu) between scenes to recover scratched tags and reduce statuses.</li>
-      </ul>
-      <p class="howto-note">Playing without a Narrator? Turn on ☰ → Solo Play Mode for the 🔮 Oracle, then see the Oracle tab's help.</p>
+      <h4>This tab is your Hero</h4>
+      <ul><li>There is nothing you have to do here. Read it to know what your Hero is good at.</li><li>Yellow tags help. Orange tags are weaknesses. You use them on the page where you roll.</li><li><b>✓</b> beside a tag means “used up”. Used-up tags come back when you rest.</li></ul>
+      <h4>Things you may mark as the story goes</h4>
+      <ul><li><b>Improve</b> fills by itself when a weakness gets in your way. At 3 the theme gets better.</li><li><b>Milestone:</b> tap one when you come closer to the goal written on the card. At 3 the theme changes into something new.</li><li><b>Abandon:</b> tap one when your Hero acts against that goal. At 3 the theme is replaced.</li></ul>
     </div>
   </details>
   <details class="howto">
     <summary>❓ How to use this tab</summary>
     <div class="howto-body">
-      <h4>Hero Card</h4>
-      <ul>
-        <li>Set your <b>Player</b> and <b>Hero</b> name (Hero name shows in the header).</li>
-        <li><b>Promise</b> (5 circles) tracks advancement; the <b>Fulfillments</b> counter and <b>Quintessences</b> record rule-breaking rewards.</li>
-        <li><b>Backpack</b> — tap a tag to flip helpful 🟡 / hindering 🟠; ✓ scratches (single-use); use ＋ to add.</li>
-      </ul>
-      <h4>Theme Cards (×4)</h4>
-      <ul>
-        <li>Pick the <b>type</b> (Might badge updates); set the <b>title</b> (main power tag).</li>
-        <li>Add <b>power tags</b> 🟡 and <b>weakness tags</b> 🟠; ✓ scratches/recovers a power tag.</li>
-        <li>Write the <b>Quest</b>; mark <b>Improve / Milestone / Abandon</b> pips as they trigger in play (filling one at 3 opens the development flow).</li>
-        <li><b>🔖 Special Improvements</b> — tap to pick from your type's list (one gained when Improve fills).</li>
-      </ul>
-      <p class="howto-note">Add or remove themes with the buttons at the bottom — themes evolve and get replaced over a campaign.</p>
+      <h4>Change your Hero</h4>
+      <ul><li>Tap <b>Edit sheet</b> to change names, tags and goals. Tap it again when you are done.</li><li>The five <b>stars</b> are Promise: they fill as your themes change. Five stars give one big reward.</li></ul>
     </div>
   </details>
   <div class="card">
@@ -1908,19 +1876,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <details class="howto">
     <summary>❓ How to use this tab</summary>
     <div class="howto-body">
-      <h4>Fellowship theme (shared 5th theme)</h4>
-      <ul>
-        <li>Fill it like a theme card: <b>type</b>, <b>title</b>, power tags, weakness, Quest, tracks, Special Improvements.</li>
-        <li>Its power tags are <b>single-use</b> — tap to invoke on the Roll tab (scratched), recover one while <b>camping</b>.</li>
-      </ul>
-      <h4>Relationships</h4>
-      <ul>
-        <li>Add one <b>relationship tag</b> per fellow Hero (name + tag); tap ✓ to scratch after invoking, renew in camp.</li>
-      </ul>
-      <h4>Share / sync</h4>
-      <ul>
-        <li>☰ menu → <b>Share Fellowship</b> exports it; <b>Import / sync Fellowship</b> pulls a shared copy onto this Hero.</li>
-      </ul>
+      <h4>The Fellowship</h4>
+      <ul><li>A fifth theme your whole group shares. Its tags work once, and come back when you rest.</li><li>Under <b>Relationships</b>, write one tag for each Hero who travels with you.</li></ul>
     </div>
   </details>
 </section>
@@ -1930,25 +1887,12 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <details class="howto">
     <summary>❓ How to use this tab</summary>
     <div class="howto-body">
-      <h4>🎬 Scene board</h4>
-      <ul>
-        <li>Tap the loop beat you're in: <b>Establish → Action → Consequences</b>; jot the <b>stakes</b> and looming <b>threats</b>.</li>
-        <li>Launch <b>Camp / Sojourn…</b> and <b>Journey montage…</b> from here.</li>
-      </ul>
+      <h4>This tab shows what is going on now</h4>
+      <ul><li>There is nothing you have to fill in. The Story fills most of it for you.</li><li><b>What’s at stake:</b> what your Hero could win or lose in this scene.</li><li><b>Threats:</b> dangers that are coming. The Story asks about them after each turn.</li></ul>
       <h4>Statuses</h4>
-      <ul>
-        <li>＋ <b>Add status</b> (yours) or 👹 <b>Add foe status</b>; tap the 6-box track to set the <b>tier</b>.</li>
-        <li>Set the <b>Limit</b> (1–6) — the tier that takes the target out (Hero = 5).</li>
-        <li>Foe statuses show 👹 and are listed by <b>target</b>; on the Roll tab they only count when tapped.</li>
-      </ul>
-      <h4>🎯 Progress &amp; Limits</h4>
-      <ul>
-        <li>Add a named track toward a <b>Limit</b> (1–6) for projects, chases, unlocks; the roller's <b>▲ Advance</b> fills it.</li>
-      </ul>
-      <h4>Scene story tags</h4>
-      <ul>
-        <li>Add environment tags; flip helpful/hindering; they're tappable on the Roll tab and expire at camp.</li>
-      </ul>
+      <ul><li>How someone is doing, such as <i>tired-2</i>. The number says how strong it is, from 1 (a little) to 6 (as strong as can be).</li><li>At the box with the red line your Hero is overcome, and can’t act against it.</li><li><b>Me</b> is your Hero. <b>Foe</b> is anybody else.</li></ul>
+      <h4>Scene tags</h4>
+      <ul><li>Facts about the place, such as <i>thick mist</i>. Tap them on the page where you roll.</li></ul>
     </div>
   </details>
   <div id="playStage" class="play-stage">
@@ -2004,7 +1948,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   </div>
   <div class="card adv" id="progressCard">
     <h2>🎯 Progress &amp; Limits</h2>
-    <p class="hint">Track a multi-step goal toward a <b>Limit</b> — a project's <i>making-progress</i>, a chase's <i>catch/outrun</i>, unlocking a door, a breakthrough. Tap a box to set progress; fill to the Limit to complete it. The roller's <b>Advance</b> effect fills these.</p>
+    <p class="hint">Track a multi-step goal toward a <b>Limit</b> — a project's <i>making-progress</i>, a chase's <i>catch/outrun</i>, unlocking a door, a breakthrough. Tap a box to set progress; fill to the Limit to complete it. After a roll, <b>Advance</b> effect fills these.</p>
     <div id="progressList"></div>
     <button class="addbtn" onclick="addProgress()">＋ Add progress track</button>
   </div>
@@ -2137,8 +2081,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <table><tbody>
         <tr class="ref-row"><td>Build a Hero</td><td>Tap ☰ → <b>New Hero</b> (or 👥) for the guided wizard: pick a <b>Trope</b>, answer a <b>Themebook</b>, or start blank.</td></tr>
         <tr class="ref-row"><td>Hero tab</td><td>Your four <b>themes</b> — each has a title, power tags (🟡), weakness tags (🟠), a <b>Quest</b>, and Improve/Abandon/Milestone tracks. The <b>Backpack</b> holds story tags; <b>Promise</b> tracks advancement.</td></tr>
-        <tr class="ref-row"><td>Tracking tab</td><td><b>Statuses</b> (tiers 1–6), <b>Scene</b> story tags, the Scene board (game loop), and the <b>Camp / Sojourn</b> helper.</td></tr>
-        <tr class="ref-row"><td>Roll tab</td><td>Tap the tags &amp; status you're invoking, set your <b>Might</b>, then roll <b>2d6 + Power</b>. After a Success, spend Power in the Effects panel.</td></tr>
+        <tr class="ref-row"><td>Scene tab</td><td><b>Statuses</b> (tiers 1–6), <b>Scene</b> story tags, the Scene board (game loop), and the <b>Camp / Sojourn</b> helper.</td></tr>
+        <tr class="ref-row"><td>Acting</td><td>Story → <b>What does your Hero do?</b> Tap the tags that help, say how hard it is, then roll two dice and add your Power. If it works, pick what your Hero gets.</td></tr>
         <tr class="ref-row"><td>Develop</td><td>Filling a theme track prompts you to <b>improve</b>, <b>evolve</b>, or <b>replace</b> it. Reaching <b>5 Promise</b> opens a Moment of Fulfillment.</td></tr>
         <tr class="ref-row"><td>Camp</td><td>☰ → <b>Camp / Sojourn</b>: Rest to recover scratched tags &amp; statuses, Reflect to grow, recover a Fellowship part.</td></tr>
       </tbody></table>
@@ -2168,7 +2112,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>Imperiled −3</td><td>the task is <b>above</b> your Might — out of your depth.</td></tr>
         <tr class="ref-row"><td>Extr. Imperiled −6</td><td>the task is <b>far above</b> your Might.</td></tr>
         <tr class="ref-row"><td>Reactions</td><td>Might does <b>not</b> change a reaction's Power. Instead the Consequences grow (Imperiled) or shrink (Favored) by 3 status tiers or 1 tag — 6 tiers or 3 tags when Extremely.</td></tr>
-        <tr class="ref-row"><td>Where</td><td>set this with the <b>Might</b> control on the Roll tab; the Narrator calls it.</td></tr>
+        <tr class="ref-row"><td>Where</td><td>you set it on step 2 when you act; with a Narrator, they decide.</td></tr>
       </tbody></table>
       <div id="refMight"></div>
     </div>
@@ -2190,7 +2134,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 
     <div class="ref-sec">
       <h3>Spending Power on Effects</h3>
-      <p class="ref-row muted" style="line-height:1.45">After a Success, the Roll tab's Effects panel applies these for you. Worked examples live in the 📜 Action Grimoire.</p>
+      <p class="ref-row muted" style="line-height:1.45">After a success, the page <b>What does your Hero get?</b> does these for you. Worked examples live in the 📜 Action Grimoire.</p>
       <table><tbody>
         <tr class="ref-row"><td>tier</td><td><b>Inflict a status on a foe</b> (stagger, frighten, pin) — costs its tier.</td></tr>
         <tr class="ref-row"><td>tier</td><td><b>Reduce a status</b> on yourself or an ally — costs the tiers removed.</td></tr>
@@ -2235,7 +2179,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>Progress</td><td>a goal is tracked as a status with a Limit (1–6), so it stacks the same way: progress-2 on top of progress-2 is 3, not 4.</td></tr>
         <tr class="ref-row"><td>Limit</td><td>a Hero's Limit is 5 (overcome at 5, killed/transformed at 6). A Challenge or foe can have a Limit of 1–6 — set it per status; reaching it takes the target out.</td></tr>
         <tr class="ref-row"><td>Whose?</td><td>each status is on <b>🧍 you</b> or <b>👹 a foe</b> (toggle per status; foe statuses can be grouped by target). A status lives on whoever it's applied to — there's no shared pool.</td></tr>
-        <tr class="ref-row"><td>In a roll</td><td>add your single <b>highest helpful</b> status and subtract your single <b>highest hindering</b> — judged per action. A <b>foe's</b> status can help you (a <i>hobbled</i> foe is easier to hit) or hinder you; tap it 👹 on the Roll tab only when it applies.</td></tr>
+        <tr class="ref-row"><td>In a roll</td><td>add your single <b>highest helpful</b> status and subtract your single <b>highest hindering</b> — judged per action. A <b>foe's</b> status can help you (a <i>hobbled</i> foe is easier to hit) or hinder you; tap it on the Tags step only when it applies.</td></tr>
       </tbody></table>
     </div>
 
@@ -2261,12 +2205,12 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <p class="ref-row muted" style="line-height:1.5">In solo (or co-op) play, <b>the Oracle replaces the Narrator</b>. You drive the fiction; ask the Oracle whenever you'd need a Narrator answer. Enable it via <b>☰ → Enable Solo Play Mode</b> — the <b>🔮 Oracle tab</b> then appears.</p>
       <table><tbody>
         <tr class="ref-row"><td colspan="2" style="padding:6px 0 2px;font-weight:600;color:var(--teal)">The solo loop</td></tr>
-        <tr class="ref-row"><td>1 · Frame</td><td>Set the <b>Scene card</b> (Tracking tab): stakes, threats, game loop step. Roll <b>Conflict / Scene</b> on the Oracle tab if you don't know what's here yet — it gives you 7 columns (Central Challenge, Role, Target, Location…). Add interesting results as Scene story tags.</td></tr>
+        <tr class="ref-row"><td>1 · Frame</td><td>Say what’s at stake (Story tab). Roll <b>Conflict / Scene</b> on the Oracle tab if you don't know what's here yet — it gives you 7 columns (Central Challenge, Role, Target, Location…). Add interesting results as Scene story tags.</td></tr>
         <tr class="ref-row"><td>2 · Ask</td><td>Whenever you want a Narrator answer, use <b>Question — Yes/No</b>: tap the <b>± Power stepper</b> up/down for tags favouring or opposing the outcome, then roll. <b>Double 1</b> = Extreme No (and worse); <b>Double 6</b> = Extreme Yes (and more). For a flavourful prompt use <b>Question — Interpretive</b> (d66 → a symbol + attitude/terrain/being/item sub-columns).</td></tr>
-        <tr class="ref-row"><td>3 · Act</td><td>Take your action on the <b>Roll tab</b> as normal — tap your tags, set Might, roll 2d6 + Power. <b>10+</b> clean success; <b>7–9</b> success with a consequence; <b>6−</b> consequences only.</td></tr>
-        <tr class="ref-row"><td>4 · Spend</td><td>On a success, the <b>Effects panel</b> lets you inflict foe statuses, add backpack tags, advance Progress, recover tags. Use <b>👹 Add foe status</b> (Tracking tab) to track what you put on enemies.</td></tr>
-        <tr class="ref-row"><td>5 · Consequence</td><td>On a 7–9 or 6−, roll <b>Consequences</b> (d66) on the Oracle tab to find out what the world throws back. Or roll <b>Challenge Action</b> — pick the foe's Role, roll d6 for its Threat. Then react on the Roll tab (switch to <b>Reaction mode</b>).</td></tr>
-        <tr class="ref-row"><td>6 · Log it</td><td>Every Oracle roll auto-saves to the <b>Oracle log</b> (bottom of the Oracle tab). Add a <b>note</b> on each entry: the question you asked, the result, and the fiction you decided it means. End each entry with a loose thread — the next question you'll bring to the Oracle.</td></tr>
+        <tr class="ref-row"><td>3 · Act</td><td>On the Story tab, say what your Hero does, tap the tags that help, and roll. <b>10+</b> clean success; <b>7–9</b> success with a consequence; <b>6−</b> consequences only.</td></tr>
+        <tr class="ref-row"><td>4 · Spend</td><td>On a success, pick what your Hero gets: a fact, a status, or something for the backpack.</td></tr>
+        <tr class="ref-row"><td>5 · Consequence</td><td>On a 7–9 or 6−, tap <b>Choose what goes wrong</b> in the Story: the app rolls the Consequences table and gives you ideas. If something hurts your Hero, tap <b>React</b> to lessen it.</td></tr>
+        <tr class="ref-row"><td>6 · Log it</td><td>Every roll is written in your <b>Story</b>. Say what each answer means. End each entry with a loose thread — the next question you'll bring to the Oracle.</td></tr>
         <tr class="ref-row"><td>7 · Camp</td><td>Between scenes: <b>☰ → Camp / Sojourn</b> to recover scratched tags, reduce statuses, and grow your themes.</td></tr>
         <tr class="ref-row"><td colspan="2" style="padding:8px 0 2px;font-weight:600;color:var(--teal)">All seven Oracle tools</td></tr>
         <tr class="ref-row"><td>Yes/No</td><td>Ask any closed question. Tap ± Power for tags swaying the answer. Double 1 = Extreme No; Double 6 = Extreme Yes.</td></tr>
@@ -2278,8 +2222,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>Consequences</td><td>Roll d66 → category + a specific consequence.</td></tr>
         <tr class="ref-row"><td>Revelations</td><td>Pick Act I, II, or III → roll d66 for a revelation at a dramatic moment.</td></tr>
         <tr class="ref-row"><td colspan="2" style="padding:8px 0 2px;font-weight:600;color:var(--teal)">Good journaling</td></tr>
-        <tr class="ref-row"><td>What to write</td><td>Each Oracle log note: <b>(1)</b> the question / action, <b>(2)</b> the dice result, <b>(3)</b> the fiction you derived from it, <b>(4)</b> a loose end — the next question. This last part is what keeps the story moving.</td></tr>
-        <tr class="ref-row"><td>Journey</td><td>For travel between locations use <b>☰ → Journey montage</b>: set destination + legs-to-arrival track, roll Vignette Challenges along the way (🎲 jumps you to the Roll tab; ✓ advances a leg).</td></tr>
+        <tr class="ref-row"><td>What to write</td><td>For each roll: <b>(1)</b> the question / action, <b>(2)</b> the dice result, <b>(3)</b> the fiction you derived from it, <b>(4)</b> a loose end — the next question. This last part is what keeps the story moving.</td></tr>
+        <tr class="ref-row"><td>Journey</td><td>For travel between locations use <b>☰ → Journey montage</b>: set destination + legs-to-arrival track, roll Vignette Challenges along the way (🎲 lets your Hero act; ✓ moves you one step on).</td></tr>
         <tr class="ref-row"><td>Big reveals</td><td>Use <b>Revelations</b> at major turning points — Act I sets up, Act II twists, Act III resolves. Let the result reframe everything you thought you knew.</td></tr>
       </tbody></table>
     </div>
@@ -2293,7 +2237,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <div class="story-hud" id="storyHud"></div>
   <div class="story-feed" id="storyFeed"></div>
   <div class="story-next" id="storyNext"></div>
-  <div class="story-tools">
+  <div class="story-tools" id="storyTools">
     <button data-bot="story-new-scene" onclick="storyNewScene()">🎬 New scene</button>
     <button data-bot="story-end-chapter" onclick="storyEndChapter()">🏕️ End chapter</button>
   </div>
@@ -2303,27 +2247,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <details class="howto">
     <summary>❓ How to use this tab</summary>
     <div class="howto-body">
-      <h4>The Oracle replaces the Narrator</h4>
-      <ul>
-        <li>Whenever you'd ask a Narrator "what happens / is it true?", ask the Oracle, then interpret the roll into fiction.</li>
-      </ul>
-      <h4>The solo loop</h4>
-      <ol>
-        <li><b>Frame</b> the scene (Tracking → 🎬 Scene, or roll <b>Conflict / Scene</b>).</li>
-        <li><b>Ask</b> a <b>Question — Yes/No</b> (± Power for tags swaying it) or <b>Interpretive</b> (d66 symbol).</li>
-        <li><b>Act</b> on the Roll tab as normal.</li>
-        <li>On 7–9 / 6−, roll <b>Consequences</b> or a <b>Challenge Action</b> for what the world does back.</li>
-        <li><b>Log</b> it below and add a note; <b>Camp</b> between scenes.</li>
-      </ol>
-      <h4>The seven tools</h4>
-      <ul>
-        <li><b>Question</b> (Yes/No + Interpretive), <b>Conflict/Scene</b>, <b>Premade Profile</b>, <b>Profile Builder</b>, <b>Challenge Action</b>, <b>Consequences</b>, <b>Revelations</b> (Act I/II/III).</li>
-      </ul>
-      <h4>Journal</h4>
-      <ul>
-        <li>Every roll auto-logs below. Per note, write: <b>(1)</b> question/action, <b>(2)</b> result, <b>(3)</b> the fiction, <b>(4)</b> a loose end for next time.</li>
-      </ul>
-      <p class="howto-note">Full step-by-step also lives in 📖 Rules → "🔮 Solo Play — how to use the Oracle".</p>
+      <h4>The Oracle answers when there is no Narrator</h4>
+      <ul><li>Ask a question that yes or no can answer, such as “Is anybody home?” Then decide what the answer means.</li><li>You can do the same on the Story tab with <b>🔮 Ask</b>.</li><li>The other tools are for when you need an idea. You never have to use them.</li></ul>
     </div>
   </details>
   <div class="card">
@@ -2391,18 +2316,21 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <div class="overlay" id="welcomeOverlay">
   <div class="sheet">
     <h2>👋 Welcome</h2>
-    <div class="wc-pick-h">Choose your hero</div>
+    <div class="wc-pick-h">1 · Are you playing alone?</div>
+    <div class="seg wc-alone" id="wcAlone"><button type="button" data-al="1" data-bot="wc-alone" onclick="wcAlone(1)">Yes, alone</button><button type="button" data-al="0" data-bot="wc-together" onclick="wcAlone(0)">No, with others</button></div>
+    <p class="plain" id="wcAloneP" style="margin:4px 0 10px"></p>
+    <input type="checkbox" id="wc_solo" hidden aria-hidden="true">
+    <div class="wc-pick-h">2 · Tap a Hero to meet them</div>
     <div class="wc-gallery" id="wcGallery"></div>
     <div class="wc-prev" id="wcPrev" style="display:none" aria-live="polite"></div>
-    <p class="hint wc-intro" style="margin:-6px 0 12px">This is your <b>Legend in the Mist</b> character sheet and dice roller. It does the maths — you tell the story. New to it? Pick a starting point:</p>
-    <button class="btn wide" onclick="welcomeGo('coach')">▶ Play with me — I'll guide every step</button>
+    <p class="hint wc-intro" style="margin:-6px 0 12px">This is your <b>Legend in the Mist</b> character sheet and dice roller. It does the maths — you tell the story. New to it?</p>
+    <button class="btn wide" onclick="welcomeGo('coach')">▶ Play with me — I pick a Hero and guide you</button>
     <p class="hint" style="margin:3px 0 10px">No reading. I set up a game and tell you exactly what to tap, turn by turn. Best first stop.</p>
     <button class="btn wide ghost" onclick="welcomeGo('premade')">📦 Start with a ready-made Hero</button>
     <p class="hint" style="margin:3px 0 10px">Pick a pre-built character and play right away.</p>
     <button class="btn wide ghost" onclick="welcomeGo('explore')">✍️ I'll explore on my own</button>
-    <label class="welcome-solo"><input type="checkbox" id="wc_solo" data-bot="wc-solo" aria-label="I'm playing solo (no Narrator)"> <span><b>I'm playing solo</b> (no Narrator).<br><span class="hint">Turns on the 🔮 Oracle — it answers your yes/no questions and builds the story, so you can play with no one running the game.</span></span></label>
     <div class="welcome-loop"><b>How a turn works:</b> set the scene → <i>(solo)</i> ask the Oracle → describe your action → tap the tags that help → <b>Roll</b> → spend your Power → take any Consequences → repeat. Rest at <b>Camp</b>.</div>
-    <button class="btn wide ghost" style="margin-top:10px" onclick="openPlayGuide()">🎯 How do I actually run a game? (Start · Sustain · End)</button>
+    <button class="btn wide ghost" style="margin-top:10px" onclick="openPlayGuide()">🎯 How do I play?</button>
   </div>
 </div>
 
@@ -2410,34 +2338,31 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <div class="overlay" id="playGuideOverlay" onclick="if(event.target===this)closePlayGuide()">
   <div class="sheet">
     <h2 class="sheet-hx">🎯 How to run a game <button type="button" class="sheet-x" onclick="closePlayGuide()" aria-label="Close">✕</button></h2>
-    <p class="hint" style="margin:-6px 0 12px">The whole arc in one place — from a blank screen to a satisfying ending. Do these in order; you'll be playing within minutes.</p>
+    <p class="plain" style="margin:0 0 12px">You play one Hero. You say what they do, the dice say how it goes, and you write the story.</p>
 
-    <div class="guide-phase">▶ Starting — your first 10 minutes</div>
+    <div class="guide-phase">▶ Start</div>
     <ol class="guide-list">
-      <li><b>Get a hero fast.</b> On the Welcome screen tap <b>📦 Ready-made Hero</b> (build your own later). You now have tags and dice.</li>
-      <li><b>Playing alone?</b> Tick <b>"I'm playing solo"</b> (or ☰ → Solo Play). The <b>🔮 Oracle</b> appears — it plays the Narrator for you.</li>
-      <li><b>Frame one scene.</b> Tracking → <b>🎬 Scene</b>. Write <b>one goal</b> in <i>Stakes</i> (e.g. "find what's killing the sheep") and where you are. That's enough to start.</li>
-      <li><b>(Solo) See what's here.</b> Oracle → <b>Conflict / Scene</b> → roll, and turn the result into a sentence of fiction. Now something is happening.</li>
+      <li><b>Pick a ready-made Hero.</b> ☰ Menu → Your Heroes → New Hero → Ready-made.</li>
+      <li>On the <b>Story</b> tab, tap <b>🎯 What’s at stake?</b> and pick what your Hero could win or lose.</li>
     </ol>
 
-    <div class="guide-phase">🔁 Sustaining — one loop, repeated (this <i>is</i> the game)</div>
+    <div class="guide-phase">🔁 Play one turn, again and again</div>
     <ol class="guide-list">
-      <li>Name a <b>Threat</b>: what is about to go wrong? (Scene tab.) If your next action doesn't deal with it, it happens, even after a success.</li>
-      <li>Say what your hero <b>does</b>.</li>
-      <li>Risky or uncertain? → <b>Roll</b> tab: tap the tags that help, then Roll. <b>10+</b> clean · <b>7–9</b> it works but something bites · <b>6−</b> it goes wrong.</li>
-      <li><b>Spend your Power</b> in the panel that appears — that's how you change the world (give a foe a status, grab a tag, fill a Progress track).</li>
-      <li><b>(Solo)</b> on a 7–9 / 6−, tap <b>🔮 Roll a Consequence</b> to see what bites back, then <b>📓 Log to journal</b>.</li>
-      <li>Ask <b>Oracle → Yes/No</b> whenever you'd ask the Narrator "is that true?"</li>
-      <li>When the scene's goal is <b>settled</b> (won or lost), start a new scene — new Stakes; use <b>🧭 Journey</b> if you travel.</li>
-      <li><b>Camp</b> between hard scenes to heal and grow.</li>
+      <li>Tap <b>✨ What does your Hero do?</b> Pick an idea, then <b>⚔ Act on this</b>.</li>
+      <li>Tap the <b>tags</b> that help. Each one adds 1 to your dice. Then <b>Next</b>.</li>
+      <li>Say <b>how hard</b> it is. Not sure? Leave it as it is. Then <b>Next</b>, and <b>Roll</b>.</li>
+      <li><b>10 or more:</b> it works. <b>7 to 9:</b> it works, at a cost. <b>6 or less:</b> it goes wrong.</li>
+      <li>Pick <b>what your Hero gets</b>, and <b>what goes wrong</b> if something does.</li>
+      <li>The last card in your Story always says what to do next.</li>
     </ol>
-    <div class="guide-tip"><b>The one trick that keeps momentum:</b> end every journal note with a <i>new question</i>. "The beast fled — but whose footprints are those?" That question is your next scene.</div>
+    <p class="plain">Don’t know something about the world? Playing alone, type a yes/no question and tap <b>🔮 Ask</b>.</p>
 
-    <div class="guide-phase">⏹️ Ending well — three sizes of ending</div>
+    <div class="guide-phase">⏹️ Stop</div>
     <ul class="guide-list">
-      <li><b>End a scene:</b> when the Stakes are resolved, narrate the result and set the 🎬 loop to <b>③ Consequences</b>. Note what changed, then move on.</li>
-      <li><b>End a session:</b> open <b>🏕️ Camp</b> — expire used-up tags, <b>Rest</b> (recover), <b>Reflect</b> (mark Improve to grow). Then write the <b>loose threads</b> in your journal. That's your save point.</li>
-      <li><b>End a story:</b> each theme carries a <b>Quest</b>. Pursue it → mark <b>Milestone</b>; enough growth fills <b>Promise</b> to 5 → a <b>Moment of Fulfillment</b> (a permanent reward and a natural turning point). A story ends <i>well</i> when the central Quest resolves — fulfilled or abandoned. Narrate a short denouement, mark that last Milestone, and note how the hero changed. Credits roll.</li>
+      <li><b>For today:</b> just close the app. Everything is saved.</li>
+      <li><b>The scene:</b> when what’s at stake is won or lost, tap <b>⚑ This scene is over</b>.</li>
+      <li><b>To rest:</b> tap <b>🏕️ Rest and end the chapter</b>. Your Hero heals and gets better.</li>
+      <li><b>The whole story:</b> after a scene is over, tap <b>📕 End the story here</b>. You can read it from the top whenever you like.</li>
     </ul>
 
     <button class="btn wide" style="margin-top:14px" onclick="closePlayGuide()">Got it — let's play ✓</button>
@@ -2491,8 +2416,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <path class="sa-flame f1" d="M0-30C8-20 11-12 8-5S-8 0-8-6-4-20 0-30z"/><path class="sa-flame f2" d="M2-18C6-12 7-8 5-4S-4-2-4-6-1-12 2-18z"/></g>
   <g class="sa-embers"><circle cx="206" cy="48" r="1.4"/><circle cx="212" cy="54" r="1.1"/><circle cx="200" cy="52" r="1"/><circle cx="209" cy="58" r="1.2"/></g>
 </svg></div>
-    <h2>🏕️ Camp / Sojourn</h2>
-    <p class="hint" style="margin:-8px 0 4px">Expire the scene's tags, establish your haven, take your activities, then recover one Fellowship part.</p>
+    <h2 class="sheet-hx">🏕️ Time to rest <button type="button" class="sheet-x" onclick="campPause()" aria-label="Close">✕</button></h2>
     <div id="campBody"></div>
     <div id="campSpend"></div>
   </div>
@@ -2739,7 +2663,7 @@ function restoreScreen(r){
   if(!r) return;
   if(r.draft && $('cmpText') && !$('cmpText').value) $('cmpText').value=r.draft;   // a reload keeps what you were typing
   if(r.wc && $('welcomeOverlay').classList.contains('show')){   // a reload on the Welcome sheet keeps the solo tick and the open preview
-    const c=$('wc_solo'); if(c && r.wc.solo) c.checked=true;
+    const c=$('wc_solo'); if(c) wcAlone(r.wc.solo?1:0);
     if(r.wc.pv>=0) setTimeout(()=>{ const b=document.querySelector('#wcGallery .wc-hero[data-pm="'+r.wc.pv+'"]'); if(b && !b.classList.contains('on')) b.click(); },0);
     return; }
   if(!S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
@@ -3163,10 +3087,10 @@ const TOUR_STEPS=[
   { tab:'track', setup:()=>{ if(!S.progress.some(p=>/stalk the deer/i.test(p.name||''))) S.progress.push({name:'Stalk the deer',goal:'close the distance for a clean shot',cur:1,max:4}); renderProgress(); applyMode(); },
     target:()=>$('progressList').closest('.card'),
     title:'Progress & Limits — bigger goals',
-    html:'Some goals take several successes — a chase, a craft, picking a lock. Track them toward a <b>Limit</b>. The roller’s <b>Advance</b> effect fills these; <b>Discover</b> reveals new details to act on.' },
+    html:'Some goals take several successes — a chase, a craft, picking a lock. Track them toward a <b>Limit</b>. Picking <b>Closer to the goal</b> after a roll fills these; <b>Discover</b> reveals new details to act on.' },
   { tab:'hero', target:()=>document.querySelector('#themesWrap .card.theme'),
     title:'Weakness, growth & reactions',
-    html:'Invoking an <b>orange weakness tag</b> (Gerrin’s <i>Loner</i>) costs 1 Power (−1), but it <b>marks Improve</b>: your Hero grows through hardship. When trouble hits you, you can also <b>React</b> (the toggle atop the Roll tab) to lessen the blow.' },
+    html:'Invoking an <b>orange weakness tag</b> (Gerrin’s <i>Loner</i>) costs 1 Power (−1), but it <b>marks Improve</b>: your Hero grows through hardship. When trouble hits you, you can also <b>React</b> (the Story offers it) to lessen the blow.' },
   { tab:'hero', target:()=>document.querySelector('#themesWrap .card.theme'),
     title:'Milestones, evolving & Promise',
     html:'Each theme has <b>Improve / Abandon / Milestone</b> tracks. Filling <b>Milestone</b> evolves the theme and marks <b>Promise</b>; filling <b>Abandon</b> replaces it. Reach <b>5 Promise</b> for a <b>Moment of Fulfillment</b> — a fresh start and a permanent <b>Quintessence</b>.' },
@@ -3736,9 +3660,9 @@ let campCtx = null; // { limit, used, log:[] }
 function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); if(!(_campPaused && campCtx)) campCtx={limit:2,used:0,log:[],fel:null}; _campPaused=false; renderCamp(); $('campOverlay').classList.add('show'); renderStory(); }
 let _campConseq=false;
 function campGroups(){ const pl=(campCtx&&campCtx.placed)||[]; return expirable().map(g=>[g[0],g[0]==='statuses'?'Foes\' statuses':g[1].replace(/ \(.*/,''),g[2].filter(a=>g[0]==='scene'?!pl.includes(a[0]):g[0]==='statuses'?(S.statuses.find(s=>s.id===a[0])||{}).owner==='foe':true)]).filter(g=>g[2].length); }
-function campTick(k,id){ const t=(campCtx.tk||{})[id]; return t===undefined?!/backpack|storyThemes/.test(k):t; }
+function campTick(k,id){ const t=(campCtx.tk||{})[id]; return t===undefined?!/backpack|storyThemes|threats/.test(k):t; }   // a danger still hanging is never ticked for you
 function campExpire(end){ if(!campCtx) return; const gone=[], back=[]; campGroups().forEach(g=>g[2].forEach(a=>{ if(!campTick(g[0],a[0])) return; const i=S[g[0]].findIndex(x=>x.id===a[0]); if(i<0) return; const x=S[g[0]].splice(i,1)[0]; gone.push(a[1]); back.push([g[0],x]); if(g[0]==='foes') S.statuses=S.statuses.filter(s=>{ const it=(s.owner||'me')==='foe'&&s.target===x.name; if(it) back.push(['statuses',s]); return !it; }); }));
-  if(gone.length){ const line='Expired: '+gone.join(', '); campCtx.log.push(line); save();
+  if(gone.length){ const line='Over now: '+gone.map(firstLine).join(', '); campCtx.log.push(line); save();
     if(end) setTimeout(()=>toastAct(gone.length+' thing'+(gone.length>1?'s':'')+' expired.','Undo',()=>{ back.forEach(([k,x])=>{ if(!S[k].some(y=>y.id===x.id)) S[k].push(x); });   // only the expiry: the camp and the new chapter stay
       S.story.chapters.forEach(c=>c.scenes.forEach(sc=>sc.entries.forEach(e=>{ if(e.kind==='camp') e.items=(e.items||[]).filter(i=>i!==line); }))); save(); renderAll(); }),50); } }
 function campPause(){ if(spend && spend._camp){ toast('Finish spending first'); return; } _campPaused=true; $('campOverlay').classList.remove('show'); showTab('journal'); renderStory(); toast('Your camp is waiting in the Story'); }
@@ -3947,18 +3871,7 @@ function drawOracle(O){
       setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b>'+(th?'<div class="sub"><b>Threat — '+esc(m[1].charAt(0)+m[1].slice(1).toLowerCase())+':</b> '+esc(th)+'</div>':'')+'<div class="sub">'+(th?'<b>If nobody stops it:</b> '+esc(m[2]):esc(line))+'</div>'+oracleActsHTML(line), 'mixed'); oracleAdd('Challenge Action · '+_or.role, line, th?{threat:th}:null); };
   } else if(oracleSel==='conseq'){
     b.innerHTML='<button class="btn sm" id="or_cq">🎲 Roll a Consequence (d66 + d6)</button>'+res;
-    $('or_cq').onclick=()=>{
-      // "Roll again twice" / "Roll again and also …" are resolved here: the extra rolls are made for you (capped), and a
-      // result that is itself an instruction is never offered as a tag.
-      const out=[]; let guard=0;
-      const roll1=(depth)=>{ if(guard++>8) return; const r=d66(), row=O.consequences[d66g9(r)], d=d6(), sp=row.specific[d-1]||row.specific[0];
-        const twice=/^roll again twice/i.test(sp), also=sp.match(/^roll again and also (.+)$/i);
-        out.push({r,row,d,sp,ins:twice||!!also,also:also?also[1]:'',depth});
-        if(depth<3){ if(twice){ roll1(depth+1); roll1(depth+1); } else if(also) roll1(depth+1); } };
-      roll1(0);
-      const real=out.filter(x=>!x.ins).map(x=>x.sp).concat(out.filter(x=>x.also).map(x=>x.also));
-      _orLastApply=real[0]||''; window._orApplyList=real;
-      const e=oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | '));
+    $('or_cq').onclick=()=>{ const {e,out,real}=rollConseq();
       const rows=out.map(x=>'<div class="cq-row" data-bot="cq-row" data-bot-r="'+x.r+'" data-bot-d="'+x.d+'" data-bot-depth="'+x.depth+'" data-bot-twice="'+(/^roll again twice/i.test(x.sp)?'1':'')+'" data-bot-also="'+(x.also?'1':'')+'" style="margin-left:'+(x.depth*14)+'px"><b>d66 '+x.r+' — '+esc(x.row.title)+'</b><div class="sub">'+esc(x.row.desc)+'</div><div class="sub" style="opacity:.85">Specific (d6 '+x.d+'): '+esc(x.sp)+(x.ins?' <i>(rolled below)</i>':'')+'</div></div>').join('');
       const btns=real.map(t=>'<div class="sub" style="margin-top:6px"><b>'+esc(t)+'</b></div>'+oracleActsHTML(t)).join('');
       setRes(cqHead(e)+'<button class="btn wide" data-bot="cq-open" style="margin:12px 0 4px" onclick="nsOpen(\'cq\',{id:'+jq(e.id)+'})">✨ Choose what happens</button><details class="stk-own cq-own"><summary data-bot="cq-own">✍️ The rulebook’s words, and do it myself</summary>'+rows+btns+'</details>', 'mixed'); };
@@ -4009,7 +3922,7 @@ function drawReadyChallenges(b){
     +((c.specials||[]).length?'<div class="ch-lb">Special features</div>'+c.specials.map(t=>{ const i=t.indexOf(': '); return '<div class="sub" style="margin-bottom:4px">'+(i>0?'<b>'+esc(t.slice(0,i))+'.</b> '+esc(t.slice(i+2)):esc(t))+'</div>'; }).join(''):'')
     +((c.secrets||[]).length?'<div class="ch-lb">Secrets</div>'+c.secrets.map(t=>'<div class="sub" style="font-style:italic">'+esc(t)+'</div>').join(''):'')+'</div>'
     +'<div><div class="ch-lb">Threats &amp; consequences</div>'+c.threats.map((t,ti)=>(t.name?'<div class="ch-th"><b>'+esc(t.name.toUpperCase())+'</b> '+esc(t.desc)+'</div>':t.desc?'<div class="ch-th"><i>'+esc(t.desc)+'</i></div>':'<div class="ch-th"></div>')+(t.desc?'<button class="btn sm ghost" data-bot="ch-threat" onclick="chThreat('+sel+','+ti+')">⚠ Make this Threat</button>':'')+t.cons.map(x=>chConsHTML(x,c.name)).join('')).join('')+'</div></div>'
-    +'<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="ch_track" data-bot="ch-track">👹 Track this Challenge</button><button class="btn sm ghost" id="ch_log">📓 Log to journal</button></div></div>'
+    +'<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" id="ch_track" data-bot="ch-track">👹 Track this Challenge</button><button class="btn sm ghost" id="ch_log">📓 Write it in the story</button></div></div>'
     +(LITM_DATA.challengeNotes||[]).filter(n=>typeof n==='string'||n.src===c.src).map(n=>'<p class="hint" style="margin-top:10px">'+esc(n.text||n)+'</p>').join('');
   b.innerHTML=h;
   $('ch_sel').onchange=e=>{ _or.ch=+e.target.value; drawOracle(litmOracle()); };
@@ -4104,7 +4017,7 @@ function renderPB(O){
   h+='<span data-bot="pb" data-bot-adv="'+(p.adv||0)+'" data-bot-great="'+(p.great||0)+'" data-bot-mighty="'+mighty+'" data-bot-madv="'+MM.adv+'" data-bot-mgreat="'+MM.great+'" data-bot-cr="'+cr+'" data-bot-might="'+(p.might||0)+'" data-bot-hard="'+caps.hard+'" data-bot-med="'+caps.med+'" data-bot-easy="'+caps.easy+'" data-bot-phase="'+step+'" hidden></span>';
   h+='<div class="pb-card" style="background:var(--bg-deep)"><div class="fmt-h">📋 Profile</div><div class="sub" id="pb_sum">'+esc(pbSummary())+'</div>'
     +'<label class="fld" style="margin-top:8px"><span>Challenge name</span><input id="pb_name" placeholder="e.g. Ragged Jester" value="'+esc(p.name||'')+'"></label>'
-    +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-pb="log">📓 Log to journal</button><button class="btn sm ghost" data-pb="foe">👹 Track this Challenge</button></div>'
+    +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-pb="log">📓 Write it in the story</button><button class="btn sm ghost" data-pb="foe">👹 Track this Challenge</button></div>'
     +'</div>';
   b.innerHTML=h;
   b.querySelectorAll('[data-pb]').forEach(el=>{ el.onclick=()=>pbAct(el.dataset.pb,O); });
@@ -4122,6 +4035,20 @@ function oracleAdd(kind, result, extra){ if(!S.oracleLog) S.oracleLog=[]; S.orac
   const e=/roll$/i.test(kind)?null:storyAdd(Object.assign({kind:'oracle', okind:kind, result, text:''}, extra||{}), true);
   save(); renderOracleLog(); return e; }
 // ----- Play-loop bridges (seamless flow) -----
+// roll the Consequences table (d66 + d6); "Roll again" results are rolled here
+function rollConseq(){ const O=litmOracle();
+      // "Roll again twice" / "Roll again and also …" are resolved here: the extra rolls are made for you (capped), and a
+      // result that is itself an instruction is never offered as a tag.
+      const out=[]; let guard=0;
+      const roll1=(depth)=>{ if(guard++>8) return; const r=d66(), row=O.consequences[d66g9(r)], d=d6(), sp=row.specific[d-1]||row.specific[0];
+        const twice=/^roll again twice/i.test(sp), also=sp.match(/^roll again and also (.+)$/i);
+        out.push({r,row,d,sp,ins:twice||!!also,also:also?also[1]:'',depth});
+        if(depth<3){ if(twice){ roll1(depth+1); roll1(depth+1); } else if(also) roll1(depth+1); } };
+      roll1(0);
+      const real=out.filter(x=>!x.ins).map(x=>x.sp).concat(out.filter(x=>x.also).map(x=>x.also));
+      _orLastApply=real[0]||''; window._orApplyList=real;
+      const e=oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | '));
+      return {e,out,real}; }
 let _orLastApply='';                         // last Oracle "specific" text, for one-tap apply-to-scene
 let _lastRoll=null;                          // last dice roll summary, for one-tap journal logging
 function logRollToJournal(){                  // gap #3: log a dice roll into the Oracle journal
@@ -4185,8 +4112,10 @@ function restCandidates(){
   const sts=S.statuses.filter(st=>(st.owner||'me')!=='foe' && st.boxes.some(Boolean));
   return {tags,sts,neg};
 }
+function campGo(n){ campCtx.step=n; renderCamp(); campTop(); }
+function campTop(){ const s=document.querySelector('#campOverlay .sheet'); if(s) s.scrollTop=0; }
 function campFull(){ if(campCtx.used>=campCtx.limit){ toast('No activities left — a Hero takes '+campCtx.limit+' at camp'); return true; } return false; }
-function campRest(){ if(campFull() || campCtx.rested) return; campCtx.restPick=true; renderCamp(); kbFocusIn(document.querySelector('#campBody .camp-restpick')); }
+function campRest(){ if(campFull() || campCtx.rested) return; campCtx.restPick=!campCtx.restPick; campCtx.reflPick=campCtx.actPick=false; renderCamp(); kbFocusIn(document.querySelector('#campBody .camp-restpick')); }
 function campRestConfirm(){
   if(campFull() || campCtx.rested){ campCtx.restPick=false; renderCamp(); return; }
   campCtx.rested=true; const body=$('campBody'); let n=0, red=0;
@@ -4196,12 +4125,12 @@ function campRestConfirm(){
     if(sel.value==='expire'){ S.statuses.splice(S.statuses.indexOf(st),1); ex++; }
     else if(sel.value==='part'){ for(let i=0;i<6;i++) st.boxes[i]=st.boxes[i+1]||false; if(!st.boxes.some(Boolean)) S.statuses.splice(S.statuses.indexOf(st),1); part++; } });
   body.querySelectorAll('[data-rneg]:checked').forEach(cb=>{ const i=S.backpack.findIndex(x=>x.id===cb.dataset.rneg); if(i>=0){ S.backpack.splice(i,1); negx++; } });
-  campCtx.restPick=false; campCtx.used++; campCtx.log.push('Rest — recovered '+n+' power tag(s); '+ex+' status(es) expired'+(part?', '+part+' partly recovered (−1 tier)':'')+(negx?'; '+negx+' negative story tag(s) expired':''));
+  campCtx.restPick=false; campCtx.used++; campCtx.log.push('Slept'+(n?' · '+n+' used-up tag'+(n>1?'s are':' is')+' ready again':'')+(ex?' · '+ex+' status'+(ex>1?'es are':' is')+' gone':'')+(part?' · '+part+' got a little better':'')+(negx?' · '+negx+' trouble'+(negx>1?'s are':' is')+' over':''));
   save(); renderAll(); renderCamp(); kbFocusIn($('campBody'),$('camp_done'));
 }
 function campReflect(idx){
   const fel=idx==='fel', th=fel?S.fellowship:S.themes[idx]; if(!th || campFull() || campCtx.reflected) return;   // Rest and Reflect: once each per camp (p.180)
-  const nm=th.title||(fel?'the Fellowship theme':'Theme '+(idx+1)), again=()=>{ renderAll(); renderCamp(); }; campCtx.reflected=true; campCtx.used++;
+  const nm=th.title||(fel?'the Fellowship theme':'Theme '+(idx+1)), again=()=>{ renderAll(); renderCamp(); }; campCtx.reflected=true; campCtx.reflPick=false; campCtx.used++;
   if(campCtx.soj){ th.owedImp=(th.owedImp||0)+1; campCtx.log.push('Reflect — '+nm+' gains an improvement (sojourn)'); save(); again(); openDev(th,'improve',again,{free:true}); return; }   // a sojourn gives a whole improvement (p.181)
   const mk=markImprove(th);
   campCtx.log.push('Reflect — marked Improve on '+nm+(mk==='grow'?' (nascent: a new power tag)':' ('+th.improve+'/3)'));
@@ -4209,7 +4138,7 @@ function campReflect(idx){
   if(mk==='grow') openDev(th,'grow',again); else if(th.improve>=3) openDev(th,'improve',again);
 }
 function sojNote(n){ return ['','days (+1 Power)','weeks (+2 Power)','months (+3 Power)'][n|0]; }
-function campAction(){ if(campFull()) return; campCtx.actPick=!campCtx.actPick; campCtx.apow=1; renderCamp(); }
+function campAction(){ if(campFull()) return; campCtx.actPick=!campCtx.actPick; campCtx.restPick=campCtx.reflPick=false; campCtx.apow=0; campCtx.atg={}; campCtx.atext=''; renderCamp(); }
 function campActText(){ const t=$('camp_atext'); return ((t&&t.value)||'').trim()||'a camp action'; }
 function campActHalf(){ if(campFull()) return; const p=(campCtx.apow|0)+(campCtx.soj|0); if(p<1){ toast('Spending without rolling needs 1 Power or more'); return; }
   const n=Math.ceil(p/2), what=campActText(); campCtx.used++; campCtx.actPick=false; campCtx.log.push('Camp Action — '+what+': Power '+p+', spent '+n+' without rolling'); renderCamp();
@@ -4234,77 +4163,79 @@ function renderCamp(){
   if(S.fellowship._titleScr && (S.fellowship.title||'').trim()) scratchedF.unshift({id:'ft',text:S.fellowship.title});
   const scratchedR=S.relationships.filter(r=>r.scratched);
   let h='';
-  h+='<div class="camp-meta" data-bot="camp" data-bot-used="'+campCtx.used+'" data-bot-limit="'+campCtx.limit+'" data-bot-fel="'+(campCtx.fel?'1':'')+'"><label class="camp-chk"><input type="checkbox" id="camp_conseq" aria-label="Take a third activity at the expense of Consequences"'+(campCtx.limit===3?' checked':'')+'> Take a 3rd activity (accept Consequences)</label>'
-    +'<div class="dv-gain" style="margin:0">Activities: '+campCtx.used+' / '+campCtx.limit+'</div></div>';
-  h+='<div class="seg camp-len" style="margin:4px 0 6px"><button data-soj="0"'+(campCtx.soj?'':' class="on"')+'>🏕️ Camp</button><button data-soj="'+(campCtx.soj||1)+'"'+(campCtx.soj?' class="on"':'')+'>⏳ Sojourn</button></div>';
-  if(campCtx.soj) h+='<div class="seg sm camp-len"><button data-soj="1"'+(campCtx.soj===1?' class="on"':'')+'>Days</button><button data-soj="2"'+(campCtx.soj===2?' class="on"':'')+'>Weeks</button><button data-soj="3"'+(campCtx.soj===3?' class="on"':'')+'>Months</button></div>'
-    +'<p class="plain">A long stay: Reflect gives a <b>whole improvement</b>, Camp Actions get <b>+'+campCtx.soj+' Power</b>, and Rest can heal graver harm.</p>';
-  // 1 expire
-  h+='<h3 class="camp-h">1 · Expire story tags</h3>';
-  const XG=campGroups();
-  if(XG.length){ h+='<p class="plain">Ticked things end as you make camp. Untick what stays.</p><div id="camp_scene">'
-    +XG.map(g=>'<div class="ch-lb">'+esc(g[1])+'</div>'+g[2].map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+g[0]+'" data-xi="'+esc(a[0])+'" aria-label="Expire '+esc(a[1])+'"'+(campTick(g[0],a[0])?' checked':'')+'> '+esc(a[1])+'</label>').join('')).join('')
-    +'</div><button class="btn ghost sm" id="camp_expire" style="margin-top:6px">Let the ticked ones go</button>'; }
-  else h+='<p class="muted">Nothing to expire.</p>';
-  // 2 establish
-  h+='<h3 class="camp-h">2 · Establish the place</h3><div class="row" style="align-items:flex-end">'
-    +'<label class="fld" style="flex:1;margin:0"><span>A story tag for your camp / haven</span><input id="camp_place" placeholder="e.g. sheltered hollow"></label>'
-    +'<button class="btn sm" id="camp_addplace">Add</button></div>';
-  // 3 activities
-  h+='<h3 class="camp-h">3 · Activities</h3><p class="hint">Each Hero takes <b>2</b>: Rest, Reflect, or a Camp Action. Rest and Reflect can each be chosen <b>once</b>; Camp Actions can repeat. You may choose a <b>3rd</b>, played last, at the expense of taking Consequences.</p>';
-  h+='<div class="seg" style="margin-top:4px"><button id="camp_rest"'+(campCtx.restPick?' class="on"':'')+(campCtx.used>=campCtx.limit||campCtx.rested?' disabled':'')+'>💤 '+(campCtx.rested?'✓ Rested':'Rest')+'</button><button id="camp_action"'+(campCtx.actPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>⚔️ Camp Action</button></div>';
-  if(campCtx.actPick){ const ap=(campCtx.apow|0)+(campCtx.soj|0);
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s story tags and statuses count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.'+(campCtx.soj?' Staying '+sojNote(campCtx.soj)+' is already added.':'')+'</p>'
-      +'<label class="fld" style="margin:0 0 6px"><span>What do you do?</span><input id="camp_atext" placeholder="e.g. mend my cloak, scout the ridge"></label>'
-      +'<div class="row" style="align-items:center;gap:10px"><span class="muted">Power</span><div class="stepper"><button id="camp_apm" aria-label="Less Power">−</button><b style="min-width:26px;text-align:center" data-bot="camp-act-power" data-bot-power="'+ap+'">'+ap+'</b><button id="camp_app" aria-label="More Power">+</button></div></div>'
-      +'<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_ahalf"'+(ap<1?' disabled':'')+'>Spend '+(ap<1?'half':Math.ceil(ap/2))+' without rolling</button><button class="btn sm ghost" id="camp_aroll">🎲 Roll it</button></div></div>'; }
+  const XG=campGroups(), n=esc(spWho()), left=Math.max(0,campCtx.limit-campCtx.used), op=campCtx.open=campCtx.open||{}, fold=(k,l,x)=>'<details class="camp-fold" data-cf="'+k+'"'+(op[k]?' open':'')+'><summary data-bot="camp-fold" data-bot-k="'+k+'">'+l+'</summary>'+x+'</details>';
+  if(!campCtx.step) campCtx.step=XG.some(g=>!/backpack|storyThemes/.test(g[0]))?1:2;
+  h+='<div data-bot="camp" data-bot-step="'+campCtx.step+'" data-bot-used="'+campCtx.used+'" data-bot-limit="'+campCtx.limit+'" data-bot-fel="'+(campCtx.fel?'1':'')+'"></div>';
+  if(campCtx.step===1){
+    h+='<h3 class="camp-h">Step 1 of 2 · What is over now?</h3>';
+    if(XG.length) h+='<p class="plain">'+n+' stops to rest, and time passes. <b>Tick what is no longer true.</b> Leave the rest as it is.</p><div id="camp_scene">'
+      +(L=>{ const own=g=>/backpack|storyThemes/.test(g[0]), row=L[1], A=XG.filter(g=>!own(g)), B=XG.filter(own); return A.map(row).join('')+(B.length?fold('own','🎒 <span>Did '+n+' lose or use up anything?</span>',B.map(row).join('')):''); })([0,g=>'<div class="ch-lb">'+esc({scene:'About the place',threats:'Dangers',foes:'Opponents',statuses:'How others are doing',backpack:n+'’s things',storyThemes:'Special things'}[g[0]]||g[1])+'</div>'+g[2].map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+g[0]+'" data-xi="'+esc(a[0])+'" aria-label="'+esc(a[1])+' is over"'+(campTick(g[0],a[0])?' checked':'')+'> '+esc(firstLine(a[1]))+'</label>').join('')])+'</div>';
+    else h+='<p class="plain">Nothing here needs clearing.</p>';
+    h+='<button class="btn wide" id="camp_expire" data-bot="camp-next" style="margin-top:12px">Next: how '+n+' spends the time ›</button><button class="btn wide ghost" style="margin-top:8px" data-bot="camp-later" onclick="campPause()">Not now, back to the story</button>';
+  } else {
+    h+='<h3 class="camp-h">Step 2 of 2 · How does '+n+' spend the time?</h3><p class="plain">'+(left?''+(campCtx.used?'You can do <b>'+left+' more</b> thing'+(left>1?'s':'')+', or finish.':'You can do <b>'+left+' things</b>. Choose the first.'):'The time is used up. Tap <b>Finish camp</b>.')+'</p>';
+    const card=(id,cls,t,sub,off,done)=>'<button type="button" class="stk-card camp-act'+(cls?' on':'')+'" '+id+(off?' disabled':'')+'><b>'+(done?'✓ ':'')+t+'</b><small>'+sub+'</small></button>';
+    h+='<div class="stk-cards">'+card('id="camp_rest"',campCtx.restPick,'💤 Sleep and heal',campCtx.rested?'Done.':'Skills and things that were used up work again. Tiredness and small hurts go.',!left||campCtx.rested,campCtx.rested);
   if(campCtx.restPick){ const rc=restCandidates();
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. '+(campCtx.soj?'In a sojourn even battle wounds, ailments, starvation and unnatural afflictions can expire, depending on the place.':'Mark any that persist or only partly recover (a short rest, harsh weather).')+' Scratched story tags are gone for good.</p>';
-    if(rc.tags.length) h+='<div class="camp-h2">Scratched power tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
-    if(rc.sts.length) h+='<div class="camp-h2">Statuses</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1);
-      return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire"'+(st===waySt()?'':' selected')+'>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep"'+(st===waySt()?' selected':'')+'>Persists</option></select></label>'; }).join('');
-    if(rc.neg.length) h+='<div class="camp-h2">Negative story tags (expire if relevant)</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
-    if(!rc.tags.length && !rc.sts.length && !rc.neg.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
-    h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="camp_restok">Confirm Rest</button><button class="btn ghost" id="camp_restx">Cancel</button></div></div>'; }
-  h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — '+(campCtx.soj?'gain an improvement on…':'mark Improve on…')+'</span><select id="camp_reflsel">'
-    +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'<option value="fel">'+esc(S.fellowship.title||'Fellowship theme')+' — Fellowship ('+(S.fellowship.improve||0)+'/3)</option></select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit||campCtx.reflected?' disabled':'')+'>'+(campCtx.reflected?'✓ Done':'Reflect')+'</button></div>';
-  // 4 Fellowship — one choice per camp: recover a Fellowship tag OR create/update/renew a relationship tag
-  h+='<h3 class="camp-h">4 · Fellowship time — your Fellowship\'s shared theme</h3>'+(soloOn()?'<p class="plain">Playing alone? Your Fellowship is still your hero\'s bond with companions — recover one of its tags, or write how a relationship has changed.</p>':'')+'<p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
-  if(campCtx.fel){ h+='<p class="camp-feldone">✓ '+esc(campCtx.fel)+'</p>'; }
+    h+='<div class="camp-restpick"><p class="plain" style="margin:0 0 6px"><b>How is '+n+' in the morning?</b> '+(rc.tags.length||rc.sts.length||rc.neg.length?'Change anything that doesn’t fit your story.':'Nothing was used up or hurting. Sleep still takes one of your two.')+'</p>'+(campCtx.soj?'<p class="plain">After a stay this long, even deep wounds and strange illnesses can be gone.</p>':'');
+    if(rc.tags.length) h+='<div class="camp-h2">Ready to use again</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
+    if(rc.sts.length) h+='<div class="camp-h2">How '+n+' feels</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1), keep=st===waySt()||!SP_HURT.test(st.name||'');   // what hurts goes; what helps stays unless you say so
+      return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire"'+(keep?'':' selected')+'>Gone</option><option value="part">A little less (−1)</option><option value="keep"'+(keep?' selected':'')+'>Still there</option></select></label>'; }).join('');
+    if(rc.neg.length) h+='<div class="camp-h2">Trouble '+n+' carries. Tick what is over</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
+    h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="camp_restok">Sleep</button><button class="btn ghost" id="camp_restx">Cancel</button></div></div>'; }
+    h+=card('id="camp_reflopen"',campCtx.reflPick,'🤔 Think about what happened',campCtx.reflected?'Done.':campCtx.soj?'One theme gets better right away.':'You learn from it: one mark for one side of '+n+'. Three marks, and that side gets better.',!left||campCtx.reflected,campCtx.reflected);
+  if(campCtx.reflPick) h+='<div class="camp-restpick"><label class="fld" style="margin:0 0 8px"><span>What did '+n+' learn about?</span><select id="camp_reflsel">'
+    +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+' of 3 marks)</option>').join('')+(S.fellowship.title||!soloOn()?'<option value="fel">'+esc(S.fellowship.title||'Fellowship theme')+' — Fellowship ('+(S.fellowship.improve||0)+' of 3 marks)</option>':'')+'</select></label><button class="btn" id="camp_reflect">Mark it</button></div>';
+    h+=card('id="camp_action"',campCtx.actPick,'⚒️ Do something useful','Mend, cook, scout, practise… and get a result.',!left)+'</div>';
+  if(campCtx.actPick){ const ap=(campCtx.apow|0)+(campCtx.soj|0), hf=Math.ceil(ap/2);
+    h+='<div class="camp-restpick"><label class="fld" style="margin:0 0 6px"><span>What does '+n+' do?</span><input id="camp_atext" placeholder="e.g. mend my cloak, scout the ridge" value="'+esc(campCtx.atext||'')+'"></label>'
+      +'<p class="plain">Tap everything that helps with that. Each one is 1 Power.'+(campCtx.soj?' Staying '+sojNote(campCtx.soj)+' is already added.':'')+'</p><div class="chips camp-tags">'+S.themes.flatMap(t=>[{id:'tt_'+t.id,text:t._titleScr?'':t.title}].concat(t.power.filter(x=>!x.scratched))).concat(S.backpack.filter(x=>x.type!=='hindering'&&!x.scratched)).filter(x=>(x.text||'').trim()).map(x=>'<button type="button" class="modchip'+((campCtx.atg||{})[x.id]?' help':'')+'" aria-pressed="'+!!(campCtx.atg||{})[x.id]+'" data-atg="'+esc(x.id)+'">'+esc(x.text)+'</button>').join('')+'</div>'
+      +'<div class="row" style="align-items:center;gap:10px"><span class="muted">Power</span><div class="stepper"><button id="camp_apm" aria-label="Less Power">−</button><b style="min-width:26px;text-align:center" data-bot="camp-act-power" data-bot-power="'+ap+'">'+ap+'</b><button id="camp_app" aria-label="More Power">+</button></div></div>'
+      +'<div class="stk-cards" style="margin-top:8px"><button class="stk-card" id="camp_ahalf"'+(ap<1?' disabled':'')+'><b>Play it safe</b><small>'+(ap<1?'Needs at least 1 Power.':'No dice, and nothing goes wrong. You get '+hf+' Power for results (half, rounded up).')+'</small></button><button class="stk-card" id="camp_aroll"><b>🎲 Roll for it</b><small>You may get all of it, but something can go wrong.</small></button></div></div>'; }
+  // one Fellowship part per camp: recover a tag OR create/update/renew a relationship tag
+  let F='<p class="plain">Pick <b>one</b>: get back a used Fellowship tag, or write how things now stand with somebody who travels with '+n+'.</p>';
+  if(campCtx.fel) F='<p class="camp-feldone">✓ '+esc(campCtx.fel)+'</p>';
   else {
     if(scratchedF.length){
-      h+='<div class="row" style="align-items:flex-end"><label class="fld" style="flex:1;margin:0"><span>Recover Fellowship power tag</span><select id="camp_fsel">'
-        +scratchedF.map(t=>'<option value="'+t.id+'">'+esc(t.text)+'</option>').join('')+'</select></label><button class="btn sm" id="camp_frec">Recover</button></div>';
+      F+='<div class="row" style="align-items:flex-end"><label class="fld" style="flex:1;margin:0"><span>A used Fellowship tag</span><select id="camp_fsel">'
+        +scratchedF.map(t=>'<option value="'+t.id+'">'+esc(t.text)+'</option>').join('')+'</select></label><button class="btn sm" id="camp_frec">Get it back</button></div>';
     }
     if(scratchedR.length){
-      h+='<div class="row" style="align-items:flex-end;margin-top:6px"><label class="fld" style="flex:1;margin:0"><span>Renew relationship</span><select id="camp_rsel">'
-        +scratchedR.map(r=>'<option value="'+S.relationships.indexOf(r)+'">'+esc(((r.name||'(unnamed)')+(r.tag?(' / '+r.tag):'')))+'</option>').join('')+'</select></label><button class="btn sm" id="camp_rren">Renew</button></div>';
+      F+='<div class="row" style="align-items:flex-end;margin-top:6px"><label class="fld" style="flex:1;margin:0"><span>A used relationship tag</span><select id="camp_rsel">'
+        +scratchedR.map(r=>'<option value="'+S.relationships.indexOf(r)+'">'+esc(((r.name||'(unnamed)')+(r.tag?(' / '+r.tag):'')))+'</option>').join('')+'</select></label><button class="btn sm" id="camp_rren">Get it back</button></div>';
     }
     const rels=S.relationships||[];
-    h+='<div class="camp-relnew"><label class="fld" style="margin:8px 0 4px"><span>Create / update relationship tag</span><select id="camp_relwho">'
+    F+='<div class="camp-relnew"><label class="fld" style="margin:8px 0 4px"><span>Who?</span><select id="camp_relwho">'
       +rels.map((r,i)=>'<option value="'+i+'">'+esc(r.name||'(unnamed)')+(r.tag?' — '+esc(r.tag):'')+'</option>').join('')
-      +'<option value="new"'+(rels.length?'':' selected')+'>＋ New fellow Hero…</option></select></label>'
-      +'<input id="camp_relname" placeholder="Fellow Hero name" style="margin-bottom:6px'+(rels.length?';display:none':'')+'">'
-      +'<div class="row" style="align-items:flex-end"><label class="fld" style="flex:1;margin:0"><input id="camp_reltag" placeholder="relationship tag…"></label><button class="btn sm" id="camp_relset">Set</button></div></div>';
+      +'<option value="new"'+(rels.length?'':' selected')+'>＋ Somebody new…</option></select></label>'
+      +'<input id="camp_relname" placeholder="Their name" style="margin-bottom:6px'+(rels.length?';display:none':'')+'">'
+      +'<div class="row" style="align-items:flex-end"><label class="fld" style="flex:1;margin:0"><span>How do things stand?</span><input id="camp_reltag" placeholder="e.g. saved my life twice"></label><button class="btn sm" id="camp_relset">Write it</button></div></div>';
   }
-  // log
-  if(campCtx.log.length) h+='<h3 class="camp-h">This camp</h3><ul class="camp-log">'+campCtx.log.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>';
-  if(!(spend && spend._camp)) h+='<button class="btn wide" id="camp_done" style="margin-top:14px">🏕️ Finish camp</button>';
+  h+='<div class="ch-lb" style="margin-top:14px">Only if you want to</div>'
+    +fold('fel','🤝 <span>'+(campCtx.fel?'✓ ':'')+'A moment with companions</span>',F)
+    +fold('place','📍 <span>Give this place a name</span>','<p class="plain">It becomes a tag you can use here, such as “sheltered hollow”.</p><div class="row" style="align-items:flex-end"><label class="fld" style="flex:1;margin:0"><span>The place</span><input id="camp_place" placeholder="e.g. sheltered hollow"></label><button class="btn sm" id="camp_addplace">Add</button></div>')
+    +fold('more','⏳ <span>Stay longer, or do one thing more</span>','<div class="seg camp-len" style="margin:4px 0 6px"><button data-soj="0"'+(campCtx.soj?'':' class="on"')+'>One night</button><button data-soj="1"'+(campCtx.soj===1?' class="on"':'')+'>Days</button><button data-soj="2"'+(campCtx.soj===2?' class="on"':'')+'>Weeks</button><button data-soj="3"'+(campCtx.soj===3?' class="on"':'')+'>Months</button></div><p class="plain">'+(campCtx.soj?'A long stay (the book calls it a Sojourn): thinking gives a <b>whole improvement</b>, and useful work gets <b>+'+campCtx.soj+' Power</b>.':'A stay of days or more heals and teaches more.')+'</p><label class="camp-chk"><input type="checkbox" id="camp_conseq" aria-label="Do a third thing, but something goes wrong"'+(campCtx.limit===3?' checked':'')+'> Do a third thing, but something goes wrong afterwards</label>');
+  if(campCtx.log.length) h+='<h3 class="camp-h">So far</h3><ul class="camp-log">'+campCtx.log.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>';
+  if(!(spend && spend._camp)) h+='<button class="btn wide" id="camp_done" style="margin-top:14px">🏕️ Finish camp</button>'+(XG.length?'<button class="btn wide ghost" data-bot="camp-back" style="margin-top:8px" onclick="campGo(1)">‹ Back to step 1</button>':'');
+  }
   body.innerHTML=h;
   // wire
   body.querySelectorAll('[data-soj]').forEach(b=>b.onclick=()=>{ if(campCtx.used && +b.dataset.soj!==(campCtx.soj||0)){ toast('The length of your stay is set once you have taken an activity'); return; } campCtx.soj=+b.dataset.soj; renderCamp(); });
-  $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
+  body.querySelectorAll('[data-cf]').forEach(d=>d.ontoggle=()=>{ campCtx.open[d.dataset.cf]=d.open; });
+  if($('camp_conseq')) $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
   body.querySelectorAll('#camp_scene [data-xi]').forEach(c=>c.onchange=()=>{ (campCtx.tk=campCtx.tk||{})[c.dataset.xi]=c.checked; saveResume(); });
-  if($('camp_expire')) $('camp_expire').onclick=()=>{ campExpire(); renderAll(); renderCamp(); };
-  $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} const pt={id:uid(),text:v,type:'story',scratched:false}; S.scene.push(pt); (campCtx.placed=campCtx.placed||[]).push(pt.id); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
-  $('camp_rest').onclick=campRest;
+  if($('camp_expire')) $('camp_expire').onclick=()=>{ campExpire(); campCtx.step=2; renderAll(); renderCamp(); campTop(); };
+  if($('camp_addplace')) $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} const pt={id:uid(),text:v,type:'story',scratched:false}; S.scene.push(pt); (campCtx.placed=campCtx.placed||[]).push(pt.id); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
+  if($('camp_rest')) $('camp_rest').onclick=campRest;
+  if($('camp_reflopen')) $('camp_reflopen').onclick=()=>{ campCtx.reflPick=!campCtx.reflPick; campCtx.restPick=campCtx.actPick=false; renderCamp(); };
   if($('camp_restok')) $('camp_restok').onclick=campRestConfirm;
   if($('camp_restx')) $('camp_restx').onclick=()=>{ campCtx.restPick=false; renderCamp(); };
-  $('camp_action').onclick=campAction;
+  if($('camp_action')) $('camp_action').onclick=campAction; if($('camp_atext')) $('camp_atext').oninput=e=>{ campCtx.atext=e.target.value; };
   if($('camp_apm')){ const keep=()=>{ const t=$('camp_atext'); return t?t.value:''; };
     const rer=(d)=>{ const v=keep(); campCtx.apow=Math.max(-6,Math.min(12,(campCtx.apow|0)+d)); renderCamp(); if($('camp_atext')) $('camp_atext').value=v; };
     $('camp_apm').onclick=()=>rer(-1); $('camp_app').onclick=()=>rer(1); $('camp_ahalf').onclick=campActHalf; $('camp_aroll').onclick=campActRoll; }
-  $('camp_reflect').onclick=()=>{ const v=$('camp_reflsel').value; campReflect(v==='fel'?v:+v); };
+  body.querySelectorAll('[data-atg]').forEach(b=>b.onclick=()=>{ const a=campCtx.atg=campCtx.atg||{}, k=b.dataset.atg, on=!a[k]; if(on) a[k]=1; else delete a[k]; campCtx.apow=(campCtx.apow|0)+(on?1:-1); const top=document.querySelector('#campOverlay .sheet').scrollTop; renderCamp(); document.querySelector('#campOverlay .sheet').scrollTop=top; });
+  if($('camp_reflect')) $('camp_reflect').onclick=()=>{ const v=$('camp_reflsel').value; campReflect(v==='fel'?v:+v); };
   if($('camp_frec')) $('camp_frec').onclick=()=>campRecoverFellow($('camp_fsel').value);
   if($('camp_rren')) $('camp_rren').onclick=()=>campRenewRel(+$('camp_rsel').value);
   if($('camp_relwho')){ const who=$('camp_relwho'), nm=$('camp_relname'), tg=$('camp_reltag');
@@ -4662,7 +4593,7 @@ function renderRoller(){
       g.innerHTML='<div class="rt-h">'+icoSVG(t.gi||'feather')+'<span>'+esc(t.gl||'')+'</span><b class="rt-n"></b></div><div class="rt-chips"></div>';
       tagDiv.appendChild(g); groups[gk]={el:g.querySelector('.rt-chips'), n:0, hdr:g.querySelector('.rt-n')}; }
     const G=groups[gk];
-    const sel=rollMods[t.id]; if(sel){ G.n++; G.hdr.textContent=G.n+' invoked'; }
+    const sel=rollMods[t.id]; if(sel){ G.n++; G.hdr.textContent=G.n+' counted'; }
     const chip=document.createElement('span');
     chip.className='modchip k-'+(t.kind==='story'&&t.base<0?'storyh':t.kind)+(sel==='help'?' help':'')+(sel==='hind'?' hind':'')+(t.kind==='status'?' stat':'')+(t.foe?' foe':'')+(burnId===t.id?' burning':'')+(isDipped(t)?' dipped':'');
     let val='';
@@ -4697,7 +4628,7 @@ function cycleMod(t){
   const cur=rollMods[t.id];
   if(t.kind==='weak'){ // weakness: off -> hind -> off (it's a penalty)
     rollMods[t.id] = cur==='hind' ? undefined : 'hind';
-  } else if(t.foeTag && t.base<0){
+  } else if(t.base<0){   // a tag that works against you: −1 first, then +1 when it happens to help
     rollMods[t.id] = cur==='hind' ? 'help' : cur==='help' ? undefined : 'hind';
   } else if(t.kind==='power' && t.grp!=='rel' && !cur && powerCapHit()){
     toast('At most 3 power tags in one roll (your optional rule)'); return;
@@ -4841,8 +4772,8 @@ function rollDice(){
     let bridge='';
     if(soloOn()){
       bridge='<div class="row" style="gap:8px;margin-top:8px">';
-      if(!reaction && tier!=='win' && !spend) bridge+='<button class="btn sm" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>';
-      bridge+='<button class="btn sm ghost" style="display:none" onclick="logRollToJournal()">📓 Log to journal</button></div>';
+      if(!reaction && tier!=='win' && !spend) bridge+='<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>';
+      bridge+='<button class="btn sm ghost" style="display:none" onclick="logRollToJournal()">📓 Write it in the story</button></div>';
     }
     const crit = dbl6?' crit-win':(dbl1auto?' crit-lose':'');
     if(crit){ d1.classList.add(crit.trim()); d2.classList.add(crit.trim()); }
@@ -5133,27 +5064,38 @@ function drawSpForm(){
 // ----- Three finished results to tap (the same Effects and costs as the tiles, Core Book pp.154–155, 162; the words are ours) -----
 // d = a true detail (1) · m = a status on you · f = a status on whoever you act against (1 per tier) · b = a tag for the backpack (2, or 1 for single use)
 const SP_IDEAS={
-  Look:{d:['Huge tracks lead away, and they are fresh.','Something important was dropped here.','A hidden way leads further on.','It was here less than an hour ago.','Someone else has been here too.','The tracks stop all of a sudden.'],m:[['alert','{n} is on guard now'],['on-the-trail','{n} knows which way to go']],f:[['exposed','It can’t hide from {n} any more']],b:['a torn scrap of cloth','an odd tooth','a map scratched on bark']},
-  Talk:{d:['They saw it last night, and where it went.','They know a name.','They are hiding something, and it shows.','There is a safe way in, and they describe it.','They are scared of someone nearby.'],m:[['trusted','People here trust {n} now'],['confident','{n} knows just what to say']],f:[['friendly','They warm to {n}'],['calm','They settle down and listen']],b:['a promise of help','a borrowed key','a letter of introduction']},
-  Sneak:{d:['A few words, overheard by luck.','There are fewer of them than it seemed.','The back way is not guarded.','Someone here wants to leave.'],m:[['hidden','{n} is out of sight'],['alert','{n} hears every step']],f:[['distracted','They are looking the wrong way']],b:['a stolen key','a borrowed cloak']},
-  Fight:{d:['It has a weak spot, and {n} saw it.','It is protecting something.','It is more afraid than angry.','Someone sent it.'],m:[['battle-ready','{n} has the upper hand'],['protected','{n} is well covered']],f:[['wounded','It is hurt'],['off-balance','It stumbles'],['scared','It loses its nerve']],b:['a broken claw','a dropped weapon']},
-  Go:{d:['There is a shortcut.','Somebody passed this way first.','The way back is safe.','From here you can see where it leads.'],m:[['ahead','{n} is well in front'],['sure-footed','{n} has found a rhythm']],f:[['falling-behind','They can’t keep up']],b:['a good walking stick','a coil of rope']},
-  Help:{d:['Everyone is safe, for now.','One of them saw what happened.','They know a place to rest.','It is not as bad as it looked.'],m:[['inspired','It gives {n} heart'],['trusted','They won’t forget this']],f:[['calm','They stop panicking']],b:['a grateful friend’s charm','a bundle of clean bandages']},
-  Guard:{d:['It leaves itself open for a moment.','It did that to protect something.','There is a way out behind you.'],m:[['protected','{n} is well covered'],['alert','{n} won’t be surprised again']],f:[['off-balance','It overreaches and stumbles'],['wounded','It gets hurt instead']],b:['a splintered shield']},
-  Camp:{d:['Something in the old stories fits what is happening.','From here you can see a light in the distance.','One of the others knows more than they said.'],m:[['rested','{n} feels strong again'],['prepared','{n} has a plan for tomorrow']],f:[],b:['a warm meal for the road','a sharpened blade','a simple charm']} };
-const SP_WORDS=[['Fight',/^(fight|strike|attack|hit|shoot|stab|kill|drive|set a trap|trap|swing|loose|wrestle|smash|charge|throw|punch|bash)\b|\b(attack|strike|fight|shoot|stab|kill|set a trap)\b/],['Sneak',/\b(sneak|hide|creep|slip|steal|unseen|quietly|pickpocket)/],['Help',/\b(heal|help|patch|protect|guard|save|rescue|bandage|comfort|carry|stand between|to safety|calm the|tend)/],['Talk',/\b(talk|ask|question|call|convince|persuade|calm|offer|bargain|lie to|truth|tell|speak|charm|threaten|show)\b/],['Look',/\b(look|search|find|follow|track|listen|watch|study|examine|sign|signs|read|investigate|spot)\b/],['Go',/\b(run|cross|climb|jump|leap|go|force|ride|swim|escape|reach|race|cut|travel)\b/]];
+  Look:{d:[['Huge tracks lead away, and they are fresh.',1],'Something important was dropped here.','A hidden way leads further on.',['{Beast} was here less than an hour ago.',1],'Somebody else has been here too.',['The tracks of {beast} stop all of a sudden.',1],'One thing here doesn’t belong.','Now it is clear what happened here.'],m:[['alert','{n} is on guard now'],['on-the-trail','{n} knows which way to go']],f:[['exposed','{Beast} can’t hide from {n} any more',1]],b:['a torn scrap of cloth',['an odd tooth',1],'a map scratched on bark','a strange coin']},
+  Talk:{d:[['{Who} saw {beast} last night, and which way it went.',1],'{Who} knows a name, and says it.','{Who} is hiding something, and it shows.','{Who} knows a safe way in, and describes it.','{Who} is scared of somebody nearby.','{Who} will help, for a small favour.'],m:[['trusted','People here trust {n} now'],['confident','{n} knows just what to say']],f:[['friendly','{Who} likes {n} now'],['calm','{Who} calms down and listens']],b:['a promise of help','a borrowed key','a letter of introduction']},
+  Sneak:{d:['A few words, overheard by luck.','There are fewer guards than it seemed.','The back way is not guarded.','Somebody here wants to leave.'],m:[['hidden','{n} is out of sight'],['alert','{n} hears every step']],f:[['distracted','{Foe} is looking the wrong way']],b:['a stolen key','a borrowed cloak']},
+  Fight:{d:['{Foe} has a weak spot, and {n} saw it.','{Foe} is protecting something.','{Foe} is more afraid than angry.','Somebody sent {foe}.'],m:[['battle-ready','{n} has the upper hand'],['protected','{n} is well covered']],f:[['wounded','{Foe} is hurt'],['off-balance','{Foe} stumbles'],['scared','{Foe} loses heart']],b:[['a broken claw',1],'a dropped weapon']},
+  Shelter:{d:['It is dry here, and out of the wind.','Somebody used this place before.','This place will hold until morning.','From here you can see anyone coming.'],m:[['sheltered','{n} is out of the weather'],['warm','{n} is warm again']],f:[],b:['a bundle of dry firewood','an old blanket']},
+  Force:{d:['The way is open now.','Something was hidden here.','Nothing is in the way now.','There is fresh air on the other side.'],m:[['steady','{n} stands firm'],['fired-up','Nothing can stop {n} now']],f:[],b:['an iron bar','a good length of rope']},
+  Make:{d:['It is good work, and it will last.','There is enough left to do it again.','Now it is clear how it was made.'],m:[['prepared','{n} is ready now'],['proud','{n} is pleased with the work']],f:[],b:['a sturdy tool','a warm meal for the road']},
+  Magic:{d:['Something old is listening.','The magic leaves a mark that will last.','Now it is clear who used magic here before.'],m:[['protected','A quiet power guards {n}'],['inspired','The old words come easily to {n}']],f:[],b:['a small charm','a glowing pebble']},
+  Go:{d:['There is a shortcut.','Somebody passed this way first.','The way back is safe.','From here you can see where the path leads.'],m:[['ahead','{n} is well in front'],['sure-footed','{n} has found a rhythm']],f:[['falling-behind','Whoever follows can’t keep up']],b:['a good walking stick','a coil of rope']},
+  Help:{d:['Everyone is safe, for now.','Somebody saw what happened, and tells {n}.','There is a safe place to rest nearby.','The harm is not as bad as it looked.'],m:[['inspired','Helping gives {n} heart'],['trusted','People won’t forget what {n} did']],f:[],b:['a grateful friend’s charm','a bundle of clean bandages']},
+  Guard:{d:['The attacker leaves an opening for a moment.','The attacker was only protecting something.','There is a way out behind {n}.'],m:[['protected','{n} is well covered'],['alert','{n} won’t be surprised again']],f:[['off-balance','The attacker stumbles'],['wounded','The attacker gets hurt instead']],b:['a splintered shield']},
+  Camp:{d:['Something in the old stories fits what is happening.','From here you can see a light in the distance.','An old memory suddenly makes sense.'],m:[['rested','{n} feels strong again'],['prepared','{n} has a plan for tomorrow']],f:[],b:['a warm meal for the road','a sharpened blade','a simple charm']},
+  Any:{d:['It goes just as {n} hoped.','There is a little more time now.','{n} learns something useful on the way.','The next step is clear now.'],m:[['confident','{n} feels sure now'],['ready','{n} is ready for what comes next']],f:[],b:['a useful odd-and-end','a small token of luck']} };
+const SP_WORDS=[['Talk',/^(ask|question|talk|speak|tell|call out|bargain|convince|persuade)\b/],['Magic',/\b(cast|spell|conjure|enchant|summon|ritual|pray|bless)\b/],['Shelter',/\b(shelter|out of the (wind|cold|rain|snow|storm)|warm up|get warm|light a fire|make a fire|make camp|keep warm)\b/],['Fight',/^(fight|strike|attack|hit|shoot|stab|kill|drive|set a trap|trap|swing|loose|wrestle|smash|charge|throw|punch|bash)\b|\b(attack|strike|fight|shoot|stab|kill|set a trap)\b/],['Sneak',/\b(sneak|hide|creep|slip|steal|unseen|quietly|pickpocket)/],['Help',/\b(heal|help|patch|protect|guard|save|rescue|bandage|comfort|carry|stand between|to safety|calm the|tend)/],['Talk',/\b(talk|ask|question|call|convince|persuade|calm|offer|bargain|lie to|truth|tell|speak|charm|threaten|show)\b/],['Look',/\b(look|search|find|follow|track|listen|watch|study|examine|sign|signs|read|investigate|spot)\b/],['Make',/\b(make|build|mend|repair|craft|cook|brew|forge|sew|carve|prepare|tie)\b/],['Force',/\b(lift|push|pull|break|move|open|dig|lever|smash through|clear|hold (up|back|on)|brace|bend|pry)\b/],['Go',/\b(run|cross|climb|jump|leap|go|force|ride|swim|escape|reach|race|cut|travel)\b/]];
 const SP_HURT=/wound|hurt|bruis|tired|exhaust|worn|weary|scared|afraid|shaken|poison|bleed|cold|freez|weak|sick|burn|trapped|stuck|lost|angry|exposed|curse|dazed|hungry|thirst|drained|sprain|stun|blind|marked/i;
 function spWho(){ return (S.heroName||'').trim().split(/\s+/)[0]||'your Hero'; }
-function spKind(){ if(spend._camp) return 'Camp'; if(spend.reaction) return 'Guard'; const e=spend._entryId&&storyFind(spend._entryId), t=((e&&e.intent)||'').toLowerCase(), w=SP_WORDS.find(x=>x[1].test(t)); return w?w[0]:'Look'; }
-function spPools(){ const r=spend.remaining, n=spWho(), K=SP_IDEAS[spKind()], up=x=>x[0].toUpperCase()+x.slice(1), g=x=>up(x.replace('{n}',n)), t=Math.min(r,spend.remaining>3?3:2), tg=S.foes.length===1?S.foes[0].name:'', bc=r===1?1:2, tier=s=>s.boxes.lastIndexOf(true)+1, now=[];
+function spKind(){ if(spend._camp) return 'Camp'; if(spend.reaction) return 'Guard'; const e=spend._entryId&&storyFind(spend._entryId), t=((e&&e.intent)||'').toLowerCase(), w=SP_WORDS.find(x=>x[1].test(t)); return w?w[0]:'Any'; }
+// who and what this is about, by name, so a fact still makes sense when you read it again
+function spNames(){ const e=spend&&spend._entryId&&storyFind(spend._entryId), i=((e&&e.intent)||'').trim().replace(/[.!?]+$/,''), all=[i,(curScene()||{}).stakes||''].concat(((curScene()||{entries:[]}).entries).slice(-12).map(x=>(x.intent||'')+' '+(x.kind==='oracle'?x.result+' ':'')+(x.text||''))).join(' ');
+  const bm=all.match(/\b(marsh beast|beast|troll|wolf|wolves|boar|bear|creature|monster|dragon|giant|serpent|spider|cub|thing that howls)\b/i), beast=bm?'the '+bm[1].toLowerCase().replace('marsh beast','beast').replace('wolves','wolf'):'';
+  let who=''; const m=i.match(/\b(?:ask|question|talk to|talk with|speak to|speak with|convince|persuade|calm|tell|warn|threaten|charm|show|bargain with|lie to|comfort|help|follow)\s+(whoever [a-z]+ (?:the |a |an )?[a-z]+|(?:the|an?|that|this) (?:[a-z-]+ ){0,2}?[a-z-]+?)(?=$|[,.]| (?:what|who|why|how|where|when|if|whether|to|for|about|with|down|that|and|at|in|on|by|near)\b)/i);
+  if(m){ who=m[1].toLowerCase().replace(/^an? /,'the '); if(/[^s]s$/.test(who) && !/^whoever/.test(who)) who='one of '+who; }
+  const foe=S.foes.length===1?S.foes[0].name:beast||'the enemy'; return {who:who||'someone here',beast,foe,named:!!who}; }
+function spPools(){ const r=spend.remaining, n=spWho(), K=SP_IDEAS[spKind()], up=x=>x?x[0].toUpperCase()+x.slice(1):'', N=spNames(), g=x=>up(x.replace(/\{n\}/g,n).replace(/\{Who\}/g,up(N.who)).replace(/\{Beast\}/g,up(N.beast)).replace(/\{beast\}/g,N.beast).replace(/\{Foe\}/g,up(N.foe)).replace(/\{foe\}/g,N.foe)), fit=(a,k)=>a.filter(x=>!(Array.isArray(x)&&x[k])||N.beast).map(x=>k===1&&Array.isArray(x)?x[0]:x), t=Math.min(r,spend.remaining>3?3:2), tg=S.foes.length===1?S.foes[0].name:spKind()==='Talk'?(N.named?N.who.replace(/^(the|one of the) /,''):''):spKind()==='Look'||spKind()==='Fight'?N.beast.replace(/^the /,''):'', bc=r===1?1:2, tier=s=>s.boxes.lastIndexOf(true)+1, now=[];
   if(spend.reaction) openHits().forEach(h=>{ const l=h.tier-h.cut, c=Math.min(r,l); now.push({k:'hit',id:h.id,n:h.name,c,t:c===l?n+' avoids '+h.name+' completely':n+' avoids part of '+h.name,s:h.name+'-'+l+(c===l?' never happens':' becomes '+h.name+'-'+(l-c))}); });
   if(spend.lessenOnly) return [now];
   const X=[]; S.statuses.filter(s=>s.owner==='foe'&&S.foes.some(f=>f.name===s.target)&&isLimit(s)&&tier(s)<statusLimit(s)).forEach(s=>{ const c=Math.min(r,3); X.push({k:'foe',n:s.name,tg:s.target,c,t:s.target+' is closer to beaten',s:s.name+'-'+c+' on '+s.target+'. At '+statusLimit(s)+' it is overcome'}); });
   (S.progress||[]).filter(p=>(p.name||'').trim()&&p.cur<progMax(p)).forEach(p=>{ X.push({k:'prog',id:p.id,n:p.name,c:Math.min(r,progMax(p)),t:'Closer to the goal: '+p.name,s:'Fills the “'+p.name+'” track, '+p.cur+' of '+progMax(p)+' so far'}); });
   S.statuses.filter(s=>(s.owner||'me')==='me'&&tier(s)&&SP_HURT.test(s.name||'')).forEach(s=>{ const c=Math.min(r,tier(s)); X.push({k:'ease',id:s.id,n:s.name,c,t:s.name[0].toUpperCase()+s.name.slice(1)+(c===tier(s)?' is gone':' gets better'),s:s.name+'-'+tier(s)+(c===tier(s)?' is removed':' becomes '+s.name+'-'+(tier(s)-c))}); });
-  const at=spKind()==='Look'?doClues().at:'', D=K.d.concat(at?['There are fresh tracks '+at+'.','Something moved '+at+'.']:[]).map(x=>({k:'detail',c:1,t:g(x),s:'A true fact in your story'}));
-  const M=K.m.map(x=>({k:'me',n:x[0],c:t,t:g(x[1]),s:'A good status on you: '+x[0]+'-'+t+'. It adds '+t+' when it helps a roll'})).concat(K.f.map(x=>({k:'foe',n:x[0],tg,c:t,t:g(x[1]),s:'A status on '+(tg||'them')+': '+x[0]+'-'+t+'. It adds '+t+' when it helps your roll'})));
-  const B=K.b.map(x=>({k:'bag',n:x,c:bc,t:n+' gets '+x,s:'A tag in your backpack, +1 when it helps'+(bc===1?', once':'')}));
+  const at=spKind()==='Look'?doClues().at:'', D=fit(K.d,1).concat(at?['There are fresh tracks '+at+'.','Something moved '+at+'.']:[]).filter(x=>N.beast||!/tracks/.test(x)).map(x=>({k:'detail',c:1,t:g(x),s:'A true fact in your story'}));
+  const M=K.m.map(x=>({k:'me',n:x[0],c:t,t:g(x[1]),s:n+' is now '+x[0]+' (strength '+t+' of 6). Later, it adds '+t+' to a roll it helps'})).concat(fit(K.f,2).map(x=>({k:'foe',n:x[0],tg,c:t,t:g(x[1]),s:'Not '+n+', the other side: '+x[0]+' (strength '+t+' of 6). Later, it adds '+t+' to a roll it helps'})));
+  const B=fit(K.b,1).map(x=>({k:'bag',n:x,c:bc,t:n+' gets '+x,s:'A tag in your backpack, +1 when it helps'+(bc===1?', once':'')}));
   return [now,X,D,M,B]; }
 const spKey=x=>x.k+'|'+(x.id||x.n||'')+'|'+x.t;
 function spDeal(){ const I=spend._i=spend._i||{seen:{},cards:[],sel:null,line:''}, mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]), P=spPools().map(mix), pick=[], keep=I.sel;
@@ -5373,9 +5315,9 @@ function renderWcGallery(){ const g=$('wcGallery'); if(!g) return; const P=(type
     pv.innerHTML='<button class="wc-pv-x" onclick="wcPrevClose()" aria-label="Close preview">✕</button><div class="wc-pv-h">'+heroCrestSVG({heroName:c.name,themes:c.themes},38)+'<div><b>'+esc(c.name)+'</b><div class="wc-pv-t">'+esc(c.tagline||'')+'</div></div></div>'
       +(c.quote?'<div class="wc-pv-q">'+esc(c.quote)+'</div>':'')
       +'<div class="wc-pv-th">'+(c.themes||[]).map(t=>'<span>'+esc(t.title||t.type)+'</span>').join('')+'</div>'
-      +'<button class="btn wide" data-bot="wc-play" onclick="wcPlay('+i+')">▶ Play as '+esc(first)+'</button>';
+      +'<p class="plain" style="margin:0 0 8px">'+($('wc_solo').checked?'You are playing alone.':'You are playing with a Narrator.')+'</p><button class="btn wide" data-bot="wc-play" onclick="wcPlay('+i+')">▶ Play as '+esc(first)+'</button>';
     pv.style.display='block'; saveResume(); }); }
-addEventListener('change',e=>{ if(e.target && e.target.id==='wc_solo') saveResume(); });
+function wcAlone(v){ const c=$('wc_solo'); if(!c) return; c.checked=!!v; document.querySelectorAll('#wcAlone button').forEach(b=>{ const on=(+b.dataset.al===1)===!!v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); $('wcAloneP').textContent=v?'You decide what happens, and the app answers your questions with dice (the Oracle).':'One of you is the Narrator: they tell what happens around your Heroes. The app is your Hero’s sheet and dice.'; saveResume(); }
 function wcPrevClose(){ const pv=$('wcPrev'); if(pv) pv.style.display='none'; document.querySelectorAll('.wc-hero.on').forEach(x=>x.classList.remove('on')); saveResume(); }
 function wcPlay(i){ const P=(typeof LITM_DATA!=='undefined' && LITM_DATA.premades)||[]; const c=P[i]; if(!c) return; const h=heroFromPremade(c);
   if(heroIsUntouched()){ const k=roster.findIndex(x=>x.id===S.id); if(k>=0) roster.splice(k,1); } roster.push(h); welcomeDismiss(); switchHero(h.id); showTab('journal'); toast('Welcome, '+c.name); }
@@ -5387,11 +5329,11 @@ function showWelcome(){
   if(localStorage.getItem(LS_SEEN)!=='1'){ let u={}; try{ u=JSON.parse(localStorage.getItem(LS_UI)||'{}'); }catch(e){} if(!u.mode){ u.mode='beginner'; try{ localStorage.setItem(LS_UI,JSON.stringify(u)); }catch(e){} } }   // a newcomer starts, and stays, in Beginner mode
   setTimeout(renderWcGallery,0);   // LITM_DATA is defined later in the script
   const hp=$('howtoPlay'); if(hp) hp.open=true;              // auto-expand "How to play" once
-  const wc=$('wc_solo'); if(wc) wc.checked=soloOn();
+  wcAlone(localStorage.getItem(LS_SOLO)==='0'?0:1);   // most people try it alone first
   $('welcomeOverlay').classList.add('show');
 }
 function welcomeDismiss(){
-  const wc=$('wc_solo'); if(wc && wc.checked && !soloOn()){ localStorage.setItem(LS_SOLO,'1'); applySolo(); }
+  const wc=$('wc_solo'); if(wc && wc.checked!==soloOn()){ localStorage.setItem(LS_SOLO,wc.checked?'1':'0'); applySolo(); }
   localStorage.setItem(LS_SEEN,'1'); $('welcomeOverlay').classList.remove('show');
 }
 function welcomeGo(what){
@@ -5600,13 +5542,14 @@ function draftProse(e){
   return act+out;
 }
 function storyNextHTML(){
+  { const E=(curScene()||{entries:[]}).entries.filter(e=>e.kind!=='milestone'), z=E[E.length-1], t=$('storyTools'); if(t) t.style.display=z&&(z.end||z.fin)?'none':''; }
   const sc=curScene(); const ents=sc?sc.entries.filter(e=>e.kind!=='milestone'):[]; const last=ents[ents.length-1];
   // what still needs an answer, one card at a time: the Consequence or your Power, then what hit you, Threats, growing statuses, a full Limit
   const e=lastTurn(), Q=[], left=!!(spend && spend.remaining>0 && !spend._camp); let h='';
-  if(e && e.owe) Q.push('<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
+  if(e && e.owe) Q.push('<div class="nx-card lose"><div class="nx-h">⚠️ Something goes wrong now</div><p class="plain" style="margin:0 0 8px">'+(e.weakHit?'A weakness got in the way.':e.tier==='lose'?'It didn’t work, so there is trouble.':'It worked, but it has a cost.')+(left?' First, take what '+esc(spWho())+' won.':' You choose what happens.')+'</p><div class="nx-btns">'
       +(left?'<button data-bot="next-spend" onclick="storyGoSpend()">✨ Spend '+spend.remaining+' Power first</button>':'')
-      +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>'
-      +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'<button class="gh" data-bot="owe-done" onclick="oweDone();save();renderStory()">✓ Taken</button></div></div>');
+      +'<button class="solo-only'+(left?' gh':'')+'" data-bot="owe-roll" onclick="conseqNow()">✨ Choose what goes wrong</button>'
+      +'<button'+(left||soloOn()?' class="gh"':'')+' data-bot="next-write-conseq" onclick="conseqWrite()">✍️ '+(soloOn()?'Write my own':'Write what goes wrong')+'</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'<button class="gh" data-bot="owe-done" onclick="oweDone();save();renderStory()">It is already in my story</button></div></div>');
   else if(left) Q.push('<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button><button class="gh" data-bot="next-skip" onclick="spendGone();renderStory()">Skip</button></div></div>');
   if(last && last.kind==='oracle' && last.okind==='Consequence' && !cqDone(last)) Q.unshift('<div class="nx-card lose" data-bot="cq-next"><div class="nx-h">⚠️ What goes wrong?</div><p class="plain" style="margin:0 0 8px">The dice chose the kind of trouble. You choose what it looks like.</p><div class="nx-btns"><button onclick="nsOpen(\'cq\',{id:'+jq(last.id)+'})">✨ Choose what happens</button><button class="gh" data-bot="cq-skip" onclick="cqSkip('+jq(last.id)+')">✓ Already settled</button></div></div>');
   if(S.sacOwe) Q.unshift('<div class="nx-card lose" data-bot="sac-owe"><div class="nx-h">🔥 Your Sacrifice still has a price</div><div class="nx-btns"><button onclick="openSacrifice()">Pay the price</button></div></div>');
@@ -5616,7 +5559,7 @@ function storyNextHTML(){
   else if(e && last===e && !e.weakHit && weakTags().length) h='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
   if(sc && sc.askExp && !ents.some(x=>x.kind==='turn') && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
   if(_campConseq && !Q.length) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
-    +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
+    +'<button class="solo-only" onclick="conseqNow()">✨ Choose what goes wrong</button><button data-bot="camp-conseq-write" onclick="conseqWrite()">✍️ Write my own</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
   { const st=S.story, ch=st&&st.chapters&&st.chapters[st.chapters.length-1];
     if(ch && /^Chapter ([2-9]|\d\d)/.test(ch.title) && sc && !ents.length && !(sc.stakes||'').trim() && !_campPaused)
@@ -5628,10 +5571,11 @@ function storyNextHTML(){
 // Nothing left to answer: say whose turn it is, what is still open, and the next step
 function yourTurnHTML(sc,last){ const st=((sc||{}).stakes||'').trim(), n=esc(spWho()), T=S.threats.filter(t=>(t.text||'').trim()), end=last&&last.end, open=last&&last.kind==='oracle'&&last.okind!=='Consequence'&&!(last.text||'').trim();
   const b=(cls,tag,fn,l)=>'<button'+(cls?' class="'+cls+'"':'')+' data-bot="'+tag+'" onclick="'+fn+'">'+l+'</button>';
-  if(end) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">⚑ This scene is over</div><p class="plain">Carry on, or stop here for today. Your story is saved.</p><div class="nx-btns">'+b('','turn-scene','storyNewScene(true)','🎬 Start the next scene')+b('gh','turn-camp','storyEndChapter()','🏕️ Rest and end the chapter')+'</div></div>';
+  if(last&&last.fin) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">📕 The story has ended</div><p class="plain">It is saved here for good. '+n+' can still have new stories.</p><div class="nx-btns">'+b('','fin-read','nsOpen(\'read\')','📖 Read the whole story')+b('gh','fin-new','storyNewChapter();nsOpen(\'stakes\')','✨ A new story with '+n)+b('gh','fin-hero','openRoster()','🧍 Play another Hero')+'</div></div>';
+  if(end) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">⚑ This scene is over</div><p class="plain">Carry on, or stop here for today. Your story is saved.</p><div class="nx-btns">'+b('','turn-scene','storyNewScene(true)','🎬 Start the next scene')+b('gh','turn-camp','storyEndChapter()','🏕️ Rest and end the chapter')+b('gh','turn-fin','nsOpen(\'fin\')','📕 End the story here')+'</div></div>';
   if(!st) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">'+(last?'Your turn':'🎬 A new scene')+'</div><p class="plain">First, what could '+n+' win or lose here? That gives you something to play for.</p><div class="nx-btns">'+b('','turn-stakes','nsOpen(\'stakes\')','🎯 What’s at stake?')+(last?b('gh','turn-do','turnDo()','✨ Skip, and do something'):'')+'</div></div>';
   return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">Your turn</div><p class="plain"><b>Still open:</b> '+esc(st)+'</p>'+T.slice(0,2).map(t=>'<p class="plain"><b>Danger:</b> '+esc(firstLine(t.text))+'</p>').join('')+(T.length>2?'<p class="plain">and '+(T.length-2)+' more</p>':'')+(open?'<p class="plain">You can say what the answer means first: <b>✨ Help me decide</b>, just above.</p>':'')
-    +'<div class="nx-btns">'+b('','turn-do','turnDo()','✨ What does '+n+' do?')+(soloOn()?b('gh','turn-ask','turnDo(\'ask\')','🔮 Ask a question first'):'')+(sc.entries.some(e=>e.kind==='turn')?b('gh','turn-end','nsOpen(\'sceneend\')','⚑ That is settled now'):'')+'</div><p class="plain nx-foot">A turn is one try. A scene lasts until what’s open is settled, won or lost.</p></div>'; }
+    +'<div class="nx-btns">'+b('','turn-do','turnDo()','✨ What does '+n+' do?')+(soloOn()?b('gh','turn-ask','turnDo(\'ask\')','🔮 Ask a question first'):'')+(sc.entries.some(e=>e.kind==='turn')?b('gh','turn-end','nsOpen(\'sceneend\')','⚑ This scene is over'):'')+'</div><p class="plain nx-foot">A turn is one try. A scene lasts until what’s open is settled, won or lost.</p></div>'; }
 function turnDo(t){ $('cmpText').dataset.kind=''; doOpen(); if(t&&_do){ _do.tab=t; _do.line=''; doDeal(); nsDraw(); } }
 function storyGoSpend(){ showTab('roll'); actGo(3); const e=spend&&spend._entryId&&storyFind(spend._entryId);
   if(e && !$('outcomeBox').innerHTML.trim()) $('outcomeBox').innerHTML='<div class="outcome '+e.tier+'"><div class="big">'+esc(ocWords(e.tier,e.reaction).big)+'</div>'+(e.intent?'<div class="sub">“'+esc(e.intent)+'”</div>':'')+'<div class="sub">Your total was <b>'+e.total+'</b>.</div></div>';   // the app was closed in between
@@ -5640,6 +5584,7 @@ function storyGoSpend(){ showTab('roll'); actGo(3); const e=spend&&spend._entryI
 // play-bots readings for a story entry (invisible data-bot-* attributes; no effect on play)
 function botE(e){ const a={id:e.id,kind:e.kind,tier:e.tier||'',total:e.total!=null?e.total:'',power:e.power!=null?e.power:'',dice:(e.dice||[]).join(','),reaction:e.reaction?'1':'',seal:e.seal!=null?e.seal:'',result:e.result||'',okind:e.okind||'',text:e.text||''};
   return 'data-bot="story-entry" '+Object.keys(a).map(k=>'data-bot-'+k+'="'+esc(String(a[k]))+'"').join(' '); }
+function fxWord(x){ x=String(x).replace(/ \(−\d+\)$/,''); return x.replace(/^discovered: /,'Found out: ').replace(/^gave foe \((.+?)\) (.+)$/,(m,a,b)=>a[0].toUpperCase()+a.slice(1)+' is now '+b).replace(/^gave foe (.+)$/,'The other side is now $1').replace(/^gave (.+)$/,(m,a)=>spWho()+' is now '+a).replace(/^added (.+)$/,(m,a)=>spWho()+' got '+a.replace(' (single-use)',' (works once)')).replace(/^avoided (.+)$/,'Avoided $1').replace(/^reduced (.+)$/,'Eased $1'); }
 function entryHTML(e){
   const del='<button class="se-del" data-sdel="'+e.id+'" aria-label="Delete entry">✕</button>';
   const prose=(cls,ph)=>'<div class="se-prose '+(cls||'')+'" contenteditable="true" data-sedit="'+e.id+'" data-ph="'+esc(ph||'Add to the story…')+'">'+esc(e.text||'')+'</div>';
@@ -5647,19 +5592,19 @@ function entryHTML(e){
     return '<article '+botE(e)+' class="se se-turn '+e.tier+(e.crit?' crit-'+e.crit:'')+'">'+del
       +(e.intent?'<div class="se-intent">“'+esc(e.intent)+'”</div>':'')
       +prose('', 'Tell what happened…')
-      +'<div class="se-mech"><span class="se-dice">'+(e.dice||[]).map(dieSVG).join('')+'</span><b>'+(e.total!=null?'<small>Total</small> '+e.total:'')+'</b>'
+      +'<div class="se-mech"><span class="se-dice">'+(e.dice||[]).map(dieSVG).join('')+'</span><b>'+(e.total!=null?'<small>Total</small> '+e.total+((e.dice||[]).length===2&&e.power!=null&&e.dice[0]+e.dice[1]!==e.total?' <small>(dice '+(e.dice[0]+e.dice[1])+(e.power<0?' − ':' + ')+Math.abs(e.power)+' Power)</small>':''):'')+'</b>'
       +'<span class="se-tier">'+(e.reaction?'🛡 ':'')+esc(ocWords(e.tier,e.reaction).big||e.big)+'</span></div>'
       +((e.tags&&e.tags.length)?'<div class="se-tags">'+e.tags.map(t=>'<span class="'+(t[0]==='−'?'h':'')+'">'+esc(t)+'</span>').join('')+'</div>':'')
-      +(e.magic?'<div class="se-fx">✨ '+esc(e.magic)+'</div>':'')+((e.effects&&e.effects.length)?'<div class="se-fx">✨ '+e.effects.map(esc).join(' · ')+'</div>':'')+'</article>';
+      +(e.magic?'<div class="se-fx">✨ '+esc(e.magic)+'</div>':'')+((e.effects&&e.effects.length)?'<div class="se-fx">✨ '+e.effects.map(x=>'<div>'+esc(fxWord(x))+'</div>').join('')+'</div>':'')+'</article>';
   }
   if(e.kind==='oracle'){
     const parts=String(e.result||'').split(' | ');
     return '<article '+botE(e)+' class="se se-oracle">'+del+'<div class="se-k">🔮 '+esc(e.okind||'Oracle')+'</div>'
       +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>'+(e.seal<=1?'<p class="plain">A No closes that door, not the story — ask about another way in, or Act to change things.</p>':''):'')
       +(e.okind==='Consequence'?'<div class="se-res">'+cqHead(e)+'</div>'+(!cqDone(e)&&((curScene()||{}).entries||[]).slice(-1)[0]===e?'':'<button class="btn sm'+(cqDone(e)?' ghost':'')+' se-idea" data-bot="cq-open" onclick="nsOpen(\'cq\',{id:'+jq(e.id)+'})">'+(cqDone(e)?'↺ Choose again':'✨ Choose what happens')+'</button>'):'')
-      +(e.okind==='Consequence'?'':parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+esc(e.result)+'</div>')
+      +(e.okind==='Consequence'?'':parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+(e.seal!=null?esc(String(e.result).replace(/ → .*$/,''))+(m=>m?' <small class="muted">dice '+esc(m[1])+'</small>':'')(String(e.result).match(/\(([^()]*)\)$/)):esc(e.result))+'</div>')
       +(e.threat?'<div class="sub"><b>Threat:</b> '+esc(e.threat)+'</div>':'')
-      +(/^(Consequence|Challenge Action)/.test(e.okind||'')?(H=>e.okind==='Consequence'?'<details class="stk-own cq-own"><summary>✍️ The rulebook’s words, and do it myself</summary>'+parts.map(x=>'<div class="sub">'+esc(x)+'</div>').join('')+H+'</details>':H)(parts.map(x=>x.replace(/^[^—]*—\s*/,'').trim()).filter(Boolean).map(x=>oracleActsHTML(x)).join('')):'')
+      +(/^(Consequence|Challenge Action)/.test(e.okind||'')?(H=>e.okind==='Consequence'?cqDone(e)?'':'<details class="stk-own cq-own"><summary>✍️ The rulebook’s words, and do it myself</summary>'+parts.map(x=>'<div class="sub">'+esc(x)+'</div>').join('')+H+'</details>':H)(parts.map(x=>x.replace(/^[^—]*—\s*/,'').trim()).filter(Boolean).map(x=>oracleActsHTML(x)).join('')):'')
       +(e.okind==='Consequence'&&!(e.text||'').trim()?'</article>':prose('se-note','What does it mean?')+((e.text||'').trim()?'':'<button class="btn sm ghost se-idea" data-bot="mean-open" onclick="nsOpen(\'mean\',{id:'+jq(e.id)+'})">✨ Help me decide</button>')+'</article>');
   }
   if(e.kind==='milestone') return '<article '+botE(e)+' class="se se-mile">'+del+'<span class="se-mi">'+icoSVG(e.icon||'star')+'</span><div>'+esc(e.text)+'</div></article>';
@@ -5707,9 +5652,13 @@ function renderStoryHud(){
 function cmpText(){ return ($('cmpText').value||'').trim(); }
 function cmpClear(){ const t=$('cmpText'); t.value=''; t.placeholder='What do you do?'; t.dataset.kind=''; cmpGrow(); }
 function cmpGrow(){ const t=$('cmpText'); if(!t) return; t.style.height='auto'; t.style.height=Math.min(120,t.scrollHeight)+'px'; }
-function cmpAct(){ _pendingIntent=cmpText(); cmpClear(); _storyScrollEnd=true; startAct(); }
+function cmpAct(){ if($('cmpText').dataset.kind==='conseq' && cmpText()){ cmpNote(); toast('Written in your story'); return; }   // words for a Consequence are never lost to a new roll
+  _pendingIntent=cmpText(); cmpClear(); _storyScrollEnd=true; startAct(); }
 function cmpNote(){ const v=cmpText(); if(!v){ $('cmpText').focus(); return; } const k=$('cmpText').dataset.kind==='conseq'?'conseq':'note';
   _storyScrollEnd=true; if(k==='conseq') _campConseq=false; storyAdd({kind:k,text:v}); cmpClear(); }
+// what goes wrong: roll the kind of trouble and open the ideas straight away · or write your own, with ideas
+function conseqNow(){ if(ns){ nsSettle(); nsClose(); } showTab('journal'); const x=rollConseq(); nsOpen('cq',{id:x.e.id}); }
+function conseqWrite(){ showTab('journal'); cmpPrime('conseq'); $('cmpText').blur(); _do={tab:'conseq',kind:'',seen:{},cards:[],line:''}; doDeal(); nsOpen('do'); }
 function cmpPrime(kind){ const t=$('cmpText'); t.dataset.kind=kind; t.placeholder=kind==='conseq'?'What is the Consequence?':'What do you do?'; t.focus(); }
 function cmpAsk(){
   const q=cmpText(); if(!q){ toast('Write a yes/no question first'); $('cmpText').focus(); return; }
@@ -5754,7 +5703,7 @@ function nsSettle(){ if(!ns || !ns.tid) return; const i=S.threats.findIndex(t=>t
   const f=S.fronts.find(x=>x.id===t.front); if(f && f.cur<f.max){ frontMove(f,1); toast((f.name||'The Front')+' moves up to tier '+f.cur); } }
 // what a Challenge can do: its own Consequences, or roll / write one
 NS_DRAW.conseq=()=>({t:ns.title, h:'<p class="plain" style="margin-top:0">'+esc(ns.intro)+'</p>'+(ns.cons||[]).map(x=>chConsHTML(x,ns.from||'')).join('')
-  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();nsClose();showTab(\'journal\');cmpPrime(\'conseq\')">✍ Write it</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">It just happens</button>':'')+'</div>'
+  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();conseqWrite()">✍ Write my own</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">It just happens</button>':'')+'</div>'
   +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, react to lessen it.</p><button class="btn wide ghost" onclick="nsSettle();startReact()">🛡 React</button><button class="btn wide" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
 
 // after an action: what was still hanging over you?
@@ -5907,14 +5856,30 @@ NS_DRAW.sceneend=()=>{ const sc=curScene(), st=((sc||{}).stakes||'').trim().repl
   wire:b=>{ const L=$('se_line'); L.oninput=()=>{ m.line=L.value; }; cluesWire(b,'',()=>m.line,v=>{ m.line=v; nsDraw(); });
     b.querySelectorAll('[data-se]').forEach(x=>x.onclick=()=>{ m.sel=+x.dataset.se; m.line=cluesKeep(m.line,up(C[m.sel][0]),''); nsDraw(); $('se_use').scrollIntoView({block:'nearest'}); });
     $('se_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the endings first'); return; } _se=null; nsClose(); _storyScrollEnd=true; storyAdd({kind:'note',end:1,text:v}); showTab('journal'); }; }}; };
+// ----- The end of the story, and reading it from the top -----
+let _fin=null;
+NS_DRAW.fin=()=>{ const n=spWho(), E=storyEnsure().chapters.flatMap(c=>c.scenes.flatMap(z=>z.entries)), lastEnd=E.filter(e=>e.end&&(e.text||'').trim()).pop(); if(!_fin) _fin={sel:'',line:'',cards:null}; const m=_fin;
+  const A=[n+' goes home at last, and people there still tell the story.',n+' finds a warm fire, good company and a long night’s sleep.',n+' is thanked by everyone, and slips away before the speeches.',n+' walks on alone, changed by what happened here.',n+' stays, because this place needs somebody to watch over it.',n+' looks back once, and then takes the road again.','Years later, children play at being '+n+'.','Nobody knows what '+n+' gave up. '+n+' does.','It is quiet now. '+n+' listens, just to be sure.'];
+  const deal=()=>{ const L=A.filter(x=>!(m.cards||[]).includes(x)).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); m.cards=keepPick(m.sel,L.slice(0,3)); }; if(!m.cards) deal();
+  return {t:'End the story here', h:(lastEnd?'<p class="plain" style="margin-top:0"><b>How it went:</b> '+esc(lastEnd.text)+'</p>':'')+'<p class="plain" style="margin:0"><b>What happens to '+esc(n)+' in the end? Tap the one you like best.</b></p><div class="stk-cards">'+m.cards.map((x,j)=>'<button type="button" class="stk-card'+(m.sel===x?' on':'')+'" aria-pressed="'+(m.sel===x)+'" data-bot="fin-card" data-fi="'+j+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" id="fin_more" data-bot="fin-more">🎲 Show me three more</button>'
+    +'<label class="fld" style="margin-top:14px"><span>The last line (change the words if you like)</span><textarea id="fin_line" data-bot="fin-line" rows="2" placeholder="Tap one above, or write your own">'+esc(m.line)+'</textarea></label><button class="btn wide" id="fin_use" data-bot="fin-use">📕 The end</button><button class="btn wide ghost" style="margin-top:8px" onclick="nsClose()">Not yet, keep playing</button>',
+  wire:b=>{ const L=$('fin_line'); L.oninput=()=>{ m.line=L.value; }; $('fin_more').onclick=()=>{ deal(); nsDraw(); }; b.querySelectorAll('[data-fi]').forEach(x=>x.onclick=()=>{ m.sel=m.line=m.cards[+x.dataset.fi]; nsDraw(); $('fin_use').scrollIntoView({block:'nearest'}); });
+    $('fin_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the endings first'); return; } _fin=null; nsClose(); _storyScrollEnd=true; storyAdd({kind:'note',fin:1,text:v}); showTab('journal'); celebrate($('storyNext')); }; }}; };
+// the story as plain sentences: no buttons, no numbers
+function storyProse(){ const dot=x=>{ x=String(x||'').replace(/\s+/g,' ').trim(); return x&&!/[.!?…”"]$/.test(x)?x+'.':x; };
+  return storyEnsure().chapters.map(c=>({t:c.title,S:c.scenes.map(z=>({t:z.title,stakes:z.stakes,P:z.entries.map(e=>{
+    if(e.kind==='turn') return [dot(e.text||draftProse(e))].concat((e.effects||[]).map(x=>{ let m; if(m=x.match(/^discovered: (.+?) \(−\d+\)$/)) return dot(m[1]); if(m=x.match(/^added (.+?)(?: \(single-use\))? \(−\d+\)$/)) return spWho()+' now has '+m[1]+'.'; return ''; })).filter(Boolean).join(' ');
+    if(e.kind==='oracle') return e.seal!=null?[String(e.result||'').split(' → ')[0],dot((e.text||'').trim()||e.sealText)].filter(Boolean).join(' '):dot(e.text);
+    if(e.kind==='camp') return dot(e.text)||spWho()+' makes camp and rests.'; if(e.kind==='milestone') return ''; return dot(e.text); }).filter(Boolean)})).filter(z=>z.P.length||z.stakes)})).filter(c=>c.S.length); }
+NS_DRAW.read=()=>{ const P=storyProse(); return {t:'📖 '+(S.heroName||'Your story'), h:'<div class="read-story" data-bot="read-story">'+(P.length?P.map(c=>'<h3>'+esc(c.t)+'</h3>'+c.S.map(z=>(c.S.length>1||!/^Scene \d+$/.test(z.t)?'<h4>'+esc(z.t)+'</h4>':'')+(z.stakes?'<p class="read-st">'+esc(z.stakes)+'</p>':'')+z.P.map(x=>'<p>'+esc(x)+'</p>').join('')).join('')).join(''):'<p class="plain">Nothing is written yet.</p>')+'</div><button class="btn wide" style="margin-top:12px" onclick="nsClose()">Done</button>'}; };
 // ----- How did the danger end? — finished answers (ours), sorted by what the danger was -----
 const THR_END=[[/stranger/i,['The stranger only wanted to warn {n}.','The stranger is looking for the same thing as {n}.','The stranger was paid to follow {n}.','The stranger takes {n} for somebody else.','The stranger is lost, and scared of the dark.','The stranger slips away and drops something.']],
- [/circling|beast/i,['It loses the scent and goes away.','It was only guarding its young.','Something bigger scared it off.','It wanted food, and it has gone to look elsewhere.','It is wounded, and keeps its distance now.','Somebody whistled, and it went to them.']],
- [/ground|give way/i,['{n} reaches solid ground in time.','Only the edge fell, and the rest holds.','The fall uncovers something that was buried.','There is an old tunnel under it.','Somebody had dug here not long ago.','It stops moving, and the way back is still open.']],
+ [/circling|beast/i,['The beast loses the scent and goes away.','The beast was only guarding its young.','Something bigger scared the beast off.','The beast wanted food, and looks for it elsewhere now.','The beast is wounded, and keeps its distance.','Somebody whistled, and the beast went to them.']],
+ [/ground|give way/i,['{n} reaches solid ground in time.','Only the edge of the ground fell, and the rest holds.','The fall uncovers something that was buried.','There is an old tunnel under the ground here.','Somebody had dug here not long ago.','The ground stops moving, and the way back is still open.']],
  [/rider/i,['The riders are hunting the same thing as {n}.','The riders pass by without seeing {n}.','The riders carry bad news from the next village.','The riders are looking for somebody who ran away.','The riders are tired and only want shelter.','The riders were running from something themselves.']],
- [/smoke|fire/i,['Frightened farmers lit it to keep something away.','Someone lit it to hide what they were doing.','It was a signal, and somebody has already seen it.','Travellers lit it to cook, and they know the area.','Someone was burning a thing nobody should find.','A fallen lantern started it, and it is out now.']],
- [/getting away/i,['{n} catches up with them.','They drop what they were carrying.','They hide, and {n} sees where.','They stop, too tired to run.','They run straight into a dead end.','They give up and want to talk.']],
- [/./,['{n} stops it before anyone is hurt.','{n} gets out of the way just in time.','It was less dangerous than it looked.','It backs off, for now.','Somebody steps in and helps {n}.','{n} finds out what was causing it.']]];
+ [/smoke|fire/i,['Frightened farmers lit the fire to keep something away.','Somebody lit the fire to hide what they were doing.','The smoke was a signal, and somebody has already seen it.','Travellers lit the fire to cook, and they know the area.','Somebody was burning a thing nobody should find.','A fallen lantern started the fire, and it is out now.']],
+ [/getting away/i,['{n} catches up with whoever was running.','Whoever was running drops what they carried.','{n} sees where the runner hides.','The runner stops, too tired to go on.','The runner is caught in a dead end.','The runner gives up and wants to talk.']],
+ [/./,['{n} ends the danger before anyone is hurt.','{n} gets out of the way just in time.','The danger was smaller than it looked.','The danger is gone, for now.','Somebody steps in and helps {n}.','{n} finds out what was behind the danger.']]];
 let _te=null;
 function teDeal(t){ const n=spWho(), P=THR_END.find(x=>x[0].test(t.from?'.':firstLine(t.text)||'.'))[1].map(x=>x.replace(/\{n\}/g,n)); let L=P.filter(x=>!_te.seen[x]); if(L.length<3){ _te.seen={}; L=P.filter(x=>!_te.cards.includes(x)); } L=L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   _te.cards=keepPick(_te.cards.includes(_te.sel)?_te.sel:'',L.slice(0,3)); _te.cards.forEach(x=>{ _te.seen[x]=1; }); }
@@ -5928,7 +5893,8 @@ NS_DRAW.thrend=()=>{ const t=S.threats.find(x=>x.id===ns.tid2); if(!t) return {t
 // ----- What you already know: the newest facts of the story, each with a finished sentence to add (ours) -----
 function firstLine(x){ return ((String(x||'').replace(/\s+/g,' ').trim().match(/^.*?[.!?…](?= |$)/)||[String(x||'').trim()])[0]).trim(); }   // the first sentence is what happened; the rest is detail
 function storyClues(skip,max){ const out=[], seen={}, cut=x=>String(x).replace(/\s+/g,' ').trim().replace(/[.!…]+$/,'');
-  const add=(what,add,src)=>{ const k=what.toLowerCase(); if(!what||what.length>110||seen[k]) return; seen[k]=1; out.push({what,add,src}); };
+  const add=(what,add,src)=>{ const k=what.toLowerCase(); if(!what||what.length>110||seen[k]||/^(they|it|he|she|this|that|one of them)\b/i.test(what)) return;   // “They saw it” means nothing on its own later
+     seen[k]=1; out.push({what,add,src}); };
   const L=S.story.chapters.flatMap(c=>c.scenes.flatMap(z=>z.entries)).slice().reverse();
   for(const e of L){ if(out.length>=(max||3)) break; if(skip&&(e.id===skip||e.cq===skip)) continue; let m;
     if(e.kind==='turn') (e.effects||[]).slice().reverse().forEach(x=>{ if(m=x.match(/^discovered: (.+?) \(−\d+\)$/)){ const t=cut(m[1]); add(t+'.',t+'.','You found this out'); }
@@ -5949,8 +5915,8 @@ const CQ={
   s:[[['Something bursts out right in front of {n}.','st:surprised']],[['A terrible sound turns {n}’s knees to water.','st:scared']],[['{n} is caught out in the open.','st:exposed']],[['{a} runs into trouble first.','ally']],[['{tool} is lost as the danger appears.','tool']],[['The shock makes {n} lose it: {power} won’t help for now.','power']]]},
  'COLLATERAL DAMAGE':{g:'Someone or something else pays for it.',c:[['Someone innocent is hurt.',''],['A wall comes down and blocks the way.','sc:blocked way'],['A fire starts nearby.','sc:spreading fire'],['Somebody’s home or cart is wrecked.',''],['The animals panic and scatter.','sc:panicked animals']],
   s:[[['{a} is wounded.','ally']],[['{a} is caught up in it.','ally']],[['{a} loses a tool.','ally']],[['{good} is ruined.','good']],[['Rubble and branches now lie in the way.','sc:rubble in the way']],[['A bystander is badly hurt.','']]]},
- 'EXPOSURE':{g:'The wrong people learn something about you.',c:[['They know where {n} is.','sc:they know where I am'],['Someone heard {n}’s name.','sc:they know my name'],['The plan is out.','sc:they know the plan'],['Clear footprints lead straight to {n}.','sc:a clear trail behind me']],
-  s:[[['They know exactly where {n} is hiding.','sc:they know where I am']],[['They saw what {n} can do.','sc:they know my skills']],[['They have guessed what {n} is after.','sc:they know the plan']],[['They found out what {n} is weak against.','sc:they know my weakness']],[['They know who {n} is.','sc:they know my name']],[]]},
+ 'EXPOSURE':{g:'The wrong people learn something about you.',c:[['The wrong people know where {n} is.','sc:they know where I am'],['Someone heard {n}’s name.','sc:they know my name'],['The plan is out.','sc:they know the plan'],['Clear footprints lead straight to {n}.','sc:a clear trail behind me']],
+  s:[[['An enemy knows exactly where {n} is hiding.','sc:they know where I am']],[['An enemy saw what {n} can do.','sc:they know my skills']],[['An enemy has guessed what {n} is after.','sc:they know the plan']],[['An enemy found out what {n} is weak against.','sc:they know my weakness']],[['An enemy knows who {n} is.','sc:they know my name']],[]]},
  'EXPENDITURE':{g:'It costs you strength or supplies.',c:[['It wears {n} out.','st:tired'],['{tool} is used up.','tool'],['{n} is running low on food.','st:low-on-food'],['{n} gives it everything, and it shows.','st:exhausted']],
   s:[[['{n} is tired now.','st:tired']],[['{tool} breaks or runs out.','tool']],[['{n} is running low on supplies.','st:low-on-supplies']],[['{n} starts to lose hope.','st:disheartened']],[['{n} feels {ease} fade a little.','ease']],[]]},
  'HARM':{g:'You get hurt.',c:[['{n} takes a nasty cut.','st:wounded'],['{n} falls hard.','st:bruised'],['{n} twists an ankle.','st:limping'],['Something heavy hits {n}.','st:dazed']],
@@ -5961,7 +5927,7 @@ const CQ={
   s:[[['{tool} is lost.','tool']],[['{n} feels {ease} fade a little.','ease']],[['{n} is pushed out of a good position.','sc:bad position']],[['The best path is blocked.','sc:best way blocked']],[['{foe} shakes some of it off.','foe']],[['{good} no longer helps.','good']]]},
  'SIDE EFFECTS':{g:'Something happens that you didn’t want.',c:[['The noise carries a long way.','sc:everyone heard that'],['Thick mist rolls in.','sc:thick mist'],['{n} can’t stop thinking about it.','st:distracted'],['Now everything is slippery.','sc:slippery ground']],
   s:[[['{n} is distracted.','st:distracted']],[['{n} is caught and can’t move freely.','st:restrained']],[['{n} looks foolish in front of others.','st:humiliated']],[['Somebody now has a reason to hunt {n}.','st:wanted']],[['Something heavy falls across the path.','sc:blocked way']],[['It takes too much out of {n}: {power} won’t help for now.','power']]]},
- 'WASTED TIME':{g:'It took too long, and things got worse.',c:[['Night falls.','sc:darkness'],['The trail is going cold.','sc:cold trail'],['The weather turns.','sc:pouring rain'],['They are getting away.','th'],['Hours slip by.','time']],
+ 'WASTED TIME':{g:'It took too long, and things got worse.',c:[['Night falls.','sc:darkness'],['The trail is going cold.','sc:cold trail'],['The weather turns.','sc:pouring rain'],['Whoever {n} is after is getting away.','th'],['Hours slip by.','time']],
   s:[[['It is too late to go the easy way.','sc:easy way is gone']],[['{n} is tired from all of it.','st:tired']],[],[['Heavy rain starts to fall.','sc:pouring rain']],[['The other side is almost ready.','th']],[['Hours slip by.','time']]]} };
 const CQ_TIERS=['','a little','quite','badly'];
 function cqParts(e){ return String((e&&e.result)||'').split(' | ').map(x=>{ const i=x.indexOf(' — '); return {t:x.slice(0,i<0?x.length:i).trim(),sp:i<0?'':x.slice(i+3).trim()}; }).filter(x=>CQ[x.t]); }
@@ -6022,7 +5988,7 @@ function cqUndo(e,i){ const r=e.picks[i]; e.picks[i]=null; cqDrop(r.eid);
 const DO_STAKES=["wait by the mill after dark|follow the howling to where it starts|bait it with fresh meat","search the water’s edge for signs of the beast|question the farmer who lost the most cattle|hide near the herd and watch all night","step onto the bridge and call it out|sneak under the bridge for a better look|offer it something it wants","follow the drag marks as fast as possible|call out and listen for an answer|sneak into the troll’s cave","ring the bell and shout for everyone to climb|carry those who can’t walk|open the old sluice gate","form a line of buckets from the well|smash the wall to stop the fire spreading|run in and save the grain sacks","brace the crack with timber|send the fastest runner for help|let some water out slowly","dig where the dog is barking|listen for a voice under the stones|move the biggest rock with a lever","stand in the boar’s way and wave it off|dig a pit across the road|lure it away with apples","carry the cub gently and keep downwind|imitate the mother’s call|follow the big paw prints","run alongside and grab the reins|cut across the field to head it off|calm the horse with a quiet voice","sit with the flock through the night|look for prints around the fence|ask the shepherd what changed","follow the small footprints from the garden|ask the other children where they play|call the child’s name from the hilltop","find someone who saw the baker that night|search the place where it happened|catch the real liar in a lie","watch the crowd for someone nervous|chase the figure running from the square|set a second purse as bait","share a drink and a good story|find out where they come from|ask for their help with something small","test each plank and cross step by step|swing across on a rope|build a quick repair from fallen branches","poke ahead with a long stick|climb a tree to spot dry ground|ask the marsh folk for the way","tie a rope and climb down slowly|look for another way in|clear the entrance stone by stone","roll the rocks aside one by one|gather the villagers to help|find what made the rocks fall","search the shady side of the hill for the herb|ask the healer what it looks like|trade for some at the next village","push on faster before the snow|look for smoke from a chimney|dig a shelter out of the snow","follow the birds to water|dig in the dry stream bed|boil and strain the bad water","count the food where everyone can see|talk the greediest one into sharing|go hunting before the meeting","sprint from the start and hold the lead|take the risky short cut|watch for the rival’s trick","distract the guests with a song|quietly lead the troublemaker outside|make the two fathers shake hands","look closely at the wrapping and the knot|ask who passed by at dawn|hide and wait for the sender","run the whole way with the goods|talk a cart driver into a ride|take the path through the woods","stand between the two sides|ask each side what they really want|find who started the fight","work beside them for a day|return the axe they lost|win their arm-wrestling match","stand in front of the hermit’s door|speak up for the hermit in the square|sneak the hermit out the back","point out the flaws in their goods|let them think another buyer is coming|ask what the traders need most","stay awake and watch the village at night|ask everyone what they dreamed|look for something new in the village","speak kindly to the ghost|find out who drowned in the well|bring back what the ghost lost","ask the miller what they did to earn the curse|find the witch who cast it|help the daughter remember a song","follow the lights from a distance|cover both ears and walk toward them|tie a rope to a tree and go in","follow the spy after dark|feed the spy a false story|search the spy’s room at the inn","stand tall and tell them to leave|trick them into fighting each other|find out who is paying them","tail the messenger through the crowd|swap the letter for another|block the road with a cart","refuse to pay in front of everyone|sneak into the bandit camp|find out how many they really are","listen at the lord’s window|befriend one of the servants|read the letters on the desk","creep into the raiders’ camp at night|challenge their leader to a duel|follow the wagon tracks","look the bully in the eye and say no|get the others to stand together|find out what the bully fears"];   // same order as STK_IDEAS.flat(): ways to go about each stake
 const DO_KINDS={"Look":["search {at} for signs","climb somewhere high and look around","look closely at what was left behind","listen and follow the sound"],"Talk":["ask the oldest person here what they know","get the truth out of the nearest witness","calm everyone down and make a plan","ask {at} for help"],"Sneak":["creep closer without being seen","hide {at} and wait","slip past while nobody is looking"],"Fight":["strike first, before they are ready","drive them back with a show of strength","set a trap {at} and lure them in"],"Go":["run ahead and cut them off","cross to the other side, whatever it takes","force a way through"],"Help":["get everyone to safety first","stand between the danger and the others","patch up whoever is hurt"]};
 const DO_ASK=["Is somebody else here?","Is there another way in?","Is it getting closer?","Did someone plan this?","Is there something useful nearby?","Has anyone seen it tonight?","Is it afraid of something?","Is someone in danger right now?","Are we too late?","Does someone here know more than they say?","Is it bigger than we thought?","Is it alone?"];
-const DO_CONSEQ=['{n} gets hurt.','{n} is worn out and slows down.','Something important breaks or gets lost.','Someone sees {n} and raises the alarm.','It gets away, further than before.','Time runs out faster than expected.','Someone innocent is now in danger.','The way back is blocked.','Somebody is angry with {n} now.','The trouble gets bigger.'];
+const DO_CONSEQ=['{n} gets hurt.','{n} is worn out and slows down.','Something important breaks or gets lost.','Someone sees {n} and raises the alarm.','What {n} is after gets further away.','Time runs out faster than expected.','Someone innocent is now in danger.','The way back is blocked.','Somebody is angry with {n} now.','There are more enemies than {n} thought.'];
 // ways to answer an open danger: known ones by their words, any other by the last three
 const DO_THREAT=[[/stranger/i,['walk up to the stranger and ask what they want','slip out of sight and follow the stranger','call the stranger out into the open']],[/circling|beast/i,['climb out of reach and watch it','set a trap on its path','stand still and let it come closer']],[/ground|give way/i,['scramble to solid ground','test every step with a long stick','throw a rope to the nearest tree']],[/rider/i,['hide and watch who the riders are','stand in the road and ask the riders to stop','get off the road before the riders arrive']],[/smoke|fire/i,['creep towards the smoke and see who lit the fire','put the fire out before it spreads','ask whoever lit the fire what they are doing']],[/getting away/i,['run after them','cut them off by a shorter way','follow their trail quietly']],
  [/./,['get a closer look at the danger','warn everyone nearby about the danger','stand firm and face the danger']]];
@@ -6078,7 +6044,7 @@ function expirable(){ const tr=st=>st.boxes.lastIndexOf(true)+1;
     ['statuses','Statuses',S.statuses.filter(s=>(s.name||'').trim()&&!S.foes.some(f=>(s.owner||'me')==='foe'&&f.name===s.target)).map(s=>[s.id,((s.owner||'me')==='foe'?'👹 '+(s.target?s.target+': ':''):'')+s.name+(tr(s)?'-'+tr(s):'')])],['backpack','Backpack',S.backpack.filter(t=>(t.text||'').trim()).map(t=>[t.id,t.text])],['storyThemes','Story themes',S.storyThemes.map(t=>[t.id,t.name||'Story theme'])]].filter(g=>g[2].length); }
 NS_DRAW.expire=()=>{ const G=expirable().filter(g=>!/backpack|storyThemes/.test(g[0]));   // those are reviewed at Camp (Vol. I p.180)
   return {t:'What has passed?', h:'<p class="plain" style="margin-top:0">Tick what no longer makes sense: the fog has lifted, you got back on your feet, the danger is behind you.</p>'
-    +(G.map(([k,l,A])=>'<div class="ch-lb">'+l+'</div>'+A.map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+k+'" data-xi="'+esc(a[0])+'"'+(k==='threats'?' checked':'')+'> '+esc(a[1])+'</label>').join('')).join('')||'<p class="muted">Nothing here can expire.</p>')
+    +(G.map(([k,l,A])=>'<div class="ch-lb">'+l+'</div>'+A.map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+k+'" data-xi="'+esc(a[0])+'"'+'> '+esc(a[1])+'</label>').join('')).join('')||'<p class="muted">Nothing here can expire.</p>')
     +'<button class="btn wide" id="ns_xo" data-bot="expire-ok" style="margin-top:12px">Let the ticked ones go</button><button class="btn wide ghost" style="margin-top:8px" onclick="nsClose()">Keep everything</button>',
     wire:w=>$('ns_xo').onclick=()=>{ let n=0; w.querySelectorAll('[data-xi]:checked').forEach(c=>{ const k=c.dataset.xk, i=S[k].findIndex(x=>x.id===c.dataset.xi); if(i<0) return; const g=S[k].splice(i,1)[0]; n++; if(k==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===g.name)); });
       const sc=curScene(); if(sc) sc.askExp=false; save(); nsClose(); if(n) toastUndo(n+' thing'+(n>1?'s':'')+' expired.'); }}; };
@@ -6249,7 +6215,7 @@ function updateGlance(){
   const jump=[['hero','Hero','feather'],['bag','Backpack','backpack'],['themes','Themes','scroll'],['notes','Notes','notebook-pen']];
   g.innerHTML='<div class="g-stats"><span class="g-s" title="Promise">'+stars+'</span>'
     +'<span class="g-s" title="Moments of Fulfillment">'+icoSVG('trophy')+'<b>'+(S.fulfillments||0)+'</b></span>'
-    +'<button type="button" class="g-s g-link'+(st?' warn':'')+'" title="Active statuses — open Tracking" onclick="showTab(\'track\')">'+icoSVG('shield')+'<b>'+st+'</b></button>'
+    +'<button type="button" class="g-s g-link'+(st?' warn':'')+'" title="Active statuses — open Scene" onclick="showTab(\'track\')">'+icoSVG('shield')+'<b>'+st+'</b></button>'
     +'<span class="g-s" title="Scratched tags">'+icoSVG('flame-kindling')+'<b>'+scr+'</b></span></div>'
     +'<div class="g-jump">'+jump.map(j=>'<button type="button" data-j="'+j[0]+'">'+icoSVG(j[2])+j[1]+'</button>').join('')+'</div>';
   g.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ const t={hero:()=>$('f_heroName').closest('.card'), bag:()=>$('backpackList').closest('.card'),

@@ -46,7 +46,7 @@ const spendOf = (tier, power, reaction) => (tier === "lose" ? 0 : reaction ? (ti
 // Hero for every check: Gerrin the Deerstalker from the Welcome gallery, solo on (for the Oracle).
 async function setup(u) {
   if (await u.has("wc-hero")) {
-    await u.check("wc-solo", true);
+    await u.tap("wc-alone");
     await u.tap("wc-hero", { where: { name: "Gerrin The Deerstalker" } });
     if (await u.has("wc-play")) await u.tap("wc-play");
     await u.wait(400);

@@ -6,7 +6,7 @@ const arg = (n) => { const i = process.argv.indexOf("--" + n); return i < 0 ? nu
 const src = (f) => "(" + f.toString() + ")()";
 async function openScene(browser, url, sc) {
   const page = await L.phone(browser, url, { seen: sc.seen !== false, mode: sc.kind === "part" ? "beginner" : "full" });
-  if (sc.raw) { await page.waitForTimeout(700); return page; }
+  if (sc.raw) { await page.waitForTimeout(700); if (sc.then) { await page.evaluate(src(sc.then)); await page.waitForTimeout(500); } return page; }
   await page.evaluate(src(base)); await page.evaluate(`(${L.setDice})(${JSON.stringify(sc.dice || [])})`);
   await page.evaluate(src(sc.open)); await page.waitForTimeout(sc.wait || 500); if (sc.after) { await page.evaluate(src(sc.after)); await page.waitForTimeout(300); }
   await page.evaluate(() => { const t = document.getElementById("toast"); if (t) t.classList.remove("show"); }); await page.waitForTimeout(250);

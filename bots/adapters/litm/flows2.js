@@ -217,6 +217,7 @@ async function promiseToFive(ctx, bot) {
 // ---------- camp step 4: one Fellowship part ----------
 async function campFellowship(ctx, bot) {
   if (!(await ctx.screen.has("camp"))) return;
+  if (!(await ctx.screen.has("camp-frec")) && !(await ctx.screen.has("camp-relset"))) await ctx.need(bot, "camp-fold", { where: { k: "fel" } }, "Camp: a moment with companions");
   if (await ctx.screen.has("camp-frec")) await ctx.need(bot, "camp-frec", null, "Camp: recover a Fellowship tag");
   else if (await ctx.screen.has("camp-relset")) {
     await ctx.screen.type("camp-reltag", bot.rng.pick(["a fool I've come to trust", "saved my life twice"]));

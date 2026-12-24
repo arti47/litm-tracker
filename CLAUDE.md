@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7136 lines / ~1943 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7102 lines / ~1953 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v113` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v114` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -300,7 +300,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
   storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
-  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet); Consequence rolls: picks[] (what each choice did, so it can be undone), cqSkip; conseq entries: cq (id of its roll); note entries: end (closes its scene), ans + thr (how a danger ended)
+  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet); Consequence rolls: picks[] (what each choice did, so it can be undone), cqSkip; conseq entries: cq (id of its roll); note entries: end (closes its scene), ans + thr (how a danger ended), fin (the last line of the story)
   journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 400
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
@@ -1042,6 +1042,16 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Confusing list, batch 1 (2026-12-24, v114) ✅ (no rule changes) — owner: "Fix all" (`docs/CONFUSING-LIST.md`)
+These notes replace older ones where they differ.
+- **A −1 tag takes 1 away on the first tap** (`cycleMod`: hindering story and foe tags go −1 → +1 → off).
+- **End the story here** (`NS_DRAW.fin`, on the *This scene is over* card): finished last lines; the note entry has `fin`. The Story then offers **Read the whole story** (`NS_DRAW.read`, `storyProse`: chapters as plain sentences), a new story, or another Hero.
+- **Something goes wrong now** card: *Choose what goes wrong* rolls the table and opens the ideas at once (`rollConseq`, `conseqNow`); *Write my own* opens the ideas sheet (`conseqWrite`). Act never drops words meant for a Consequence.
+- **Welcome** asks *Are you playing alone?* first (`wcAlone`, Yes by default on a first launch); `#wc_solo` is now a hidden field.
+- **Camp is two steps** (`campCtx.step`): *What is over now?* then *How does your Hero spend the time?* as three cards (Sleep and heal = Rest, Think = Reflect, Do something useful = Camp Action, tags to tap for its Power). Companions, naming the place, a longer stay (Sojourn) and a third thing sit in folds (`campCtx.open`). Good statuses stay unless you say otherwise (`SP_HURT`); an open danger is never ticked for you, here or in *What has passed?*.
+- **What does your Hero get?** fits the action: new kinds Shelter, Force, Make, Magic, Any (`SP_WORDS`), names instead of they / it (`spNames`: who you spoke to, the beast in the story). `storyClues` skips facts that start with a pronoun.
+- Story cards in plain words (`fxWord`; stored text unchanged), dice sums shown, the Ask list says how likely a yes is (still −3…+3 Power). Guide and tab help rewritten for today's buttons.
+
 ### "Is this danger over?" (2026-12-24, v113) ✅ (no rule changes) — from the owner's coached game
 Owner, about *Did that deal with the Threat?*: "What to do here?", then "But I haven't really stated what is the answer to that problem right?". The Story card now shows the danger (first sentence only), what your Hero just did and how it went, and three buttons that each say when to tap them (`askCards`, `.nx-col`; tags `ask-yes`, `ask-hit`, `ask-wait`). The rule (Vol. II p. 34) is in small print.
 - **Yes** (and *✓ Dealt with* on the Scene tab) opens **How did it end?** (`NS_DRAW.thrend`, `THR_END`: our own finished answers, sorted by what the danger was; a Challenge's Threat gets the general ones), *Show me three more*, known facts, one editable line, or *Skip*. The Threat goes only when you answer or skip (`threatOver`); the answer is a note entry with `ans`, `thr`.
@@ -1567,7 +1577,7 @@ changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* 
 
 ## Comprehension bot (`bots/comprehend/`, dev-only, 2026-12-24) — does a beginner understand it?
 Owner: the other bots check that the app works; this one checks that a person knows what to do next, which button, what to type, what not to do and where to go. Owner's choices: fixed checks + AI beginners; two of them (**careful**, **hurried**); full game + every part; wrong, unsure (<70%) or needing help = fail; **one list, the owner picks, nothing is fixed unasked**; **changed screens are read by both beginners before every release**, the whole app only when asked.
-- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (49 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix.
+- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (60 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix.
 - **AI beginners on screens**: `scan.js` → `pack.js <scan> <blind dir> [ids]` (numbered pictures + words, no truth) → one fresh agent per beginner with `READER.md` → `mark.js` (+ `judged.json`, rules in `MARKER.md`) → `report.js`. Never tell a reader the version, the truth or what the owner said; never let one read the repo.
 - **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
 - Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.
