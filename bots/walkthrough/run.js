@@ -439,7 +439,7 @@ async function main() {
     why: "Adventure against Origin makes you Imperiled (−3). A vulnerability in brackets cancels the aspect.", ref: N2 + "Challenges and Might (p.107) · Vol. I p.171" },
     async () => { await nextStepTo(2); return [ok("Mighty aspects listed", await page.locator("#foeMight").isVisible())]; });
   await step({ title: "A success, but the Threat still happens", staged: "dice staged at 6 + 5", hl: '[data-bot="ask-threat"]',
-    do: "Roll a 10+, go back to the Story and tap Skip for the Power you don’t use. It asks: did that deal with the Threat? Looking for a way in did not, so tap ⚡ No, it happens.",
+    do: "Roll a 10+, go back to the Story and tap Skip for the Power you don’t use. It asks: is this danger over? Looking for a way in did not stop it, so tap ⚡ No, it happens now.",
     why: "A Threat nobody deals with brings its Consequences, even when your action succeeds. A success aimed at it, or an extra feat, stops it.", ref: N2 + "Unaddressed Threats (p.34)" },
     async () => { await nextStepTo(3); await stage(6, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await skipPower(); await scrollTab("journal"); return [...checks, ok("asked about the Threat after a clean success", (await page.locator('[data-bot="ask-threat"]').count()) === 1)]; });
   await step({ title: "Take the Threat’s Consequences", hl: "#nsBody",
