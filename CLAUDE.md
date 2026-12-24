@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6879 lines / ~1882 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6914 lines / ~1894 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v105` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v106` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,11 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Ideas for "What do you do?" (2026-12-24, v106) ✅ (no rule changes) — from the owner's coached game
+Owner: "Where is what do you do?" (the box renamed itself *What now?*: now always **What do you do?**) and "How to decide on what he does? What to type... need help to generate ideas". **✨ Ideas** beside the Story box (`doOpen`, `NS_DRAW.do`): three finished
+lines to tap, *Show me three more*, kinds (Look · Talk · Sneak · Fight · Go · Help), one editable line, then **Act on this** goes straight to the roll page. *Ask a question* (solo) gives yes/no questions and **Ask this**. When the box is asking for a Consequence it offers those (`DO_CONSEQ`).
+All text is ours; `doPool` mixes what the last reading points at (`doClues`: "near the river", a clue, a creature, a person), ways to go about this stake (`DO_STAKES`, same order as `STK_IDEAS`) and general ones (`DO_KINDS`).
 
 ### Guided "What does it mean?" (2026-12-24, v105) ✅ (no rule changes) — from the owner's coached game
 Owner: "Need help to think of ideas for what does it mean too. Roll some table or oracle?" An Oracle card with no reading yet shows **✨ Help me decide** (`NS_DRAW.mean`): the question and answer, **three finished sentences to tap**, *Show me three more*, one editable
