@@ -37,7 +37,7 @@
       "id": "outcome-tiers",
       "source": "Core Book — Outcomes",
       "summary": "10+ full success; 7-9 success with a consequence; 6- consequence.",
-      "marker": "'10+ Success'",
+      "marker": "'It works, but at a cost'",
       "status": "implemented"
     },
     {

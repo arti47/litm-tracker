@@ -54,7 +54,9 @@ module.exports = {
         await u.tap("Hero");                        // a newcomer checks the hero first
         await u.tap("Story");
         await act(u, "track the deer through the snow", "Keen senses");
-        if (await u.sees("Detail · 1")) { await u.tap("Detail · 1"); if (await u.sees("Done")) await u.tap("Done"); }
+        if (await u.sees("A true fact in your story")) {   // one of the three finished results (a 6 or less gives no Power)
+          await u.tap("A true fact in your story"); await u.tap("Take this");
+        }
         if (await u.sees("Back to the story")) await u.tap("Back to the story");
         await u.expect("[data-bot=story-entry][data-bot-kind=turn]", "The turn is in the story");
       } },

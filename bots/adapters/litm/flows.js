@@ -121,6 +121,20 @@ async function act(ctx, bot, intent, opts = {}) {
 }
 
 // ---------- spending Power on Effects ----------
+// The nine Effect tiles sit in a fold under the three finished results: open it first.
+async function openOwn(ctx, bot) { if (!(await ctx.screen.has("spend-effect"))) await ctx.need(bot, "spend-own-open", null, "Spend: choose it myself"); }
+// Take one of the three finished results; its cost must be the book's for that Effect.
+async function takeIdea(ctx, bot, left) {
+  const cards = await ctx.screen.all("sp-idea"); if (!cards.length) return false;
+  const c = bot.rng.pick(cards), cost = ref.num(c.c);
+  const label = `Spend idea ${c.k}${c.n ? " " + c.n : ""}`;
+  const rule = c.k === "detail" ? ref.effectCost("detail") : c.k === "bag" ? ref.effectCost("bag", { left }) : cost;   // statuses, progress and easing cost 1 per tier
+  if (cost !== rule || cost < 1 || cost > left) { await bad(ctx, bot, "effect-costs", "rules", `${label} costs ${cost} with ${left} Power left; the rules say ${rule}`, ""); }
+  await ctx.need(bot, "sp-idea", { where: { k: c.k, n: c.n } }, label);
+  await ctx.need(bot, "sp-take", null, label);
+  await report(ctx, bot, ref.spendLeft(label, left, rule, (await ctx.screen.read("spend")).left), "effect-costs");
+  return true;
+}
 async function spendPower(ctx, bot) {
   const r = bot.rng;
   let mainSpent = ref.num(((await ctx.screen.read("spend")) || {}).spent) > 0;
@@ -128,6 +142,8 @@ async function spendPower(ctx, bot) {
     const sp = await ctx.screen.read("spend");
     const left = ref.num(sp && sp.left);
     if (!sp || left <= 0 || !r.chance(0.85)) break;
+    if (r.chance(0.3) && await takeIdea(ctx, bot, left)) { mainSpent = true; continue; }
+    await openOwn(ctx, bot);
     const sts = await readAny(ctx, "status");
     const mine = own(sts).filter((s) => ref.num(s.tier) > 0 && s.name);
     const lessen = sp.lessen === "1";   // a 7–9 reaction may only lessen the Consequences
@@ -287,6 +303,7 @@ async function camp(ctx, bot, tookConsequences) {
     const sp = await ctx.screen.read("spend");
     if (!sp) { await ctx.find("stall", "Spent a Camp Action without rolling but no Spend panel opened", "", bot); continue; }
     if (ref.num(sp.total) !== ref.campHalf(pow)) { await bad(ctx, bot, "camp-action-half", "rules", `Camp Action with Power ${pow}: the app gives ${sp.total} to spend, the rules give ${ref.campHalf(pow)} (half, rounded up)`, ""); } else await ok(ctx, bot, "camp-action-half");
+    await openOwn(ctx, bot);
     await ctx.need(bot, "spend-effect", { where: { e: "detail" } }, "Camp spend");
     await ctx.need(bot, "spend-done", null, "Camp spend: done");
     if (!(await ctx.screen.has("camp"))) await ctx.find("stall", "Finishing a camp spend left the camp sheet", "", bot);

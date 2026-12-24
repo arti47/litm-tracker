@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6914 lines / ~1894 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6982 lines / ~1909 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v106` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v107` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -300,7 +300,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
   storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
-  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit
+  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet)
   journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 400
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
@@ -1041,6 +1041,15 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Clear results + "What does Finn get?" (2026-12-24, v107) ✅ (no rule changes) — from the owner's coached game
+Owner: "The 7-9 Is very misleading. I thought I have that number of success and consequences", "You rolled a 9? … How to phrase properly", and of the nine Effect tiles "How to know which to tap? Not idiot proof". These notes replace older ones where they differ.
+- **Results in plain words** (`OC_WORDS`/`ocWords`, by tier, so old story cards change too): *It works!* · *It works, but at a cost* · *It goes wrong* (reactions: *You turn it aside!* · *You soften the blow* · *It hits you*), then "Your total is 9: dice 4 + 3, plus 2 Power."; the ranges
+  and the rulebook's name in small print (`.oc-rule`). Rolls now store `tier`; `tierOfBig` reads old and new texts. *Roll a Consequence* waits in the Story until the Power is spent.
+- **Spend panel**: *What does <Hero> get?* with **three finished results** (`SP_IDEAS` by kind of action from the intent, `spKind`/`spPools`/`spDeal`/`spTake`): a true detail (1), a status on you or them (1 per tier), a backpack tag (2, or 1 single-use), plus what is on the
+  table: hits to avoid (reactions), a Challenge's Limit, a progress track, easing a hurtful status. Same Effects and costs as the tiles (pp. 154–155, 162). The nine tiles are under *I'd rather choose it myself* (`#sp_own`; open for a 7–9 reaction with no hit to lessen, or a loaded Grimoire action).
+- **Power is never lost**: the panel's one button is *Back to the story* and unspent Power waits there (Spend Power / Skip). It is written on the turn (`e.left`), so closing the app or switching Hero keeps it (`spendRevive`; `spendGone` = used, skipped or a new action). A detail typed but not added is kept (`keepNote`).
+- *Show me three more* and *Look / Talk …* keep the idea you tapped on top (`keepPick`; all four helpers); "patch up whoever is hurt" only shows when someone is. The tags step explains Power; the Stakes box wraps. *Record my taps* logs these cards as "an idea card".
 
 ### Ideas for "What do you do?" (2026-12-24, v106) ✅ (no rule changes) — from the owner's coached game
 Owner: "Where is what do you do?" (the box renamed itself *What now?*: now always **What do you do?**) and "How to decide on what he does? What to type... need help to generate ideas". **✨ Ideas** beside the Story box (`doOpen`, `NS_DRAW.do`): three finished
