@@ -16,7 +16,9 @@
     "bots:health": "play-bots health",
     "bots:rules": "play-bots rules",
     "bots:ui": "play-bots ui",
-    "bots:trends": "play-bots trends"
+    "bots:trends": "play-bots trends",
+    "bots:comprehend": "node bots/comprehend/scan.js",
+    "bots:comprehend:proof": "node bots/comprehend/scan.js --was"
   },
   "devDependencies": {
     "play-bots": "github:arti47/play-bots#v1.7.0",
