@@ -31,7 +31,7 @@ reducing · Hero Limit 5 · Improve per invoked weakness · the five improvement
 Moments of Fulfillment · Quintessence texts (18) · Camp Action half rounded up · third activity · Fellowship tags single-use · Fellowship kits (6),
 relationship examples and the Might examples.
 
-**Not checked yet:** Vol. II's Narrator rules (pp. 8–111).
+
 
 # Oracle check — app vs Core Book Vol. II pp. 242–255
 
@@ -45,3 +45,25 @@ Done 2026-12-24, every row; O1–O4 confirmed on the page pictures. All fixed or
 - [x] **O7 Dales version** (Hearts of Ravensdale p. 418) — that book has its own Premade Profile table; the app has it only as Lore text.
 
 **Match:** Yes/No bands · Interpretive (36 rows × 6 columns) · Conflict (7 columns) · the other 9 Challenge Action roles · the other 8 Consequence rows · Revelations (3 Acts) · the other Premade Profile rows · Vignettes 1–5 · Profile Builder steps. Some lines are shortened, with the same meaning.
+
+# Narrator rules — app vs Core Book Vol. II pp. 8–111
+
+Done 2026-12-24: read in full pp. 17–42, 51–59, 62, 70–74, 78, 104–111; the rest (advice, examples, map drawing, making Ways of Magic pp. 80–100) scanned for rules only.
+Waiting for the owner's go-ahead (tick when done).
+
+**Different from the book**
+- [ ] **N1 Journey length** (p. 109) — a Journey has 1–6 steps. The app allows up to 10 legs.
+
+**In the book, missing from the app** (most useful solo first)
+- [ ] **N2 Threats** (pp. 28, 34, 241) — a Threat you don't deal with brings its Consequence even when your action succeeds. The app has only a free-text threats box, and after a 10+ it moves on.
+- [ ] **N3 Weakness as a Consequence** (pp. 35, 241) — a fitting weakness tag, not already used this turn, can bring a Consequence even on a clean success, and marks Improve. No button for it.
+- [ ] **N4 Quick or Detailed** (pp. 31, 108) — a Quick roll has no Power to spend; Vignettes are meant to be Quick. Every roll opens the Spend panel.
+- [ ] **N5 Story themes and companions** (pp. 38–42; Vol. I p. 165) — a treasure, ally or companion with its own two tags and a flaw. The backpack holds single tags only.
+- [ ] **N6 Solo Mountain series** (p. 71) — Challenge Rating dice per act (Act II 1/2/3, Act III 2/3/4, keep the highest) and closing an act on the Revelations Oracle (3–4 dice, two highest).
+- [ ] **N7 Fronts** (pp. 72–74) — the Crossroads tracker: tiers, a Limit of 3–6, a Threat and Consequence per tier.
+- [ ] **N8 Secret Grace** (p. 78) — a status per Hero, added to a Sacrifice roll and then reset. The Sacrifice screen only has a modifier.
+- [ ] **N9 Statuses that grow by themselves** (p. 105) — drowning, poisoned, on fire: they rise if nobody acts.
+- [ ] **N10 Optional difficulty rules** (p. 41) — at most 3 power tags per roll; lower Hero Limits by default.
+
+**Match:** game loop · Simple outcome needs no roll · Effects and costs · Mighty Consequences (3 tiers / 1 tag, 6 / 3) · Challenge profiles, ratings, roles, Special Features · immune Limits · progress Limits ·
+Limits you invent · Journey steps by d6, one Vignette per step · General Dangers · Profile Builder · reactions only lessen Effects.
