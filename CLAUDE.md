@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6822 lines / ~1866 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6844 lines / ~1871 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v102` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v103` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1042,6 +1042,11 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Guided "What's at stake?" (2026-12-24, v103) ✅ (no rule changes) — first finding of the owner's coached game
+Owner: "How to know what to write for what's at stake". `NS_DRAW.stakes` opens from the Scene picture, *✨ Help me choose* under the Stakes box, and the Story's *Set the stakes* card (stays on the Story). Vol. II pp. 18, 19, 23:
+**1 Roll ideas** (Solo Play only; What / What it does / To whom / Where from the Conflict Oracle, each re-rollable, book notes in brackets left out, nothing logged) · **2** the Hero's Quests · **3** two questions (want / goes badly) that write
+one editable sentence (`stkLine`). Drafts survive closing the sheet (`_stk`).
+
 ### Problem report + Record my taps (2026-12-24, v102) ✅ (no rule changes)
 ☰ → *Settings* → **Make a problem report** (`#reportOverlay`, `buildReport`, `reportFile`/`reportCopy`) and the **Record my taps** switch (`toggleRec`, off by default, red dot on ☰ while on). Nothing is sent anywhere.
 - The report is plain text in 11 parts: the player's words · app/device · Story screen now · the screen before the menu · errors · Hero · game state · whole story · all rolls and Oracle results · taps · raw save. Other Heroes by name only; `playerName` is left out.
@@ -1325,7 +1330,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **120 entries** (114 implemented / 2 partial / 3 deliberately-omitted
+  `note`. Prints per-status counts. **121 entries** (115 implemented / 2 partial / 3 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook

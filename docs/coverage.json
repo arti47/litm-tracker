@@ -864,6 +864,13 @@
       "summary": "The optional three-power-tag cap counts every power tag invoked, helping or hindering.",
       "marker": "At most 3 power tags in one roll",
       "status": "implemented"
+    },
+    {
+      "id": "stakes-guide",
+      "source": "Core Book Vol. II — pp.18, 19, 23",
+      "summary": "Scene stakes: something lost or gained, tied to the Hero's Quests; the Conflict Oracle helps when stuck.",
+      "marker": "NS_DRAW.stakes=",
+      "status": "implemented"
     }
   ]
 }

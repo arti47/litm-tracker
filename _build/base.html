@@ -1574,6 +1574,9 @@ body.rec .rec-sw { background: var(--btn); } body.rec .rec-sw::after { left: 21p
 .cmp-btns > * { min-width: max-content !important; }
 :is(#campBody, #devBody) .row:has(> .stepper) { flex-wrap: wrap; }
 :is(#campBody, #devBody) .row > .stepper { gap: 8px; }
+.stk-roll { border: 1px solid var(--border); border-radius: var(--r-m); overflow: hidden; } .stk-r { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-bottom: 1px solid var(--border); } .stk-r:last-child { border-bottom: 0; }
+.stk-r span { flex: 0 0 78px; font-size: 12px; color: var(--ink-soft); } .stk-r b { flex: 1; min-width: 0; } .stk-r .ic { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--teal); } body.dark .stk-r .ic { color: var(--teal-dark); }
+.stk-q { margin: 4px 0 0; padding-left: 18px; font-style: italic; }
 .nx-more { text-align: center; margin: -4px 0 12px; font-size: 13px; color: var(--ink-soft); }
 .status-wrap.tight .status-meta { display: none; }
 .status-wrap.tight .status-card { margin-bottom: 4px; }
@@ -1963,6 +1966,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <button data-step="2">③ Consequences</button>
     </div>
     <label class="fld"><span>Stakes — what's at risk right now</span><input type="text" id="sb_stakes" placeholder="e.g. reach the ford before nightfall"></label>
+    <button class="btn sm ghost" data-bot="stakes-help" style="margin:-4px 0 12px" onclick="nsOpen('stakes')">✨ Help me choose</button>
     <div class="ch-lb">⚠ Threats</div>
     <p class="plain">What is about to go wrong? If nobody deals with it, it happens, even after a success.</p>
     <div id="threatList"></div>
@@ -5535,7 +5539,7 @@ function storyNextHTML(){
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
   { const st=S.story, ch=st&&st.chapters&&st.chapters[st.chapters.length-1];
     if(ch && /^Chapter ([2-9]|\d\d)/.test(ch.title) && sc && !ents.length && !(sc.stakes||'').trim() && !_campPaused)
-      h+='<div class="nx-card"><div class="nx-h">📖 '+esc(ch.title)+' begins — what\'s at stake now?</div><div class="nx-btns"><button data-bot="next-stakes" onclick="showTab(\'track\');focusStakes()">Set the stakes</button></div></div>'; }
+      h+='<div class="nx-card"><div class="nx-h">📖 '+esc(ch.title)+' begins — what\'s at stake now?</div><div class="nx-btns"><button data-bot="next-stakes" onclick="nsOpen(\'stakes\')">Set the stakes</button></div></div>'; }
   if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button><button class="gh" onclick="campDrop()">Leave it</button></div></div>';
   return h;
 }
@@ -5742,6 +5746,25 @@ function renderStoryThemes(){ const w=$('stList'); if(!w) return;
     +x.tags.map(t=>'<span class="modchip '+(t.type==='hindering'?'hind':'help')+'">'+(t.type==='hindering'?'▼ ':'')+esc(t.text)+'</span>').join('')+'</div><div class="or-acts"><button class="btn sm ghost" onclick="sthEdit('+jq(x.id)+')">✎ Edit</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">None yet.</p>'; }
 function sthEdit(id){ nsOpen('sth',{id}); }
 function sthNew(){ nsOpen('sthnew'); }
+// ----- What's at stake? — a guided way to write it (Vol. II pp. 18, 23: something lost or gained, tied to the Hero's Quests; p. 19: stuck for a scene → the Conflict Oracle) -----
+let _stk={want:'',lose:'',own:null,roll:{}};   // kept if you close the sheet, until you use it
+const STK_COLS=[['central','What'],['role','What it does'],['target','To whom'],['location','Where']];
+function stkRoll(k){ const C=litmOracle().conflict[k]; let g; do{ g=d66g12(d66()); }while(g===11); _stk.roll[k]=String(C[g]).replace(/\s*\(.*$/,'').replace(/…/g,'').replace(/\s*\.$/,'').trim(); }
+function stkLine(){ const f=x=>x.trim().replace(/[\s.,!]+$/,''), a=f(_stk.want), b=f(_stk.lose).replace(/^(or|if not,?|otherwise,?)\s+/i,'').replace(/^(The|A|An|It|They|Everyone|Someone|Nobody|No one|He|She|We|My|His|Her|Their|Our)\b/,m=>m.toLowerCase()); return (a?a[0].toUpperCase()+a.slice(1):'')+(a&&b?', or '+b:!a&&b?b[0].toUpperCase()+b.slice(1):''); }
+NS_DRAW.stakes=()=>{ const n=esc((S.heroName||'').trim().split(/\s+/)[0]||'your Hero'), Q=S.themes.map(t=>(t.quest||'').trim()).filter(Boolean), done=STK_COLS.every(c=>_stk.roll[c[0]]);
+  return {t:'What’s at stake?', h:'<p class="plain" style="margin-top:0">What could '+n+' <b>win or lose</b> in this scene? One sentence is enough. If it could go wrong, and that would matter, it’s a good one.</p>'
+    +(soloOn()?'<div class="ch-lb">1 · Need an idea? Roll one</div>'+(done?'<div class="stk-roll">'+STK_COLS.map(c=>'<div class="stk-r" data-bot="stakes-idea"><span>'+c[1]+'</span><b>'+esc(_stk.roll[c[0]])+'</b><button class="ic" data-stk="'+c[0]+'" aria-label="Roll “'+c[1]+'” again">🎲</button></div>').join('')+'</div><p class="plain">Picture it as one moment. Keep what you like, ignore or re-roll the rest.</p>':'<p class="plain">The Oracle gives you a trouble, who it hurts, and a place.</p>')+'<button class="btn'+(done?' ghost':'')+' wide" data-bot="stakes-roll" id="stk_roll">🎲 '+(done?'Roll all again':'Roll ideas')+'</button>':'')
+    +(Q.length?'<div class="ch-lb" style="margin-top:14px">'+(soloOn()?'2':'1')+' · What matters to '+n+'</div><p class="plain">These are '+n+'’s Quests. The best stakes touch one of them.</p><ul class="stk-q">'+Q.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')
+    +'<div class="ch-lb" style="margin-top:14px">'+(1+(soloOn()?1:0)+(Q.length?1:0))+' · Answer two questions</div>'
+    +'<label class="fld"><span>What does '+n+' want to do here?</span><input id="stk_want" data-bot="stakes-want" value="'+esc(_stk.want)+'" placeholder="e.g. find out who is taking the sheep"></label>'
+    +'<label class="fld"><span>What happens if it goes badly?</span><input id="stk_lose" data-bot="stakes-lose" value="'+esc(_stk.lose)+'" placeholder="e.g. the village starves this winter"></label>'
+    +'<label class="fld"><span>Your sentence (change it if you like)</span><textarea id="stk_line" data-bot="stakes-line" rows="2" placeholder="It appears here as you type">'+esc(_stk.own==null?stkLine():_stk.own)+'</textarea></label>'
+    +'<button class="btn wide" id="stk_use" data-bot="stakes-use">Use this</button><p class="plain" style="margin-top:8px">You can change it any time on the Scene tab.</p>',
+  wire:b=>{ const L=$('stk_line'), up=()=>{ if(_stk.own==null) L.value=stkLine(); };
+    $('stk_want').oninput=e=>{ _stk.want=e.target.value; up(); }; $('stk_lose').oninput=e=>{ _stk.lose=e.target.value; up(); }; L.oninput=()=>{ _stk.own=L.value.trim()?L.value:null; };
+    if($('stk_roll')) $('stk_roll').onclick=()=>{ STK_COLS.forEach(c=>stkRoll(c[0])); nsDraw(); }; b.querySelectorAll('[data-stk]').forEach(x=>x.onclick=()=>{ stkRoll(x.dataset.stk); nsDraw(); });
+    $('stk_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Answer a question first, or write your own sentence'); $('stk_want').focus(); return; }
+      if(!S.sceneBoard) S.sceneBoard={step:-1,stakes:'',threats:''}; S.sceneBoard.stakes=v; const sc=curScene(); if(sc) sc.stakes=v; _stk={want:'',lose:'',own:null,roll:{}}; save(); nsClose(); toast('That’s what’s at stake now'); }; }}; };
 NS_DRAW.sthnew=()=>{ const C=((typeof LITM_DATA!=='undefined'&&LITM_DATA.companions)||[]), B=S.backpack.filter(t=>(t.text||'').trim());
   return {t:'New story theme', h:'<p class="plain" style="margin-top:0">A special item, friend or blessing with details of its own. Usually a name, two good tags and one flaw. Each tag counts on your rolls.</p><button class="btn wide" data-mk="n">Start blank</button>'
     +(B.length?'<div class="ch-lb">Build on something in your backpack</div>'+B.map((t,i)=>'<button class="btn wide ghost nr-pick" data-mk="b'+i+'">'+esc(t.text)+'</button>').join(''):'')
@@ -5843,14 +5866,13 @@ function renderStage(){
   if(!S || !$('psTokens')) return;
   const sb=S.sceneBoard||{}; const st=$('psStakes');
   st.textContent=(sb.stakes||'').trim(); st.classList.toggle('empty', !(sb.stakes||'').trim());
-  if(!(sb.stakes||'').trim()) st.innerHTML='<button class="ps-set" onclick="focusStakes()">＋ What\'s at stake?</button>';
+  if(!(sb.stakes||'').trim()) st.innerHTML='<button class="ps-set" data-bot="stakes-open" onclick="nsOpen(\'stakes\')">＋ What\'s at stake?</button>';
   $('psTags').innerHTML=(S.scene||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag'+(t.type==='hindering'?' h':'')+'">'+esc(t.text)+'</span>').join('')+(S.threats||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag h">⚠ '+esc(t.text)+'</span>').join('');
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean));
   $('psTokens').innerHTML=toks.map(x=>{ const tier=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe', lim=statusLimit(x);
     return '<button class="ps-tok'+(foe?' foe':'')+(tier>=lim&&waySt()!==x?' out':'')+'" onclick="focusStatus(\''+x.id+'\')" title="'+esc(x.name)+'-'+tier+(foe&&x.target?' ('+esc(x.target)+')':'')+'">'
       +'<span class="tk-n">'+tier+'</span><span class="tk-l">'+(foe?'👹 ':'')+esc(x.name)+'</span></button>'; }).join('');
 }
-function focusStakes(){ const i=$('sb_stakes'); if(i){ try{ i.scrollIntoView({block:'center'}); }catch(e){} i.focus(); } }
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
 function renderJournal(){ if(typeof renderStory==='function') renderStory(); }
