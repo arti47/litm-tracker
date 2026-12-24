@@ -84,7 +84,15 @@ async function act(ctx, bot, intent, opts = {}) {
   // Step 2 · Might (and the occasional situational modifier)
   await ctx.need(bot, "act-next", null, "Act: next to Might");
   const m = r.weighted([["0", 6], ["3", 2], ["-3", 2], ["6", 0.5], ["-6", 0.5]])[0];
-  await ctx.need(bot, "might", { where: { m } }, "Act: Might");
+  if (r.chance(0.35)) {   // answer the plain question: one size bigger than you is −3, two −6, smaller +3 / +6 (pp. 171–172)
+    const t = r.int(1, 3);
+    await ctx.need(bot, "might-task", { where: { t: String(t) } }, "Act: how hard is this");
+    const you = ref.num(await ctx.page.$eval("#mhTask", (e) => e.dataset.botYou)), got = ref.num(await ctx.page.$eval("#powerNum", (e) => e.dataset.botMight)), want = Math.max(-6, Math.min(6, (you - t) * 3));
+    if (got !== want) await bad(ctx, bot, "power-count", "rules", `A task of size ${t} with strength ${you} gives Might ${got}; the rules say ${want}`, "");
+  } else {
+    if (!(await ctx.screen.has("might"))) await ctx.need(bot, "might-own", null, "Act: set Might myself");
+    await ctx.need(bot, "might", { where: { m } }, "Act: Might");
+  }
   if (r.chance(0.2) && (await ctx.screen.has("sit-up"))) await ctx.screen.tap(r.chance(0.5) ? "sit-up" : "sit-down");
 
   // Step 3 · roll

@@ -246,8 +246,6 @@ details.ag-sec[open] > summary::before { content: "▾ "; }
 .might-help { margin: 8px 0 4px; border: 1px solid var(--border); border-radius: 10px; padding: 2px 12px 10px; background: var(--bg-deep); }
 .might-help > summary { padding: 9px 0; font-weight: 700; font-size: 13px; color: var(--teal); cursor: pointer; list-style: none; }
 .might-help > summary::-webkit-details-marker { display: none; }
-.mh-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
-.mh-lbl { font-size: 12px; color: var(--ink-soft); flex: 0 0 78px; }
 .seg.sm button { padding: 6px 8px; font-size: 12px; }
 .or-result .sub { margin-top: 4px; line-height: 1.45; }
 .orc-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
@@ -1692,6 +1690,7 @@ body:has(.wz-ov.show) :is(#composer, #nav, #rollFab, #rollDock, #coachDot, #actB
 .se-mech b small { font-size: .72em; font-weight: 600; opacity: .8; }
 @media (min-width: 900px) { .act-how .ph-only { display: none; } }
 #cq_line, #mean_line, #do_line, #sp_line { field-sizing: content; min-height: 62px; } .stk-q { margin-bottom: 14px; }
+.mh-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .mh-card::before { display: none; } .mh-card .mh-m { font-style: normal; font-weight: 700; font-size: 13px; white-space: nowrap; color: var(--ink-soft); } .mh-card.on .mh-m { color: var(--teal); } body.dark .mh-card.on .mh-m { color: var(--teal-dark); } #mightOwn { margin: 4px 0 16px; } #mightOwn .might-bar { margin-top: 4px; }
 .clue-cards .stk-card { padding: 9px 13px; border-style: dashed; } .clue-cards .stk-card b { font-weight: 600; font-size: 14px; }
 details.cq-own { margin-top: 10px; text-align: left; color: var(--ink); } .se-oracle .se-res .sub { font-weight: 400; margin-top: 2px; }
 /* after the roll on phones: "Back to the story" waits in thumb reach */
@@ -2066,28 +2065,32 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <div id="rollTags"></div>
     </div>
     <div class="act-step" data-s="2">
-    <h3>Might <button type="button" class="infodot" onclick="explain('might')" title="What's this?">ⓘ</button></h3>
-    <div class="seg might-bar" id="mightSeg">
-      <button data-m="-6" data-bot="might" data-bot-m="-6"><b>−6</b><small>Extr. Imperiled</small></button>
-      <button data-m="-3" data-bot="might" data-bot-m="-3"><b>−3</b><small>Imperiled</small></button>
-      <button data-m="0" data-bot="might" data-bot-m="0" class="on"><b>0</b><small>Matched</small></button>
-      <button data-m="3" data-bot="might" data-bot-m="3"><b>+3</b><small>Favored</small></button>
-      <button data-m="6" data-bot="might" data-bot-m="6"><b>+6</b><small>Extr. Favored</small></button>
-    </div>
-    <p class="plain" id="mightReact" style="display:none"></p>
-    <p class="plain">Favored = you have the upper hand · Imperiled = you're outmatched · Matched = an even task.</p>
+    <h3><span id="mhQ">How hard is this?</span> <button type="button" class="infodot" onclick="explain('might')" title="What's this?">ⓘ</button></h3>
+    <p class="plain" id="mhHow">Tap the size of the task. <b>Not sure? Leave it as it is.</b></p>
     <div id="foeMight" style="display:none"></div>
-    <details class="might-help adv"><summary>⚖️ Might helper — set it for me</summary>
-      <p class="hint" style="margin:6px 0">Pick the <b>Might the task demands</b> and the <b>Might you bring</b> (your relevant theme); the app sets the modifier above.</p>
-      <div class="mh-row"><span class="mh-lbl">Task needs</span><div class="seg sm" id="mhTask">
-        <button data-t="1">Origin</button><button data-t="2">Adventure</button><button data-t="3">Greatness</button></div></div>
-      <div class="mh-row"><span class="mh-lbl">You bring</span><div class="seg sm" id="mhYou">
-        <button data-t="1">Origin</button><button data-t="2">Adventure</button><button data-t="3">Greatness</button></div></div>
-      <p class="hint" id="mhOut" style="margin:6px 0 0">Pick both to compute.</p>
+    <div class="stk-cards" id="mhTask">
+      <button type="button" class="stk-card mh-card" data-t="1" data-bot="might-task" data-bot-t="1"><span><b>Everyday</b><small class="mh-ex"></small></span><i class="mh-m"></i></button>
+      <button type="button" class="stk-card mh-card" data-t="2" data-bot="might-task" data-bot-t="2"><span><b>Heroic</b><small class="mh-ex"></small></span><i class="mh-m"></i></button>
+      <button type="button" class="stk-card mh-card" data-t="3" data-bot="might-task" data-bot-t="3"><span><b>Legendary</b><small class="mh-ex"></small></span><i class="mh-m"></i></button>
+    </div>
+    <p class="plain" id="mhOut"></p>
+    <p class="plain" id="mightReact" style="display:none"></p>
+    <details class="stk-own" id="mightOwn"><summary data-bot="might-own">✍️ I’d rather set the number myself</summary>
+      <div class="seg might-bar" id="mightSeg">
+        <button data-m="-6" data-bot="might" data-bot-m="-6"><b>−6</b><small>Extr. Imperiled</small></button>
+        <button data-m="-3" data-bot="might" data-bot-m="-3"><b>−3</b><small>Imperiled</small></button>
+        <button data-m="0" data-bot="might" data-bot-m="0" class="on"><b>0</b><small>Matched</small></button>
+        <button data-m="3" data-bot="might" data-bot-m="3"><b>+3</b><small>Favored</small></button>
+        <button data-m="6" data-bot="might" data-bot-m="6"><b>+6</b><small>Extr. Favored</small></button>
+      </div>
+      <p class="plain">Favored = you have the upper hand · Imperiled = you're outmatched · Matched = an even task.</p>
+      <div class="ch-lb" style="margin-top:10px">Or change the strength your Hero brings</div>
+      <div class="seg sm" id="mhYou"><button data-t="1">Everyday</button><button data-t="2">Heroic</button><button data-t="3">Legendary</button></div>
+      <p class="plain">The rulebook calls these sizes Origin, Adventure and Greatness.</p>
     </details>
     <div class="adv">
     <h3>Situational (other tags / environment)</h3>
-    <p class="hint" style="margin:-2px 0 6px">Any other ± the Narrator invokes — a foe's tag, a Challenge's Might acting against you, etc.</p>
+    <p class="hint" style="margin:-2px 0 6px">Any other ± the Narrator invokes — a foe's tag, a Challenge's Might acting against you, etc. Most of the time, leave it at 0.</p>
     <div class="stepper"><button onclick="adjSit(-1)" data-bot="sit-down">−</button><b id="sitVal" style="font-size:20px;min-width:40px;text-align:center">0</b><button onclick="adjSit(1)" data-bot="sit-up">+</button></div>
     <h3>🤝 Help from other Heroes</h3>
     <p class="hint" style="margin:-2px 0 6px">A tag another Hero invokes to help (or hinder) your action. Tap the value to cycle <b>+1 → −1 → off</b>. A helping tag can't be burned.</p>
@@ -4707,7 +4710,7 @@ function cycleMod(t){
   renderRoller();
 }
 
-function computePower(){
+function computePower(){ syncMight();
   const tags=availableTags();
   let p=0, hiHelp=0, hiHind=0, invokedWeak=false; const weakThs=[];
   tags.forEach(t=>{
@@ -4751,19 +4754,22 @@ function setTrade(v){ trade=v; computePower(); }
 // ----- Might helper (gap #2): compare task Might vs the Might you bring → set the dial -----
 let mightCmp={task:null, you:null};
 const MIGHT_NAMES={1:'Origin',2:'Adventure',3:'Greatness'};
-function computeMightCmp(){
-  const t=mightCmp.task, y=mightCmp.you;
-  document.querySelectorAll('#mhTask button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
-  document.querySelectorAll('#mhYou button').forEach(b=>b.classList.toggle('on',+b.dataset.t===y));
-  const out=$('mhOut'); if(!out) return;
-  if(!t||!y){ out.textContent='Pick both to compute.'; return; }
-  const m=Math.max(-6,Math.min(6,(y-t)*3));
-  might=m;
-  const word = m>0?(m===6?'Extremely Favored':'Favored') : m<0?(m===-6?'Extremely Imperiled':'Imperiled') : 'Matched';
-  out.innerHTML='→ <b>'+word+(rollMode==='reaction'?'':' '+(m>0?'+':'')+m)+'</b> · acting '+(m>0?'below':m<0?'above':'at')+' your Might. (Set above.)';
-  document.querySelectorAll('#mightSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.m===might));
-  computePower();
-}
+function litmMight(){ try{ return LITM_DATA.mightTable||[]; }catch(e){ return []; } }
+const MIGHT_PLAIN={1:'Everyday',2:'Heroic',3:'Legendary'};
+// examples that fit what you typed (Core Book example table; searching and dangers are ours)
+function mightExamples(){ if(rollMode==='reaction') return ['A stray dog, a slippery step','A trained warrior, a troll','A dragon, a terrible curse'];
+  const w=SP_WORDS.find(x=>x[1].test((_pendingIntent||'').toLowerCase())), k=w?w[0]:'', act={Sneak:'Sneak',Help:'Heal',Go:'Climb',Talk:'Performance',Fight:'Archery'}[k], r=act&&litmMight().find(x=>x.activity===act);
+  if(!r) return ['Search a riverbank','Track a wolf for days','Find a hidden kingdom']; return [r.origin,r.adventure,r.greatness].map(x=>/^(Climb|Sneak|Heal)$/.test(act)?act+' '+x[0].toLowerCase()+x.slice(1):x); }
+// the strength you bring: the biggest Adventure or Greatness theme whose tag you tapped, else Everyday (pp. 171–172)
+function mightBring(){ let l=1, th=''; availableTags().forEach(t=>{ const g={adventure:2,greatness:3}[t.gm]; if(g>l && rollMods[t.id]==='help'){ l=g; th=t.gl; } }); return {l,th}; }
+function syncMight(){ const box=$('mhTask'); if(!box||!S) return; const B=mightBring(), y=mightCmp.you||B.l, re=rollMode==='reaction', mod=t=>Math.max(-6,Math.min(6,(y-t)*3)), n=spWho(), ex=mightExamples();
+  if(mightCmp.task) might=mod(mightCmp.task);
+  const on=mightCmp.task||[y,1,2,3].find(t=>mod(t)===might)||0, num=m=>!m?'No change':re?(m<0?'Worse (+'+(-m)+')':'Milder (−'+m+')'):(m>0?'+':'−')+Math.abs(m)+' Power';
+  $('mhQ').textContent=re?'How strong is the danger?':'How hard is this for '+n+'?'; $('mhHow').innerHTML=(re?'Tap how strong it is.':'Tap the size of the task.')+' <b>Not sure? Leave it as it is.</b>';
+  box.dataset.botYou=y; box.querySelectorAll('button').forEach(b=>{ const t=+b.dataset.t; b.classList.toggle('on',t===on); b.setAttribute('aria-pressed',t===on); b.querySelector('.mh-ex').textContent='Like: '+ex[t-1]; b.querySelector('.mh-m').textContent=num(mod(t)); b.dataset.botM=mod(t); });
+  document.querySelectorAll('#mhYou button').forEach(b=>b.classList.toggle('on',+b.dataset.t===y)); document.querySelectorAll('#mightSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.m===might));
+  $('mhOut').innerHTML=esc(n)+' brings <b>'+MIGHT_PLAIN[y].toLowerCase()+'</b> strength'+(mightCmp.you?' (you set this)':B.th?', from <b>'+esc(B.th)+'</b>':'')+'.'+(y>1?' Small tasks are easier.':' Bigger tasks are harder.'); }
+function computeMightCmp(){ computePower(); }
 document.querySelectorAll('#mhTask button').forEach(b=>{ b.onclick=()=>{ mightCmp.task=+b.dataset.t; computeMightCmp(); }; });
 document.querySelectorAll('#mhYou button').forEach(b=>{ b.onclick=()=>{ mightCmp.you=+b.dataset.t; computeMightCmp(); }; });
 
@@ -5438,7 +5444,7 @@ function coachLive(){
     if(!$('outcomeBox').innerHTML.trim()){
       if(actWide()) return {key:'r0'+re, hd:re?'Defend yourself':'Take an action', spot:'#rollTags', still:1, say:'Tap the tags that help'+(re?' you defend':'')+', then <b>Roll</b>.', btns:[]};
       if(act===1) return {key:'r1'+re, hd:re?'Step 1 · What protects you?':'Step 1 · What helps?', spot:'#rollTags', still:1, say:'Tap each tag that fits what '+n+' is doing. Each one is +1 Power. Then <b>Next ›</b>.', btns:[]};
-      if(act===2) return {key:'r2'+re, hd:'Step 2 · Might', say:'Is this far harder or easier than '+n+' is used to? If not, leave it on <b>Matched</b> and tap <b>Next ›</b>.', btns:[]};
+      if(act===2) return {key:'r2'+re, hd:'Step 2 · Might', say:'How big is the task? If you\'re not sure, leave it as it is and tap <b>Next ›</b>.', btns:[]};
       return {key:'r3'+re, hd:'Step 3 · Roll!', spot:'#rollBtn', still:1, say:'Tap the big <b>Roll</b> button at the bottom.', btns:[]}; }
     const t=_coach.lastTier, sp=spend&&spend.remaining>0;
     return {key:'o'+t+(sp?1:0)+re, hd:'What happened', say:(t==='win'?'<b>It worked.</b> ':t==='mixed'?(re?'<b>You soften the blow.</b> ':'<b>It worked, at a cost.</b> '):t==='lose'?'<b>It went wrong.</b> ':'')+(sp?'Now use your Power below: tap the result you like best, then <b>Take this</b>.':'Go back to the Story to see what comes next.'), btns:sp?[]:[home]}; }
@@ -5806,8 +5812,8 @@ function renderFoes(){ const w=$('foeList'); if(!w) return; $('foeBox').style.di
     +(f.might.length?'<div class="sub"><b>Mighty:</b> '+f.might.map(m=>{ const a=mightAspect(m); return esc(a.name)+' ('+MIGHT_NAMES[a.lvl]+(a.vul?'; vulnerable: '+esc(a.vul):'')+')'; }).join(' · ')+'</div>':'')
     +'<div class="or-acts"><button class="btn sm ghost" data-bot="foe-threat" onclick="nsOpen(\'foethreat\',{id:'+jq(f.id)+'})">⚠ Make a Threat</button>'+(c?'<button class="btn sm ghost" onclick="foeStrike('+jq(f.id)+')">⚡ It strikes</button>':'')+'<button class="btn sm ghost" data-bot="foe-gone" onclick="foeGone('+jq(f.id)+')">✓ Overcome or gone</button></div></div>'; }).join('');
   const m=$('foeMight'), A=[]; S.foes.forEach(f=>f.might.forEach(x=>A.push([f,mightAspect(x)]))); if(!m) return; m.style.display=A.length?'':'none';
-  m.innerHTML=A.length?'<p class="plain">Does your action go up against one of these? Tap it, then say what Might you bring.</p><div class="nr-tags">'+A.map(([f,a])=>'<button type="button" class="modchip" onclick="foeTask('+a.lvl+')">👹 '+esc(f.name)+': '+esc(a.name)+' — '+MIGHT_NAMES[a.lvl]+(a.vul?' <small>(not if: '+esc(a.vul)+')</small>':'')+'</button>').join('')+'</div>':''; }
-function foeTask(l){ mightCmp.task=l; computeMightCmp(); const d=$('mhTask').closest('details'); d.classList.add('has'); d.open=true; try{ d.scrollIntoView({block:'center'}); }catch(e){} }
+  m.innerHTML=A.length?'<p class="plain">Does your action go up against one of these? Tap it, and the app works out the rest.</p><div class="nr-tags">'+A.map(([f,a])=>'<button type="button" class="modchip" onclick="foeTask('+a.lvl+')">👹 '+esc(f.name)+': '+esc(a.name)+' — '+MIGHT_NAMES[a.lvl]+(a.vul?' <small>(not if: '+esc(a.vul)+')</small>':'')+'</button>').join('')+'</div>':''; }
+function foeTask(l){ mightCmp.task=l; computeMightCmp(); try{ $('mhTask').scrollIntoView({block:'center'}); }catch(e){} }
 function foeFlip(f,t){ const x=S.foes.find(a=>a.id===f), y=x&&x.tags.find(a=>a.id===t); if(!y) return; y.type=y.type==='hindering'?'story':'hindering'; save(); renderFoes(); }
 function foeCut(f,t){ const x=S.foes.find(a=>a.id===f), i=x?x.tags.findIndex(a=>a.id===t):-1; if(i<0) return; const g=x.tags.splice(i,1)[0]; save(); renderFoes(); toastUndo('“'+g.text+'” removed.'); }
 function foeTag(f){ nsOpen('foetag',{id:f}); }
@@ -6371,7 +6377,7 @@ function startRollDock(){
 }
 
 // ================= PROBLEM REPORT + "Record my taps" (☰ → Settings). Nothing is ever sent anywhere. =================
-const APP_VERSION='v111';   // inject.py fills this from sw.js
+const APP_VERSION='v112';   // inject.py fills this from sw.js
 const LS_TAPS='litm-taps', TAPS_MAX=500;   // kept apart from the game save; [{t,k,x,id?,h}]
 let _taps=null;
 function tapsLoad(){ if(!_taps){ try{ _taps=JSON.parse(localStorage.getItem(LS_TAPS)||'null'); }catch(e){} if(!_taps||!Array.isArray(_taps.log)) _taps={on:false,log:[]}; } return _taps; }

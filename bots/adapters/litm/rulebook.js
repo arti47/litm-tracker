@@ -66,6 +66,7 @@ async function act(u, o = {}) {
     if (how === "burn") await u.tap("roll-burn", { where: { id: t.id } });
   }
   await u.tap("act-step", { where: { step: "2" } });
+  if (o.might != null) await u.page.evaluate(() => { document.getElementById("mightOwn").open = true; });
   if (o.might != null) await u.tap("might", { where: { m: String(o.might) } });
   await u.tap("act-step", { where: { step: "3" } });
   const pw = await u.read("roll-power");

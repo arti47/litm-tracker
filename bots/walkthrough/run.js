@@ -37,6 +37,8 @@ async function tap(sel, which = "last") {
   catch (e) { if (!(await el.count())) throw new Error(`no control matches ${sel}`); await el.evaluate((x) => x.click()); }
   await sleep(220);
 }
+// Power you don't use waits in the Story and is asked about first: skip it so the next question shows.
+async function skipPower() { await sleep(300); if (await page.locator('[data-bot="next-skip"]').count()) await tap('[data-bot="next-skip"]'); }
 async function fill(sel, text) { const el = page.locator(sel).last(); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.fill(text); await sleep(80); }
 // Stage the next 2d6 roll: the two dice the app draws inside rollDice's timer.
 async function stage(d1, d2) {
@@ -204,10 +206,10 @@ async function main() {
     do: "Tap the 🪵 on Stealthy step: it becomes 🔥, worth +3 instead of +1. It will be scratched after the roll.",
     why: "Before rolling you may burn one — and only one — helpful power or story tag for 3 Power; it is scratched. Single-use tags can’t be burned.", ref: "Core Book · Burn a Tag for Power (p.158)" },
     async () => { const id = (await read1("roll-tag", { label: "Stealthy step" })).id; await tap(`[data-bot="roll-burn"][data-bot-id="${id}"]`); return [...await powerCheck(), ...fromRef("only one burn", ref.oneBurn(await readAll("roll-tag")))]; });
-  await step({ title: "Might: the Might helper", hl: ".might-help",
-    do: "Tap Next › to step 2 · Might. Open ⚖️ Might helper: the task needs Origin, Gerrin brings Origin → Matched, 0.",
+  await step({ title: "Might: how hard is this?", hl: "#mhTask",
+    do: "Tap Next › to step 2 · Might. Tap Everyday: Gerrin brings everyday strength, so nothing changes.",
     why: "Compare the Might the task needs with the Might of the theme you use: one level above you is Imperiled (−3), two is Extremely Imperiled (−6); below you is Favored (+3 / +6).", ref: "Core Book · Using Might in Action (p.171–172)" },
-    async () => { await nextStepTo(2); await ev(() => document.querySelector(".might-help").open = true); await tap('#mhTask button[data-t="1"]'); await tap('#mhYou button[data-t="1"]'); const pw = await read1("roll-power"); return [ok("Matched → Might 0", pw.might === "0")]; });
+    async () => { await nextStepTo(2); await tap('#mhTask button[data-t="1"]'); const pw = await read1("roll-power"); return [ok("Matched → Might 0", pw.might === "0")]; });
   await step({ title: "Situational modifiers & help from allies", hl: "#helpTags",
     do: "Add +1 situational (the stag’s path follows the stream Gerrin knows), and under 🤝 Help from other Heroes add “Tatter — sharp eyes” at +1.",
     why: "Other tags the Narrator invokes count too, and a fellow Hero can invoke one of their tags to help (or hinder) your action.", ref: "Core Book · Counting Power · Helping (p.152–153)" },
@@ -437,9 +439,9 @@ async function main() {
     why: "Adventure against Origin makes you Imperiled (−3). A vulnerability in brackets cancels the aspect.", ref: N2 + "Challenges and Might (p.107) · Vol. I p.171" },
     async () => { await nextStepTo(2); return [ok("Mighty aspects listed", await page.locator("#foeMight").isVisible())]; });
   await step({ title: "A success, but the Threat still happens", staged: "dice staged at 6 + 5", hl: '[data-bot="ask-threat"]',
-    do: "Roll a 10+, tap Done, and go back to the Story. It asks: did that deal with the Threat? Looking for a way in did not, so tap ⚡ No, it happens.",
+    do: "Roll a 10+, go back to the Story and tap Skip for the Power you don’t use. It asks: did that deal with the Threat? Looking for a way in did not, so tap ⚡ No, it happens.",
     why: "A Threat nobody deals with brings its Consequences, even when your action succeeds. A success aimed at it, or an extra feat, stops it.", ref: N2 + "Unaddressed Threats (p.34)" },
-    async () => { await nextStepTo(3); await stage(6, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal"); return [...checks, ok("asked about the Threat after a clean success", (await page.locator('[data-bot="ask-threat"]').count()) === 1)]; });
+    async () => { await nextStepTo(3); await stage(6, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await skipPower(); await scrollTab("journal"); return [...checks, ok("asked about the Threat after a clean success", (await page.locator('[data-bot="ask-threat"]').count()) === 1)]; });
   await step({ title: "Take the Threat’s Consequences", hl: "#nsBody",
     do: "The sheet lists what the Challenge does. Give yourself the status with ＋, roll one on the Oracle, or write it.",
     why: "Consequences follow from the Threat that was made. If your Hero could defend, tap 🛡 React to lessen them: a tier you avoid really comes off.", ref: N2 + "Reactions (p.37)" },
@@ -447,7 +449,7 @@ async function main() {
   await step({ title: "A weakness gets in the way", staged: "dice staged at 5 + 5", hl: "#nsBody",
     do: "Act again and succeed. Under the turn, tap ⚑ A weakness gets in the way and pick one that fits. Its theme marks Improve, and you decide what goes wrong.",
     why: "A weakness tag you didn’t already use can bring Consequences even on a clean success. In return you grow.", ref: N2 + "Invoking a Weakness Tag for Consequences (p.35)" },
-    async () => { await ev(() => nsClose()); await sleep(700); await act("slip past unseen"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal");
+    async () => { await ev(() => nsClose()); await sleep(700); await act("slip past unseen"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await skipPower(); await scrollTab("journal");
       const before = await ev(() => JSON.stringify([...S.themes, S.fellowship].map((t) => [t.improve, t.grow || 0, t.nascent || 0]))); await tap('[data-bot="weak-open"]'); await sleep(250); await page.locator('[data-bot="weak-pick"]:not([disabled])').first().click(); await sleep(400);
       return [...checks, ok("Improve marked on its theme", before !== (await ev(() => JSON.stringify([...S.themes, S.fellowship].map((t) => [t.improve, t.grow || 0, t.nascent || 0])))))]; });
   await step({ title: "Attack of Opportunity", staged: "dice staged at 2 + 1", hl: "#storyNext .nx-card",
@@ -457,7 +459,7 @@ async function main() {
   await step({ title: "A status that gets worse by itself", staged: "dice staged at 5 + 5", hl: '[data-bot="ask-grow"]',
     do: "Gerrin is poisoned-2. On the Scene tab tick “gets worse by itself” on it. After your next action the Story asks whether you acted on it. You didn’t, so it rises to 3.",
     why: "Poison, drowning or fire are Challenges of their own: they rise until someone deals with them.", ref: N2 + "Conditions That Are Also Challenges (p.105)" },
-    async () => { await ev(() => { giveStatusTier("poisoned", 2); }); await scrollTab("track"); await page.locator('[data-bot="status"][data-bot-name="poisoned"] [data-bot="st-grows"]').check(); await act("push on toward the stag"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal");
+    async () => { await ev(() => { giveStatusTier("poisoned", 2); }); await scrollTab("track"); await page.locator('[data-bot="status"][data-bot-name="poisoned"] [data-bot="st-grows"]').check(); await act("push on toward the stag"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await skipPower(); await scrollTab("journal");
       return [...checks, ok("asked about the poison", (await page.locator('[data-bot="ask-grow"]').count()) === 1)]; });
   await step({ title: "New scene: what has passed?", hl: "#nsBody",
     do: "Tap 🎬 New scene, then “Clear what’s over”. Tick what no longer makes sense and let it go.",
