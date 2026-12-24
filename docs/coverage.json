@@ -871,6 +871,13 @@
       "summary": "Scene stakes: something lost or gained, tied to the Hero's Quests; the Conflict Oracle helps when stuck.",
       "marker": "NS_DRAW.stakes=",
       "status": "implemented"
+    },
+    {
+      "id": "oracle-reading-help",
+      "source": "Core Book Vol. II — pp.242–244",
+      "summary": "An Oracle answer is interpreted in the context of the story; the Interpretive Question table gives inspiration.",
+      "marker": "NS_DRAW.mean=",
+      "status": "implemented"
     }
   ]
 }

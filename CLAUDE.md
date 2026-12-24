@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6856 lines / ~1877 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6879 lines / ~1882 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v104` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v105` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1042,6 +1042,10 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Guided "What does it mean?" (2026-12-24, v105) ✅ (no rule changes) — from the owner's coached game
+Owner: "Need help to think of ideas for what does it mean too. Roll some table or oracle?" An Oracle card with no reading yet shows **✨ Help me decide** (`NS_DRAW.mean`): the question and answer, **three finished sentences to tap**, *Show me three more*, one editable
+line, **Use this** (written on the card). One sentence is ours (`MEAN`, per Yes/No band, `x` for other Oracle results); two are built from one d66 row of the Interpretive Question table (Vol. II pp. 242–244: being, terrain, item, attitude), whose symbol is shown below (`meanDeal`). Not logged as a roll.
+
 ### Guided "What's at stake?" (2026-12-24, v103–v104) ✅ (no rule changes) — from the owner's coached game
 Owner: "How to know what to write for what's at stake", then of the first version's two blank questions: "Not idiot proof enough". `NS_DRAW.stakes` opens from the Scene picture, *✨ Help me choose* under the Stakes box, and the Story's
 *Set the stakes* card (stays on the Story). **Three finished sentences to tap** (`STK_IDEAS`: our own examples, sorted by the Conflict Oracle's "What" rows; `stkDeal` picks two that touch the Hero's theme types, "Touches <theme>", Vol. II
@@ -1331,7 +1335,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **121 entries** (115 implemented / 2 partial / 3 deliberately-omitted
+  `note`. Prints per-status counts. **122 entries** (116 implemented / 2 partial / 3 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook

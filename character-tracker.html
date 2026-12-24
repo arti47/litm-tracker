@@ -1576,6 +1576,7 @@ body.rec .rec-sw { background: var(--btn); } body.rec .rec-sw::after { left: 21p
 :is(#campBody, #devBody) .row > .stepper { gap: 8px; }
 .stk-roll { border: 1px solid var(--border); border-radius: var(--r-m); overflow: hidden; } .stk-r { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-bottom: 1px solid var(--border); } .stk-r:last-child { border-bottom: 0; }
 .stk-r span { flex: 0 0 78px; font-size: 12px; color: var(--ink-soft); } .stk-r b { flex: 1; min-width: 0; } .stk-r .ic { flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--teal); } body.dark .stk-r .ic { color: var(--teal-dark); }
+.se-idea { margin-top: 8px; min-height: 44px; }
 .stk-cards { display: grid; gap: 8px; margin: 6px 0 10px; } .stk-card { text-align: left; font: inherit; line-height: 1.4; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--r-m); padding: 11px 13px; min-height: 48px; } .stk-card small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-soft); }
 .stk-card.on { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); background: var(--bg-deep); } .stk-card.on::before { content: '✓ '; color: var(--teal); font-weight: 700; } body.dark .stk-card.on { border-color: var(--teal-dark); } body.dark .stk-card.on::before { color: var(--teal-dark); }
 .stk-own { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--r-m); padding: 0 12px; } .stk-own[open] { padding-bottom: 12px; } .stk-own summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
@@ -5570,7 +5571,7 @@ function entryHTML(e){
       +(parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+esc(e.result)+'</div>')
       +(e.threat?'<div class="sub"><b>Threat:</b> '+esc(e.threat)+'</div>':'')
       +(/^(Consequence|Challenge Action)/.test(e.okind||'')?parts.map(x=>x.replace(/^[^—]*—\s*/,'').trim()).filter(Boolean).map(x=>oracleActsHTML(x)).join(''):'')
-      +prose('se-note','What does it mean?')+'</article>';
+      +prose('se-note','What does it mean?')+((e.text||'').trim()?'':'<button class="btn sm ghost se-idea" data-bot="mean-open" onclick="nsOpen(\'mean\',{id:'+jq(e.id)+'})">✨ Help me decide</button>')+'</article>';
   }
   if(e.kind==='milestone') return '<article '+botE(e)+' class="se se-mile">'+del+'<span class="se-mi">'+icoSVG(e.icon||'star')+'</span><div>'+esc(e.text)+'</div></article>';
   if(e.kind==='camp') return '<article '+botE(e)+' class="se se-camp">'+del+'<div class="se-k">🏕️ Camp</div><ul>'+(e.items||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+prose('se-note','Around the fire…')+'</article>';
@@ -5777,6 +5778,28 @@ NS_DRAW.stakes=()=>{ const n=esc((S.heroName||'').trim().split(/\s+/)[0]||'your 
     b.querySelectorAll('[data-sc]').forEach(x=>x.onclick=()=>{ const it=STK_IDEAS.flat().find(y=>y[0]===x.dataset.sc); _stk.want=it[0]; _stk.lose=it[1]; _stk.own=null; nsDraw(); $('stk_use').scrollIntoView({block:'nearest'}); });
     $('stk_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the ideas first'); return; }
       if(!S.sceneBoard) S.sceneBoard={step:-1,stakes:'',threats:''}; S.sceneBoard.stakes=v; const sc=curScene(); if(sc) sc.stakes=v; _stk=stkNew(); save(); nsClose(); toast('That’s what’s at stake now'); }; }}; };
+// ----- What does it mean? — finished readings of an Oracle answer to tap, some built from one roll on the Interpretive Question table (Vol. II pp. 242–244) -----
+const MEAN={0:['Not at all. The truth is the exact opposite.','Not at all. Someone has been lying.','Not at all, and now a chance is lost.','Not at all. The trouble is much bigger than it looked.','Not at all. Everyone believed a rumour.'],
+  1:['No. Somebody hid the signs on purpose.','No. We are looking in the wrong place.','No. It has already moved on.','No, but somebody nearby knows why.','No, not yet. It will happen after dark.','No, but there is another way in.','No. It doesn’t work the way people think.'],
+  2:['Yes, but someone got there first.','Yes, but it will cost something.','Yes, but it looks like a trap.','Yes, but only until nightfall.','No, except for one small thing that doesn’t fit.','Half of it is true. The rest is a rumour.'],
+  3:['Yes, and it is close by.','Yes, and it only just happened.','Yes, and somebody else has noticed too.','Yes, and it leads somewhere new.','Yes, just as {n} hoped.'],
+  4:['Yes, and it is even better than {n} hoped.','Yes, and there is far more than anyone thought.','Yes, and help is already here.','Yes, and nobody can deny it now.'],
+  x:['It is about someone {n} knows.','It started long ago.','Somebody wants it this way.','It happens right now, in front of {n}.','It is not what it looks like.','It is a warning of something worse.']};
+const MEAN_LEAD=['Not at all. ','No. ','Partly. ','Yes. ','Yes, and more. '];
+let _mean=null;
+function meanDeal(){ const e=storyFind(ns.id)||{}, k=e.seal!=null?e.seal:'x', O=litmOracle(), r=d66(), i=d66idx(r), c=O.interpretiveCols[i], lead=e.seal!=null?MEAN_LEAD[e.seal]:'', n=(S.heroName||'').trim().split(/\s+/)[0]||'your Hero';
+  const one=x=>x.toLowerCase().split(/,| or | and\/or /)[0].trim(), many=x=>/^(birds|mud|someone|intelligent)/i.test(x)||/(gloves|boots|socks|tongs|dice|beads)$/i.test(x), art=x=>many(x)?x:(/^[aeiou]/i.test(x)?'an ':'a ')+x, up=x=>x[0].toUpperCase()+x.slice(1);
+  const T=[up(art(c.being.toLowerCase()))+(/^birds/i.test(c.being)?' are':' is')+' behind it.','The answer is near the '+one(c.terrain)+'.','There is one clue: '+art(one(c.item))+'.','Someone '+c.attitude.toLowerCase()+' is hiding the truth.'].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  let P=MEAN[k].filter(x=>!_mean.seen[x]); if(!P.length){ _mean.seen={}; P=MEAN[k]; } const p=P[Math.floor(Math.random()*P.length)]; _mean.seen[p]=1;
+  _mean.cards=[p.replace('{n}',n),lead+T[0],lead+T[1]]; _mean.sym=O.interpretive[i]; _mean.r=r; }
+NS_DRAW.mean=()=>{ const e=storyFind(ns.id)||{result:''}; if(!_mean||_mean.id!==ns.id){ _mean={id:ns.id,seen:{},line:''}; meanDeal(); } const m=_mean, q=String(e.result||'').split(' → ');
+  return {t:'What does it mean?', h:'<p class="plain" style="margin-top:0">'+(e.seal!=null?(q.length>1?'You asked: <b>“'+esc(q[0])+'”</b><br>':'')+'The answer was <b>'+esc(e.sealText||'')+'</b>. ':'The Oracle said: <b>'+esc(String(e.result||'').slice(0,160))+'</b><br>')+'Why? You decide. <b>Tap the one you like best.</b></p>'
+    +'<div class="stk-cards">'+m.cards.map((x,i)=>'<button type="button" class="stk-card'+(m.line===x?' on':'')+'" aria-pressed="'+(m.line===x)+'" data-bot="mean-card" data-mc="'+i+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" data-bot="mean-more" id="mean_more">🎲 Show me three more</button>'
+    +'<p class="plain" style="margin:12px 0 0">Or picture this: <b>'+esc(m.sym.symbol)+'</b>. '+esc(m.sym.text)+'</p>'
+    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="mean_line" data-bot="mean-line" rows="2" placeholder="Tap one above and it appears here">'+esc(m.line)+'</textarea></label><button class="btn wide" id="mean_use" data-bot="mean-use">Use this</button>',
+  wire:b=>{ const L=$('mean_line'); L.oninput=()=>{ m.line=L.value; }; $('mean_more').onclick=()=>{ meanDeal(); nsDraw(); };
+    b.querySelectorAll('[data-mc]').forEach(x=>x.onclick=()=>{ m.line=m.cards[+x.dataset.mc]; nsDraw(); $('mean_use').scrollIntoView({block:'nearest'}); });
+    $('mean_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the ideas first'); return; } const x=storyFind(ns.id); if(x) x.text=((x.text||'').trim()?x.text.trim()+'\n':'')+v; _mean=null; save(); nsClose(); toast('Written in your story'); }; }}; };
 NS_DRAW.sthnew=()=>{ const C=((typeof LITM_DATA!=='undefined'&&LITM_DATA.companions)||[]), B=S.backpack.filter(t=>(t.text||'').trim());
   return {t:'New story theme', h:'<p class="plain" style="margin-top:0">A special item, friend or blessing with details of its own. Usually a name, two good tags and one flaw. Each tag counts on your rolls.</p><button class="btn wide" data-mk="n">Start blank</button>'
     +(B.length?'<div class="ch-lb">Build on something in your backpack</div>'+B.map((t,i)=>'<button class="btn wide ghost nr-pick" data-mk="b'+i+'">'+esc(t.text)+'</button>').join(''):'')
@@ -6122,7 +6145,7 @@ function startRollDock(){
 }
 
 // ================= PROBLEM REPORT + "Record my taps" (☰ → Settings). Nothing is ever sent anywhere. =================
-const APP_VERSION='v104';   // inject.py fills this from sw.js
+const APP_VERSION='v105';   // inject.py fills this from sw.js
 const LS_TAPS='litm-taps', TAPS_MAX=500;   // kept apart from the game save; [{t,k,x,id?,h}]
 let _taps=null;
 function tapsLoad(){ if(!_taps){ try{ _taps=JSON.parse(localStorage.getItem(LS_TAPS)||'null'); }catch(e){} if(!_taps||!Array.isArray(_taps.log)) _taps={on:false,log:[]}; } return _taps; }
