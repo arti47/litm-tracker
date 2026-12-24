@@ -67,7 +67,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v99` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v100` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (8)**:
@@ -1043,7 +1043,7 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 
 ### Playtest fixes (2026-12-24, v99) ✅ (owner: "Fix all the problems the playtest finds")
 An AI playtest of a full solo session found 19 problems, mostly in what happens after a Consequence. These notes replace older ones where they differ.
-- **One card at a time** (`storyNextHTML` + `askCards`): Consequence (with *Spend N Power first*, *✓ Taken*) or unspent Power → *can your Hero defend?* → each Threat → statuses that get worse → a full Limit; "Then N more to answer".
+- **One card at a time** (`storyNextHTML` + `askCards`): Consequence (with *Spend N Power first*, *✓ Taken*) or unspent Power → *can your Hero defend?* → each Threat → statuses that get worse → a full Limit → a third camp activity's Consequences; "Then N more to answer".
   State lives on the turn, not the last entry: `owe` (a Consequence is due; cleared by `oweDone`, any `conseq` entry without `side`, or a rolled Consequence). `lastTurn()` skips reactions; a new scene carries only an untaken Consequence (`scene.carry`).
 - **Reactions** (p. 162): `hitMe` records a status you were just given (`S.hits`), *🛡 React* opens a Reaction (`startReact`), and *Avoid incoming status* really lowers it (`cutHit`). `startAct` always starts an Action (`setMode`).
 - **Threats** leave the list only when a Consequence is chosen (`nsSettle`; *It just happens* / *Not now*). A **Front's** Threat that happens moves it up a tier (`frontMove`, Vol. II p. 73).

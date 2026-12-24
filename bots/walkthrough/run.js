@@ -419,10 +419,10 @@ async function main() {
   part = "Part 6 · Chapter 2 — Threats, Fronts and magic";
   const N2 = "Core Book Vol. II · ", scrollTab = async (t) => { await ev(() => { if (document.getElementById("nsOverlay").classList.contains("show")) nsClose(); }); await sleep(700); await tap(`[data-bot="tab"][data-bot-tab="${t}"]`); };
   await step({ title: "Track a ready-made Challenge", hl: '[data-bot="foe"]',
-    do: "Oracle → More tools → Ready-made Challenges. Pick one with tags and a Mighty aspect, then tap 👹 Track this Challenge. On the Scene tab it now has a card: its tags, its Might and its Limits.",
+    do: "First write the Consequence your third camp activity cost you. Then Oracle → More tools → Ready-made Challenges. Pick one with tags and a Mighty aspect, then tap 👹 Track this Challenge. On the Scene tab it now has a card: its tags, its Might and its Limits.",
     why: "A Challenge’s tags count on your rolls, usually against you. Its Might decides when you are Favored or Imperiled.", ref: N2 + "Challenge Profiles (p.106–107)",
     story: "At the edge of the Hollow, someone is already waiting." },
-    async () => { await scrollTab("oracle"); await ev(() => { _or.ch = litmChallenges().findIndex((c) => c.tags.length > 1 && c.mighty.length && c.threats.filter((t) => t.desc && t.cons.length).length > 1); oracleSel = "ready"; renderOracle(); }); await tap('[data-bot="ch-track"]'); await scrollTab("track");
+    async () => { await tap('[data-bot="camp-conseq-write"]'); await fill("#cmpText", "The fire drew eyes from across the Hollow."); await tap('[data-bot="cmp-note"]'); await scrollTab("oracle"); await ev(() => { _or.ch = litmChallenges().findIndex((c) => c.tags.length > 1 && c.mighty.length && c.threats.filter((t) => t.desc && t.cons.length).length > 1); oracleSel = "ready"; renderOracle(); }); await tap('[data-bot="ch-track"]'); await scrollTab("track");
       const f = (await readAll("foe")).pop(); return [ok("Challenge card with its tags", f && +f.tags > 1)]; });
   await step({ title: "Make a Threat", hl: '[data-bot="threat"]',
     do: "On the Challenge’s card tap ⚠ Make a Threat and pick what it is about to do. It joins the Threats list on the Scene tab. You can also write your own.",
@@ -473,7 +473,7 @@ async function main() {
     do: "Act, and on step 3 switch Detailed to Quick. The dice only say whether it works. There is no Power to spend.",
     why: "Use Quick when a yes or no is enough. Journey vignettes are usually Quick, so their 🎲 picks it for you.", ref: N2 + "Quick outcomes (p.31) · Vignettes (p.108)" },
     async () => { await act("coax the mule across the ice"); await nextStepTo(3); await tap('[data-how="quick"]'); await stage(4, 5); await tap("#rollBtn"); await page.waitForSelector('[data-bot="roll-result"]'); await sleep(1700); return [ok("Quick: nothing to spend", await ev(() => spend === null))]; });
-  await step({ title: "Your series: a Front", hl: '[data-bot="front"]',
+  await step({ title: "Your series: a Front", hl: '[data-bot="front"] summary',
     do: "☰ → Your series → ＋ New Front. Name it “The marsh sickness”, give it a Limit of 4, and write a Threat and a Consequence for tier 1. Tap ▶ It moves up when you ignore it.",
     why: "A Front is a danger that keeps moving in the background, one tier at a time, until its Limit. A scene that goes well holds it or pushes it back.", ref: N2 + "The Crossroads: Fronts (p.72–75)" },
     async () => { await ev(() => nsOpen("series")); await tap('[data-bot="front-add"]'); await fill("[data-ff=name]", "The marsh sickness"); await fill('[data-ft="0"][data-w=t]', "Sheep fall ill by the marsh"); await fill('[data-ft="0"][data-w=c]', "No wool to sell this winter"); await tap('[data-bot="front-up"]'); const f = await read1("front"); return [ok("Front at tier 1 of 4", f.cur === "1" && f.max === "4")]; });

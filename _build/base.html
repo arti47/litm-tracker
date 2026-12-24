@@ -4046,7 +4046,7 @@ function renderPB(O){
   const rs=b.querySelector('[data-pbrole]'); if(rs) rs.onchange=()=>{ p.role=rs.value; const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
 }
 function oracleAdd(kind, result, extra){ if(!S.oracleLog) S.oracleLog=[]; S.oracleLog.unshift({id:uid(), t:Date.now(), kind, result, note:''}); S.oracleLog=S.oracleLog.slice(0,80);
-  if(kind==='Consequence') oweDone();
+  if(kind==='Consequence'){ if((lastTurn()||{}).owe) oweDone(); else _campConseq=false; }
   if(!/roll$/i.test(kind)) storyAdd(Object.assign({kind:'oracle', okind:kind, result, text:''}, extra||{}), true);
   save(); renderOracleLog(); }
 // ----- Play-loop bridges (seamless flow) -----
@@ -5487,7 +5487,7 @@ function storyNextHTML(){
   if(Q.length) h=Q[0]+(Q.length>1?'<p class="nx-more" data-bot="nx-more" data-bot-n="'+(Q.length-1)+'">Then '+(Q.length-1)+' more to answer</p>':'');
   else if(e && last===e && !e.weakHit && weakTags().length) h='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
   if(sc && sc.askExp && !ents.some(x=>x.kind==='turn') && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
-  if(_campConseq) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
+  if(_campConseq && !Q.length) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
     +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
   { const st=S.story, ch=st&&st.chapters&&st.chapters[st.chapters.length-1];
