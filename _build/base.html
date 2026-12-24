@@ -647,7 +647,7 @@ body.dark { --promise: #e6b84a; --die-bg: #2b3530; --die-ink: #e7efe9; }
   border: 1.5px solid var(--border); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 0 var(--bg-deep), 0 6px 14px var(--shadow);
   transform-style: preserve-3d; }
 .die .die-face { width: 78%; height: 78%; fill: currentColor; }
-.die[data-v=""] .die-face { opacity: 0; }
+.die[data-v=""] .die-face { display: none; }
 .die[data-v=""]::after { content: '?'; font-family: var(--font-display); font-size: 26px; color: var(--ink-soft); opacity: .45; }
 .die.rolling { animation: tumble .48s cubic-bezier(.3,.7,.4,1); }
 #die2.rolling { animation-delay: .04s; }
@@ -831,6 +831,10 @@ body.dark .modchip.k-status:not(.help):not(.hind) { border-color: #4e7a4a; }
 .prog-card .sbox.lim::after { content: '⚑'; position: static; display: block; font-size: 11px; inset: auto; }
 .prog-card .sbox.lim { font-size: 0; }
 .prog-card { border-left-color: var(--teal-light); }
+#devOverlay { z-index: 101; } #specialOverlay { z-index: 102; }   /* open on top of the Camp sheet */
+.modchip.dipped { opacity: .45; border-style: dashed; }
+.st-polar { flex: 1 1 160px; min-width: 0; font-size: 13px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--mist); border-radius: 7px; background: var(--card-bg); color: var(--ink); }
+.camp-len { margin-bottom: 6px; }
 .prog-card.done { box-shadow: 0 0 0 2px var(--teal-light); }
 
 /* sheet step headings + chevrons */
@@ -1542,7 +1546,7 @@ body.dark .story-tools button, body.dark .cmp-btns button:not(.cmp-act), body.da
 .boxes .sbox { height: 44px; flex: 1 1 0; min-width: 26px; max-width: 44px; }
 .prog-card .boxes .sbox { height: 30px; flex: none; width: 24px; }
 .status-card { flex-wrap: wrap; } .status-card .nm { flex: 1 1 100%; } .status-card .boxes { flex: 1; }
-.plain { font-size: 13px; color: var(--muted, #56655f); margin: 6px 0 0; line-height: 1.4; }
+.plain { font-size: 13px; color: var(--ink-soft); margin: 6px 0 0; line-height: 1.4; }
 .toast.act { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
 .toast-undo { border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #fff; font-weight: 700; border-radius: 16px; padding: 0 14px; min-height: 44px; min-width: 64px; cursor: pointer; }
 /* contrast: mixed outcome / Oracle seals */
@@ -1574,10 +1578,10 @@ body.beginner .modchip .burn { display: none; }
 .wc-hero.on { outline: 2.5px solid var(--teal); outline-offset: 1px; }
 .wc-prev { position: fixed; left: 12px; right: 12px; bottom: calc(var(--safe-bot) + 12px); max-width: 560px; margin: 0 auto; z-index: 5; padding: 12px; border-radius: 14px; border: 1.5px solid var(--teal); background: var(--card-bg); box-shadow: 0 -8px 24px -10px var(--shadow); }
 .wc-prev .btn { min-height: 52px; font-size: 17px; }
-.wc-pv-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 16px; color: var(--muted, #56655f); }
+.wc-pv-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 16px; color: var(--ink-soft); }
 .wc-prev { position: fixed; }
 .wc-pv-q { max-height: 4.2em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-.wc-pv-h { display: flex; gap: 10px; align-items: center; } .wc-pv-t { font-size: 13px; color: var(--muted, #56655f); }
+.wc-pv-h { display: flex; gap: 10px; align-items: center; } .wc-pv-t { font-size: 13px; color: var(--ink-soft); }
 .wc-pv-q { font-style: italic; font-size: 13.5px; margin: 8px 0; border-left: 3px solid var(--promise); padding-left: 8px; }
 .wc-pv-th { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; } .wc-pv-th span { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: var(--power, #ffe9a6); color: #3d2f00; }
 
@@ -1647,7 +1651,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .ch-card { border: 1px solid var(--border); border-radius: var(--r-m); padding: 12px; background: var(--card-bg); margin-top: 8px; }
 .ch-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
 @media (min-width: 640px) { .ch-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); } }
-.ch-lb { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
+.ch-lb { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 8px 0 2px; font-weight: 700; }
 .ch-th { margin: 10px 0 4px; } .ch-con { margin: 0 0 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
 .ch-con .or-acts { margin-top: 4px; }
 .jr-ready{border:1px solid var(--border);border-radius:var(--r-m);padding:8px 10px;margin-bottom:10px;background:var(--card-bg)}
@@ -1658,7 +1662,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .lore-sec .lore-h2{font-family:var(--font-display);font-size:20px;margin:14px 0 6px}
 .lore-sec .lore-h3{font-family:var(--font-display);font-size:17px;margin:14px 0 4px;color:var(--teal)}
 .lore-sec .lore-h4{font-family:var(--font-display);font-size:15px;margin:12px 0 4px}
-.lore-sec .lore-h5{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:10px 0 2px}
+.lore-sec .lore-h5{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:10px 0 2px}
 .lore-sec .lore-p{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}
 .lore-sec .lore-ul{margin:0 0 8px 18px;padding:0;line-height:1.45}
 .lore-sec .lore-aside{border-left:3px solid var(--accent,#b0834a);background:var(--card-bg);padding:6px 10px;margin:8px 0;font-style:italic;border-radius:4px}
@@ -1988,6 +1992,11 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   <div class="card rl-dice act-step" data-s="3">
     <div class="powerbig"><div class="n" id="powerNum" data-bot="roll-power" data-bot-power="0" data-bot-might="0" data-bot-sit="0" data-bot-help="0" data-bot-ag="0">0</div><div class="l">Power <button type="button" class="infodot" onclick="explain('power')" title="What's this?">ⓘ</button></div></div>
     <div class="dice"><div class="die" id="die1" aria-label="die 1"></div><div class="die" id="die2" aria-label="die 2"></div></div>
+    <details class="might-help adv" id="tradeBox"><summary>⚖️ Trade Power</summary>
+      <div class="seg" style="margin:8px 0 4px"><button data-tp="-1" onclick="setTrade(-1)">Throw caution to the wind</button><button data-tp="0" onclick="setTrade(0)" class="on">Even</button><button data-tp="1" onclick="setTrade(1)">Hedge your risks</button></div>
+      <p class="plain" id="tradeOut"></p>
+      <p class="hint" style="margin:0">Caution to the wind (Power 2 or less): roll with 1 less, spend 1 more. Hedge (Power 2 or more): roll with 1 more, spend 1 less.</p>
+    </details>
     <button class="btn wide" id="rollBtn" data-bot="roll-go" style="font-size:17px;padding:14px" onclick="rollDice()">🎲 Roll 2d6 + Power</button>
     <p class="plain rl-dice-plain" style="text-align:center">2d6 = two six-sided dice. Your Power is added to them.</p>
     <div id="outcomeBox"></div>
@@ -2066,6 +2075,8 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>⚀⚀</td><td>Double ones = Consequences without Success, any Power.</td></tr>
         <tr class="ref-row"><td>Min 1</td><td>On a Success you always have at least 1 Power to spend.</td></tr>
         <tr class="ref-row"><td>Push</td><td>On 10+ you may accept Consequences for +1 Power.</td></tr>
+        <tr class="ref-row"><td>Trade</td><td><b>Throw caution to the wind</b> (Power 2 or less): roll with 1 less, spend 1 more. <b>Hedge your risks</b> (Power 2 or more): roll with 1 more, spend 1 less. Before the roll, Detailed actions only.</td></tr>
+        <tr class="ref-row"><td>Sacrifice</td><td>☰ → <b>Make a Sacrifice</b>: roll 2d6 with no Power to achieve something extraordinary at a Painful, Scarring or Grave price. 10+ Miracle (one level lighter), 7–9 Fate (full price), 6− In Vain.</td></tr>
       </tbody></table>
     </div>
 
@@ -2090,6 +2101,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>7–9</td><td>Spend Power only to lessen the Consequences</td></tr>
         <tr class="ref-row"><td>6−</td><td>Suffer the Consequences as-is</td></tr>
         <tr class="ref-row"><td>Minimum</td><td>At least 1 Power to spend; at least 2 on a 10+</td></tr>
+        <tr class="ref-row"><td>No double dip</td><td>A tag used in an action can't be used in the reaction right after it, in the same turn.</td></tr>
         <tr class="ref-row"><td>Lessen</td><td>Prevent a story tag being added · 2 · Prevent losing a power or story tag · 2 · Avoid an incoming status · 1 per tier · Avoid losing an existing status · 1 per tier</td></tr>
       </tbody></table>
     </div>
@@ -2100,6 +2112,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
         <tr class="ref-row"><td>Tier</td><td>1 mild → 6 deadly/transformative</td></tr>
         <tr class="ref-row"><td>Stack</td><td>mark the incoming tier's box; if taken, spill to the next free box right. Current tier = highest marked box.</td></tr>
         <tr class="ref-row"><td>Reduce</td><td>move all marks left by the tiers reduced; marks below 1 are removed.</td></tr>
+        <tr class="ref-row"><td>Opposites</td><td>polar statuses (friendly/hostile, hidden/exposed…) never sit together: the lower tier comes off the higher. The app does it for common pairs; name a status's opposite on its card for others.</td></tr>
         <tr class="ref-row"><td>Progress</td><td>a goal is tracked as a status with a Limit (1–6), so it stacks the same way: progress-2 on top of progress-2 is 3, not 4.</td></tr>
         <tr class="ref-row"><td>Limit</td><td>a Hero's Limit is 5 (overcome at 5, killed/transformed at 6). A Challenge or foe can have a Limit of 1–6 — set it per status; reaching it takes the target out.</td></tr>
         <tr class="ref-row"><td>Whose?</td><td>each status is on <b>🧍 you</b> or <b>👹 a foe</b> (toggle per status; foe statuses can be grouped by target). A status lives on whoever it's applied to — there's no shared pool.</td></tr>
@@ -2112,7 +2125,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
       <table><tbody>
         <tr class="ref-row"><td>Improve</td><td>mark when a weakness tag is invoked or you Reflect in camp. 3 → reset &amp; gain an improvement (a power tag, a weakness tag added or removed, a Special Improvement, reset Abandon/Milestones, or Promise — the Fellowship can't take Promise).</td></tr>
         <tr class="ref-row"><td>Abandon</td><td>mark when you ignore/betray the Quest. 3 → the theme is replaced (mark Promise). The new theme has a title, a weakness and a Quest; its next two Improve marks each give a power tag.</td></tr>
-        <tr class="ref-row"><td>Milestone</td><td>mark when you achieve the Quest. 3 → the theme evolves (mark Promise).</td></tr>
+        <tr class="ref-row"><td>Milestone</td><td>mark when you achieve the Quest. 3 → the theme evolves: mark Promise, new title, and a new type or Might; you may trade extra parts for improvements, or expand it by replacing another theme.</td></tr>
         <tr class="ref-row"><td>Promise</td><td>marked on evolve/replace and trades. Fill 5 → a Moment of Fulfillment: reset (carry the overflow), gain a Quintessence.</td></tr>
       </tbody></table>
     </div>
@@ -2123,7 +2136,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 
     <div class="ref-sec">
       <h3>Camping</h3>
-      <p class="ref-row muted" style="line-height:1.5">Expire story tags → establish the place → each Hero takes 2 activities (a 3rd, played last, at the expense of Consequences; Rest and Reflect once each): <b>Rest</b> (power tags that would naturally recover come back; most statuses expire, some persist or partly recover; scratched story tags are gone), <b>Reflect</b> (mark Improve on a theme), <b>Camp Action</b> (count Power; roll and risk Consequences, or with 1+ Power spend half, rounded up, without rolling). Foes' statuses and short-lived story tags expire as camp begins. Then each Hero recovers a Fellowship power tag or renews one relationship tag.</p>
+      <p class="ref-row muted" style="line-height:1.5">Expire story tags → establish the place → each Hero takes 2 activities (a 3rd, played last, at the expense of Consequences; Rest and Reflect once each): <b>Rest</b> (power tags that would naturally recover come back; most statuses expire, some persist or partly recover; scratched story tags are gone), <b>Reflect</b> (mark Improve on a theme), <b>Camp Action</b> (count Power; roll and risk Consequences, or with 1+ Power spend half, rounded up, without rolling). In a <b>sojourn</b> (days / weeks / months) Reflect gives a whole improvement, Camp Actions get +1 / +2 / +3 Power, and graver harm can heal. Foes' statuses and short-lived story tags expire as camp begins. Then each Hero recovers a Fellowship power tag or renews one relationship tag.</p>
     </div>
 
     <div class="ref-sec">
@@ -2226,6 +2239,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <div class="menu-grp">Play</div>
     <button class="menu-item" onclick="openCamp()"><span class="em">🏕️</span> Camp / Sojourn</button>
     <button class="menu-item" onclick="openJourney()"><span class="em">🧭</span> Journey montage</button>
+    <button class="menu-item" onclick="openSacrifice()"><span class="em">🔥</span> Make a Sacrifice</button>
     <button class="menu-item" onclick="startCoach()"><span class="em">▶</span> Play with me (guided, step by step)</button>
     <button class="menu-item" onclick="toggleSolo()"><span class="em">🔮</span> <span id="soloLbl">Enable Solo Play Mode</span></button>
     <div class="menu-grp">Learn</div>
@@ -2454,6 +2468,7 @@ THEME_TYPES['Origin (ordinary)'].forEach(t => MIGHT_OF[t] = 'origin');
 THEME_TYPES['Adventure (heroic)'].forEach(t => MIGHT_OF[t] = 'adventure');
 THEME_TYPES['Greatness (legendary)'].forEach(t => MIGHT_OF[t] = 'greatness');
 THEME_TYPES['Any Might'].forEach(t => MIGHT_OF[t] = 'any');
+function mightOf(th){ return th.might || MIGHT_OF[th.type] || 'any'; }   // a theme can carry its own Might (changed when it evolves, p.190)
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
@@ -2495,6 +2510,8 @@ let rollMods = {};       // tagId -> 'help'|'hind' (transient selection for the 
 let rollMode = 'action'; // 'action' | 'reaction'
 let spend = null;        // active Power-spend budget after a successful roll
 let agAction = null;     // Action Grimoire action loaded into the roller (Phase B; transient)
+let dipped = [];         // tags used in the last action: not usable in the reaction right after it (p.162)
+let trade = 0;           // Trade Power (p.158): −1 throw caution to the wind, +1 hedge your risks
 let helpTags = [];       // ally help/hinder contributions for the current roll (transient)
 
 function loadAll() {
@@ -3177,7 +3194,7 @@ function renderThemes(){
 const _themeOpen={};   // transient: theme id -> expanded? (first theme open by default)
 function themeIsOpen(th, idx){ return (th.id in _themeOpen) ? _themeOpen[th.id] : idx===0; }
 function themeSummary(th, idx, card){
-  const m=MIGHT_OF[th.type]||'any';
+  const m=mightOf(th);
   const sm=document.createElement('button'); sm.type='button'; sm.className='theme-sum';
   sm.setAttribute('aria-expanded', String(!card.classList.contains('collapsed')));
   const pw=th.power.filter(t=>(t.text||'').trim()).length, wk=th.weak.filter(t=>(t.text||'').trim()).length;
@@ -3192,7 +3209,7 @@ function themeSummary(th, idx, card){
   return sm;
 }
 function themeCard(th, idx, isFellowship){
-  const card=document.createElement('div'); card.className='card theme mt-'+(MIGHT_OF[th.type]||'any');
+  const card=document.createElement('div'); card.className='card theme mt-'+mightOf(th);
   Object.assign(card.dataset,{bot:'theme',botId:isFellowship?'fel':th.id,botTitle:th.title||'',botType:th.type||'',botImprove:th.improve||0,botAbandon:th.abandon||0,botMilestone:th.milestone||0,
     botPower:(th.power||[]).filter(t=>(t.text||'').trim()).length,botWeak:(th.weak||[]).filter(t=>(t.text||'').trim()).length,botSpecials:(th.specials||[]).length,botQuest:th.quest||'',botNascent:nascentLeft(th),botGrow:th.grow||0});
   const wm=document.createElement('span'); wm.className='theme-wm'; wm.setAttribute('aria-hidden','true'); wm.innerHTML=icoSVG(THEME_ICON[th.type]||'feather'); card.appendChild(wm);
@@ -3205,8 +3222,8 @@ function themeCard(th, idx, isFellowship){
     THEME_TYPES[grp].forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; if(t===th.type)o.selected=true; og.appendChild(o); });
     sel.appendChild(og);
   }
-  sel.onchange=()=>{ th.type=sel.value; badge.className='mightbadge '+mc(th.type); badge.textContent=mtxt(th.type);
-    card.className=card.className.replace(/\bmt-\w+/,'mt-'+(MIGHT_OF[th.type]||'any')); wm.innerHTML=icoSVG(THEME_ICON[th.type]||'feather'); save(); };
+  sel.onchange=()=>{ th.type=sel.value; th.might=''; badge.className='mightbadge '+mc(); badge.textContent=mtxt();
+    card.className=card.className.replace(/\bmt-\w+/,'mt-'+mightOf(th)); wm.innerHTML=icoSVG(THEME_ICON[th.type]||'feather'); save(); };
   const title=document.createElement('input'); title.type='text'; title.className='title-in power';
   title.placeholder = isFellowship?'Fellowship title tag…':'Theme title (main power tag)…';
   if(th._titleScr) title.classList.add('scratched');
@@ -3214,9 +3231,9 @@ function themeCard(th, idx, isFellowship){
   tScr.title='Scratch / recover'; tScr.setAttribute('aria-pressed',String(!!th._titleScr)); tScr.setAttribute('aria-label',(th._titleScr?'Recover title ':'Scratch title ')+(th.title||''));
   tScr.onclick=()=>{ th._titleScr=!th._titleScr; renderHost(); };
   title.value=th.title; title.oninput=()=>{ th.title=title.value; const tt=card.querySelector('.ts-title'); if(tt) tt.textContent=th.title||'Untitled theme'; save(); };
-  const mc=t=>'m-'+(MIGHT_OF[t]||'any');
-  const mtxt=t=>({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any'})[MIGHT_OF[t]||'any'];
-  const badge=document.createElement('span'); badge.className='mightbadge '+mc(th.type); badge.textContent=mtxt(th.type);
+  const mc=()=>'m-'+mightOf(th);
+  const mtxt=()=>({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any'})[mightOf(th)];
+  const badge=document.createElement('span'); badge.className='mightbadge '+mc(); badge.textContent=mtxt();
   hd.appendChild(sel); hd.appendChild(title); hd.appendChild(tScr); hd.appendChild(badge);
   card.appendChild(hd);
 
@@ -3262,6 +3279,7 @@ function themeCard(th, idx, isFellowship){
     const n=document.createElement('span'); n.className='muted'; n.style.marginLeft='6px'; n.style.fontSize='11px'; n.textContent=tk==='improve'&&nascentLeft(th)>0?'nascent: next '+(th.nascent>1?th.nascent+' marks':'mark')+' → a power tag'+(th.nascent>1?' each':''):TRACK_NOTE[tk]; tr.appendChild(n);
     card.appendChild(tr);
     if(tk==='improve' && th.grow>0){ const gb=document.createElement('button'); gb.className='btn sm resolve-btn'; gb.textContent='⚙ Add its new power tag'; gb.onclick=()=>openDev(th,'grow',renderHost); card.appendChild(gb); }
+    if(tk==='improve' && th.owedImp>0){ const ob=document.createElement('button'); ob.className='btn sm resolve-btn'; ob.textContent='⚙ Choose an improvement'+(th.owedImp>1?' ('+th.owedImp+')':''); ob.onclick=()=>openDev(th,'improve',renderHost,{free:true}); card.appendChild(ob); }
     if(th[tk]>=3){ const rb=document.createElement('button'); rb.className='btn sm resolve-btn';
       rb.textContent=({improve:'⚙ Resolve improvement',milestone:'✨ Resolve evolution',abandon:'♻ Resolve replacement'})[tk];
       rb.onclick=()=>openDev(th,tk,renderHost); card.appendChild(rb); }
@@ -3385,6 +3403,7 @@ function statusCard(st){
   wrap.appendChild(card);
 
   const meta=document.createElement('div'); meta.className='status-meta';
+  const pol=document.createElement('input'); pol.type='text'; pol.className='adv st-polar'; pol.placeholder='opposite (optional, e.g. hostile)'; pol.setAttribute('aria-label','Opposite of '+(st.name||'this status')); pol.value=st.polar||''; pol.oninput=()=>{ st.polar=pol.value; save(); };
   // owner toggle (🧍 Me / 👹 Foe)
   const own=document.createElement('div'); own.className='seg sm owner-seg';
   [['me','🧍 Me'],['foe','👹 Foe']].forEach(([v,lbl])=>{
@@ -3410,7 +3429,7 @@ function statusCard(st){
       : lim===5 ? '⚠ Tier 5 — Limit reached: overcome by this status.'
       : '⚠ Tier '+tier+' ≥ Limit '+lim+' — taken out.';
     meta.appendChild(warn); }
-  wrap.appendChild(meta);
+  meta.appendChild(pol); wrap.appendChild(meta);
   return wrap;
 }
 function statusLimit(st){ const L=+(st&&st.limit); return (L>=1 && L<=6) ? L : 5; }
@@ -3779,7 +3798,7 @@ function pbAct(cmd,O){ const p=_or.pb;
 }
 function renderPB(O){
   const b=$('orBody'); if(!b) return; const p=_or.pb, pb=O.profileBuilder;
-  if(!p._seeded && S){ p._seeded=true; p.adv=S.themes.filter(t=>MIGHT_OF[t.type]==='adventure').length; p.great=S.themes.filter(t=>MIGHT_OF[t.type]==='greatness').length; }   // start from this Hero's themes
+  if(!p._seeded && S){ p._seeded=true; p.adv=S.themes.filter(t=>mightOf(t)==='adventure').length; p.great=S.themes.filter(t=>mightOf(t)==='greatness').length; }   // start from this Hero's themes
   const MM=pbMighty(p), mighty=MM.total, cr=p.cr||0, caps={hard:cr+1,med:cr,easy:Math.max(0,cr-1)}, roles=Object.keys(O.challengeAction);
   const step=(p.phase==='start'?'start':p.phase==='end'?'end':'mid');
   let h='<p class="hint" style="margin:0 0 10px">'+esc(pb.intro)+' Fill each step — the numbers compute for you.</p>';
@@ -3910,21 +3929,24 @@ function campRestConfirm(){
   save(); renderAll(); renderCamp(); kbFocusIn($('campBody'),$('camp_done'));
 }
 function campReflect(idx){
-  const th=S.themes[idx]; if(!th || campFull() || campCtx.reflected) return;   // Rest and Reflect: once each per camp (p.180)
-  const mk=markImprove(th); campCtx.reflected=true;
-  campCtx.used++; campCtx.log.push('Reflect — marked Improve on '+(th.title||('Theme '+(idx+1)))+(mk==='grow'?' (nascent: a new power tag)':' ('+th.improve+'/3)'));
-  save(); renderAll(); renderCamp();
-  if(mk==='grow') openDev(th,'grow',()=>{ renderAll(); renderCamp(); }); else if(th.improve>=3) openDev(th,'improve',()=>{ renderAll(); renderCamp(); });
+  const fel=idx==='fel', th=fel?S.fellowship:S.themes[idx]; if(!th || campFull() || campCtx.reflected) return;   // Rest and Reflect: once each per camp (p.180)
+  const nm=th.title||(fel?'the Fellowship theme':'Theme '+(idx+1)), again=()=>{ renderAll(); renderCamp(); }; campCtx.reflected=true; campCtx.used++;
+  if(campCtx.soj){ th.owedImp=(th.owedImp||0)+1; campCtx.log.push('Reflect — '+nm+' gains an improvement (sojourn)'); save(); again(); openDev(th,'improve',again,{free:true}); return; }   // a sojourn gives a whole improvement (p.181)
+  const mk=markImprove(th);
+  campCtx.log.push('Reflect — marked Improve on '+nm+(mk==='grow'?' (nascent: a new power tag)':' ('+th.improve+'/3)'));
+  save(); again();
+  if(mk==='grow') openDev(th,'grow',again); else if(th.improve>=3) openDev(th,'improve',again);
 }
+function sojNote(n){ return ['','days (+1 Power)','weeks (+2 Power)','months (+3 Power)'][n|0]; }
 function campAction(){ if(campFull()) return; campCtx.actPick=!campCtx.actPick; campCtx.apow=1; renderCamp(); }
 function campActText(){ const t=$('camp_atext'); return ((t&&t.value)||'').trim()||'a camp action'; }
-function campActHalf(){ if(campFull()) return; const p=campCtx.apow|0; if(p<1){ toast('Spending without rolling needs 1 Power or more'); return; }
+function campActHalf(){ if(campFull()) return; const p=(campCtx.apow|0)+(campCtx.soj|0); if(p<1){ toast('Spending without rolling needs 1 Power or more'); return; }
   const n=Math.ceil(p/2), what=campActText(); campCtx.used++; campCtx.actPick=false; campCtx.log.push('Camp Action — '+what+': Power '+p+', spent '+n+' without rolling'); renderCamp();
   const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); }
   openSpend(n,false); spend._camp=true; renderSpend(); renderCamp(); try{ b.scrollIntoView({block:'nearest'}); }catch(e){} }
 let _campPaused=false, _journeyBack=false;
 function campActRoll(){ if(campFull()) return; const what=campActText(); campCtx.used++; campCtx.actPick=false; campCtx.log.push('Camp Action — '+what+': rolled'); _campPaused=true;
-  $('campOverlay').classList.remove('show'); _pendingIntent=what; startAct(); toast('Roll your Camp Action — then 🏕️ Back to camp'); }
+  $('campOverlay').classList.remove('show'); _pendingIntent=what; startAct(); if(campCtx.soj){ sit=campCtx.soj; renderRoller(); } toast('Roll your '+(campCtx.soj?'Sojourn Action (+'+campCtx.soj+' Situational for the long stay)':'Camp Action')+' — then 🏕️ Back to camp'); }
 function campFelDone(msg){ campCtx.fel=msg; campCtx.log.push(msg); save(); renderAll(); renderCamp(); }
 function campRecoverFellow(id){ if(campCtx.fel) return; if(id==='ft'){ S.fellowship._titleScr=false; campFelDone('Recovered Fellowship title — '+S.fellowship.title); return; }
   const t=S.fellowship.power.find(x=>x.id===id); if(t){ t.scratched=false; campFelDone('Recovered Fellowship power tag — '+t.text); } }
@@ -3943,6 +3965,9 @@ function renderCamp(){
   let h='';
   h+='<div class="camp-meta" data-bot="camp" data-bot-used="'+campCtx.used+'" data-bot-limit="'+campCtx.limit+'" data-bot-fel="'+(campCtx.fel?'1':'')+'"><label class="camp-chk"><input type="checkbox" id="camp_conseq" aria-label="Take a third activity at the expense of Consequences"'+(campCtx.limit===3?' checked':'')+'> Take a 3rd activity (accept Consequences)</label>'
     +'<div class="dv-gain" style="margin:0">Activities: '+campCtx.used+' / '+campCtx.limit+'</div></div>';
+  h+='<div class="seg camp-len" style="margin:4px 0 6px"><button data-soj="0"'+(campCtx.soj?'':' class="on"')+'>🏕️ Camp</button><button data-soj="'+(campCtx.soj||1)+'"'+(campCtx.soj?' class="on"':'')+'>⏳ Sojourn</button></div>';
+  if(campCtx.soj) h+='<div class="seg sm camp-len"><button data-soj="1"'+(campCtx.soj===1?' class="on"':'')+'>Days</button><button data-soj="2"'+(campCtx.soj===2?' class="on"':'')+'>Weeks</button><button data-soj="3"'+(campCtx.soj===3?' class="on"':'')+'>Months</button></div>'
+    +'<p class="plain">A long stay: Reflect gives a <b>whole improvement</b>, Camp Actions get <b>+'+campCtx.soj+' Power</b>, and Rest can heal graver harm.</p>';
   // 1 expire
   h+='<h3 class="camp-h">1 · Expire story tags</h3>';
   if(scene.length){
@@ -3961,21 +3986,21 @@ function renderCamp(){
   // 3 activities
   h+='<h3 class="camp-h">3 · Activities</h3><p class="hint">Each Hero takes <b>2</b>: Rest, Reflect, or a Camp Action. Rest and Reflect can each be chosen <b>once</b>; Camp Actions can repeat. You may choose a <b>3rd</b>, played last, at the expense of taking Consequences.</p>';
   h+='<div class="seg" style="margin-top:4px"><button id="camp_rest"'+(campCtx.restPick?' class="on"':'')+(campCtx.used>=campCtx.limit||campCtx.rested?' disabled':'')+'>💤 '+(campCtx.rested?'✓ Rested':'Rest')+'</button><button id="camp_action"'+(campCtx.actPick?' class="on"':'')+(campCtx.used>=campCtx.limit?' disabled':'')+'>⚔️ Camp Action</button></div>';
-  if(campCtx.actPick){ const ap=campCtx.apow|0;
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s story tags and statuses count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.</p>'
+  if(campCtx.actPick){ const ap=(campCtx.apow|0)+(campCtx.soj|0);
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Count your Power as for any action — the camp\'s story tags and statuses count too. Roll it and risk Consequences, or with 1+ Power spend half (rounded up) without rolling.'+(campCtx.soj?' Staying '+sojNote(campCtx.soj)+' is already added.':'')+'</p>'
       +'<label class="fld" style="margin:0 0 6px"><span>What do you do?</span><input id="camp_atext" placeholder="e.g. mend my cloak, scout the ridge"></label>'
       +'<div class="row" style="align-items:center;gap:10px"><span class="muted">Power</span><div class="stepper"><button id="camp_apm" aria-label="Less Power">−</button><b style="min-width:26px;text-align:center" data-bot="camp-act-power" data-bot-power="'+ap+'">'+ap+'</b><button id="camp_app" aria-label="More Power">+</button></div></div>'
       +'<div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="camp_ahalf"'+(ap<1?' disabled':'')+'>Spend '+(ap<1?'half':Math.ceil(ap/2))+' without rolling</button><button class="btn sm ghost" id="camp_aroll">🎲 Roll it</button></div></div>'; }
   if(campCtx.restPick){ const rc=restCandidates();
-    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. Mark any that persist or only partly recover (a short rest, harsh weather). Scratched story tags are gone for good.</p>';
+    h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. '+(campCtx.soj?'In a sojourn even battle wounds, ailments, starvation and unnatural afflictions can expire, depending on the place.':'Mark any that persist or only partly recover (a short rest, harsh weather).')+' Scratched story tags are gone for good.</p>';
     if(rc.tags.length) h+='<div class="camp-h2">Scratched power tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
     if(rc.sts.length) h+='<div class="camp-h2">Statuses</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1);
       return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire" selected>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep">Persists</option></select></label>'; }).join('');
     if(rc.neg.length) h+='<div class="camp-h2">Negative story tags (expire if relevant)</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
     if(!rc.tags.length && !rc.sts.length && !rc.neg.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
     h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="camp_restok">Confirm Rest</button><button class="btn ghost" id="camp_restx">Cancel</button></div></div>'; }
-  h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — mark Improve on…</span><select id="camp_reflsel">'
-    +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'</select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit||campCtx.reflected?' disabled':'')+'>'+(campCtx.reflected?'✓ Done':'Reflect')+'</button></div>';
+  h+='<div class="row" style="align-items:flex-end;margin-top:8px"><label class="fld" style="flex:1;margin:0"><span>🤔 Reflect — '+(campCtx.soj?'gain an improvement on…':'mark Improve on…')+'</span><select id="camp_reflsel">'
+    +S.themes.map((t,i)=>'<option value="'+i+'">'+esc((t.title||('Theme '+(i+1))))+' ('+(t.improve||0)+'/3)</option>').join('')+'<option value="fel">'+esc(S.fellowship.title||'Fellowship theme')+' — Fellowship ('+(S.fellowship.improve||0)+'/3)</option></select></label><button class="btn sm" id="camp_reflect"'+(campCtx.used>=campCtx.limit||campCtx.reflected?' disabled':'')+'>'+(campCtx.reflected?'✓ Done':'Reflect')+'</button></div>';
   // 4 Fellowship — one choice per camp: recover a Fellowship tag OR create/update/renew a relationship tag
   h+='<h3 class="camp-h">4 · Fellowship time — your Fellowship\'s shared theme</h3>'+(soloOn()?'<p class="plain">Playing alone? Your Fellowship is still your hero\'s bond with companions — recover one of its tags, or write how a relationship has changed.</p>':'')+'<p class="hint">Choose <b>one</b>: recover a Fellowship power tag <b>or</b> create / update a relationship tag with a fellow Hero.</p>';
   if(campCtx.fel){ h+='<p class="camp-feldone">✓ '+esc(campCtx.fel)+'</p>'; }
@@ -4000,6 +4025,7 @@ function renderCamp(){
   if(!(spend && spend._camp)) h+='<button class="btn wide" id="camp_done" style="margin-top:14px">🏕️ Finish camp</button>';
   body.innerHTML=h;
   // wire
+  body.querySelectorAll('[data-soj]').forEach(b=>b.onclick=()=>{ campCtx.soj=+b.dataset.soj; renderCamp(); });
   $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
   if($('camp_expire')) $('camp_expire').onclick=()=>{
     const gone=new Set(); body.querySelectorAll('#camp_scene input[type=checkbox]').forEach(cb=>{ if(cb.checked) gone.add(+cb.dataset.ei); }); const keep=scene.filter((t,i)=>!gone.has(i));
@@ -4015,7 +4041,7 @@ function renderCamp(){
   if($('camp_apm')){ const keep=()=>{ const t=$('camp_atext'); return t?t.value:''; };
     const rer=(d)=>{ const v=keep(); campCtx.apow=Math.max(-6,Math.min(12,(campCtx.apow|0)+d)); renderCamp(); if($('camp_atext')) $('camp_atext').value=v; };
     $('camp_apm').onclick=()=>rer(-1); $('camp_app').onclick=()=>rer(1); $('camp_ahalf').onclick=campActHalf; $('camp_aroll').onclick=campActRoll; }
-  $('camp_reflect').onclick=()=>campReflect(+$('camp_reflsel').value);
+  $('camp_reflect').onclick=()=>{ const v=$('camp_reflsel').value; campReflect(v==='fel'?v:+v); };
   if($('camp_frec')) $('camp_frec').onclick=()=>campRecoverFellow($('camp_fsel').value);
   if($('camp_rren')) $('camp_rren').onclick=()=>campRenewRel(+$('camp_rsel').value);
   if($('camp_relwho')){ const who=$('camp_relwho'), nm=$('camp_relname'), tg=$('camp_reltag');
@@ -4092,16 +4118,16 @@ function typeOptionsHTML(sel){
   return h;
 }
 function markPromise(n){ S.promise=Math.min(99,(S.promise||0)+n); save(); renderPromise(); if(typeof renderHeroIdent==='function') renderHeroIdent(); }
-function tradeableParts(th){
-  const parts=[];
-  th.power.forEach((t,i)=>{ if(i>=3 && (t.text||'').trim()) parts.push('Power tag: '+t.text); });
-  th.weak.forEach((t,i)=>{ if(i>=1 && (t.text||'').trim()) parts.push('Weakness tag: '+t.text); });
-  (th.specials||[]).forEach(s=>parts.push('Special: '+s.name));
+function tradeableParts(th){   // the title is one of a theme's three power tags (pp.77, 192)
+  const parts=[], keep=3-((th.title||'').trim()?1:0);
+  th.power.filter(t=>(t.text||'').trim()).slice(keep).forEach(t=>parts.push({label:'Power tag: '+t.text,arr:'power',id:t.id}));
+  th.weak.filter(t=>(t.text||'').trim()).slice(1).forEach(t=>parts.push({label:'Weakness tag: '+t.text,arr:'weak',id:t.id}));
+  (th.specials||[]).forEach(x=>parts.push({label:'Special Improvement: '+x.name,arr:'specials',name:x.name}));
   return parts;
 }
-function openDev(th, kind, rerender){
-  devCtx={ kind:kind, th:th, rerender:rerender, form:{} };
-  if(kind==='milestone') devCtx.form={ title:th.title||'', type:th.type, quest:th.quest||'' };
+function openDev(th, kind, rerender, opt){
+  devCtx=Object.assign({ kind:kind, th:th, rerender:rerender, form:{} }, opt||{});
+  if(kind==='milestone') devCtx.form={ title:th.title||'', type:th.type, might:mightOf(th), quest:th.quest||'', mode:'evolve', trade:{}, other:0 };
   if(kind==='abandon')   devCtx.form={ trade:{} };
   renderDev();
   $('devOverlay').classList.add('show');
@@ -4111,17 +4137,18 @@ function closeDev(){ $('devOverlay').classList.remove('show'); devCtx=null; }
 function refreshSheet(){ renderPromise(); if(typeof renderHeroIdent==='function') renderHeroIdent(); renderThemes(); renderFellowship(); }
 // finish a track flow: refresh the sheet, close, then surface any Moment of Fulfillment
 function endDev(){
-  if(devCtx && devCtx.rerender) devCtx.rerender();
+  const c=devCtx; if(c && c.rerender) c.rerender();
   refreshSheet(); closeDev();
   if((S.promise||0)>=5) openMoF();
+  else if(c && c.th && c.th.owedImp>0 && (c.free||c.kind==='milestone')) openDev(c.th,'improve',c.rerender,{free:true});   // improvements still owed
 }
 function renderDev(){
   if(!devCtx) return;
   const k=devCtx.kind, th=devCtx.th, f=devCtx.form, w=$('devBody');
-  if(k==='improve'){ const isFel=th===S.fellowship;
+  if(k==='improve'){ const isFel=th===S.fellowship, free=!!devCtx.free, rst=()=>{ if(free) th.owedImp=Math.max(0,(th.owedImp||0)-1); else th.improve=0; };
     $('devTitle').textContent='Improve — gain an improvement';
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 12px">This theme filled its <b>Improve</b> track. The track resets and you choose <b>one</b> improvement: a new power tag, add or remove a weakness tag, a Special Improvement, '+(isFel?'or reset Abandon/Milestones. (The Fellowship\'s improvements can\'t mark Promise.)':'reset Abandon/Milestones, or mark Promise.')+'</p>'
+      '<p class="hint" style="margin:0 0 12px">'+(free?'“'+esc(th.title||th.type)+'” gains an improvement'+(th.owedImp>1?' ('+th.owedImp+' to choose)':'')+'. Its Improve track stays as it is. Choose <b>one</b>:':'This theme filled its <b>Improve</b> track. The track resets and you choose <b>one</b> improvement:')+' a new power tag, add or remove a weakness tag, a Special Improvement, '+(isFel?'or reset Abandon/Milestones. (The Fellowship\'s improvements can\'t mark Promise.)':'reset Abandon/Milestones, or mark Promise.')+'</p>'
       +'<label class="fld"><span>New power tag</span><input id="dv_pt" placeholder="e.g. Quick on my feet"></label>'
       +'<button class="btn wide" id="dv_addpt" style="margin:4px 0 14px">＋ Gain this power tag</button>'
       +'<button class="btn ghost wide" id="dv_sp" style="margin-bottom:8px">🔖 Choose a Special Improvement</button>'
@@ -4130,15 +4157,15 @@ function renderDev(){
       +'<button class="btn ghost wide" id="dv_rsam" style="margin-bottom:8px">Reset Abandon and Milestones on this theme</button>'
       +(isFel?'':'<button class="btn ghost wide" id="dv_prom" style="margin-bottom:8px">★ Mark Promise</button>')
       +'<p class="hint" style="margin:6px 0 8px">Whenever you improve a theme you may also rewrite one of its tags on the sheet.</p>'
-      +'<button class="btn ghost wide" id="dv_reset">Reset track only</button>';
+      +'<button class="btn ghost wide" id="dv_reset">'+(free?'Later':'Reset track only')+'</button>';
     const TN=th.title||th.type||'A theme';
-    $('dv_addpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); th.power.push({id:uid(),text:v,scratched:false}); th.improve=0; save(); devCard('improve',TN+' improves — new power tag'+(v?' “'+v+'”':'')); toast('Improvement gained — new power tag'); endDev(); };
-    $('dv_sp').onclick=()=>{ th.improve=0; save(); devCard('improve',TN+' improves — a Special Improvement'); const r=devCtx.rerender; closeDev(); refreshSheet(); openSpecialPicker(th, r||refreshSheet); };
-    $('dv_reset').onclick=()=>{ th.improve=0; save(); toast('Improve track reset'); endDev(); };
-    $('dv_addwk').onclick=()=>{ const v=($('dv_wk').value||'').trim(); if(!v){ toast('Write the weakness tag'); return; } th.weak.push({id:uid(),text:v}); th.improve=0; save(); devCard('improve',TN+' improves — new weakness “'+v+'”'); toast('Improvement — weakness tag added'); endDev(); };
-    if($('dv_rmwkb')) $('dv_rmwkb').onclick=()=>{ const gone=(th.weak[+$('dv_rmwk').value]||{}).text||''; th.weak.splice(+$('dv_rmwk').value,1); th.improve=0; save(); devCard('improve',TN+' improves — sheds the weakness “'+gone+'”'); toast('Improvement — weakness tag removed'); endDev(); };
-    $('dv_rsam').onclick=()=>{ th.abandon=0; th.milestone=0; th.improve=0; save(); devCard('improve',TN+' improves — Abandon and Milestones reset'); toast('Improvement — Abandon and Milestones reset'); endDev(); };
-    if($('dv_prom')) $('dv_prom').onclick=()=>{ th.improve=0; markPromise(1); devCard('improve',TN+' improves — Promise marked'); toast('Improvement — Promise marked'); endDev(); };
+    $('dv_addpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); th.power.push({id:uid(),text:v,scratched:false}); rst(); save(); devCard('improve',TN+' improves — new power tag'+(v?' “'+v+'”':'')); toast('Improvement gained — new power tag'); endDev(); };
+    $('dv_sp').onclick=()=>{ rst(); save(); devCard('improve',TN+' improves — a Special Improvement'); const r=devCtx.rerender; closeDev(); refreshSheet(); openSpecialPicker(th, r||refreshSheet); };
+    $('dv_reset').onclick=()=>{ if(free){ const rr=devCtx.rerender; refreshSheet(); closeDev(); if(rr) rr(); return; } rst(); save(); toast('Improve track reset'); endDev(); };
+    $('dv_addwk').onclick=()=>{ const v=($('dv_wk').value||'').trim(); if(!v){ toast('Write the weakness tag'); return; } th.weak.push({id:uid(),text:v}); rst(); save(); devCard('improve',TN+' improves — new weakness “'+v+'”'); toast('Improvement — weakness tag added'); endDev(); };
+    if($('dv_rmwkb')) $('dv_rmwkb').onclick=()=>{ const gone=(th.weak[+$('dv_rmwk').value]||{}).text||''; th.weak.splice(+$('dv_rmwk').value,1); rst(); save(); devCard('improve',TN+' improves — sheds the weakness “'+gone+'”'); toast('Improvement — weakness tag removed'); endDev(); };
+    $('dv_rsam').onclick=()=>{ th.abandon=0; th.milestone=0; rst(); save(); devCard('improve',TN+' improves — Abandon and Milestones reset'); toast('Improvement — Abandon and Milestones reset'); endDev(); };
+    if($('dv_prom')) $('dv_prom').onclick=()=>{ rst(); markPromise(1); devCard('improve',TN+' improves — Promise marked'); toast('Improvement — Promise marked'); endDev(); };
   } else if(k==='grow'){
     $('devTitle').textContent='The new theme grows';
     w.innerHTML='<p class="hint" style="margin:0 0 12px">“'+esc(th.title||th.type)+'” is still nascent, so marking Improve gives it a <b>new power tag</b> at once.</p>'
@@ -4147,30 +4174,51 @@ function renderDev(){
     $('dv_growpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); if(!v){ toast('Write the power tag'); $('dv_pt').focus(); return; } th.power.push({id:uid(),text:v,scratched:false}); th.grow=Math.max(0,(th.grow||0)-1); save(); devCard('improve',(th.title||th.type)+' grows — new power tag “'+v+'”'); toast('New power tag'); endDev(); };
     $('dv_later').onclick=()=>endDev();
   } else if(k==='milestone'){
+    const isF=th===S.fellowship, others=isF?[]:S.themes.map((t,n)=>({t,n})).filter(x=>x.t!==th), parts=tradeableParts(th), exp=f.mode==='expand' && others.length;
+    if(others.length && !others.some(x=>x.n===f.other)) f.other=others[0].n;
     $('devTitle').textContent='Milestone — the theme evolves';
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 12px">You achieved this theme\'s Quest, so it <b>evolves</b> (a transformation). Revise its identity below — its tags and Special Improvements carry over. You <b>mark Promise</b>, and the track resets.</p>'
-      +'<label class="fld"><span>Theme title</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
-      +'<label class="fld"><span>Theme type / Might</span><select id="dv_type">'+typeOptionsHTML(f.type)+'</select></label>'
-      +'<label class="fld"><span>New Quest</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="The next goal this theme pursues…"></label>'
-      +'<button class="btn wide" id="dv_evolve" style="margin-top:12px">✨ Evolve — mark Promise</button>';
-    $('dv_title').oninput=e=>f.title=e.target.value;
-    $('dv_type').onchange=e=>f.type=e.target.value;
+      '<p class="hint" style="margin:0 0 10px">You achieved this theme\'s Quest, so it <b>evolves</b>. You <b>mark Promise</b> once, and the track resets.</p>'
+      +(others.length?'<div class="seg" style="margin-bottom:10px"><button id="dv_mev"'+(exp?'':' class="on"')+'>Evolve this theme</button><button id="dv_mex"'+(exp?' class="on"':'')+'>Expand it instead</button></div>':'')
+      +(exp?'<p class="hint" style="margin:0 0 10px">“'+esc(th.title||th.type)+'” stays as it is and only gets a new Quest. <b>Another</b> theme is replaced with a new one that expands on it.</p>'
+          +'<label class="fld"><span>New Quest for “'+esc(th.title||th.type)+'”</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="The next goal this theme pursues…"></label>'
+          +'<label class="fld"><span>Which theme makes room?</span><select id="dv_other">'+others.map(x=>'<option value="'+x.n+'"'+(x.n===f.other?' selected':'')+'>'+esc(x.t.title||x.t.type)+'</option>').join('')+'</select></label>'
+          +'<button class="btn wide" id="dv_expand" style="margin-top:12px">Next — the new theme</button>'
+        :'<label class="fld"><span>New title tag</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
+          +'<label class="fld"><span>Theme type</span><select id="dv_type">'+typeOptionsHTML(f.type)+'</select></label>'
+          +'<label class="fld"><span>Might</span><select id="dv_might">'+[['origin','Origin'],['adventure','Adventure'],['greatness','Greatness'],['any','Any']].map(m=>'<option value="'+m[0]+'"'+(f.might===m[0]?' selected':'')+'>'+m[1]+'</option>').join('')+'</select></label>'
+          +'<p class="hint" id="dv_samehint" style="margin:-2px 0 8px">Choose a new type, or change its Might — an evolved theme can\'t stay the same as it was.</p>'
+          +'<label class="fld"><span>New Quest</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="The next goal this theme pursues…"></label>'
+          +'<p class="hint" style="margin:6px 0 0">Its tags and Special Improvements carry over; rewrite them on the sheet to fit.</p>'
+          +(parts.length?'<h3 style="margin:14px 0 4px;font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px">Trade parts for improvements (optional)</h3><p class="hint" style="margin:0 0 6px">Each part you give up is one improvement for the evolved theme (it can be Promise).</p>'
+            +parts.map((p,n)=>'<label class="dv-trade"><input type="checkbox" data-tr="'+n+'"'+(f.trade[n]?' checked':'')+' aria-label="Trade '+esc(p.label)+'"> '+esc(p.label)+'</label>').join(''):'')
+          +'<button class="btn wide" id="dv_evolve" style="margin-top:12px">✨ Evolve — mark Promise</button>');
+    if($('dv_mev')){ $('dv_mev').onclick=()=>{ f.mode='evolve'; renderDev(); }; $('dv_mex').onclick=()=>{ f.mode='expand'; renderDev(); }; }
     $('dv_quest').oninput=e=>f.quest=e.target.value;
-    $('dv_evolve').onclick=()=>{ const old=th.title||th.type||'A theme'; th.title=f.title; th.type=f.type; th.quest=f.quest; th.milestone=0; markPromise(1);
-      devCard('milestone',old+' evolves into “'+(f.title||f.type)+'”'+(f.quest?' — new Quest: '+f.quest:'')); toast('Theme evolved — Promise marked'); endDev(); };
+    if(exp){ $('dv_other').onchange=e=>f.other=+e.target.value;
+      $('dv_expand').onclick=()=>{ const o=S.themes[f.other]; if(!o) return; openDev(o,'abandon',devCtx.rerender,{expandOf:th,expandQuest:f.quest}); }; return; }
+    $('dv_title').oninput=e=>f.title=e.target.value;
+    $('dv_type').onchange=e=>{ f.type=e.target.value; f.might=MIGHT_OF[f.type]||'any'; $('dv_might').value=f.might; };
+    $('dv_might').onchange=e=>f.might=e.target.value;
+    w.querySelectorAll('[data-tr]').forEach(cb=>cb.onchange=()=>{ f.trade[cb.dataset.tr]=cb.checked; });
+    $('dv_evolve').onclick=()=>{ if(f.type===th.type && f.might===mightOf(th)){ toast('An evolved theme needs a new type or a new Might'); $('dv_type').focus(); return; }
+      const old=th.title||th.type||'A theme', gone=parts.filter((p,n)=>f.trade[n]);
+      gone.forEach(p=>{ const a=th[p.arr], at=a.findIndex(x=>p.id?x.id===p.id:x.name===p.name); if(at>=0) a.splice(at,1); });
+      th.title=f.title; th.type=f.type; th.might=f.might===(MIGHT_OF[f.type]||'any')?'':f.might; th.quest=f.quest; th.owedImp=(th.owedImp||0)+gone.length; th.milestone=0; markPromise(1);
+      devCard('milestone',old+' evolves into “'+(f.title||f.type)+'”'+(f.quest?' — new Quest: '+f.quest:'')+(gone.length?' (traded '+gone.length+' part'+(gone.length>1?'s':'')+' for improvements)':'')); toast('Theme evolved — Promise marked'); endDev(); };
   } else if(k==='abandon'){
-    $('devTitle').textContent='Abandon — the theme is replaced';
+    const ex=devCtx.expandOf;
+    $('devTitle').textContent=ex?'Expand — a new theme':devCtx.sac?'Scarring Sacrifice — the theme is replaced':'Abandon — the theme is replaced';
     const parts=tradeableParts(th);
     let trade='';
     if(parts.length){
       trade='<h3 style="margin:14px 0 4px;font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px">Extra Promise</h3>'
-        +'<p class="hint" style="margin:0 0 6px">You also mark Promise for each power tag beyond the third, each weakness beyond the first, and each Special Improvement:</p><ul class="camp-log">'
-        +parts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
+        +'<p class="hint" style="margin:0 0 6px">You also mark Promise for each power tag beyond the third (the title counts as one), each weakness beyond the first, and each Special Improvement:</p><ul class="camp-log">'
+        +parts.map(p=>'<li>'+esc(p.label)+'</li>').join('')+'</ul>';
     }
     const c=parts.length;
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 12px">You betrayed or abandoned this theme\'s Quest, so the theme is <b>replaced</b>: this theme is no more. You <b>mark Promise</b> once'+(c?', plus once for each extra part below':'')+'. The new theme starts <b>nascent</b>: one title tag, a weakness tag and a Quest. The next two times you mark Improve on it, it gains a power tag.</p>'
+      '<p class="hint" style="margin:0 0 12px">'+(ex?'“'+esc(th.title||th.type)+'” makes room for a new theme that expands on “'+esc(ex.title||ex.type)+'”: this theme is no more.':devCtx.sac?'The price of your Sacrifice: this theme is <b>replaced</b>. It is no more.':'You betrayed or abandoned this theme\'s Quest, so the theme is <b>replaced</b>: this theme is no more.')+' You <b>mark Promise</b> once'+(c?', plus once for each extra part below':'')+'. The new theme starts <b>nascent</b>: one title tag, a weakness tag and a Quest. The next two times you mark Improve on it, it gains a power tag.</p>'
       +trade+'<label class="fld" style="margin-top:10px"><span>New theme title (its one power tag for now)</span><input id="dv_ntitle" placeholder="e.g. Searching for a new purpose"></label>'
       +'<label class="fld"><span>Theme type / Might</span><select id="dv_ntype">'+typeOptionsHTML(th.type)+'</select></label>'
       +'<label class="fld"><span>Weakness tag</span><input id="dv_nweak" placeholder="e.g. Easily discouraged"></label>'
@@ -4182,7 +4230,8 @@ function renderDev(){
       const fresh=blankTheme(); fresh.id=th.id;          // keep id so roller references stay valid
       fresh.title=($('dv_ntitle').value||'').trim(); fresh.power=[]; fresh.nascent=2;   // nascent theme (p.192): title tag, weakness tag and Quest
       fresh.type=$('dv_ntype').value||fresh.type; fresh.weak[0].text=($('dv_nweak').value||'').trim(); fresh.quest=($('dv_nquest').value||'').trim();
-      devCard('abandon',old+' is abandoned'+(fresh.title?' — replaced by “'+fresh.title+'”':'')+' (+'+(1+c)+' Promise)');
+      if(ex){ ex.milestone=0; ex.quest=devCtx.expandQuest||ex.quest; }
+      devCard('abandon',ex?(ex.title||ex.type)+' expands — “'+(fresh.title||fresh.type)+'” replaces '+old+' (+'+(1+c)+' Promise)':old+(devCtx.sac?' is sacrificed':' is abandoned')+(fresh.title?' — replaced by “'+fresh.title+'”':'')+' (+'+(1+c)+' Promise)');
       Object.keys(th).forEach(key=>{ delete th[key]; });
       Object.keys(fresh).forEach(key=>{ th[key]=fresh[key]; });
       markPromise(1+c); toast('Theme replaced — Promise +'+(1+c)); endDev();
@@ -4193,6 +4242,47 @@ function renderDev(){
 // A replaced theme starts nascent (p.192): its next two Improve marks are a new power tag each, until it has three power tags (the title counts).
 function nascentLeft(th){ if(!(th.nascent>0)) return 0; const n=((th.title||'').trim()?1:0)+(th.power||[]).filter(t=>(t.text||'').trim()).length+(th.grow||0); if(n>=3) th.nascent=0; return th.nascent; }
 function markImprove(th){ if(nascentLeft(th)>0){ th.nascent--; th.grow=(th.grow||0)+1; return 'grow'; } const was=th.improve||0; th.improve=Math.min(3,was+1); return was<3 && th.improve===3?'full':''; }
+// ----- Making a Sacrifice (Core Book p.159): 2d6 with no Power; accept severe Consequences for something extraordinary -----
+const SAC=[null,
+  ['Painful','Scratch every tag in a relevant theme (only one tag if lessened).','Something unlikely, or that would normally take far more time or resources. Or match a Might one level away for a scene.'],
+  ['Scarring','Replace a relevant theme.','Something extraordinary. Or match a Might two levels away for a scene.'],
+  ['Grave','Take a tier-6 status, with no lessening.','Something impossible: save someone from certain death, or bring them back if the moment allows.']];
+function openSacrifice(){ closeOverlays(); devCtx={kind:'sac',th:null,form:{lvl:1,what:'',mod:0,th:0,res:null,st:''}}; renderSac(); $('devOverlay').classList.add('show'); }
+function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textContent='Make a Sacrifice';
+  const thSel='<label class="fld"><span>Relevant theme</span><select id="sac_th">'+S.themes.map((t,i)=>'<option value="'+i+'"'+(i===f.th?' selected':'')+'>'+esc(t.title||t.type)+'</option>').join('')+'</select></label>';
+  if(!f.res){
+    w.innerHTML='<p class="hint" style="margin:0 0 10px">You accept severe Consequences to achieve something extraordinary. You roll 2d6 and add <b>no Power</b>.</p>'
+      +'<label class="fld"><span>What do you want to achieve?</span><input id="sac_what" value="'+esc(f.what)+'" placeholder="e.g. hold the gate until everyone is out"></label>'
+      +'<div class="seg" id="sac_lvl">'+[1,2,3].map(n=>'<button data-l="'+n+'"'+(f.lvl===n?' class="on"':'')+'>'+SAC[n][0]+'</button>').join('')+'</div>'
+      +'<p class="plain" style="margin:8px 0"><b>You pay:</b> '+SAC[f.lvl][1]+'<br><b>You could achieve:</b> '+SAC[f.lvl][2]+'</p>'+(f.lvl<3?thSel:'')
+      +'<div class="row" style="align-items:center;gap:10px;margin:8px 0"><span class="muted">Narrator\'s modifier (optional)</span><div class="stepper"><button id="sac_m" aria-label="Lower">−</button><b style="min-width:26px;text-align:center">'+(f.mod>0?'+':'')+f.mod+'</b><button id="sac_p" aria-label="Higher">+</button></div></div>'
+      +'<button class="btn wide" id="sac_roll">🎲 Make the Sacrifice</button><button class="btn ghost wide" id="sac_no" style="margin-top:8px">Walk away</button>';
+    $('sac_what').oninput=e=>f.what=e.target.value; w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ f.lvl=+b.dataset.l; renderSac(); });
+    if($('sac_th')) $('sac_th').onchange=e=>f.th=+e.target.value;
+    $('sac_m').onclick=()=>{ f.mod=Math.max(-6,f.mod-1); renderSac(); }; $('sac_p').onclick=()=>{ f.mod=Math.min(6,f.mod+1); renderSac(); };
+    $('sac_no').onclick=closeDev;
+    $('sac_roll').onclick=()=>{ const a=d6(), b=d6(), t=a+b+f.mod, k=a===1&&b===1?2:a===6&&b===6?0:t>=10?0:t>=7?1:2;
+      f.res={a,b,t,k,pay:k===0?f.lvl-1:f.lvl,done:false}; const nm=['Miracle','Fate','In Vain'][k];
+      storyAdd({kind:'milestone',icon:'flame',text:(S.heroName||'The Hero')+' makes a '+SAC[f.lvl][0]+' Sacrifice'+(f.what?' to '+f.what:'')+' — '+nm+' ('+a+' + '+b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+' = '+t+')'}); renderSac(); };
+    return; }
+  const R=f.res, nm=['It is a Miracle','It is Fate','In Vain'][R.k], sub=['You succeed, and the price is one level lighter.','You succeed, and pay the full price.','You pay the full price, and nothing comes of it — or it goes terribly wrong.'][R.k];
+  const pay=R.pay===0?'<p class="plain">The price: scratch <b>one</b> tag in the relevant theme.</p>':'<p class="plain">The price ('+SAC[R.pay][0]+'): '+SAC[R.pay][1]+'</p>';
+  const th=S.themes[f.th]||S.themes[0], tags=[]; if((th.title||'').trim()&&!th._titleScr) tags.push(['tt_'+th.id,th.title]); th.power.forEach(t=>{ if((t.text||'').trim()&&!t.scratched) tags.push([t.id,t.text]); });
+  w.innerHTML='<div class="outcome '+['win','mixed','lose'][R.k]+'"><div class="big">'+nm+'</div><div class="sub">Rolled '+R.a+' + '+R.b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+' = <b>'+R.t+'</b></div><div class="sub">'+sub+'</div></div>'
+    +(R.done?'<p class="plain" style="margin-top:10px">✓ '+esc(R.done)+'</p>':pay
+      +(R.pay<3?thSel:'<label class="fld"><span>Name the tier-6 status</span><input id="sac_st" value="'+esc(f.st)+'" placeholder="e.g. killed, transformed, exiled"></label>')
+      +(R.pay===0?'<div class="chips" id="sac_one">'+(tags.map(t=>'<button class="chip" data-one="'+esc(t[0])+'">'+esc(t[1])+'</button>').join('')||'<span class="muted">No unscratched tags in this theme — choose another.</span>')+'</div>':'<button class="btn wide" id="sac_pay" style="margin-top:8px">'+(R.pay===1?'Scratch every tag in this theme':R.pay===2?'Replace this theme':'Take the tier-6 status')+'</button>'))
+    +'<button class="btn '+(R.done?'':'ghost ')+'wide" id="sac_done" style="margin-top:10px">'+(R.done?'Done':'I\'ll apply it myself')+'</button>';
+  const fin=m=>{ R.done=m; save(); renderAll(); renderSac(); };
+  if($('sac_th')) $('sac_th').onchange=e=>{ f.th=+e.target.value; renderSac(); };
+  if($('sac_st')) $('sac_st').oninput=e=>f.st=e.target.value;
+  w.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{ const l=scratchTagById(b.dataset.one); fin('Scratched “'+l+'”'); });
+  if($('sac_pay')) $('sac_pay').onclick=()=>{
+    if(R.pay===1){ tags.forEach(t=>scratchTagById(t[0])); fin('Scratched every tag in “'+(th.title||th.type)+'”'); }
+    else if(R.pay===2) openDev(th,'abandon',renderAll,{sac:true});
+    else { const n=(f.st||'').trim(); if(!n){ toast('Name the status'); $('sac_st').focus(); return; } giveStatusTier(n,6,'me','',true); fin((S.heroName||'The Hero')+' is '+n+'-6'); } };
+  $('sac_done').onclick=()=>{ closeDev(); renderAll(); };
+}
 // ----- Moment of Fulfillment -----
 function litmQuintessences(){ try{ if(typeof LITM_DATA!=='undefined' && Array.isArray(LITM_DATA.quintessences)) return LITM_DATA.quintessences; }catch(e){} return []; }
 function hasQuintessence(name){ return (S.quintessences||'').toLowerCase().indexOf((name||'').toLowerCase())>=0; }
@@ -4250,7 +4340,7 @@ function availableTags(){
   // Returns [{id,label,kind,base,status?,tier?}]
   const out=[];
   S.themes.forEach((th,ti)=>{
-    const grp='th'+ti, gl=(th.title||'').trim()||th.type, gm=MIGHT_OF[th.type]||'any';
+    const grp='th'+ti, gl=(th.title||'').trim()||th.type, gm=mightOf(th);
     if(th.title.trim() && !th._titleScr) out.push({id:'tt_'+th.id,label:th.title,kind:'power',base:1,grp,gl,gm,gi:'feather'});
     th.power.forEach(t=>{ if(t.text.trim() && !t.scratched) out.push({id:t.id,label:t.text,kind:'power',base:1,grp,gl,gm,gi:'feather'}); });
     th.weak.forEach(t=>{ if(t.text.trim()) out.push({id:t.id,label:t.text,kind:'weak',base:-1,grp,gl,gm,gi:'feather',thId:th.id}); });
@@ -4307,7 +4397,7 @@ function renderRoller(){
     const G=groups[gk];
     const sel=rollMods[t.id]; if(sel){ G.n++; G.hdr.textContent=G.n+' invoked'; }
     const chip=document.createElement('span');
-    chip.className='modchip k-'+(t.kind==='story'&&t.base<0?'storyh':t.kind)+(sel==='help'?' help':'')+(sel==='hind'?' hind':'')+(t.kind==='status'?' stat':'')+(t.foe?' foe':'')+(burnId===t.id?' burning':'');
+    chip.className='modchip k-'+(t.kind==='story'&&t.base<0?'storyh':t.kind)+(sel==='help'?' help':'')+(sel==='hind'?' hind':'')+(t.kind==='status'?' stat':'')+(t.foe?' foe':'')+(burnId===t.id?' burning':'')+(isDipped(t)?' dipped':'');
     let val='';
     if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : '±'+t.tier; }
     else { val = sel==='help'?(burnId===t.id?'+3':'+1') : sel==='hind'?'−1':(t.base>0?'+1':'−1'); }
@@ -4315,7 +4405,7 @@ function renderRoller(){
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
     if(t.foe) chip.title='Foe status — counts only if you tap it (helpful when it works for your action, hindering when against you).';
     chip.dataset.bot='roll-tag'; chip.dataset.botId=t.id; chip.dataset.botKind=t.kind; chip.dataset.botBase=t.base||0; chip.dataset.botTier=t.tier||0;
-    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botTh=t.thId||''; chip.dataset.botLabel=t.label;
+    chip.dataset.botSel=sel||''; chip.dataset.botBurn=burnId===t.id?'1':''; chip.dataset.botSingle=t.single?'1':''; chip.dataset.botFoe=t.foe?'1':''; chip.dataset.botTh=t.thId||''; chip.dataset.botLabel=t.label; chip.dataset.botDipped=isDipped(t)?'1':'';
     chip.setAttribute('role','button'); chip.tabIndex=0; chip.setAttribute('aria-pressed', sel?'true':'false');
     chip.setAttribute('aria-label', t.label+(t.kind==='status'?' (status, tier '+t.tier+')':t.kind==='weak'?' (weakness)':'')+': '+(sel==='help'?(burnId===t.id?'burned, +3':'helpful'):sel==='hind'?'hindering':'not invoked'));
     chip.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleMod(t); } };
@@ -4329,11 +4419,14 @@ function renderRoller(){
     }
     G.el.appendChild(chip);
   });
+  if(tags.some(isDipped)){ const n=document.createElement('p'); n.className='plain'; n.innerHTML='Greyed tags were used in your last action, so they can\'t be used in the reaction right after it. <button class="btn sm ghost" type="button" id="dipOk">It\'s a different turn</button>'; w.appendChild(n); n.querySelector('button').onclick=()=>{ dipped=[]; renderRoller(); }; }
   w.appendChild(tagDiv);
   computePower();
 }
 
+function isDipped(t){ return rollMode==='reaction' && t.kind!=='status' && dipped.indexOf(t.id)>=0; }
 function cycleMod(t){
+  if(isDipped(t)){ toast('“'+t.label+'” was used in the action just before — it can\'t help the reaction too'); return; }
   const cur=rollMods[t.id];
   if(t.kind==='weak'){ // weakness: off -> hind -> off (it's a penalty)
     rollMods[t.id] = cur==='hind' ? undefined : 'hind';
@@ -4363,7 +4456,7 @@ function computePower(){
   $('powerNum').textContent=p;
   { const pd=$('powerNum').dataset; pd.botPower=p; pd.botMight=might; pd.botSit=sit; pd.botHelp=helpTags.reduce((a,h)=>a+(h.val||0),0);
     pd.botAg=agAction?(agAction.help.filter(x=>x.on).length-agAction.hind.filter(x=>x.on).length):0; pd.botMode=rollMode; }
-  $('powerNum')._val=p; syncMightMode();
+  $('powerNum')._val=p; syncMightMode(); syncTrade(p);
   const pn=$('powerNum'); if(pn._shown!==undefined && pn._shown!==p){ pn.classList.remove('bump'); void pn.offsetWidth; pn.classList.add('bump'); }
   pn._shown=p; pn.classList.toggle('pos',p>0); pn.classList.toggle('neg',p<0);
   const dp=$('dockPow'); if(dp){ dp.textContent=(p>0?'+':'')+p; dp.className=p>0?'pos':p<0?'neg':''; }
@@ -4382,6 +4475,11 @@ function mightConseq(m){ if(!m) return ''; const x=Math.abs(m)===6; return (m<0?
 function syncMightMode(){ const re=rollMode==='reaction', n=$('mightReact'); if(!n) return; n.style.display=re?'':'none';
   n.innerHTML=re?('In a reaction, Might <b>does not change your Power</b> — it changes the Consequences coming at you. '+(might?mightConseq(might):'Pick a level to see how.')):'';
   document.querySelectorAll('#mightSeg button').forEach(b=>{ const m=+b.dataset.m; b.firstElementChild.textContent=(re?-m:m)>0?'+'+Math.abs(m):m?'−'+Math.abs(m):'0'; }); }
+function syncTrade(p){ const w=$('tradeBox'); if(!w) return; w.style.display=rollMode==='reaction'?'none':'';
+  if(trade<0&&p>2 || trade>0&&p<2 || rollMode==='reaction') trade=0;
+  w.querySelectorAll('[data-tp]').forEach(b=>{ const v=+b.dataset.tp; b.classList.toggle('on',v===trade); b.disabled=v<0?p>2:v>0?p<2:false; });
+  $('tradeOut').textContent=trade?'Roll with '+(p+trade)+' Power; on a success spend '+Math.max(1,p-trade)+'.':'Roll and spend the same Power.'; }
+function setTrade(v){ trade=v; computePower(); }
 // ----- Might helper (gap #2): compare task Might vs the Might you bring → set the dial -----
 let mightCmp={task:null, you:null};
 const MIGHT_NAMES={1:'Origin',2:'Adventure',3:'Greatness'};
@@ -4403,9 +4501,10 @@ document.querySelectorAll('#mhYou button').forEach(b=>{ b.onclick=()=>{ mightCmp
 
 function rollDice(){
   if(+(document.body.dataset.act||3)!==3) actGo(3);
+  const _usedIds=availableTags().filter(t=>rollMods[t.id]&&t.kind!=='status').map(t=>t.id);
   const _invoked=availableTags().filter(t=>rollMods[t.id]).map(t=>(rollMods[t.id]==='help'?(burnId===t.id?'🔥 ':'+ '):'− ')+t.label);
-  const power=computePower();
   const reaction = rollMode==='reaction';
+  const tr=reaction?0:trade, power=computePower()+tr;   // Trade Power: roll with one more/less, spend one less/more (p.158)
   spend=null; $('spendBox').innerHTML='';
   const d1=$('die1'), d2=$('die2');
   d1.classList.add('rolling'); d2.classList.add('rolling');
@@ -4442,8 +4541,8 @@ function rollDice(){
       else if(total>=10){ big='10+ Success'; sub='No Consequences.'; }
       else if(total>=7){ big='7–9 Success & Consequences'; sub='You succeed, but take a hit too.'; }
       else { big='6− Consequences'; sub='The action fails and you take the hit.'; }
-      if(tier!=='lose'){ const sp=Math.max(1,power);
-        detail='<div class="sub"><b>'+sp+' Power</b> to spend on Effects'+(power<=0?' (Rule of Minimum One)':'')+'.</div>';
+      if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
+        detail='<div class="sub"><b>'+sp+' Power</b> to spend on Effects'+(power-2*tr<=0?' (Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
         if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck — accept Consequences for +1 Power</button></div>';
         openSpend(sp,false); }
     }
@@ -4476,7 +4575,7 @@ function rollDice(){
     if(dbl6) setTimeout(()=>celebrate($('outcomeBox')),60);
     const ocIc = {win: reaction?'shield':'trophy', mixed:'scale', lose:'triangle-alert'}[cls];
     bridge+='<button class="btn wide back-story" data-bot="back-to-story" onclick="showTab(\'journal\')">📜 Back to the story</button>';
-    $('outcomeBox').innerHTML = '<div class="outcome '+cls+crit+'" data-bot="roll-result" data-bot-d1="'+r1+'" data-bot-d2="'+r2+'" data-bot-power="'+power+'" data-bot-total="'+total+'" data-bot-tier="'+tier+'" data-bot-reaction="'+(reaction?'1':'')+'" data-bot-spend="'+(spend?spend.total:0)+'" data-bot-beyondluck="'+(hasQuintessence('Beyond Luck')?'1':'')+'" data-bot-burned="'+esc(_burnedId||'')+'"><div class="oc-ic">'+icoSVG(ocIc)+'</div><div class="big">'+big+'</div>'
+    $('outcomeBox').innerHTML = '<div class="outcome '+cls+crit+'" data-bot="roll-result" data-bot-d1="'+r1+'" data-bot-d2="'+r2+'" data-bot-power="'+power+'" data-bot-total="'+total+'" data-bot-tier="'+tier+'" data-bot-reaction="'+(reaction?'1':'')+'" data-bot-trade="'+tr+'" data-bot-spend="'+(spend?spend.total:0)+'" data-bot-beyondluck="'+(hasQuintessence('Beyond Luck')?'1':'')+'" data-bot-burned="'+esc(_burnedId||'')+'"><div class="oc-ic">'+icoSVG(ocIc)+'</div><div class="big">'+big+'</div>'
       + '<div class="sub">Rolled '+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' Power = <b>'+total+'</b></div>'
       + '<div class="sub">'+sub+'</div>'+detail+weakNote+blNote+agNote+burnNote+bridge+'</div>';
     rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero'});
@@ -4491,6 +4590,7 @@ function rollDice(){
     if(navigator.vibrate) navigator.vibrate(tier!=='lose'?20:[10,40,10]);
     const of=$('outcomeFlash'); if(of){ of.className='oc-flash '+cls+(crit||''); of.innerHTML='<div class="ocf-in"><div class="ocf-ic">'+icoSVG(ocIc)+'</div><div class="ocf-big">'+big+'</div><div class="ocf-sub">'+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' = '+total+'</div></div>';
       requestAnimationFrame(()=>of.classList.add('show')); clearTimeout(of._t); of._t=setTimeout(()=>of.classList.remove('show'), document.body.classList.contains('rm')?900:1500); }
+    dipped=reaction?[]:_usedIds; trade=0;
     rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; renderRoller();   // the next action starts fresh
     if(typeof tourOnRoll==='function') tourOnRoll(tier);
     if(typeof coachOnRoll==='function') coachOnRoll(tier);
@@ -4527,8 +4627,17 @@ function recoverTagById(id){
   const b=S.backpack.find(x=>x.id===id); if(b)b.scratched=false;
 }
 // ----- Status apply/reduce (rules-correct stacking) -----
-function giveStatusTier(name,tier,owner,target){
+// Polar statuses (p.170): opposites never sit together — the lower tier comes off the higher one.
+const POLAR=[['hot','cold'],['friendly','hostile'],['hidden','exposed'],['thawing','freezing'],['absolved','condemned'],['dispersed','agitated']];
+function isPolar(st,name){ const a=(st.name||'').trim().toLowerCase(), b=(name||'').trim().toLowerCase(); if(!a||!b||a===b) return false;
+  return (st.polar||'').trim().toLowerCase()===b || POLAR.some(p=>p[0]===a&&p[1]===b||p[1]===a&&p[0]===b); }
+function giveStatusTier(name,tier,owner,target,exact){
   owner=(owner==='foe')?'foe':'me'; target=(target||'').trim();
+  const opp=exact?null:S.statuses.find(s=>(s.owner||'me')===owner && (owner!=='foe' || (s.target||'').trim().toLowerCase()===target.toLowerCase()) && s.boxes.some(Boolean) && isPolar(s,name));
+  if(opp){ const was=opp.name, e=opp.boxes.lastIndexOf(true)+1;
+    if(tier<=e){ if(tier===e){ S.statuses.splice(S.statuses.indexOf(opp),1); renderStatuses(); save(); } else reduceStatusByAmt(opp,tier); }
+    else { opp.name=name; opp.polar=was; opp.boxes=[1,2,3,4,5,6].map(i=>i===tier-e); renderStatuses(); save(); }
+    toast(name+'-'+tier+' against '+was+'-'+e+': '+(tier===e?'they cancel out':tier<e?was+'-'+(opp.boxes.lastIndexOf(true)+1)+' is left':name+'-'+(tier-e)+' is left')); return; }
   // match an existing status with the same name AND owner AND (for foes) target, so your 'wounded'
   // and a foe's 'wounded' — and two different foes' — stay distinct.
   let st=S.statuses.find(s=>s.name.trim().toLowerCase()===name.trim().toLowerCase()
@@ -4733,14 +4842,14 @@ function drawSpForm(){
 // ----- Action / Reaction mode toggle -----
 document.querySelectorAll('#modeSeg button').forEach(b=>{
   b.onclick=()=>{
-    rollMode=b.dataset.mode;
+    rollMode=b.dataset.mode; if(rollMode==='reaction') dipped.forEach(id=>{ rollMods[id]=undefined; if(burnId===id) burnId=null; });
     document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.mode===rollMode));
     $('rollHead').textContent = rollMode==='reaction'?'🛡️ Roll a Reaction':'🎲 Roll an Action';
     $('rollBtn').textContent = rollMode==='reaction'?'🛡️ Roll Reaction':'🎲 Roll 2d6 + Power';
     $('rollHint').innerHTML = rollMode==='reaction'
       ? 'Defending: invoke only <b>reactive/passive</b> tags &amp; statuses (armour, alert, shielded, a counterspell…). <b>10+</b> spend Power+1 (min 2) on any Effect · <b>7–9</b> spend Power only to lessen (min 1) · <b>6−</b> take it as-is.'
       : 'Tap a tag to count it: helpful (+1), hindering (−1), off. Tap 🔥 to <b>burn</b> a helpful tag (+3, scratches it). Statuses: only your single highest helpful and hindering count.';
-    spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; computeMightCmp(); computePower(); updateRollDock();
+    spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; computeMightCmp(); renderRoller(); updateRollDock();
   };
 });
 
@@ -5443,7 +5552,7 @@ function journeyTrailSVG(max,cur){
 
 // ----- UI refresh R1: generated hero crest (initials on a shield, tinted by dominant theme Might) -----
 const CREST_COL={origin:['#2e5d52','#5f9886'],adventure:['#8a6418','#c39a3e'],greatness:['#5d2f70','#9a5fae'],any:['#4a5b54','#7fa99b']};
-function heroMight(h){ const c={origin:0,adventure:0,greatness:0}; (h.themes||[]).forEach(t=>{ const m=MIGHT_OF[t.type]; if(m in c) c[m]++; });
+function heroMight(h){ const c={origin:0,adventure:0,greatness:0}; (h.themes||[]).forEach(t=>{ const m=mightOf(t); if(m in c) c[m]++; });
   const order=['greatness','adventure','origin']; let best='any', n=0; order.forEach(k=>{ if(c[k]>n){ best=k; n=c[k]; } }); return best; }
 function heroInitials(h){ const w=(h.heroName||'').trim().split(/\s+/).filter(x=>/^[A-Za-z0-9]/.test(x)); if(!w.length) return '?';
   return (w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase(); }

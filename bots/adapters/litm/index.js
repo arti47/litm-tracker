@@ -82,7 +82,7 @@ module.exports = {
     // Journey
     "open-journey": { css: "#panel-track button[onclick='openJourney()']" }, "jr-dest": { css: "#jr_dest" }, "jr-max": { css: "#jr_max" }, "jr-add": { css: "#jr_addv" },
     // Development & Moment of Fulfillment
-    "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" }, "dv-nweak": { css: "#dv_nweak" }, "dv-nquest": { css: "#dv_nquest" },
+    "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-type": { css: "#dv_type" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" }, "dv-nweak": { css: "#dv_nweak" }, "dv-nquest": { css: "#dv_nquest" },
     "dv-addpt": { css: "#dv_addpt" }, "dv-pt": { css: "#dv_pt" }, "dv-addwk": { css: "#dv_addwk" }, "dv-wk": { css: "#dv_wk" },
     "dv-rsam": { css: "#dv_rsam" }, "dv-prom": { css: "#dv_prom" }, "dv-claim": { css: "#dv_claim" }, "mof-quint": { css: ".q-pick:not([disabled])" },
     "improve-full": { css: "[data-markimp]" }, "promise-5": { css: "#heroIdent [data-pr='5']" },

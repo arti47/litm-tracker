@@ -57,8 +57,8 @@ async function act(ctx, bot, intent, opts = {}) {
   if (!(await ctx.need(bot, "roll-mode", { where: { mode: reaction ? "reaction" : "action" } }, "Act:"))) return null;
 
   // Step 1 · invoke tags
-  const chips = await ctx.screen.all("roll-tag");
-  for (const id of bot.mem.recovered || []) if (!chips.some((c) => c.id === id)) { await bad(ctx, bot, "rest-recovers-tags", "rules", "A tag recovered by Rest at camp is still not invocable", id); } else await ok(ctx, bot, "rest-recovers-tags");
+  const allChips = await ctx.screen.all("roll-tag"), chips = allChips.filter((c) => c.dipped !== "1");   // used in the action just before: not usable in this reaction (p.162)
+  for (const id of bot.mem.recovered || []) if (!allChips.some((c) => c.id === id)) { await bad(ctx, bot, "rest-recovers-tags", "rules", "A tag recovered by Rest at camp is still not invocable", id); } else await ok(ctx, bot, "rest-recovers-tags");
   bot.mem.recovered = null;
   if (!chips.length) await ctx.find("note", "The ACT flow shows no tags to invoke", "", bot);
   let pool = r.shuffle(chips.filter((c) => c.foe !== "1")).slice(0, r.int(1, Math.min(3, chips.length || 1)));

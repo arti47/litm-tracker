@@ -606,6 +606,76 @@
       "summary": "A scratched story tag is removed.",
       "marker": "a scratched story tag is gone",
       "status": "implemented"
+    },
+    {
+      "id": "sojourn",
+      "source": "Core Book Vol. I — p.181",
+      "summary": "A sojourn (days/weeks/months): Reflect gives a whole improvement, Camp Actions get +1/+2/+3 Power, Rest can heal graver harm.",
+      "marker": "function sojNote",
+      "status": "implemented"
+    },
+    {
+      "id": "reflect-fellowship",
+      "source": "Core Book Vol. I — p.181",
+      "summary": "Reflect may mark Improve on the Fellowship theme.",
+      "marker": "S.themes[idx]; if(!th || campFull() || campCtx.reflected",
+      "status": "implemented"
+    },
+    {
+      "id": "evolve-trade",
+      "source": "Core Book Vol. I — p.190",
+      "summary": "Evolving needs a new type or Might; extra parts may be traded for improvements.",
+      "marker": "An evolved theme needs a new type or a new Might",
+      "status": "implemented"
+    },
+    {
+      "id": "expand-theme",
+      "source": "Core Book Vol. I — p.190",
+      "summary": "Instead of evolving, expand: replace another theme and reset the Milestones with a new Quest.",
+      "marker": "expandOf",
+      "status": "implemented"
+    },
+    {
+      "id": "no-double-dip",
+      "source": "Core Book Vol. I — p.162",
+      "summary": "Tags used in an action can't be used in the reaction right after it.",
+      "marker": "function isDipped",
+      "status": "implemented"
+    },
+    {
+      "id": "trade-power",
+      "source": "Core Book Vol. I — p.158",
+      "summary": "Throw caution to the wind / Hedge your risks before a Detailed action.",
+      "marker": "function syncTrade",
+      "status": "implemented"
+    },
+    {
+      "id": "sacrifice",
+      "source": "Core Book Vol. I — p.159",
+      "summary": "Making a Sacrifice: 2d6 without Power at a Painful, Scarring or Grave price.",
+      "marker": "function openSacrifice",
+      "status": "implemented"
+    },
+    {
+      "id": "solo-backpack",
+      "source": "Core Book Vol. I — p.139",
+      "summary": "One Hero alone may start with three backpack tags.",
+      "marker": "_bpMore",
+      "status": "implemented"
+    },
+    {
+      "id": "polar-statuses",
+      "source": "Core Book Vol. I — p.170",
+      "summary": "Opposite statuses cancel: the lower tier comes off the higher.",
+      "marker": "function isPolar",
+      "status": "implemented"
+    },
+    {
+      "id": "title-is-power-tag",
+      "source": "Core Book Vol. I — pp.77, 192",
+      "summary": "The title counts as one of a theme's three power tags when counting extras.",
+      "marker": "keep=3-((th.title||'').trim()?1:0)",
+      "status": "implemented"
     }
   ]
 }

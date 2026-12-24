@@ -20,7 +20,7 @@ rule-correct **2d6 + Power** dice roller.
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### ⚖️ Rules check
-> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: the 8 mismatches are fixed in v94; 8 rules the app lacks are listed there and wait for the owner).
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95).
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6157 lines / ~1746 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6274 lines / ~1765 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v94` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v95` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -289,10 +289,10 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   backpack:[{text,type:'story'|'hindering',scratched}],
   themes:[{type,title,power:[{text,scratched}],weak:[{text}],quest,improve,abandon,milestone,
            special(free-text notes),specials:[{name,desc}],
-           nascent?(Improve marks left that give a power tag, 2→0),grow?(power tags owed)}] ×4 (variable),
+           nascent?(Improve marks left that give a power tag, 2→0),grow?(power tags owed),owedImp?(improvements owed),might?(own Might, overrides the type's)}] ×4 (variable),
   fellowship:{…same shape as a theme…},
   relationships:[{name,tag,scratched}],
-  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
+  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target,polar?(name of its opposite)}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
   progress:[{name,goal,cur,max,boxes}],   // Limit 1–6 (older saves keep up to 10); boxes stack like a status, cur = highest marked; complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
@@ -1037,6 +1037,17 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Missing Vol. I rules added (2026-12-24, v95) ✅ (owner: "Fix all")
+- **Sojourn** (p.181): Camp / Sojourn switch + Days / Weeks / Months (`campCtx.soj` 0–3). Reflect → a whole improvement (`owedImp`, `openDev(th,'improve',cb,{free:true})`; the
+  Improve track is untouched), Camp Action Power +1/+2/+3 (rolled ones pre-set Situational). **Reflect on the Fellowship** is in the list (`value="fel"`).
+- **Evolve** (p.190): needs a new type or Might (`th.might`, read through `mightOf(th)`; changing the type on the sheet clears it); tick extra parts to trade for improvements
+  ("Choose an improvement" stays on the card until taken); **Expand it instead** replaces another theme (`expandOf`, `expandQuest`).
+- **Extras count the title** as one of the three power tags (`tradeableParts`, pp.77, 192) — replacing used to give one Promise too few.
+- **No double dipping** (p.162): `dipped` = tags of the last action, greyed in a reaction; *It's a different turn* clears it. Statuses are not affected.
+- **Trade Power** (p.158): fold on step 3 (`#tradeBox`, Full mode, `trade` −1/0/+1). **Sacrifice** (p.159): ☰ → Make a Sacrifice (`openSacrifice`/`renderSac`, `SAC`), pays the price on the sheet.
+- **Polar statuses** (p.170): `POLAR` pairs + each status's own *opposite* field (`st.polar`, Full mode); `giveStatusTier` cancels them (`exact` skips it).
+- **Playing alone** (p.139): the wizard's Backpack step takes three tags (on by default in Solo Play). `#devOverlay`/`#specialOverlay` now open above the Camp sheet. `.plain` text is readable in dark mode.
+
 ### My books — private book pack (2026-12-24) ✅ (data only — no rule changes)
 Owner: "Add everything to app". The repo and site are public, so the full book text is **not** published: it lives in one file, **`mist-books.json`**
 (`_litm:'books'`), that the owner imports once per device: ☰ → *Data & sharing* → **My books (private file)** (`#booksOverlay`, `openBooks`/`drawBooks`/
@@ -1245,7 +1256,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **83 entries** (76 implemented / 2 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **93 entries** (86 implemented / 2 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook

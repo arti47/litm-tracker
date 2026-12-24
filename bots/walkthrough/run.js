@@ -366,7 +366,7 @@ async function main() {
     do: "Gerrin finds the stag — a Quest milestone for Devoted to Family. Mark Milestone to 3: the theme evolves. Rename it “Keeper of Father’s Hunt”, then ✨ Evolve.",
     why: "After the third Milestone the theme evolves (tags and Special Improvements carry over) and you mark Promise once.", ref: "Core Book · Evolving a Theme (p.190)",
     story: "The white stag stands in the Hollow, unafraid — just as his father described." },
-    async () => { const th = await themeR("Devoted to Family"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="milestone"][data-bot-i="3"]`); await fill("#dv_title", "Keeper of Father’s Hunt"); await tap("#dv_evolve");
+    async () => { const th = await themeR("Devoted to Family"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="milestone"][data-bot-i="3"]`); await fill("#dv_title", "Keeper of Father’s Hunt"); await page.selectOption("#dv_type", "Duty"); await tap("#dv_evolve");
       const h1 = await heroR(); return [ok("Promise +1", +h1.promise === +h0.promise + 1, `${h0.promise} → ${h1.promise}`)]; });
   await step({ title: "Abandon: the theme is replaced", hl: "#devBody",
     do: "Gerrin lowers his bow and lets the stag go — betraying Spirited Youth’s Quest. Mark Abandon to 3. Its extra parts are listed; name the new theme “Quiet Wisdom”, write its weakness and Quest, ♻ Replace.",

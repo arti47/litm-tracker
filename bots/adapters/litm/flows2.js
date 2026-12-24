@@ -121,6 +121,7 @@ async function resolveDev(ctx, bot, th0) {
   const h0 = await hero(ctx);
   if (await ctx.screen.has("dv-evolve")) {
     await ctx.screen.type("dv-title", (th0.title || "Theme") + " Reborn");
+    await ctx.screen.choose("dv-type", th0.type === "Past" ? "Destiny" : "Past");   // an evolved theme needs a new type or Might (p.190)
     await ctx.need(bot, "dv-evolve", null, "Milestone: evolve");
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
     if (ref.num(h.promise) !== ref.num(h0.promise) + 1) { await bad(ctx, bot, "milestone-evolve", "rules", `Evolving a theme marks Promise once (p.190): ${h0.promise} → ${h.promise}`, ""); } else await ok(ctx, bot, "milestone-evolve");

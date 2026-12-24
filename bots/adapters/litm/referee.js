@@ -65,7 +65,7 @@ function outcome(r) {
   if (r.tier !== tier) out.push(rules(`Rolled ${d1}+${d2} with Power ${pw}: the app says ${r.tier}, the rules say ${tier}`));
   const reaction = !!r.reaction;
   const spend = reaction ? (tier === "win" ? Math.max(2, pw + 1) : tier === "mixed" ? Math.max(1, pw) : 0)
-                         : (tier === "lose" ? 0 : Math.max(1, pw));
+                         : (tier === "lose" ? 0 : Math.max(1, pw - 2 * (num(r.trade) || 0)));   // Trade Power (p.158)
   if (num(r.spend) !== spend) out.push(rules(`${reaction ? "Reaction" : "Action"} ${tier} with Power ${pw}: the app offers ${r.spend} Power to spend, the rules give ${spend}`));
   return out;
 }
@@ -159,7 +159,7 @@ function profile(pb) {
 
 // ---------- Development (Core Book p.186–193) ----------
 // Replace: Promise once + one per power tag beyond 3, weakness beyond 1, Special Improvement.
-const replacePromise = (th) => 1 + Math.max(0, num(th.power) - 3) + Math.max(0, num(th.weak) - 1) + num(th.specials);
+const replacePromise = (th) => 1 + Math.max(0, num(th.power) + ((th.title || "").trim() ? 1 : 0) - 3) + Math.max(0, num(th.weak) - 1) + num(th.specials);
 // Moment of Fulfillment: Promise resets carrying the overflow; Fulfillments +1.
 function fulfillment(before, after) {
   const out = [];

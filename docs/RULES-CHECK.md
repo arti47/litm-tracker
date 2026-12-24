@@ -1,7 +1,7 @@
 # Rules check — app vs Core Book Vol. I
 
 Done 2026-12-24: pp. 72–79 and 138–195 and the glossary (231–233), read against `_build/base.html`. **A** and **R** items were confirmed by running the app
-or reading the code. The A items describe the app before the fix. R items need the owner's go-ahead.
+or reading the code. Both lists describe the app before the fixes.
 
 ## A. The app did something the book says otherwise — all fixed 2026-12-24 (v94)
 - [x] **A1 Might in reactions** (p. 175) — Imperiled/Favored must not change a reaction's Power; the *Consequences* go up/down by 3 tiers or 1 tag (6 tiers / 3 tags when extreme). The app adds ±3/±6 to the reaction.
@@ -12,16 +12,17 @@ or reading the code. The A items describe the app before the fix. R items need t
 - [x] **A6 Fellowship improvement → Promise** (p. 187) — not allowed for the Fellowship theme. The app offers it.
 - [x] **A7 Fellowship Special Improvements** (p. 141) — it has its own five. The app shows the Companion type's list.
 - [x] **A8 Scratched story tags** (p. 76) — they are removed. The backpack keeps them and Spend → Recover can bring them back.
+- [x] **A9 The title is a power tag** (pp. 77, 192) — extras are counted beyond three *including the title*. The app counted beyond three besides it, giving one Promise too few on a replacement (found and fixed in v95).
 
-## R. In the book, missing from the app
-- [ ] **R1 Sojourn** (p. 181) — long stay: Reflect gives a whole improvement; Camp Actions get +1 / +2 / +3 Power (days / weeks / months); Rest also heals grave injuries.
-- [ ] **R2 Reflect on the Fellowship theme** (p. 181) — only the Hero's themes are offered.
-- [ ] **R3 Evolving a theme** (p. 190) — trade extra tags / Special Improvements for improvements (optional); type or Might must change; or *expand* instead.
-- [ ] **R4 No double dipping** (p. 162) — tags used in an action can't be used in the reaction right after it. No reminder.
-- [ ] **R5 Trade Power** (p. 158) — Throw caution to the wind / Hedge your risks.
-- [ ] **R6 Making a Sacrifice** (p. 159) — Painful / Scarring / Grave roll without Power.
-- [ ] **R7 Playing alone** (p. 139) — the book suggests three starting backpack tags, or a companion.
-- [ ] **R8 Polar statuses** (p. 170) — opposites cancel out; by hand for now.
+## R. In the book, was missing from the app — all added 2026-12-24 (v95)
+- [x] **R1 Sojourn** (p. 181) — long stay: Reflect gives a whole improvement; Camp Actions get +1 / +2 / +3 Power (days / weeks / months); Rest also heals grave injuries.
+- [x] **R2 Reflect on the Fellowship theme** (p. 181) — only the Hero's themes are offered.
+- [x] **R3 Evolving a theme** (p. 190) — trade extra tags / Special Improvements for improvements (optional); type or Might must change; or *expand* instead.
+- [x] **R4 No double dipping** (p. 162) — tags used in an action can't be used in the reaction right after it. No reminder.
+- [x] **R5 Trade Power** (p. 158) — Throw caution to the wind / Hedge your risks.
+- [x] **R6 Making a Sacrifice** (p. 159) — Painful / Scarring / Grave roll without Power.
+- [x] **R7 Playing alone** (p. 139) — the book suggests three starting backpack tags, or a companion.
+- [x] **R8 Polar statuses** (p. 170) — opposites cancel out; by hand for now.
 
 ## Matches the book
 Power counting · highest helpful / hindering status · burn +3, one tag, not single-use · outcome tiers, double 6, double 1 · Rule of Minimum One · reaction

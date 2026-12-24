@@ -406,12 +406,16 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   }
 
   // ---------- Step: general store ----------
+  // One Hero with no Fellowship: the book suggests three starting backpack tags instead of one (p.139)
+  function alone(){ if(draft._alone===undefined){ try{ draft._alone=localStorage.getItem('litm-solo')==='1'; }catch(e){ draft._alone=false; } } return !!draft._alone; }
   function renderStore(){
     document.getElementById('wzTitle').textContent='General Store';
     setFoot(true,true);
     const gs=D.generalStore||{};
     let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Every Hero begins with one <b>story tag</b> in their backpack — a packed item, asset, or prepared advantage. Pick or type one (add more later on the sheet).</p>`;
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Your starting tag</span><input id="wz_bp" placeholder="e.g. hunting bow"></label></div>`;
+    html+=`<div class="wz-card"><label class="wz-fld"><span>Your starting tag</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
+      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} tag</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
+      +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I'm playing one Hero alone: start with three tags</label></div>`;
     if(draft._storeSug&&draft._storeSug.length){
       html+=`<div class="wz-card"><div class="wz-fld"><span>Suggested by your trope</span><div class="chips" id="wz_sug">`+
         draft._storeSug.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')+`</div></div></div>`;
@@ -422,7 +426,11 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     });
     $b().innerHTML=html;
     const bp=document.getElementById('wz_bp'); bp.value=draft._backpack||''; bp.oninput=()=>draft._backpack=bp.value;
-    $b().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ draft._backpack=b.dataset.s; bp.value=b.dataset.s; });
+    const more=draft._bpMore||(draft._bpMore=['','']); $b().querySelectorAll('[data-bpm]').forEach(i=>{ i.value=more[+i.dataset.bpm]||''; i.oninput=()=>more[+i.dataset.bpm]=i.value; });
+    document.getElementById('wz_alone').onchange=e=>{ draft._alone=e.target.checked; renderStore(); };
+    $b().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const v=b.dataset.s;   // alone: a tap fills the next empty tag, the last one after that
+      if(alone() && (draft._backpack||'').trim()){ const n=!(more[0]||'').trim()?0:1; more[n]=v; $b().querySelector('[data-bpm="'+n+'"]').value=v; }
+      else { draft._backpack=v; bp.value=v; } });
   }
 
   // ---------- Step: fellowship ----------
@@ -542,7 +550,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     hero.themes=(draft.themes||[]).map(th=>normTheme(th));
     while(hero.themes.length<4) hero.themes.push(emptyTheme());
     // backpack
-    hero.backpack=[{id:uid(),text:draft._backpack||'',type:'story',scratched:false}];
+    hero.backpack=(alone()?[draft._backpack,...(draft._bpMore||[])]:[draft._backpack]).filter((x,i)=>i===0||(x||'').trim()).map(x=>({id:uid(),text:x||'',type:'story',scratched:false}));
     // fellowship — use the player's chosen tags (fall back to the kit's first few if none picked)
     if(draft._fellowKit!=null && (D.fellowshipKits||[])[draft._fellowKit]){
       const k=D.fellowshipKits[draft._fellowKit];
