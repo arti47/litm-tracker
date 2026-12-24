@@ -1,17 +1,17 @@
 # Rules check — app vs Core Book Vol. I
 
 Done 2026-12-24: pp. 72–79 and 138–195 and the glossary (231–233), read against `_build/base.html`. **A** and **R** items were confirmed by running the app
-or reading the code. Nothing below has been changed yet: rule changes need the owner's go-ahead (tick when done).
+or reading the code. The A items describe the app before the fix. R items need the owner's go-ahead.
 
-## A. The app does something the book says otherwise
-- [ ] **A1 Might in reactions** (p. 175) — Imperiled/Favored must not change a reaction's Power; the *Consequences* go up/down by 3 tiers or 1 tag (6 tiers / 3 tags when extreme). The app adds ±3/±6 to the reaction.
-- [ ] **A2 Ally help can burn** (p. 158) — a helping tag can't be burned. The app's help value cycles to 🔥 +3, on any number of allies. (Exception: in a group roll one Hero may burn one tag.)
-- [ ] **A3 Progress adds up** (pp. 155, 167–169) — progress is a status, so it stacks: 2 on top of 2 = 3. The app makes it 4. Limits run 1–6; the app allows 2–10.
-- [ ] **A4 Nascent theme** (p. 192) — it starts with a title tag, **a weakness tag and a Quest**, and its next **two** Improve marks each give a power tag at once. The app makes the title only (its text calls that the "only tag") and waits for 3 marks.
-- [ ] **A5 Reflect and Rest once each per camp** (p. 180) — the app lets you repeat them.
-- [ ] **A6 Fellowship improvement → Promise** (p. 187) — not allowed for the Fellowship theme. The app offers it.
-- [ ] **A7 Fellowship Special Improvements** (p. 141) — it has its own five. The app shows the Companion type's list.
-- [ ] **A8 Scratched story tags** (p. 76) — they are removed. The backpack keeps them and Spend → Recover can bring them back.
+## A. The app did something the book says otherwise — all fixed 2026-12-24 (v94)
+- [x] **A1 Might in reactions** (p. 175) — Imperiled/Favored must not change a reaction's Power; the *Consequences* go up/down by 3 tiers or 1 tag (6 tiers / 3 tags when extreme). The app adds ±3/±6 to the reaction.
+- [x] **A2 Ally help can burn** (p. 158) — a helping tag can't be burned. The app's help value cycles to 🔥 +3, on any number of allies. (Exception: in a group roll one Hero may burn one tag.)
+- [x] **A3 Progress adds up** (pp. 155, 167–169) — progress is a status, so it stacks: 2 on top of 2 = 3. The app makes it 4. Limits run 1–6; the app allows 2–10.
+- [x] **A4 Nascent theme** (p. 192) — it starts with a title tag, **a weakness tag and a Quest**, and its next **two** Improve marks each give a power tag at once. The app makes the title only (its text calls that the "only tag") and waits for 3 marks.
+- [x] **A5 Reflect and Rest once each per camp** (p. 180) — the app lets you repeat them.
+- [x] **A6 Fellowship improvement → Promise** (p. 187) — not allowed for the Fellowship theme. The app offers it.
+- [x] **A7 Fellowship Special Improvements** (p. 141) — it has its own five. The app shows the Companion type's list.
+- [x] **A8 Scratched story tags** (p. 76) — they are removed. The backpack keeps them and Spend → Recover can bring them back.
 
 ## R. In the book, missing from the app
 - [ ] **R1 Sojourn** (p. 181) — long stay: Reflect gives a whole improvement; Camp Actions get +1 / +2 / +3 Power (days / weeks / months); Rest also heals grave injuries.

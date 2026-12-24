@@ -128,12 +128,14 @@ async function resolveDev(ctx, bot, th0) {
   } else if (await ctx.screen.has("dv-replace")) {
     const want = ref.replacePromise(th0);
     await ctx.screen.type("dv-ntitle", "Unlikely Mercy");
+    await ctx.screen.type("dv-nweak", "Easily discouraged");
+    await ctx.screen.type("dv-nquest", "Learn who I am without a blade.");
     await ctx.need(bot, "dv-replace", null, "Abandon: replace");
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
     if (ref.num(h.promise) !== ref.num(h0.promise) + want)
       await bad(ctx, bot, "abandon-replace", "rules", `Replacing a theme (${th0.power} power, ${th0.weak} weakness, ${th0.specials} Special) marks ${want} Promise (p.192–193): ${h0.promise} → ${h.promise}`, "");
     else await ok(ctx, bot, "abandon-replace");
-    if (t && (ref.num(t.power) !== 0 || t.title !== "Unlikely Mercy")) { await bad(ctx, bot, "abandon-replace", "rules", "The replacement theme should be nascent — only its new title tag", `power ${t.power}, title ${t.title}`); } else await ok(ctx, bot, "abandon-replace");
+    if (t && (ref.num(t.power) !== 0 || t.title !== "Unlikely Mercy" || ref.num(t.weak) !== 1 || !t.quest || ref.num(t.nascent) !== 2)) { await bad(ctx, bot, "abandon-replace", "rules", "The replacement theme should be nascent — title tag, one weakness, a Quest, and two Improve marks that each give a power tag (p.192)", `power ${t.power}, weak ${t.weak}, quest ${t.quest}, nascent ${t.nascent}`); } else await ok(ctx, bot, "abandon-replace");
   } else if (await ctx.screen.has("dv-addpt")) {
     const opt = bot.rng.pick(["addpt", "addwk", "rsam", "prom"]);
     if (opt === "addpt") await ctx.screen.type("dv-pt", "Nose for gold");
@@ -177,7 +179,9 @@ async function checkImprove(ctx, bot, before, weakBy) {
   for (const [id, n] of Object.entries(weakBy)) {
     const b = before.find((t) => t.id === id), a = after.find((t) => t.id === id);
     if (!b || !a) continue;
-    const want = Math.min(3, ref.num(b.improve) + n);
+    const grow = Math.min(n, ref.num(b.nascent) || 0);   // a nascent theme turns its next two marks into power tags (p.192)
+    if (ref.num(a.grow) !== (ref.num(b.grow) || 0) + grow) { await bad(ctx, bot, "abandon-replace", "rules", `A nascent theme's Improve mark should give a power tag (p.192): ${b.title}`, `owed ${b.grow} → ${a.grow}`); }
+    const want = Math.min(3, ref.num(b.improve) + n - grow);
     if (ref.num(a.improve) !== want) { await bad(ctx, bot, "weakness-marks-improve", "rules", `Invoking ${n} weakness tag(s) of "${b.title}" should mark Improve ${b.improve} → ${want} (p.186), shows ${a.improve}`, ""); } else await ok(ctx, bot, "weakness-marks-improve");
     const btn = `#outcomeBox [data-markimp="${id}"]`;   // this theme's own button (two themes can fill on one roll)
     if (want === 3 && ref.num(b.improve) < 3 && (await ctx.page.$(btn))) {

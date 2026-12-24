@@ -144,6 +144,9 @@ module.exports = {
     // Reactions: 10+ spends Power + 1 (at least 2); 7–9 spends Power only to lessen (at least 1).
     edge("reaction-10-min-2", "outcome-tiers", [5, 5], { reaction: true }, { power: 0, tier: "win" }),
     edge("reaction-10-plus-1", "outcome-tiers", [4, 5], { reaction: true, tags: [["Stealthy step", "help"], ["Keen senses", "help"]] }, { power: 2, tier: "win" }),
+    // Might never changes a reaction's Power (p. 175).
+    edge("reaction-imperiled", "power-count", [5, 5], { reaction: true, might: -6 }, { power: 0, tier: "win" }),
+    edge("reaction-favored", "power-count", [3, 3], { reaction: true, might: 3 }, { power: 0, tier: "lose" }),
     { id: "reaction-7-9-lessen-only", rule: "reaction-lessen-only", kind: "edge", dice: [[6, 3], [6, 4]],
       run: async (u) => { const r = await act(u, { reaction: true, dice: [3, 4] }); const sp = await u.read("spend"); const tiles = (await u.all("spend-effect")).map((t) => t.e); return { ...r, lessen: sp && sp.lessen, tiles }; },
       expect: (r) => [...judge(r, { power: 0, tier: "mixed" }), ...(r.lessen !== "1" ? ["a 7–9 reaction's Spend panel is not lessen-only"] : []), ...r.tiles.filter((t) => !/^ls/.test(t)).map((t) => `a 7–9 reaction offers "${t}" — only lessening is allowed`)] },

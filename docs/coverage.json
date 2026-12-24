@@ -550,6 +550,62 @@
       "summary": "A Challenge enters with its own statuses totalling CR tiers (defences/edge that weaken Hero actions); its Limits are overcome by stacking statuses.",
       "marker": "function pbSts",
       "status": "implemented"
+    },
+    {
+      "id": "reaction-might",
+      "source": "Core Book Vol. I — p.175",
+      "summary": "Might changes the Consequences of a reaction (3 tiers / 1 tag per level), never its Power.",
+      "marker": "function mightConseq",
+      "status": "implemented"
+    },
+    {
+      "id": "help-no-burn",
+      "source": "Core Book Vol. I — p.158",
+      "summary": "A helping Hero's tag counts +1 (or −1) and can't be burned.",
+      "marker": "A helping tag can't be burned.",
+      "status": "implemented"
+    },
+    {
+      "id": "progress-stacks",
+      "source": "Core Book Vol. I — pp.155, 167, 169",
+      "summary": "Progress is a status toward a Limit of 1–6 and stacks like one.",
+      "marker": "function progBoxes",
+      "status": "implemented"
+    },
+    {
+      "id": "nascent-theme",
+      "source": "Core Book Vol. I — p.192",
+      "summary": "A replaced theme starts with title, weakness and Quest; its next two Improve marks each give a power tag.",
+      "marker": "function nascentLeft",
+      "status": "implemented"
+    },
+    {
+      "id": "camp-once-each",
+      "source": "Core Book Vol. I — p.180",
+      "summary": "Rest and Reflect can each be chosen once per camp.",
+      "marker": "campCtx.reflected",
+      "status": "implemented"
+    },
+    {
+      "id": "fellowship-no-promise",
+      "source": "Core Book Vol. I — p.187",
+      "summary": "Fellowship improvements can't mark Promise.",
+      "marker": "The Fellowship\\'s improvements can\\'t mark Promise",
+      "status": "implemented"
+    },
+    {
+      "id": "fellowship-specials",
+      "source": "Core Book Vol. I — p.141",
+      "summary": "The Fellowship theme has its own five Special Improvements.",
+      "marker": "Campfire Stories",
+      "status": "implemented"
+    },
+    {
+      "id": "scratched-story-tag-gone",
+      "source": "Core Book Vol. I — p.76",
+      "summary": "A scratched story tag is removed.",
+      "marker": "a scratched story tag is gone",
+      "status": "implemented"
     }
   ]
 }

@@ -51,6 +51,8 @@ module.exports = {
     { id: "camp-half-rounds-down", rule: "camp-action-half", file: "index.html", find: "const n=Math.ceil(p/2), what=campActText()", replace: "const n=Math.floor(p/2), what=campActText()" },
     { id: "reaction-no-plus-one", rule: "outcome-tiers", file: "index.html", find: "const sp=Math.max(2,power+1);", replace: "const sp=Math.max(2,power);", modes: ["table"] },
     { id: "weakness-no-improve", rule: "weakness-marks-improve", file: "index.html", find: "th.improve=Math.min(3,was+1);", replace: "th.improve=Math.min(3,was);" },
+    { id: "might-in-reactions", rule: "power-count", file: "index.html", find: "(rollMode==='reaction'?0:might)", replace: "might", modes: ["table"] },
+    { id: "nascent-ignored", rule: "abandon-replace", file: "index.html", find: "fresh.nascent=2;", replace: "" },
     { id: "evolve-no-promise", rule: "milestone-evolve", file: "index.html", find: "th.milestone=0; markPromise(1);", replace: "th.milestone=0; markPromise(0);" },
   ],
 
@@ -80,7 +82,7 @@ module.exports = {
     // Journey
     "open-journey": { css: "#panel-track button[onclick='openJourney()']" }, "jr-dest": { css: "#jr_dest" }, "jr-max": { css: "#jr_max" }, "jr-add": { css: "#jr_addv" },
     // Development & Moment of Fulfillment
-    "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" },
+    "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" }, "dv-nweak": { css: "#dv_nweak" }, "dv-nquest": { css: "#dv_nquest" },
     "dv-addpt": { css: "#dv_addpt" }, "dv-pt": { css: "#dv_pt" }, "dv-addwk": { css: "#dv_addwk" }, "dv-wk": { css: "#dv_wk" },
     "dv-rsam": { css: "#dv_rsam" }, "dv-prom": { css: "#dv_prom" }, "dv-claim": { css: "#dv_claim" }, "mof-quint": { css: ".q-pick:not([disabled])" },
     "improve-full": { css: "[data-markimp]" }, "promise-5": { css: "#heroIdent [data-pr='5']" },

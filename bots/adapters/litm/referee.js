@@ -37,7 +37,8 @@ function expectedPower(chips, r) {
     else if (c.sel === "help") p += c.burn ? 3 : 1;
     else p -= 1;
   }
-  return p + hiHelp - hiHind + (num(r.might) || 0) + (num(r.sit) || 0) + (num(r.help) || 0) + (num(r.ag) || 0);
+  // Might never changes a reaction's Power (p.175)
+  return p + hiHelp - hiHind + (r.mode === "reaction" ? 0 : num(r.might) || 0) + (num(r.sit) || 0) + (num(r.help) || 0) + (num(r.ag) || 0);
 }
 function power(chips, r) {
   if (!r) return [];

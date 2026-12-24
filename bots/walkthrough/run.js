@@ -369,9 +369,9 @@ async function main() {
     async () => { const th = await themeR("Devoted to Family"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="milestone"][data-bot-i="3"]`); await fill("#dv_title", "Keeper of Father’s Hunt"); await tap("#dv_evolve");
       const h1 = await heroR(); return [ok("Promise +1", +h1.promise === +h0.promise + 1, `${h0.promise} → ${h1.promise}`)]; });
   await step({ title: "Abandon: the theme is replaced", hl: "#devBody",
-    do: "Gerrin lowers his bow and lets the stag go — betraying Spirited Youth’s Quest. Mark Abandon to 3. Its extra parts are listed; name the new theme “Quiet Wisdom”, ♻ Replace.",
-    why: "Replacing a theme marks Promise once, plus once per power tag beyond the third, weakness beyond the first and Special Improvement. The new theme is nascent: only its title tag.", ref: "Core Book · Replacing a Theme (p.192–193)" },
-    async () => { const th = await themeR("Spirited Youth"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="abandon"][data-bot-i="3"]`); await fill("#dv_ntitle", "Quiet Wisdom"); await tap("#dv_replace");
+    do: "Gerrin lowers his bow and lets the stag go — betraying Spirited Youth’s Quest. Mark Abandon to 3. Its extra parts are listed; name the new theme “Quiet Wisdom”, write its weakness and Quest, ♻ Replace.",
+    why: "Replacing a theme marks Promise once, plus once per power tag beyond the third, weakness beyond the first and Special Improvement. The new theme is nascent: a title tag, a weakness and a Quest; its next two Improve marks each give a power tag.", ref: "Core Book · Replacing a Theme (p.192–193)" },
+    async () => { const th = await themeR("Spirited Youth"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="abandon"][data-bot-i="3"]`); await fill("#dv_ntitle", "Quiet Wisdom"); await fill("#dv_nweak", "Slow to act"); await fill("#dv_nquest", "Listen before I loose."); await tap("#dv_replace");
       const h1 = await heroR(); const want = ref.replacePromise(th); const t = await themeR(th.id); return [ok(`Promise +${want}`, +h1.promise === +h0.promise + want, `${h0.promise} → ${h1.promise}`), ok("nascent theme: title only", t && t.power === "0" && t.title === "Quiet Wisdom")]; });
   await step({ title: "Moment of Fulfillment", hl: "#devBody",
     do: "Promise reaches 5 (tap the last star). The Moment of Fulfillment offers six choices; pick Gain a Quintessence → Beyond Luck, then Claim.",

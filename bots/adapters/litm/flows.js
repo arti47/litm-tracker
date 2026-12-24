@@ -132,6 +132,7 @@ async function spendPower(ctx, bot) {
     const mine = own(sts).filter((s) => ref.num(s.tier) > 0 && s.name);
     const lessen = sp.lessen === "1";   // a 7–9 reaction may only lessen the Consequences
     const e = lessen ? r.weighted([["lsin", 4], ["lskeep", 1], ["lstag", left >= 2 ? 1 : 0], ["lsloss", left >= 2 ? 1 : 0]])[0]
+      : !bot.mem.stacked && mine.some((m) => ref.tierOf(m.boxes) >= 1 && ref.tierOf(m.boxes) <= left) ? "status"   // stack onto a marked box at the first chance
       : r.weighted([["status", 4], ["detail", 2], ["feat", 1], ["bag", left >= 2 ? 2 : 0.5], ["reduce", mine.length ? 3 : 0], ["lsin", sp.reaction === "1" ? 2 : 0]])[0];
     if (lessen) {
       const tiles = (await ctx.screen.all("spend-effect")).map((t) => t.e);
@@ -159,8 +160,9 @@ async function spendPower(ctx, bot) {
       await report(ctx, bot, ref.spendLeft(label, left, ref.effectCost(e, { tier }), (await ctx.screen.read("spend")).left), "effect-costs");
     } else if (e === "status") {
       // Half the time stack onto a status the hero already has (same name: spill right, p.168).
-      const onto = mine.length && r.chance(0.5) ? r.pick(mine) : null;   // stacking: a tier at or below the current one spills right
-      const name = onto ? onto.name.trim().toLowerCase() : r.pick(STATUSES), tier = r.int(1, Math.min(left, onto ? Math.max(1, ref.tierOf(onto.boxes)) : 3));
+      const fit = bot.mem.stacked ? null : mine.find((m) => ref.tierOf(m.boxes) >= 1 && ref.tierOf(m.boxes) <= left), first = !!fit; if (first) bot.mem.stacked = true;   // each bot stacks onto a marked box at least once
+      const onto = fit || (mine.length && r.chance(0.5) ? r.pick(mine) : null);   // stacking: a tier at or below the current one spills right
+      const name = onto ? onto.name.trim().toLowerCase() : r.pick(STATUSES), tier = first && ref.tierOf(onto.boxes) >= 1 && ref.tierOf(onto.boxes) <= left ? ref.tierOf(onto.boxes) : r.int(1, Math.min(left, onto ? Math.max(1, ref.tierOf(onto.boxes)) : 3));
       await ctx.screen.type("spend-name", name);
       for (let k = 1; k < tier; k++) await ctx.screen.tap("spend-plus");
       const prev = own(sts).find((s) => s.name.trim().toLowerCase() === name);

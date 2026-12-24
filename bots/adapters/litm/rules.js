@@ -41,7 +41,7 @@ module.exports = [
   C("weakness-marks-improve", "Invoking a weakness tag marks Improve on its theme (once per weakness tag)", "Rulebook — Hero Development · Improve, p. 186"),
   C("improve-options", "Improve at 3: reset it and gain a power tag, add/remove a weakness, a Special Improvement, reset Abandon & Milestones, or mark Promise", "Rulebook — Hero Development · Improve, p. 187"),
   C("milestone-evolve", "Milestone at 3: the theme evolves, the track resets, mark Promise", "Rulebook — Hero Development · Milestones, p. 190"),
-  C("abandon-replace", "Abandon at 3: the theme is replaced by a nascent theme (title tag only); mark Promise once plus once per power tag beyond 3, weakness beyond 1 and Special Improvement", "Rulebook — Hero Development · Abandon, p. 192–193"),
+  C("abandon-replace", "Abandon at 3: the theme is replaced by a nascent theme (title tag, a weakness, a Quest; its next two Improve marks give a power tag each); mark Promise once plus once per power tag beyond 3, weakness beyond 1 and Special Improvement", "Rulebook — Hero Development · Abandon, p. 192–193"),
   C("moment-of-fulfillment", "Promise reaching 5 brings a Moment of Fulfillment: Fulfillments +1, Promise resets carrying the overflow", "Rulebook — Hero Development · Moments of Fulfillment, p. 193"),
   M("special-improvements", "What each Special Improvement does in play", "Rulebook — Themebooks · Special Improvements", "Situational, applied by the player"),
   M("quintessences", "Quintessence effects beyond Beyond Luck", "Rulebook — Moments of Fulfillment · Quintessences, p. 193", "Once-per-session or contextual choices; recorded as text"),

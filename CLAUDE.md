@@ -20,7 +20,7 @@ rule-correct **2d6 + Power** dice roller.
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### ⚖️ Rules check
-> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (8 mismatches, 8 missing rules found 2026-12-24; each needs the owner's OK before the app changes).
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: the 8 mismatches are fixed in v94; 8 rules the app lacks are listed there and wait for the owner).
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6125 lines / ~1738 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6157 lines / ~1746 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v93` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v94` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -288,11 +288,12 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
 { id, playerName, heroName, promise(0–5), fulfillments, quintessences, notes,
   backpack:[{text,type:'story'|'hindering',scratched}],
   themes:[{type,title,power:[{text,scratched}],weak:[{text}],quest,improve,abandon,milestone,
-           special(free-text notes),specials:[{name,desc}]}] ×4 (variable),
+           special(free-text notes),specials:[{name,desc}],
+           nascent?(Improve marks left that give a power tag, 2→0),grow?(power tags owed)}] ×4 (variable),
   fellowship:{…same shape as a theme…},
   relationships:[{name,tag,scratched}],
   statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
-  progress:[{name,goal,cur,max}],   // progress/Limit tracks (gap #4); max 2–10, complete at cur≥max
+  progress:[{name,goal,cur,max,boxes}],   // Limit 1–6 (older saves keep up to 10); boxes stack like a status, cur = highest marked; complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   journey:{dest, max(1–10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
@@ -446,7 +447,7 @@ theme fills a track, and resets the track on completion:
   keywords now seed this foe form (`AG_FX`→`type:'foe'`). No new localStorage key.
 - **Progress & Limits (gap #4)** — a 🎯 card of named **progress tracks** toward a **Limit**
   (a project's *making-progress*, a chase's *catch/outrun*, *unlock*, *breakthrough*). Each has
-  a box track (Limit 2–10 via selector), tap-to-set current, an optional "when filled" goal
+  a box track (Limit 1–6 via selector), tap a box to mark / clear it, an optional "when filled" goal
   note, and a **✓ reached its Limit** flag at `cur ≥ max`. The roller's **▲ Advance** spend fills
   these. `renderProgress`/`addProgress`/`advanceProgress`; state `progress:[{name,goal,cur,max}]`.
 - **Scene story tags** — environment/temporary tags; flip helpful/hindering; remove.
@@ -562,7 +563,7 @@ cap 80) with a free-text note box per entry; entries are deletable. Dice helpers
 - **Situational** ± stepper for any other foe/environment tags the Narrator invokes (incl. a
   group/Challenge's Might acting against you).
 - **🤝 Help from other Heroes (Phase 5 — group/help)** — add ally-invoked tags that help or
-  hinder your action; each row's value cycles **+1 → 🔥+3 → −1 → off** and feeds `computePower`
+  hinder your action; each row's value cycles **+1 → −1 → off** (a helping tag can't be burned, p.158) and feeds `computePower`
   (`helpTags` transient array, `renderHelp`/`addHelp`; cleared on hero switch).
 - Live **Power** readout; animated dice; outcome banner:
   - **10+** Success (no Consequences) · **7–9** Success & Consequences · **6−** Consequences
@@ -1025,6 +1026,17 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   sections are marked) and **Adventure Ideas**. **Oracle → Ready-made Challenges** gains its 4 Challenges; **Journey montage → Ready-made Journey** gains
   *Ceremony Preparations* (chores) and *Skunk Glen*. Sources for everything: `docs/SOURCES.md`.
 
+### Rules-check fixes (2026-12-24, v94) ✅ — rule behaviour changed to match Core Book Vol. I (owner approved)
+- **Might in reactions** (p.175): never changes the reaction's Power; the Might step shows how the Consequences change (`mightConseq`, `syncMightMode`,
+  `#mightReact`; bar numbers become tiers). A 7–9 / 6− outcome with Might set says so too, for actions and reactions.
+- **Ally help** (p.158) cycles +1 → −1 → off; no burn.
+- **Progress** (pp.155, 167–169): `progBoxes`/`progSync`/`advanceProgress` stack like a status; Limit 1–6 (an older track above 6 keeps its Limit); `.thru` = passed boxes.
+- **Nascent theme** (p.192): Replace asks for title, type, weakness and Quest; `nascent:2`; `markImprove` (pip, roll, Reflect) turns its next two marks into a new
+  power tag each (`openDev(th,'grow')`, `grow` = still owed, "Add its new power tag" on the card).
+- **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
+  Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
+- These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
 ### My books — private book pack (2026-12-24) ✅ (data only — no rule changes)
 Owner: "Add everything to app". The repo and site are public, so the full book text is **not** published: it lives in one file, **`mist-books.json`**
 (`_litm:'books'`), that the owner imports once per device: ☰ → *Data & sharing* → **My books (private file)** (`#booksOverlay`, `openBooks`/`drawBooks`/
@@ -1233,7 +1245,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **75 entries** (68 implemented / 2 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **83 entries** (76 implemented / 2 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
