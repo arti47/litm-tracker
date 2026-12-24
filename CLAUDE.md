@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7101 lines / ~1934 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7105 lines / ~1935 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v110` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v111` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,10 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Ideas say why (2026-12-24, v111) ✅ (no rule changes) — from the owner's coached game
+Owner, about the three ideas: "Where does it get the info from". Each idea in *What do you do?* now has a small line with its reason (`_do.why`, filled in `doPool`): *The danger: …* · *Your clue: …* · *What’s at stake: …* · *Works in most scenes*. *What you know so far* no longer drops a long Consequence:
+it keeps the first sentence (`firstLine`), and shows up to four facts.
 
 ### "Your turn" card (2026-12-24, v110) ✅ (no rule changes) — from the owner's coached game
 Owner: "So one scene ended?" and "Not clear what to do at this point if u weren't guiding me". When nothing else waits, the Story ends with **Your turn** (`yourTurnHTML`, `.nx-turn`): what is still open (the stakes), the open Threats, **What does <Hero> do?** (Ideas), *Ask a question first* (solo),
