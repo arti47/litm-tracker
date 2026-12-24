@@ -403,5 +403,23 @@
   "fresh": 0,
   "fails": 0,
   "warns": 2
+ },
+ {
+  "at": "2026-12-24T12:53:29.258Z",
+  "pictures": 112,
+  "same": 90,
+  "changed": 22,
+  "fresh": 0,
+  "fails": 22,
+  "warns": 2
+ },
+ {
+  "at": "2026-12-24T12:59:56.765Z",
+  "pictures": 112,
+  "same": 90,
+  "changed": 22,
+  "fresh": 0,
+  "fails": 0,
+  "warns": 2
  }
 ]
