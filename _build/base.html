@@ -1650,7 +1650,6 @@ body:not(.hero-edit) .hi-edit { min-height: 44px; }
 .sp-tiles button { flex-direction: column; }
 .sp-cap { display: block; font-size: 11px; font-weight: 500; opacity: .8; line-height: 1.2; margin-top: 2px; text-align: center; }
 .sp-tiles button[disabled] .sp-cap { opacity: 1; }
-body:not(.beginner) .beg-burn-note { display: none; }
 body.beginner .modchip .burn { display: none; }
 .or-main .or-tile { width: 100%; flex-direction: row; justify-content: center; gap: 10px; }
 .or-more { margin: 8px 0 4px; } .or-more > summary { cursor: pointer; font-weight: 600; color: var(--teal); min-height: 44px; display: flex; align-items: center; }
@@ -1777,14 +1776,14 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 .menu-item small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); line-height: 1.3; margin-top: 1px; }
 #loreRules.finding { display: flex !important; flex-direction: column; } #loreRules.finding .ref-sec:first-child > .btn { display: none; }
 .tk-note { flex: 1 0 100% !important; font-size: 13px; line-height: 1.35; margin: -4px 0 6px; } .track:has(.tk-note) { margin-bottom: 2px; }
-.hero-note { text-align: center; margin: 2px 8px 12px; } .hero-edit .hero-note { display: none; } .ps-note { margin: 0; max-width: 420px; }
+.hero-note { grid-column: 1 / -1; text-align: center; margin: 2px 8px 12px; } .hero-edit .hero-note { display: none; } .ps-note { margin: 0; max-width: 420px; }
 .st-r { color: var(--bad); } .st-g { color: var(--good); }
 .no-stakes .ps-set { border: 0; background: var(--btn); color: #fff; font-size: 17px; padding: 14px 24px; min-height: 48px; } .no-stakes #actBtn { display: none !important; }
 .st-bad .status-card .nm, .hud-tok.st-bad { background: var(--bad-bg); color: var(--bad); } .status-wrap.st-bad .status-card { border-left-color: var(--bad); }
 .st-bad .sbox.on, .st-bad .sbox.on[data-t] { background: var(--bad); border-color: var(--bad); color: #fff; } .hud-tok.st-good { background: var(--status); color: var(--status-ink); }
 body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a63c33; color: #fff; }
 .ps-tok.st-bad .tk-n { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); } .ps-tok.st-good .tk-n { color: var(--status-ink); border-color: var(--status-ink); background: var(--status); }
-.se-fx { font: inherit; } body:not(.hero-edit) #panel-hero .tagrow .ic[title^="Flip"] { display: none; }
+.se-fx { font: inherit; } .story-tools { flex-wrap: wrap; justify-content: center; } body:not(.hero-edit) .ts-cnt { display: none; } .or-main .or-tile.on, .or-main .or-tile.on .ico { background: none; border-color: transparent; color: var(--teal); box-shadow: none; } body.dark .or-main .or-tile.on { color: var(--teal-dark); } body:not(.hero-edit) #panel-hero .tagrow .ic[title^="Flip"] { display: none; }
 @media (max-width: 899px) and (min-height: 501px) { body[data-tab=track] #actBtn { padding: 11px 20px; isolation: isolate; } body[data-tab=track] #actBtn::before { content: ''; position: absolute; inset: -12px -50vw -80px; background: var(--bg); z-index: -2; } body[data-tab=track] #actBtn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--btn); z-index: -1; } } .sheet.has-x > h2:first-of-type { padding-right: 52px; min-height: 30px; }
 </style>
 </head>
@@ -2023,7 +2022,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
     </div>
     <p class="plain" id="modeTxt" style="margin:0 0 8px"></p>
     <p class="hint" id="rollHint">Tap a tag to count it: once = helpful (+1), twice = hindering (−1), again = off. Tap 🔥 on a helpful tag to <b>burn</b> it (+3 instead of +1, scratches the tag). Statuses: only your single highest helpful and highest hindering count.</p>
-    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Nothing fits? Just go on: 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.<span class="beg-burn-note"> (Full mode adds 🔥 burning a tag for +3 — ☰ → Display settings.)</span></p>
+    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Nothing fits? Just go on: 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.</p>
     <p class="plain thr-line" id="thrLine" style="display:none"></p>
     <div id="agRoll"></div>
     <div id="rollTags"></div>
@@ -2308,7 +2307,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
     <button class="menu-item" onclick="nsOpen('series')"><span class="em">🎯</span><span>Your series<small>For very long stories. You can ignore it</small></span></button>
     <button class="menu-item" onclick="nsOpen('way')"><span class="em">✨</span><span>A Way of Magic<small>Extra rules for magic. You can ignore it</small></span></button>
     <button class="menu-item" onclick="startCoach()"><span class="em">▶</span><span>Play with me<small>The app tells you what to tap, step by step</small></span></button>
-    <button class="menu-item" onclick="toggleSolo()"><span class="em">🔮</span> <span id="soloLbl">Enable Solo Play Mode</span></button>
+    <button class="menu-item" onclick="toggleSolo()"><span class="em">🔮</span> <span id="soloLbl">Enable Solo Play Mode</span></button><p class="hint rec-hint">Solo: you play alone, and the Oracle answers for the Narrator.</p>
     <div class="menu-grp">Learn</div>
     <button class="menu-item" onclick="openTutorial()"><span class="em">📖</span><span>Tutorial<small>Watch one turn being played</small></span></button>
     <button class="menu-item" onclick="openPlayGuide()"><span class="em">🎯</span><span>How to run a game<small>How a story starts, goes on and ends</small></span></button>
@@ -2669,7 +2668,7 @@ addEventListener('pointerdown',e=>{ _lastPt={x:e.clientX,y:e.clientY,t:Date.now(
 addEventListener('click',e=>{ const g=_tapGuard; if(!g||Date.now()>g.until||(!e.clientX&&!e.clientY)) return;
   if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<(g.r||48)){ e.stopPropagation(); e.preventDefault(); } },true);
 // Every sheet is a dialog for assistive tech (named by its heading).
-function markDialogs(){ ['menuOverlay','rosterOverlay','devOverlay','helpOverlay'].forEach(id=>{ const o=$(id), sh=o&&o.querySelector(':scope > .sheet'); if(!sh||sh.querySelector('.jr-x')) return; const x=document.createElement('button'); x.type='button'; x.className='jr-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=()=>o.click(); sh.prepend(x); sh.classList.add('has-x'); });
+function markDialogs(){ ['menuOverlay','rosterOverlay','devOverlay','helpOverlay','uiOverlay'].forEach(id=>{ const o=$(id), sh=o&&o.querySelector(':scope > .sheet'); if(!sh||sh.querySelector('.jr-x')) return; const x=document.createElement('button'); x.type='button'; x.className='jr-x'; x.textContent='✕'; x.setAttribute('aria-label','Close'); x.onclick=()=>o.click(); sh.prepend(x); sh.classList.add('has-x'); });
   document.querySelectorAll('.overlay, .wz-ov').forEach(o=>{ const sh=o.querySelector(':scope > .sheet')||o; if(sh.getAttribute('role')==='dialog') return;
   const h=sh.querySelector('h2, h3'); sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-label',(h?h.textContent:'Dialog').replace(/\s+/g,' ').trim().slice(0,60)); }); }
 // Resume after a reload (same browser tab, sessionStorage): the open tab, an open camp, or a roll outcome still being spent.
@@ -2855,7 +2854,7 @@ function loreHomeDraw(){
   $('loreHome').innerHTML=(mc?'<button type="button" class="lore-cont" data-bot="lore-continue" onclick="loreContinue()">'+icoSVG('bookmark')+'<span><small>Continue reading</small><b>'+esc(mc.short)+'</b><small>'+esc(mb.src)+'</small></span></button>':'')
     +'<div class="lore-books"><button type="button" class="lore-book main" data-bot="lore-rules" onclick="loreGo(\'rules\')">'+icoSVG('zap')+'<span><b>Quick rules</b><small>The core rules, in short</small></span></button>'
     +_lib.map(b=>'<button type="button" class="lore-book" data-bot="lore-book" data-src="'+esc(b.src)+'">'+loreIcon(b.src)+'<span><b>'+esc(b.src).replace('Vol. ','Vol.&nbsp;')+'</b><small>'+esc((LORE_BOOKS.find(x=>x[0]===b.src)||[])[2]||'')+' · '+(b.ch.length>1?b.ch.length+' chapters':'1 chapter')+'</small></span></button>').join('')+'</div>'
-    +'<h3 class="lore-h">Guides</h3><div class="lore-tiles"><button onclick="openAG()">📜<span>Action Grimoire</span></button><button onclick="openTutorial()">📖<span>Tutorial</span></button><button onclick="openPlayGuide()">🎯<span>Run a game</span></button><button onclick="startCoach()">▶<span>Play with me</span></button></div>';
+    +'<h3 class="lore-h">Guides</h3><div class="lore-tiles"><button onclick="openAG()">📜<span>Things to try (Action Grimoire)</span></button><button onclick="openTutorial()">📖<span>Watch one turn</span></button><button onclick="openPlayGuide()">🎯<span>How a game goes</span></button><button onclick="startCoach()">▶<span>Play with me: start here</span></button></div>';
   $('loreHome').querySelectorAll('.lore-book[data-src]').forEach(x=>x.onclick=()=>loreOpenBook(x.dataset.src));
 }
 function loreBookDraw(b){ let g=null, h=''; const order=[...new Set(b.ch.map(c=>c.group))];
@@ -3365,7 +3364,7 @@ function themeSummary(th, idx, card){
     +[1,2,3].map(i=>'<b class="'+(i<=th[k]?'on':'')+'"></b>').join('')+'</span>').join('');
   sm.innerHTML='<span class="ts-chev"><svg class="ico"><use href="#i-arrow-up"/></svg></span><span class="ts-num" aria-hidden="true">'+(['I','II','III','IV','V','VI','VII','VIII'][idx]||(idx+1))+'</span>'
     +'<span class="ts-main"><span class="ts-title">'+(esc(th.title)||'<i>'+((th.power||[]).some(p=>(p.text||'').trim())?esc(th.type):'Untitled theme')+'</i>')+'</span>'
-    +'<span class="ts-meta">'+esc(th.type)+' · '+pw+' power · '+wk+' weak</span>'+((th.quest||'').trim()?'<span class="ts-quest">'+esc(th.quest)+'</span>':'')+'</span>'
+    +'<span class="ts-meta">'+esc(th.type)+'<span class="ts-cnt"> · '+pw+' power · '+wk+' weak</span></span>'+((th.quest||'').trim()?'<span class="ts-quest">'+esc(th.quest)+'</span>':'')+'</span>'
     +'<span class="ts-side"><span class="mightbadge m-'+m+'">'+({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any'})[m]+'</span>'
     +'<span class="ts-trks">'+trk+'</span></span>';
   sm.onclick=()=>{ _themeOpen[th.id]=card.classList.contains('collapsed'); renderThemes(); };
@@ -3424,14 +3423,14 @@ function themeCard(th, idx, isFellowship){
   aw.onclick=()=>{ th.weak.push({id:uid(),text:''}); renderHost(); }; card.appendChild(aw);
 
   // quest
-  if((th.quest||'').trim()){ const qf=document.createElement('div'); qf.className='ts-quest-face'; qf.textContent=th.quest; card.appendChild(qf); }
+  if((th.quest||'').trim()){ const qf=document.createElement('div'); qf.className='ts-quest-face'; qf.innerHTML='<b>Goal:</b> '+esc(th.quest); card.appendChild(qf); }
   const ql=document.createElement('label'); ql.className='fld'; ql.style.marginTop='12px';
   ql.innerHTML='<span>Quest</span>'; const qi=document.createElement('input'); qi.type='text';
   qi.placeholder='A goal, belief, or journey this theme upholds…'; qi.value=th.quest;
   qi.oninput=()=>{ th.quest=qi.value; save(); }; ql.appendChild(qi); card.appendChild(ql);
 
   // tracks
-  const nw=spWho(), TRACK_NOTE={improve:'Fills when a weakness here causes trouble. At 3 it gets better.',abandon:'Tap one when '+nw+' acts against this goal. At 3 the theme is lost and a new one starts.',milestone:'Tap one when '+nw+' gets closer to this goal. At 3 the theme changes into something new.'};
+  const nw=spWho(), TRACK_NOTE={improve:'Fills by itself when a weakness here causes trouble. At 3 this card gets better.',abandon:'Tap one when '+nw+' acts against this goal. At 3 the theme is lost and a new one starts.',milestone:'Tap one when '+nw+' gets closer to this goal. At 3 the theme changes into something new.'};
   ['improve','abandon','milestone'].forEach(tk=>{
     const tr=document.createElement('div'); tr.className='track';
     const lbl=document.createElement('span'); lbl.className='track-lbl'; lbl.textContent=tk; tr.appendChild(lbl);
@@ -3858,7 +3857,7 @@ function premadeLinks(nm){   // open the rolled Challenge's full profile
 function drawOracle(O){
   const b=$('orBody'); if(!b) return; const res='<div id="orResult" class="or-result"></div>'; let h='';
   if(oracleSel==='question'){
-    h='<h3>Ask a yes/no question</h3><p class="plain" style="margin-top:0">Ask about anything '+esc(spWho())+' doesn’t know yet. The dice answer yes or no, and you decide why.</p><label class="fld"><span>Your question</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
+    h='<p class="plain" style="margin-top:0">Ask about anything '+esc(spWho())+' doesn’t know yet. The dice answer yes or no, and you decide why.</p><label class="fld"><span>Your question</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
       +'<label class="fld"><span>How likely is a yes?</span><select id="or_pow">'+[...$('cmpPow').options].map(o=>'<option value="'+o.value+'"'+(+o.value===_or.pow?' selected':'')+'>'+esc(o.textContent)+'</option>').join('')+'</select></label>'
       +'<button class="btn wide" id="or_yn" style="margin-top:4px">🔮 Ask</button>'+res
       +'<details class="camp-fold" id="or_sym"'+(_or.sym?' open':'')+'><summary>✨ No question? Get a word to spark an idea</summary><button class="btn ghost wide" id="or_interp">🎲 Give me a symbol</button></details>';
@@ -4369,7 +4368,7 @@ let devCtx = null; // { kind:'improve'|'milestone'|'abandon'|'mof', th, rerender
 
 // finished answers for a theme, from the ready-made kits of its type
 const MW={origin:'Everyday',adventure:'Heroic',greatness:'Legendary',any:'Any size'};
-const TYPE_ABOUT={'Circumstance':'the life they were born into','Devotion':'someone or something they love','Past':'what they used to be','People':'the folk they belong to','Personality':'the kind of person they are','Skill or Trade':'what they are good at','Trait':'a gift of body or mind','Duty':'a task they must carry','Influence':'the power they have over others','Knowledge':'what they have learned','Prodigious Ability':'a skill beyond other people’s','Relic':'a thing of great power','Uncanny Being':'something not quite human in them','Destiny':'what they are meant to become','Dominion':'a place or people they rule','Mastery':'being the best there is','Monstrosity':'the monster they are turning into','Companion':'a faithful friend at their side','Magic':'the magic they can do','Possessions':'the things they own'};
+const TYPE_ABOUT={'Circumstance':'the life {n} was born into','Devotion':'someone or something {n} loves','Past':'who {n} used to be','People':'the folk {n} belongs to','Personality':'the kind of person {n} is','Skill or Trade':'what {n} is good at','Trait':'a gift of body or mind','Duty':'a task {n} has to carry','Influence':'the power {n} has over others','Knowledge':'what {n} has learned','Prodigious Ability':'a skill beyond other people’s','Relic':'a thing of great power','Uncanny Being':'something in {n} that is not quite human','Destiny':'what {n} is meant to become','Dominion':'a place or people {n} rules','Mastery':'being the best there is','Monstrosity':'the monster {n} is turning into','Companion':'a faithful friend of {n}','Magic':'the magic {n} can do','Possessions':'the things {n} owns'};
 function dvPool(th,type,kind){ let K=[]; try{ K=th===S.fellowship?LITM_DATA.fellowshipKits:LITM_DATA.themekits[type]||[];   if(K.some(k=>!k.src)) K=K.filter(k=>!k.src); }catch(e){} const have=new Set([th.title].concat((th.power||[]).map(t=>t.text),(th.weak||[]).map(t=>t.text),[th.quest]).map(x=>(x||'').toLowerCase()));
   return [...new Set(kind==='title'?K.map(k=>k.name):kind==='quest'?K.map(k=>k.quest):K.flatMap(k=>k[kind]||[]).map(x=>x.replace(/\s*\((choose|pick)[^)]*\)/i,'')))].filter(x=>x&&!have.has(x.toLowerCase())); }
 function dvIdeas(id,kind){ return '<div class="dv-ideas'+(kind==='quest'?' long':'')+'" data-for="'+id+'" data-kind="'+kind+'"></div>'; }
@@ -4451,7 +4450,7 @@ function renderDev(){
     const who=esc(spWho()), NM=esc(th.title||th.type), LV=['origin','adventure','greatness'], now=LV.indexOf(mightOf(th)), sel=(t,m)=>f.type===t&&f.might===m;
     if(!f.cards){ const ty=Object.keys(MIGHT_OF).filter(t=>t!==th.type&&[mightOf(th),LV[Math.min(2,now+1)]].includes(MIGHT_OF[t])).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,2);
       f.cards=(now>=0&&now<2?[[th.type,LV[now+1]]]:[]).concat(ty.map(t=>[t,MIGHT_OF[t]])).slice(0,3); }
-    const card=c=>'<button type="button" class="stk-card'+(sel(c[0],c[1])?' on':'')+'" aria-pressed="'+sel(c[0],c[1])+'" data-bot="dv-way" data-way="'+f.cards.indexOf(c)+'">'+(c[0]===th.type?'<b>The same, but greater</b><small>Good for bigger tasks: from '+MW[mightOf(th)]+' to '+MW[c[1]]+'</small>':'<b>It turns into something else: '+esc(c[0])+'</b><small>Now it is about '+esc(TYPE_ABOUT[c[0]]||c[0])+' ('+MW[c[1]]+')</small>')+'</button>';
+    const card=c=>'<button type="button" class="stk-card'+(sel(c[0],c[1])?' on':'')+'" aria-pressed="'+sel(c[0],c[1])+'" data-bot="dv-way" data-way="'+f.cards.indexOf(c)+'">'+(c[0]===th.type?'<b>The same, but greater</b><small>'+who+' can take on bigger tasks with it: from '+MW[mightOf(th)]+' to '+MW[c[1]]+'</small>':'<b>It turns into something else: '+esc(c[0])+'</b><small>Now it is about '+esc((TYPE_ABOUT[c[0]]||c[0]).replace('{n}',spWho()))+' ('+MW[c[1]]+')</small>')+'</button>';
     $('devTitle').textContent='“'+(th.title||th.type)+'” changes';
     w.innerHTML=
       '<p class="plain" style="margin:0 0 8px">'+who+' reached the goal of this theme'+((th.quest||'').trim()?': <i>“'+esc(th.quest.trim())+'”</i>'+(/[.!?…]$/.test(th.quest.trim())?'':'.'):'.')+' So it turns into something new. '+who+' also gets one star of <b>Promise</b> (five stars bring one big reward).</p>'
@@ -4462,7 +4461,7 @@ function renderDev(){
         :'<h3 class="jr-q">1 · How does it change? <small>(you must choose one)</small></h3><div class="stk-cards">'+f.cards.map(card).join('')+'</div>'
           +'<details class="camp-fold" id="dv_self"'+(f.self?' open':'')+'><summary>Choose the kind and the size myself</summary><label class="fld"><span>Kind of theme</span><select id="dv_type">'+typeOptionsHTML(f.type)+'</select></label>'
           +'<label class="fld"><span>Size (Might)</span><select id="dv_might">'+['origin','adventure','greatness','any'].map(m=>'<option value="'+m+'"'+(f.might===m?' selected':'')+'>'+MW[m]+'</option>').join('')+'</select></label></details>'
-          +'<h3 class="jr-q">2 · Its new name</h3>'+dvIdeas('dv_title','title')+'<label class="fld"><span>Name (it is also a power tag)</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
+          +'<h3 class="jr-q">2 · Its new name <small>(or keep the old one)</small></h3>'+dvIdeas('dv_title','title')+'<label class="fld"><span>Name (it is also a power tag)</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
           +'<h3 class="jr-q">3 · Its new goal</h3>'+dvIdeas('dv_quest','quest')+'<label class="fld"><span>Goal (Quest)</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="Tap one above, or write your own"></label>'
           +'<p class="plain">Its tags stay. You can change their words later on the Hero tab.</p>'
           +(parts.length?'<details class="camp-fold" id="dv_trade"'+(Object.values(f.trade).some(Boolean)?' open':'')+'><summary>Swap something old for something new (optional)</summary><p class="plain">For each thing you give up, this theme gets one improvement.</p>'
@@ -4498,7 +4497,7 @@ function renderDev(){
       +'<h3 class="jr-q">3 · Its weakness</h3>'+dvIdeas('dv_nweak','weak')+'<label class="fld"><span>What gets '+who+' into trouble?</span><input id="dv_nweak" placeholder="Tap one above, or write your own"></label>'
       +'<h3 class="jr-q">4 · Its goal</h3>'+dvIdeas('dv_nquest','quest')+'<label class="fld"><span>Goal (Quest)</span><input id="dv_nquest" placeholder="Tap one above, or write your own"></label>'
       +'<div class="dv-stick"><button class="btn wide" id="dv_replace">♻ Start the new theme (+'+(1+c)+' Promise)</button></div>';
-    { const ab=()=>{ $('dv_nabout').textContent='It is about '+(TYPE_ABOUT[$('dv_ntype').value]||'')+'.'; dvFill(w,th,()=>$('dv_ntype').value); }; $('dv_ntype').onchange=ab; ab(); }
+    { const ab=()=>{ $('dv_nabout').textContent='It is about '+(TYPE_ABOUT[$('dv_ntype').value]||'').replace('{n}',spWho())+'.'; dvFill(w,th,()=>$('dv_ntype').value); }; $('dv_ntype').onchange=ab; ab(); }
     if($('dv_adopt')) $('dv_adopt').onchange=e=>{ const x=S.storyThemes[+e.target.value]; if(e.target.value==='') return; $('dv_ntitle').value=x.name; $('dv_nweak').value=(x.tags.find(t=>t.type==='hindering')||{}).text||''; };
     $('dv_replace').onclick=()=>{ if(!($('dv_ntitle').value||'').trim()){ toast('Give the new theme a name first'); $('dv_ntitle').focus(); return; } if(devCtx.sac) S.sacOwe=null;
       const ad=$('dv_adopt')&&$('dv_adopt').value!==''?S.storyThemes[+$('dv_adopt').value]:null;
@@ -4520,18 +4519,18 @@ function nascentLeft(th){ if(!(th.nascent>0)) return 0; const n=((th.title||'').
 function markImprove(th){ if(nascentLeft(th)>0){ th.nascent--; th.grow=(th.grow||0)+1; return 'grow'; } const was=th.improve||0; th.improve=Math.min(3,was+1); return was<3 && th.improve===3?'full':''; }
 // ----- Making a Sacrifice (Core Book p.159): 2d6 with no Power; accept severe Consequences for something extraordinary -----
 const SAC=[null,
-  ['Painful','All tags of one theme are used up. They come back when your Hero rests.','Something unlikely, or that would normally take far more time or resources. Or match a Might one level away for a scene.'],
-  ['Scarring','One theme is gone for good, and a new one takes its place.','Something extraordinary. Or match a Might two levels away for a scene.'],
+  ['Painful','All tags of one theme are used up. They come back when your Hero rests.','Something unlikely, or that would normally take far more time or resources. Or, for one scene, be as strong as somebody one size bigger.'],
+  ['Scarring','One theme is gone for good, and a new one takes its place.','Something extraordinary. Or, for one scene, be as strong as somebody two sizes bigger.'],
   ['Grave','A status of 6, such as killed-6 or transformed-6. It is lasting: your Hero may not come back.','Something impossible: save someone from certain death, or bring them back if the moment allows.']];
 function openSacrifice(){ closeOverlays(); devCtx={kind:'sac',th:null,form:S.sacOwe?S.sacOwe:{lvl:1,what:'',mod:0,th:0,res:null,st:''}}; renderSac(); $('devOverlay').classList.add('show'); }
 function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textContent='Make a Sacrifice';
-  const thSel='<label class="fld"><span>Relevant theme</span><select id="sac_th">'+S.themes.map((t,i)=>'<option value="'+i+'"'+(i===f.th?' selected':'')+'>'+esc(t.title||t.type)+'</option>').join('')+'</select></label>';
+  const thSel='<label class="fld"><span>Which theme does it touch?</span><select id="sac_th">'+S.themes.map((t,i)=>'<option value="'+i+'"'+(i===f.th?' selected':'')+'>'+esc(t.title||t.type)+'</option>').join('')+'</select></label>';
   if(!f.res){
     w.innerHTML='<p class="hint" style="margin:0 0 10px">For a moment when nothing else will do. '+esc(spWho())+' gives up something big and tries the impossible. You roll two dice, and Power doesn’t help.</p>'
       +'<label class="fld"><span>What do you want to achieve?</span><input id="sac_what" value="'+esc(f.what)+'" placeholder="Tap one below, or write your own"></label><div class="dv-ideas">'+['hold the gate until everyone is out','stop the flood','bring a friend back'].map(x=>'<button type="button" class="modchip" data-sw="1">'+x+'</button>').join('')+'</div>'
       +'<div class="seg" id="sac_lvl">'+[1,2,3].map(n=>'<button data-l="'+n+'"'+(f.lvl===n?' class="on"':'')+'>'+SAC[n][0]+'</button>').join('')+'</div>'
       +'<p class="plain" style="margin:8px 0"><b>You pay:</b> '+SAC[f.lvl][1]+'<br><b>You could achieve:</b> '+SAC[f.lvl][2]+'</p>'+(f.lvl<3?thSel:'')
-      +'<div class="row" style="align-items:center;gap:10px;margin:8px 0"><span class="muted">Narrator\'s modifier (optional)</span><div class="stepper"><button id="sac_m" aria-label="Lower">−</button><b style="min-width:26px;text-align:center">'+(f.mod>0?'+':'')+f.mod+'</b><button id="sac_p" aria-label="Higher">+</button></div></div>'
+      +'<div class="row" style="align-items:center;gap:10px;margin:8px 0"><span class="muted">If somebody runs the story: their number (else 0)</span><div class="stepper"><button id="sac_m" aria-label="Lower">−</button><b style="min-width:26px;text-align:center">'+(f.mod>0?'+':'')+f.mod+'</b><button id="sac_p" aria-label="Higher">+</button></div></div>'
       +(S.grace.tier?'<p class="plain">✨ Secret Grace adds +'+S.grace.tier+' to this roll, then starts again.</p>':'')+'<button class="btn wide" id="sac_roll">🎲 Make the Sacrifice</button><button class="btn ghost wide" id="sac_no" style="margin-top:8px">Walk away</button>';
     $('sac_what').oninput=e=>f.what=e.target.value; w.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{ f.what=b.textContent; $('sac_what').value=f.what; }); w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ f.lvl=+b.dataset.l; renderSac(); });
     if($('sac_th')) $('sac_th').onchange=e=>f.th=+e.target.value;
@@ -5559,7 +5558,7 @@ function renderHeroIdent(){
   w.innerHTML='<div class="hi-ring">'+stars+'<div class="hi-crest">'+heroCrestSVG(S,84)+'</div></div>'
     +'<div class="hi-name">'+(esc(S.heroName)||'<i>Unnamed Hero</i>')+'</div>'
     +((S.playerName||'').trim()?'<div class="hi-player">'+esc(S.playerName)+'</div>':'')
-    +'<div class="hi-stats"><span title="Promise">'+icoSVG('star')+' Promise '+S.promise+' of 5</span><span title="Moments of Fulfillment">'+icoSVG('trophy')+' Big rewards '+(S.fulfillments||0)+'</span></div>'
+    +'<div class="hi-stats"><span title="Promise">'+icoSVG('star')+' Promise '+S.promise+' of 5</span><span title="Moments of Fulfillment">'+(S.fulfillments?icoSVG('trophy')+' Big rewards '+S.fulfillments:'5 stars bring a big reward')+'</span></div>'
     +(q?'<div class="hi-quint">'+icoSVG('sparkles')+' '+esc(q)+'</div>':'')
     +'<button class="hi-edit" onclick="toggleSheetEdit()">'+(document.body.classList.contains('hero-edit')?icoSVG('check')+' Done':icoSVG('pen-line')+' Edit sheet')+'</button>';
   $('heroNote').innerHTML=heroIsUntouched()?'':'This is '+esc(spWho())+'. <b>Nothing to do here</b>: the app uses all this when you roll.<br>Tap <b>✓</b> only when something is used up. Theme tags come back when '+esc(spWho())+' rests. Things from the backpack are gone.';
@@ -5661,7 +5660,7 @@ function yourTurnHTML(sc,last){ const st=((sc||{}).stakes||'').trim(), n=esc(spW
   if(end) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">⚑ This scene is over</div><p class="plain">Carry on, or stop here for today. Your story is saved.</p><div class="nx-btns">'+b('','turn-scene','storyNewScene(true)','🎬 Start the next scene')+b('gh','turn-camp','storyEndChapter()','🏕️ Rest and end the chapter')+b('gh','turn-fin','nsOpen(\'fin\')','📕 End the story here')+'</div></div>';
   if(!st) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">'+(last?'Your turn':'🎬 A new scene')+'</div><p class="plain">First, what could '+n+' win or lose here? That gives you something to play for.</p><div class="nx-btns">'+b('','turn-stakes','nsOpen(\'stakes\')','🎯 What’s at stake?')+(last?b('gh','turn-do','turnDo()','✨ Skip, and do something'):'')+'</div></div>';
   return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">'+(won?'Did '+n+' reach it?':'Your turn')+'</div><p class="plain"><b>'+(won?'What '+n+' wanted:':'Still open:')+'</b> '+esc(st)+'</p>'+(won?'<p class="plain">That last try worked. Is this settled now, or is there more to do?</p>':'')+T.slice(0,2).map(t=>'<p class="plain"><b>Danger:</b> '+esc(firstLine(t.text))+'</p>').join('')+(T.length>2?'<p class="plain">and '+(T.length-2)+' more</p>':'')+(open?'<p class="plain">You can say what the answer means first: <b>✨ Help me decide</b>, just above.</p>':'')
-    +'<div class="nx-btns">'+b('','turn-do','turnDo()',(won?'✨ More to do: what does ':'✨ What does ')+n+' do?')+(soloOn()?b('gh','turn-ask','turnDo(\'ask\')','🔮 Ask a question first'):'')+(sc.entries.some(e=>e.kind==='turn')?b('gh','turn-end','nsOpen(\'sceneend\')',won?'⚑ Yes, it is settled':'⚑ This scene is over'):'')+'</div><p class="plain nx-foot">A turn is one try. A scene lasts until what’s open is settled, won or lost.</p></div>'; }
+    +'<div class="nx-btns nx-col">'+b('','turn-do','turnDo()',(won?'✨ More to do: what does ':'✨ What does ')+n+' do?<small>'+(won?'It is not settled yet. ':'')+n+' tries something</small>')+(soloOn()?b('gh','turn-ask','turnDo(\'ask\')','🔮 Ask a question first<small>When you don’t know something. The dice say yes or no</small>'):'')+(sc.entries.some(e=>e.kind==='turn')?b('gh','turn-end','nsOpen(\'sceneend\')',(won?'⚑ Yes, it is settled':'⚑ This scene is over')+'<small>'+n+' got it, or lost it. You say how it ended</small>'):'')+'</div><p class="plain nx-foot">A turn is one try. A scene lasts until what’s open is settled, won or lost.</p></div>'; }
 function turnDo(t){ $('cmpText').dataset.kind=''; doOpen(); if(t&&_do){ _do.tab=t; _do.line=''; doDeal(); nsDraw(); } }
 function storyGoSpend(){ showTab('roll'); actGo(3); const e=spend&&spend._entryId&&storyFind(spend._entryId);
   if(e && !$('outcomeBox').innerHTML.trim()) $('outcomeBox').innerHTML='<div class="outcome '+e.tier+'"><div class="big">'+esc(ocWords(e.tier,e.reaction).big)+'</div>'+(e.intent?'<div class="sub">“'+esc(e.intent)+'”</div>':'')+'<div class="sub">Your total was <b>'+e.total+'</b>.</div></div>';   // the app was closed in between
@@ -5817,7 +5816,7 @@ function growUp(id){ const st=S.statuses.find(x=>x.id===id); if(!st) return; con
   storyAdd({kind:'conseq',side:1,text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>statusLimit(st)?' — past your Limit':n===statusLimit(st)?' — Limit reached':'')); }
 const TIER_WORD=['','mild: 1 out of 6','noticeable: 2 out of 6','serious: 3 out of 6','very serious: 4 out of 6','as bad as your Hero can take: 5 out of 6','the worst there is: 6 out of 6'];
 function askCards(e){ const Q=[], H=S.hits.filter(h=>!h.seen&&h.tier>h.cut);
-  if(H.length) Q.push('<div class="nx-card" data-bot="ask-react"><div class="nx-h">🛡 '+esc(spWho())+' is now '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(' and ')+'</div><p class="plain" style="margin:0 0 8px">That is '+TIER_WORD[Math.min(6,Math.max(...H.map(h=>h.tier-h.cut)))]+'. Keep it, or try to make it smaller?</p>'+H.filter(h=>h.opp).map(h=>{ const x=mine(h.name)||mine(h.opp.name); return '<p class="plain" style="margin:0 0 8px">Against '+esc(h.opp.name)+' it leaves '+(x?esc(x.name)+'-'+(x.boxes.lastIndexOf(true)+1):'nothing')+' for now.</p>'; }).join('')+'<div class="nx-btns nx-col"><button data-bot="react" onclick="startReact()">🛡 Try to defend (React)<small>You roll once. If it works, the harm gets smaller</small></button><button class="gh" data-bot="react-take" onclick="hitsSeen()">Keep it and go on<small>'+esc(spWho())+' stays '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(' and ')+'. No roll</small></button></div></div>');
+  if(H.length) Q.push('<div class="nx-card" data-bot="ask-react"><div class="nx-h">🛡 '+esc(spWho())+' is now '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(' and ')+'</div><p class="plain" style="margin:0 0 8px">That is '+TIER_WORD[Math.min(6,Math.max(...H.map(h=>h.tier-h.cut)))]+'. Keep it, or try to make it smaller?</p>'+H.filter(h=>h.opp).map(h=>{ const x=mine(h.name)||mine(h.opp.name); return '<p class="plain" style="margin:0 0 8px">Against '+esc(h.opp.name)+' it leaves '+(x?esc(x.name)+'-'+(x.boxes.lastIndexOf(true)+1):'nothing')+' for now.</p>'; }).join('')+'<div class="nx-btns nx-col"><button data-bot="react" onclick="startReact()">🛡 Try to defend (React)<small>You roll once. If it fails, nothing gets better</small></button><button class="gh" data-bot="react-take" onclick="hitsSeen()">Keep it and go on<small>'+esc(spWho())+' stays '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(' and ')+'. No roll</small></button></div></div>');
   if(e && e.id!==(curScene()||{}).carry) (e.ask||[]).forEach(id=>{ const t=S.threats.find(x=>x.id===id), st=S.statuses.find(x=>x.id===id), n=st?st.boxes.lastIndexOf(true)+1:0;
     if(t){ const n=esc(spWho()), lost=e.tier==='lose', bt=(tag,fn,l,sm,gh)=>'<button data-bot="'+tag+'"'+(gh?' class="gh"':'')+' onclick="'+fn+'('+jq(id)+')">'+l+'<small>'+sm+'</small></button>';
       Q.push('<div class="nx-card" data-bot="ask-threat"><div class="nx-h">⚠️ Is this danger over?</div><p class="plain nx-l"><b>The danger:</b> '+esc(firstLine(t.text)||'…')+'</p><p class="plain nx-l"><b>What '+n+' just did:</b> '+(e.intent?'“'+esc(e.intent)+'” ':'')+esc(ocWords(e.tier).big.replace(/!$/,''))+'.</p><div class="nx-btns nx-col">'
@@ -5836,7 +5835,7 @@ function limitKeep(id){ const s=S.statuses.find(x=>x.id===id); if(s) s.kept=true
 function weakTags(){ const out=[]; S.themes.concat([S.fellowship]).forEach(th=>(th.weak||[]).forEach(w=>{ if((w.text||'').trim()) out.push({id:w.id,text:w.text,th}); })); return out; }
 NS_DRAW.weak=()=>{ const e=lastTurn(), used=(e&&e.used)||[], W=weakTags();
   return {t:'A weakness gets in the way', h:'<p class="plain" style="margin-top:0">Choose this when a weakness makes sense in the story. <b>Why would you?</b> Something goes wrong, but '+esc(spWho())+' learns from it: that theme fills one <b>Improve</b> circle, and three make it better.</p><p class="plain"><b>What happens next:</b> tap one, then choose what goes wrong.</p>'
-    +(W.length?W.map(w=>{ const u=used.indexOf(w.id)>=0; return '<button class="btn wide ghost nr-pick" data-bot="weak-pick" data-bot-id="'+w.id+'"'+(u?' disabled':'')+' onclick="weakHit('+jq(w.id)+')">▼ '+esc(w.text)+'<small>'+esc(w.th.title||w.th.type)+(u?' · already used this turn':'')+'</small></button>'; }).join(''):'<p class="muted">Your Hero has no weakness tags yet.</p>')
+    +(W.length?W.map(w=>{ const u=used.indexOf(w.id)>=0; return '<button class="btn wide ghost nr-pick" data-bot="weak-pick" data-bot-id="'+w.id+'"'+(u?' disabled':'')+' onclick="weakHit('+jq(w.id)+')">'+esc(w.text)+'<small>'+esc(w.th.title||w.th.type)+(u?' · already used this turn':'')+'</small></button>'; }).join(''):'<p class="muted">Your Hero has no weakness tags yet.</p>')
     +'<button class="btn ghost wide" style="margin-top:10px" onclick="nsClose()">Never mind</button>'}; };
 function weakHit(id){ const w=weakTags().find(x=>x.id===id); if(!w) return; const e=lastTurn(), mk=markImprove(w.th); if(e){ e.weakHit=id; e.owe=true; (e.used=e.used||[]).push(id); } if(dipped.indexOf(id)<0) dipped.push(id);
   storyAdd({kind:'conseq',side:1,text:'▼ '+w.text+' gets in the way.'}); renderThemes(); renderFellowship();
@@ -6217,7 +6216,7 @@ function renderStage(){
   if(!S || !$('psTokens')) return;
   const sb=S.sceneBoard=S.sceneBoard||{step:-1,stakes:'',threats:''}, sc0=curScene(); if(sc0 && !(sb.stakes||'').trim() && (sc0.stakes||'').trim()) sb.stakes=sc0.stakes; const st=$('psStakes'), has=!!(sb.stakes||'').trim();
   document.body.classList.toggle('no-stakes',!has); if($('sb_stakes') && document.activeElement!==$('sb_stakes')) $('sb_stakes').value=sb.stakes||'';
-  $('psNote').innerHTML=has?'This page shows what is going on. <b>Nothing to do here</b>: the Story fills it in as you play.':'<b>Start here.</b> Say what '+esc(spWho())+' could win or lose. Everything else on this page can wait.';
+  $('psNote').innerHTML=has?'This page shows what is going on. <b>You don’t have to fill in anything.</b> To play on, tap <b>ACT</b> or go back to the Story.':'<b>Start here.</b> Say what '+esc(spWho())+' could win or lose. Everything else on this page can wait.';
   st.textContent=(sb.stakes||'').trim(); st.classList.toggle('empty', !(sb.stakes||'').trim());
   if(!(sb.stakes||'').trim()) st.innerHTML='<button class="ps-set" data-bot="stakes-open" onclick="nsOpen(\'stakes\')">🎯 What’s at stake?</button>';
   $('psTags').innerHTML=(S.scene||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag'+(t.type==='hindering'?' h':'')+'">'+esc(t.text)+'</span>').join('')+(S.threats||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag h">⚠ '+esc(t.text)+'</span>').join('');
@@ -6269,7 +6268,7 @@ function renderUISettings(){ const u=uiPrefs(), b=$('uiBody'); if(!b) return;
   const th=localStorage.getItem(LS_THEME)||'auto';
   const seg=(k,opts,cur)=>'<div class="seg ui-seg">'+opts.map(([v,l])=>'<button type="button" data-k="'+k+'" data-v="'+v+'"'+(String(cur)===String(v)?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
   b.innerHTML='<h3 class="ui-h">'+icoSVG('feather')+' Experience</h3>'+seg('mode',[['beginner','Beginner'],['full','Full']],u.mode)
-    +'<p class="hint" style="margin:4px 0 0">Beginner keeps rolling simple. It hides the Might helper, situational ±, Trade Power, Quick rolls, burning a tag, help from other Heroes, weaknesses as Consequences, foe statuses and progress tracks.</p>'
+    +'<p class="hint" style="margin:4px 0 0"><b>Beginner</b> hides what you don’t need yet. <b>Full</b> shows everything. You can change this at any time.</p>'
     +'<h3 class="ui-h">'+icoSVG('type')+' Text size</h3>'+seg('size',[['s','S'],['m','M'],['l','L'],['xl','XL']],u.size)
     +'<h3 class="ui-h">'+icoSVG('sun-moon')+' Theme</h3>'+seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],th)
     +'<h3 class="ui-h">'+icoSVG('sparkles')+' Motion</h3>'+seg('motion',[['auto','Follow device'],['reduce','Reduce']],u.motion)

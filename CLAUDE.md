@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7102 lines / ~1953 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7197 lines / ~1983 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v114` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v115` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,15 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Confusing list, the rest (2026-12-24, v115) ✅ (no rule changes) — owner: "Fix all"; the whole list is now done
+These notes replace older ones where they differ. Two fresh AI beginners read 32 changed screens: nobody stuck; the two they were unsure about (theme card, Display settings) were fixed after that.
+- **Journey** (`renderJourney`, `_jr`, `j.on`): *Where is <Hero> going?* → *How far is it?* (1 / 3 / 6 steps) → **Start**; then for each step *What does <Hero> meet?* (three ideas, or the loaded book Journey's Vignettes, `jrDeal`) → one card: **Try to get past it** (rolls; coming back shows the result) · **It went well** · **It went badly, but go on**. Folds: so far, in a hurry (*time-passes*), books, change.
+- **Make an opponent** (`pbFront`, `pbWays`): who · how strong (CR 1–3 or the dice) · ways to beat it, the easiest first (fills the Limits CR−1 / CR / CR+1) · what makes it hard (up to CR tags) → **Put it in the scene**. The full Profile Builder is under *I'd rather set every number*.
+- **Growing** (`renderDev`, `dvIdeas`/`dvFill`/`dvPool`: tags, names and goals to tap, from the Core kits of that type; `TYPE_ABOUT`, `MW`): Milestone offers three ways to change (`data-way`; type or Might must change), Improve explains each choice, a Moment of Fulfillment says what each reward means. The main button stays in sight (`.dv-stick`).
+- **Scene tab**: ① ② ③ are gone; no stakes → one big *What's at stake?* and no ACT. **Statuses**: red = bad for your Hero, green = good (`stTone`); *Other* instead of Foe. **Hero tab**: says there is nothing to do; a line under each track; *Goal:*.
+- **Story**: after a success the card asks *Did <Hero> reach it?*; effects read as sentences (`fxLine`); **Read it**; a hit asks *keep it, or try to defend?*. Ideas skip what you already did (`doDone`, `stkDeal`), a newer place replaces the old one (`storyClues`), and nobody else is assumed when you play alone (`doAlone`).
+- **Roll**: what a total means is shown before the roll (`syncOdds`); a line says what a Reaction is for (`syncMode`). **Oracle**: one Ask button, odds in words, tools named by what they are for. **Menu**, **Lore**, **wizard** (Ready-made first), series / magic / sacrifice pages: a plain line for each; every sheet has a ✕.
 
 ### Confusing list, batch 1 (2026-12-24, v114) ✅ (no rule changes) — owner: "Fix all" (`docs/CONFUSING-LIST.md`)
 These notes replace older ones where they differ.
