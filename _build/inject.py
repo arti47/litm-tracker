@@ -99,6 +99,8 @@ for n in names:
     syms.append('<symbol id="i-'+n+'" viewBox="0 0 24 24">'+inner+'</symbol>')
 sprite=('<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">'
         '<!-- Lucide icons (ISC) --><defs>'+''.join(syms)+'</defs></svg>')
+import re as _re
+out=out.replace('__APP_VERSION__', 'v'+_re.search(r"CACHE_VERSION = 'litm-v(\d+)'", open(os.path.join(ROOT,'sw.js'),encoding='utf-8').read()).group(1), 1)
 out=out.replace('<!--__ICON_SPRITE__-->', sprite, 1)
 out=out.replace('/*__ICON_MAP__*/', 'const ICON_MAP = '+json.dumps(icfg['map'],ensure_ascii=False)+';', 1)
 open(os.path.join(ROOT,'character-tracker.html'),'w',encoding='utf-8').write(out)

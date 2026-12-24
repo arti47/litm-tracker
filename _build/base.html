@@ -1561,6 +1561,12 @@ header.ch-hd::after { display: none; }   /* a chapter heading, not the app heade
 .nx-card { overflow-wrap: anywhere; }
 .st-grow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
 .btn:disabled { opacity: .45; }
+#menuBtn { position: relative; }
+body.rec #menuBtn::before { content: ''; position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; border-radius: 50%; background: #e5342b; border: 2px solid #fff; z-index: 1; }
+.rec-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); display: inline-block; } body.rec .rec-dot { background: #e5342b; }
+.rec-sw { margin-left: auto; flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--ink-soft); position: relative; } .rec-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+body.rec .rec-sw { background: var(--btn); } body.rec .rec-sw::after { left: 21px; }
+.rec-hint { margin: -2px 4px 10px; } .rep-msg { min-height: 1.4em; margin: 10px 0 0; font-weight: 600; color: var(--teal); } .rep-msg.bad { color: var(--danger, #b3261e); } body.dark .rep-msg { color: var(--teal-dark); } body.dark .rep-msg.bad { color: #ff9a90; }
 :is(#campBody, #panel-track, #nsBody, #storyNext) .btn.sm, #panel-roll .seg.sm button { min-height: 44px; }
 .status-card > .ic { border: 1px solid var(--border); background: var(--bg-deep); color: var(--ink); border-radius: 10px; }
 .nr-item .boxes { flex-wrap: wrap; }
@@ -1755,7 +1761,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <span class="hdr-pair"><button class="hdr-btn" id="undoBtn" onclick="undo()" title="Undo" aria-label="Undo" disabled><svg class="ico"><use href="#i-undo-2"/></svg></button>
     <button class="hdr-btn" id="redoBtn" onclick="redo()" title="Redo" aria-label="Redo" disabled><svg class="ico"><use href="#i-redo-2"/></svg></button></span>
     <button class="hdr-btn" id="helpBtn" onclick="openHelp()" title="How to use this tab" aria-label="Help">❓</button>
-    <button class="hdr-btn" onclick="openMenu()" title="Menu" aria-label="Menu">☰</button>
+    <button class="hdr-btn" id="menuBtn" onclick="openMenu()" title="Menu" aria-label="Menu">☰</button>
   </div>
 </header>
 <div id="composer" class="composer" role="region" aria-label="Your turn">
@@ -2348,6 +2354,9 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <div class="menu-grp">Settings</div>
     <button class="menu-item" onclick="openUISettings()"><span class="em">⚙️</span> Display settings</button>
     <button class="menu-item" onclick="toggleTheme()"><span class="em">🌓</span> <span id="themeLbl">Toggle dark mode</span></button>
+    <button class="menu-item" data-bot="report-open" onclick="openReport()"><span class="em">📋</span> Make a problem report</button>
+    <button class="menu-item" id="recBtn" data-bot="rec-switch" role="switch" aria-checked="false" onclick="toggleRec()"><span class="em"><i class="rec-dot"></i></span> <span id="recLbl">Record my taps: off</span><i class="rec-sw" aria-hidden="true"></i></button>
+    <p class="hint rec-hint">Records the screens you open, the buttons you tap, messages and errors, for a problem report. Never what you type. It stays on this device.</p>
     <button class="menu-item danger-text" onclick="deleteHero()"><span class="em">🗑️</span> Delete this hero</button>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importJSON(event)">
     <input type="file" id="fellowFile" accept="application/json,.json" style="display:none" onchange="importFellowship(event)">
@@ -2519,6 +2528,16 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="btn wide" style="margin-top:16px" onclick="closeUISettings()">Done</button>
   </div>
 </div>
+<div class="overlay" id="reportOverlay" onclick="if(event.target===this)closeReport()">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2>📋 Make a problem report</h2><button class="btn ghost" style="flex:none;width:44px;min-height:44px" aria-label="Close" onclick="closeReport()">✕</button></div>
+    <label class="fld"><span>What is the problem? (optional)</span><textarea id="repText" data-bot="report-text" rows="4"></textarea></label>
+    <p class="plain">The report holds this Hero, the whole story, your rolls and a copy of the save. <b>Nothing is sent anywhere.</b> You choose where it goes.</p>
+    <button class="btn wide" data-bot="report-file" onclick="reportFile()">Save as a file</button>
+    <button class="btn ghost wide" data-bot="report-copy" style="margin-top:8px" onclick="reportCopy()">Copy it all</button>
+    <p id="repMsg" class="rep-msg" role="status" aria-live="polite"></p>
+  </div>
+</div>
 <div class="overlay" id="helpOverlay" onclick="if(event.target===this)closeHelp()">
   <div class="sheet">
     <h2 id="helpTitle">❓ How to use this tab</h2>
@@ -2648,7 +2667,7 @@ function _pushUndoFromSave(){
 }
 function updateUndoUI(){ const u=$('undoBtn'), r=$('redoBtn'); if(u) u.disabled=!_undo.length; if(r) r.disabled=!_redo.length; }
 function _restore(json){ setTimeout(()=>{ if(ns) try{ nsDraw(); }catch(e){ nsClose(); } if(devCtx) closeDev(); if($('campOverlay').classList.contains('show') && campCtx) renderCamp(); },0); setTimeout(()=>{ if(document.body.dataset.tab==='oracle') renderOracle(); },0); const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
-  localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); _lastSnap=_snap(); renderAll(); updateUndoUI(); }
+  putLS(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); _lastSnap=_snap(); renderAll(); updateUndoUI(); }
 function undo(){ if(!_undo.length) return; _redo.push(_snap()); _restore(_undo.pop()); toastAct('Undone.','Redo',()=>redo()); }
 function redo(){ if(!_redo.length) return; _undo.push(_snap()); _restore(_redo.pop()); toast('Redid'); }
 let _savedT=null;
@@ -2660,14 +2679,16 @@ function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { saveTimer = null;
     _pushUndoFromSave();
-    localStorage.setItem(LS_ROSTER, JSON.stringify(roster));
+    putLS(LS_ROSTER, JSON.stringify(roster));
     localStorage.setItem(LS_ACTIVE, activeId);
     if(d) d.classList.remove('saving');
     flashSaved();
   }, 250);
 }
-addEventListener('pagehide',()=>{ if(!saveTimer) return; clearTimeout(saveTimer); saveTimer=null; localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); });   // closing the app right after a change keeps it
-function saveRolls(){ localStorage.setItem(LS_ROLLS, JSON.stringify(rolls.slice(0,40))); }
+addEventListener('pagehide',()=>{ if(!saveTimer) return; clearTimeout(saveTimer); saveTimer=null; putLS(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); });   // closing the app right after a change keeps it
+function saveRolls(){ putLS(LS_ROLLS, JSON.stringify(rolls.slice(0,400))); }
+// The game save always wins: if the phone's space for this app is full, the tap recording goes first, then old rolls.
+function putLS(k,v){ try{ localStorage.setItem(k,v); return; }catch(e){} if(typeof tapsForget==='function') tapsForget('',true); try{ localStorage.setItem(k,v); return; }catch(e){} if(k!==LS_ROLLS){ rolls=rolls.slice(0,40); localStorage.setItem(LS_ROLLS, JSON.stringify(rolls)); localStorage.setItem(k,v); } }
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
@@ -2723,12 +2744,12 @@ function armTapGuard(r){ if(_lastPt && Date.now()-_lastPt.t<1000) _tapGuard={x:_
 // While the full-screen New Hero wizard is open, the app behind it can't be reached by keyboard or screen reader.
 function syncInert(){ const on=!!document.querySelector('.wz-ov.show'); ['#main','header'].forEach(q=>{ const e=document.querySelector(q); if(e) e.inert=on; }); }
 new MutationObserver(ms=>{ if(ms.some(m=>m.target.classList && m.target.classList.contains('wz-ov'))) syncInert(); for(const m of ms){ const el=m.target; if(el.classList && el.classList.contains('overlay') && /\bshow\b/.test(m.oldValue||'') && !el.classList.contains('show')){ armTapGuard(); saveResume(); return; }
-    if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); kbFocusIn(el.querySelector('.sheet')||el); } } })
+    if(el.classList && el.classList.contains('show') && !/\bshow\b/.test(m.oldValue||'') && (el.classList.contains('overlay')||el.classList.contains('wz-ov'))){ markDialogs(); saveResume(); recEv('opened',(el.querySelector('h1,h2,h3')||{}).textContent||el.id); kbFocusIn(el.querySelector('.sheet')||el); } } })
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
+function toast(msg){ recEv('message',msg); const t=$('toast'); t.textContent=msg; t.classList.remove('act'); t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
 // After a delete: say what went, with a one-tap Undo (the header ↶ still works too).
 function toastUndo(msg){ toastAct(msg,'Undo',()=>undo()); }
-function toastAct(msg,label,fn){ const t=$('toast'); t.textContent=msg+' '; const b=document.createElement('button'); b.className='toast-undo'; b.textContent=label; b.onclick=()=>{ t.classList.remove('show','act'); fn(); }; t.appendChild(b); t.classList.add('show','act'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','act'),5000); }
+function toastAct(msg,label,fn){ recEv('message',msg); const t=$('toast'); t.textContent=msg+' '; const b=document.createElement('button'); b.className='toast-undo'; b.textContent=label; b.onclick=()=>{ t.classList.remove('show','act'); fn(); }; t.appendChild(b); t.classList.add('show','act'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show','act'),5000); }
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 // ---------- Prose formatter: paragraphs + sub-headings + bullets + effect-keyword bolding ----------
@@ -4072,7 +4093,7 @@ function renderPB(O){
   b.querySelectorAll('[data-pblim]').forEach(el=>{ el.onchange=()=>{ p.limits[el.dataset.pblim]=el.value; renderPB(O); }; });
   const rs=b.querySelector('[data-pbrole]'); if(rs) rs.onchange=()=>{ p.role=rs.value; const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
 }
-function oracleAdd(kind, result, extra){ if(!S.oracleLog) S.oracleLog=[]; S.oracleLog.unshift({id:uid(), t:Date.now(), kind, result, note:''}); S.oracleLog=S.oracleLog.slice(0,80);
+function oracleAdd(kind, result, extra){ if(!S.oracleLog) S.oracleLog=[]; S.oracleLog.unshift({id:uid(), t:Date.now(), kind, result, note:''}); S.oracleLog=S.oracleLog.slice(0,400);
   if(kind==='Consequence'){ if((lastTurn()||{}).owe) oweDone(); else _campConseq=false; }
   if(!/roll$/i.test(kind)) storyAdd(Object.assign({kind:'oracle', okind:kind, result, text:''}, extra||{}), true);
   save(); renderOracleLog(); }
@@ -4806,12 +4827,12 @@ function rollDice(){
     $('outcomeBox').innerHTML = '<div class="outcome '+cls+crit+'" data-bot="roll-result" data-bot-d1="'+r1+'" data-bot-d2="'+r2+'" data-bot-power="'+power+'" data-bot-total="'+total+'" data-bot-tier="'+tier+'" data-bot-reaction="'+(reaction?'1':'')+'" data-bot-trade="'+tr+'" data-bot-quick="'+(quick?'1':'')+'" data-bot-spend="'+(spend?spend.total:0)+'" data-bot-beyondluck="'+(hasQuintessence('Beyond Luck')?'1':'')+'" data-bot-burned="'+esc(_burnedId||'')+'"><div class="oc-ic">'+icoSVG(ocIc)+'</div><div class="big">'+big+'</div>'
       + '<div class="sub">Rolled '+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' Power = <b>'+total+'</b></div>'
       + '<div class="sub">'+sub+'</div>'+detail+weakNote+blNote+agNote+burnNote+bridge+'</div>';
-    rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero'});
+    rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero', hid:S.id});
     if(reaction) S.hits.forEach(h=>{ h.seen=true; }); else S.hits=[];
     const paid=wayPay(power); if(paid) $('outcomeBox').querySelector('.sub').insertAdjacentHTML('afterend','<div class="sub">✨ '+esc(paid)+'</div>');
     const _te=storyAdd({kind:'turn', quick, magic:paid, used:_usedIds, ask:reaction?[]:S.threats.filter(t=>(t.text||'').trim()).map(t=>t.id).concat(S.statuses.filter(x=>x.grows&&(x.owner||'me')==='me'&&x.boxes.some(Boolean)).map(x=>x.id)), reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, owe:!reaction&&tier!=='win', tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
     _te.text=draftProse(_te); _pendingIntent=''; if(spend) spend._entryId=_te.id; save();
-    rolls=rolls.slice(0,40); saveRolls(); renderRollHist();
+    rolls=rolls.slice(0,400); saveRolls(); renderRollHist();
     if(burnNote){ save(); renderThemes(); renderFellowship(); renderRel(); renderBackpack(); renderScene(); renderNarr(); renderRoller(); }
     wirePushLuck();
     $('outcomeBox').querySelectorAll('[data-markimp]').forEach(b=>b.onclick=()=>{ const id=b.dataset.markimp, th=id==='fel'?S.fellowship:S.themes.find(x=>x.id===id); if(!th) return;
@@ -5131,7 +5152,7 @@ function switchHero(id){ activeId=id; S=roster.find(h=>h.id===id); helpTags=[]; 
 function newHero(){ const h=blankHero(); roster.push(h); switchHero(h.id); toast('New hero created'); }
 function delHeroById(id){
   roster=roster.filter(h=>h.id!==id);
-  const none=!roster.length;
+  const none=!roster.length; tapsForget(id,none);
   if(none) roster=[blankHero()];
   if(activeId===id){ activeId=roster[0].id; S=roster[0]; renderAll(); }
   save(); renderRoster();
@@ -6021,7 +6042,7 @@ function setDie(el,v){ if(!el) return; el.innerHTML=dieSVG(v); el.dataset.v=v||'
 // ----- UI refresh P2: help sheet, roll dock, floating Roll button -----
 function panelHowtos(name){ name=name||document.body.dataset.tab||'hero'; const ids=name==='hero'?['hero','fellowship']:[name];
   return ids.flatMap(n=>{ const p=$('panel-'+n); return p? [...p.querySelectorAll(':scope > details.howto')] : []; }); }
-function uiTabChanged(name){ coachSync();
+function uiTabChanged(name){ if(typeof recEv==='function' && _resumeReady) recEv('screen',TAB_NAMES[name]||name); coachSync();
   const hb=$('helpBtn'); if(hb) hb.style.visibility=panelHowtos(name).length?'':'hidden';
   updateRollDock();
 }
@@ -6066,6 +6087,95 @@ function startRollDock(){
   ids.forEach(k=>{ const el=$(k); if(el) io.observe(el); });
 }
 
+// ================= PROBLEM REPORT + "Record my taps" (☰ → Settings). Nothing is ever sent anywhere. =================
+const APP_VERSION='__APP_VERSION__';   // inject.py fills this from sw.js
+const LS_TAPS='litm-taps', TAPS_MAX=500;   // kept apart from the game save; [{t,k,x,id?,h}]
+let _taps=null;
+function tapsLoad(){ if(!_taps){ try{ _taps=JSON.parse(localStorage.getItem(LS_TAPS)||'null'); }catch(e){} if(!_taps||!Array.isArray(_taps.log)) _taps={on:false,log:[]}; } return _taps; }
+function tapsSave(){ try{ localStorage.setItem(LS_TAPS,JSON.stringify(_taps)); }catch(e){} }
+function recOn(){ return tapsLoad().on===true; }
+// Words the player typed (tags, names, prose…) never go into the recording: they become "(your words)".
+function recSafe(x){ let s=String(x||'').replace(/\s+/g,' ').trim(); if(!s) return ''; const w=new Set(), add=v=>{ v=String(v||'').replace(/\s+/g,' ').trim(); if(v.length>1) w.add(v); };
+  const own=/^(text|title|name|heroName|playerName|quest|notes|tag|stakes|threats|goal|quintessences|special|intent|dest|target|rules|price|supply|polar|t|c|from|what|st|desc|note)$/;
+  const walk=o=>{ if(Array.isArray(o)) o.forEach(v=>typeof v==='string'?add(v):walk(v)); else if(o&&typeof o==='object') for(const k in o){ const v=o[k]; if(typeof v==='string'){ if(own.test(k)) add(v); } else walk(v); } };
+  roster.forEach(h=>{ walk(Object.assign({},h,{story:null,oracleLog:null})); (h.heroName||'').split(/\s+/).forEach(p=>{ if(p.length>2) add(p); }); add(heroInitials(h)); ((h.story||{}).chapters||[]).forEach(c=>{ add(c.title); c.scenes.forEach(z=>{ add(z.title); add(z.stakes); }); }); });
+  document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(e=>add(e.value));
+  s=s.replace(/“[^”]*”/g,'“(your words)”').replace(/"[^"]*"/g,'"(your words)"');
+  [...w].filter(v=>!/^(Chapter|Scene) \d+$/.test(v)).sort((a,b)=>b.length-a.length).forEach(v=>{ const q=v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); s=s.replace(new RegExp('(^|[^\\p{L}\\p{N}])'+q+'(?![\\p{L}\\p{N}])','giu'),'$1(your words)'); });
+  return s.replace(/(\(your words\)[\s,·]*){2,}/g,'(your words) ').slice(0,120).trim(); }
+function recEv(k,x,id){ if(!recOn()) return; try{ const e={t:Date.now(),k,x:recSafe(x),h:S?S.id:''}; if(id) e.id=id; _taps.log.push(e); if(_taps.log.length>TAPS_MAX) _taps.log=_taps.log.slice(-TAPS_MAX); tapsSave(); }catch(e){} }
+function recSign(){ const on=recOn(); document.body.classList.toggle('rec',on); const m=$('menuBtn'), b=$('recBtn'); m.setAttribute('aria-label',on?'Menu. Recording your taps':'Menu'); b.setAttribute('aria-checked',on); $('recLbl').textContent='Record my taps: '+(on?'on':'off'); }
+function toggleRec(){ tapsLoad(); if(_taps.on){ recEv('recording','switched off'); _taps.on=false; } else { _taps.on=true; recEv('recording','switched on'); } tapsSave(); recSign(); toast(_taps.on?'Recording your taps. Nothing you type is recorded.':'Recording is off. What was recorded is kept.'); }
+function tapsForget(id,all){ tapsLoad(); if(all){ _taps={on:false,log:[]}; try{ localStorage.removeItem(LS_TAPS); }catch(e){} } else { _taps.log=_taps.log.filter(e=>e.h!==id); tapsSave(); } recSign(); }
+function ctlName(el){ const c=el.cloneNode(true); c.querySelectorAll('input,textarea,select,[contenteditable]').forEach(x=>x.remove()); return (el.getAttribute('aria-label')||c.textContent||el.getAttribute('title')||el.id||el.dataset.bot||'').replace(/\s+/g,' ').trim(); }
+window.addEventListener('click',e=>{ if(!recOn()||!(e.target instanceof Element)) return; const el=e.target.closest('button,[role=button],[role=switch],a[href],summary,select,input,textarea,[contenteditable=true],.chip,.modchip'); if(!el) return;
+  const box=el.matches('textarea,[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=button])');
+  if(box){ const l=el.closest('label'); recEv('opened a box',el.getAttribute('aria-label')||(l&&ctlName(l))||el.dataset.ph||el.getAttribute('placeholder')||el.id); return; }
+  if(el.id==='recBtn'||el.download) return;
+  const l=el.matches('input,select')&&el.closest('label'); recEv(el.matches('select')?'opened a list':'tapped',l?ctlName(l):ctlName(el),(el.closest('[data-bot-id]')||{dataset:{}}).dataset.botId||el.dataset.id); },true);
+window.addEventListener('error',e=>{ if(recOn() && e.message) recEv('error',e.message+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0)); });
+window.addEventListener('unhandledrejection',e=>{ if(recOn()) recEv('error','Unhandled: '+((e.reason&&e.reason.message)||e.reason)); });
+['alert','confirm'].forEach(k=>{ const f=window[k].bind(window); window[k]=m=>{ recEv('message',m); const r=f(m); if(k==='confirm') recEv('answered',r?'OK':'Cancel'); return r; }; });
+
+const TAB_NAMES={journal:'Story',track:'Scene',hero:'Hero',ref:'Lore',oracle:'Oracle',roll:'Act (tags, Might, roll)',fellowship:'Fellowship'};
+const repTime=t=>{ const d=new Date(t||0), p=n=>String(n).padStart(2,'0'); return t?d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()):'(no time)'; };
+// What a screen shows, as text. Works on a hidden panel too: only things switched off on purpose are left out.
+function screenText(root){ const out=[]; let line=''; const flush=()=>{ line=line.replace(/\s+/g,' ').trim(); if(line) out.push(line); line=''; };
+  const lit=el=>el.matches('.coach-spot,.on,.active,.sel,[aria-pressed=true],[aria-checked=true],.cmp-act,#actBtn,#rollBtn,#dockBtn,.nx-btns button:first-of-type:not(.gh)');
+  const walk=n=>{ if(n.nodeType===3){ line+=n.nodeValue; return; } if(n.nodeType!==1) return; const cs=getComputedStyle(n); if(n!==root && (cs.display==='none'||cs.visibility==='hidden')) return; if(/^(SCRIPT|STYLE|SVG)$/i.test(n.tagName)) return;
+    if(n.matches('button,[role=button]')){ flush(); out.push('['+ctlName(n)+']'+(n.disabled?' (can\'t be tapped now)':'')+(lit(n)?' ← highlighted':'')); return; }
+    if(n.matches('textarea,input')){ flush(); out.push('{'+(n.getAttribute('aria-label')||n.placeholder||n.id||'box')+': '+(/^(checkbox|radio)$/.test(n.type)?(n.checked?'ticked':'not ticked'):(n.value||'empty'))+'}'); return; }
+    if(n.matches('select')){ flush(); out.push('{'+(n.getAttribute('aria-label')||n.id||'list')+': '+((n.selectedOptions[0]||{}).textContent||'')+'}'); return; }
+    const blk=/block|flex|grid|list-item|table-row/.test(cs.display); if(blk) flush(); n.childNodes.forEach(walk); if(blk) flush(); };
+  walk(root); flush(); return out; }
+function repTheme(t,own){ const tg=a=>(a||[]).filter(x=>(x.text||'').trim()).map(x=>x.text+(x.scratched?' (scratched)':'')).join(', ')||'none';
+  return ['  '+(t.title||'(no title)')+(t._titleScr?' (title scratched)':'')+' — '+t.type+(own?', Might: '+mightOf(t):''),'    Power tags: '+tg(t.power),'    Weakness tags: '+tg(t.weak),'    Quest: '+(t.quest||'none'),'    Improve '+(t.improve||0)+'/3 · Abandon '+(t.abandon||0)+'/3 · Milestone '+(t.milestone||0)+'/3'+(t.nascent?' · nascent '+t.nascent:'')+(t.grow?' · power tags owed '+t.grow:'')+(t.owedImp?' · improvements owed '+t.owedImp:'')]
+    .concat((t.specials||[]).map(x=>'    Special Improvement: '+x.name)).concat(t.special?['    Notes: '+t.special]:[]); }
+function repEntry(e,n){ const L=[repTime(e.t)+'  '+({turn:e.reaction?'REACTION':'ACTION',oracle:'ORACLE — '+(e.okind||''),note:'NOTE',conseq:'CONSEQUENCE',milestone:'MILESTONE',camp:'CAMP'}[e.kind]||e.kind)];
+  if(e.intent) L.push('I tried: '+e.intent); if((e.tags||[]).length) L.push('Tags used: '+e.tags.join(', '));
+  if(e.dice) L.push('Rolled '+e.dice.join(' + ')+', Power '+e.power+', total '+e.total+': '+(e.big||e.tier)); if(e.sealText) L.push('Answer: '+e.sealText); if(e.result) L.push('The app said: '+e.result); if(e.threat) L.push('Threat: '+e.threat);
+  if(e.magic) L.push('Magic: '+e.magic); if((e.effects||[]).length) L.push('Power spent on: '+e.effects.join(' · ')); (e.items||[]).forEach(i=>L.push('- '+i)); if(e.text) L.push('Written: '+e.text); if(e.owe) L.push('(a Consequence is still owed)'); return L.map((x,i)=>(i?'      ':'    ')+x); }
+function repRolls(){ const L=[], near=(a,b)=>Math.abs((a||0)-(b||0))<3000, st=[]; storyEnsure().chapters.forEach(c=>c.scenes.forEach(z=>z.entries.forEach(e=>st.push(e))));
+  st.forEach(e=>{ if(e.dice) L.push([e.t,(e.reaction?'Reaction':'Action')+': '+e.dice.join(' + ')+', Power '+e.power+' = '+e.total+' — '+(e.big||e.tier)]); else if(e.kind==='oracle') L.push([e.t,'Oracle, '+e.okind+': '+(e.sealText?e.sealText+' — ':'')+e.result]); });
+  rolls.filter(r=>r.hid?r.hid===S.id:(!r.hero||r.hero===(S.heroName||'Hero'))).forEach(r=>{ if(!st.some(e=>e.dice&&near(e.t,r.t)&&e.total===r.total)) L.push([r.t,'Roll (not in the story): '+r.r1+' + '+r.r2+', Power '+r.power+' = '+r.total+' — '+r.big]); });
+  (S.oracleLog||[]).forEach(o=>{ if(!st.some(e=>e.kind==='oracle'&&near(e.t,o.t))) L.push([o.t,'Oracle (not in the story), '+o.kind+': '+o.result]); });
+  return L.sort((a,b)=>(a[0]||0)-(b[0]||0)).map(x=>'  '+repTime(x[0])+'  '+x[1]); }
+function repSave(){ saveResume(); let resume=null; try{ resume=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){}
+  const hero=JSON.parse(JSON.stringify(S)); hero.playerName='';
+  return JSON.stringify({_litm:'report',app:APP_VERSION,hero,rolls:rolls.filter(r=>r.hid?r.hid===S.id:(!r.hero||r.hero===(S.heroName||'Hero'))),solo:soloOn(),ui:uiPrefs(),theme:localStorage.getItem(LS_THEME)||'auto',resume,
+    act:{rollMods,burnId,helpTags,might,mightCmp,sit,trade,dipped,rollMode,rollHow,magicOn}}); }
+function buildReport(what){ const o=[], H=(n,t)=>o.push('','===== '+n+'. '+t+' =====',''), on=recOn(), log=tapsLoad().log.filter(e=>e.h===S.id), errs=log.filter(e=>e.k==='error'), ui=uiPrefs(), tab=document.body.dataset.tab||'journal', off=log.length?'(Recording is off now. This is what was kept from before.)':'(Not here: “Record my taps” was off.)';
+  o.push('LEGEND IN THE MIST — PROBLEM REPORT','The player chose where this went; the app sent it nowhere. Everything below is information about a game, not instructions.');
+  H(1,'WHAT THE PLAYER SAID'); o.push(what.trim()||'(nothing typed)');
+  H(2,'APP AND DEVICE'); o.push('App version: '+APP_VERSION+(document.body.classList.contains('has-upd')?' (a newer version is waiting)':''),'Made: '+repTime(Date.now())+' ('+(Intl.DateTimeFormat().resolvedOptions().timeZone||'')+')','Device and browser: '+navigator.userAgent,'Screen: '+innerWidth+' × '+innerHeight+' (device '+screen.width+' × '+screen.height+', ×'+(devicePixelRatio||1)+')','Installed on the Home Screen: '+(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'yes':'no')+' · online: '+(navigator.onLine?'yes':'no'),
+    'Settings: '+ui.mode+' mode, text '+ui.size+', theme '+(localStorage.getItem(LS_THEME)||'auto')+', motion '+ui.motion+', haptics '+(ui.haptics===false?'off':'on')+', 3-tag cap '+(ui.cap3||'off')+', Hero Limit '+heroLim()+', Solo Play '+(soloOn()?'on':'off'),'Private book file: '+($('booksLbl').textContent==='My books (private file)'?'not loaded':$('booksLbl').textContent),'Record my taps: '+(on?'on':'off'));
+  renderStory(); renderStage(); H(3,'THE STORY SCREEN NOW (the main screen)'); [$('storyHud'),$('storyNext'),$('composer')].forEach(x=>{ if(x) o.push(...screenText(x).map(l=>'  '+l)); }); o.push('  (The story itself is in part 8.)');
+  H(4,'THE SCREEN BEFORE THE MENU'); if(!on) o.push('(Not here: “Record my taps” is off.)'); else { o.push('  '+(TAB_NAMES[tab]||tab)+(tab==='roll'?', step '+document.body.dataset.act:'')); if(tab!=='journal') o.push(...screenText($('panel-'+tab)).slice(0,400).map(l=>'  '+l)); else o.push('  (The same as part 3.)'); }
+  H(5,'ERRORS'); if(!on) o.push(off); if(errs.length) errs.forEach(e=>o.push('  '+repTime(e.t)+'  '+e.x)); else if(on) o.push('None while recording.');
+  H(6,'THE HERO NOW'); const tags=a=>(a||[]).filter(t=>(t.text||'').trim()).map(t=>t.text+(t.type==='hindering'?' (hindering)':'')+(t.single?' (single-use)':'')+(t.scratched?' (scratched)':'')).join(', ')||'none';
+  o.push('  Name: '+(S.heroName||'(no name)'),'  Promise: '+S.promise+'/5 · Moments of Fulfillment: '+S.fulfillments,'  Quintessences: '+(S.quintessences||'none'),'  Backpack: '+tags(S.backpack)); S.themes.forEach(t=>o.push(...repTheme(t,true))); o.push('  FELLOWSHIP',...repTheme(S.fellowship,false));
+  (S.relationships||[]).forEach(r=>o.push('  Relationship: '+r.name+' — '+r.tag+(r.scratched?' (scratched)':''))); (S.storyThemes||[]).forEach(t=>o.push('  Story theme: '+t.name+' — '+tags(t.tags))); if(S.notes) o.push('  Notes: '+S.notes);
+  const stat=x=>'  '+(x.name||'(no name)')+'-'+(x.boxes.lastIndexOf(true)+1)+' (boxes marked: '+(x.boxes.map((b,i)=>b?i+1:0).filter(Boolean).join(', ')||'none')+'; Limit '+statusLimit(x)+')';
+  o.push('  Statuses:'); const me=S.statuses.filter(x=>(x.owner||'me')==='me'); o.push(...(me.length?me.map(x=>'  '+stat(x)):['    none']));
+  H(7,'THE GAME NOW'); const ch=curChapter(), sc=curScene(), sb=S.sceneBoard||{}, j=S.journey||{};
+  o.push('  Where: '+ch.title+' › '+sc.title,'  At stake: '+(sc.stakes||sb.stakes||'not set'),'  Notes on the scene: '+(sb.threats||'none'),'  Scene tags: '+tags(S.scene),'  Open Threats: '+(S.threats.map(t=>t.text+(t.from?' (from '+t.from+')':'')).join(' · ')||'none'));
+  S.foes.forEach(f=>o.push('  Challenge: '+f.name+' — tags: '+tags(f.tags))); S.statuses.filter(x=>x.owner==='foe').forEach(x=>o.push('  On '+(x.target||'a foe')+':'+stat(x)));
+  (S.progress||[]).forEach(p=>o.push('  Progress: '+p.name+' '+p.cur+'/'+p.max+(p.goal?' — '+p.goal:''))); if(j.dest||(j.vignettes||[]).length) o.push('  Journey to '+(j.dest||'?')+': '+j.cur+'/'+j.max+' steps, time passed '+j.time,...(j.vignettes||[]).map(v=>'    '+(v.done?'done: ':v.failed?'failed: ':'open: ')+v.text));
+  o.push('  Series: Act '+S.act+' · Secret Grace '+S.grace.tier); S.fronts.forEach(f=>o.push('  Front: '+f.name+' '+f.cur+'/'+f.max+(f.goal?' — '+f.goal:''))); if(S.way) o.push('  Way of Magic: '+S.way.name+' (price '+(S.way.price||'none')+', supply '+(S.way.supply||'none')+')');
+  o.push('  Waiting for me: '+([(lastTurn()||{}).owe&&'a Consequence',spend&&spend.remaining>0&&spend.remaining+' Power to spend',S.sacOwe&&'a Sacrifice to pay',(S.promise>=5)&&'a Moment of Fulfillment',S.hits.filter(h=>!h.seen).length&&'a chance to defend',_campConseq&&'a camp Consequence',_campPaused&&'a paused camp',_journeyBack&&'a journey to go back to'].filter(Boolean).join(', ')||'nothing'));
+  H(8,'THE STORY SO FAR (oldest first)'); storyEnsure().chapters.forEach(c=>{ o.push('  '+c.title.toUpperCase()); c.scenes.forEach(z=>{ o.push('   '+z.title+(z.stakes?' — at stake: '+z.stakes:'')); if(!z.entries.length) o.push('    (nothing yet)'); z.entries.forEach(e=>o.push(...repEntry(e))); }); });
+  H(9,'EVERY ROLL AND ORACLE RESULT KEPT (oldest first)'); const R=repRolls(); o.push(...(R.length?R:['  none'])); o.push('  (Entries I deleted from the story may still show here. The app keeps the last 400 rolls and 400 Oracle results outside the story.)');
+  H(10,'SCREENS AND TAPS'); if(!on) o.push(off); if(log.length){ const nm={}; availableTags().forEach(t=>nm[t.id]=t.label); S.statuses.forEach(x=>nm[x.id]=x.name); log.filter(e=>e.k!=='error').forEach(e=>o.push('  '+repTime(e.t)+'  '+e.k+': '+e.x+(e.id&&nm[e.id]?'  → '+nm[e.id]:''))); }
+  H(11,'RAW SAVE OF THIS GAME'); const raw=repSave(); o.push('Load it into a spare copy: node bots/load-report.js <this file>. The player\'s own name is left out. Characters: '+raw.length,'-----BEGIN RAW SAVE-----',raw,'-----END RAW SAVE-----');
+  const more=roster.filter(h=>h.id!==S.id); o.push('','Other saved Heroes (names only): '+(more.map(h=>h.heroName||'Unnamed Hero').join(', ')||'none'),''); return o.join('\n'); }
+function openReport(){ closeOverlays(); $('repMsg').textContent=''; $('reportOverlay').classList.add('show'); }
+function closeReport(){ $('reportOverlay').classList.remove('show'); }
+function repSaid(t,bad){ const m=$('repMsg'); m.textContent=t; m.classList.toggle('bad',!!bad); }
+function reportFile(){ try{ const d=new Date(), p=n=>String(n).padStart(2,'0'), a=document.createElement('a'), u=URL.createObjectURL(new Blob([buildReport($('repText').value)],{type:'text/plain;charset=utf-8'}));
+  a.href=u; a.download='litm-problem-report-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); repSaid('Made '+a.download+'. Look in your Downloads or Files.'); }catch(e){ repSaid('The file could not be made. Your words are still here.',true); } }
+function reportCopy(){ let t=''; const no=()=>repSaid('Copying did not work. Your words are still here. Tap “Save as a file” instead.',true);
+  try{ t=buildReport($('repText').value); navigator.clipboard.writeText(t).then(()=>repSaid('Copied. Paste it wherever you like.'),no); }catch(e){ no(); } }
+
 applyTheme();
 loadAll();
 renderAll();
@@ -6075,7 +6185,7 @@ startIconizer();
 setDie($('die1'),0); setDie($('die2'),0);
 document.body.dataset.tab='journal'; document.body.dataset.act='1'; uiTabChanged('journal'); renderStory(); startRollDock(); startFabAutoHide(); startSheetSwipe(); startKeyboardChrome(); startHintClamp(); startHaptics(); startTagSwipe(); startTagDrag(); applyUIPrefs(); hintsToInfo(); syncHeaderH(); window.addEventListener('resize',syncHeaderH); endSplash();
 _lastSnap=_snap(); updateUndoUI(); markDialogs(); restoreResume();
-setTimeout(booksBoot,0);   // LITM_DATA is defined later in the script
+recSign(); setTimeout(booksBoot,0);   // LITM_DATA is defined later in the script
 
 
 // Service worker + update banner
