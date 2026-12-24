@@ -829,6 +829,41 @@
       "summary": "A Challenge with a full Limit is offered as overcome (or its special outcome is shown).",
       "marker": "function limitKeep",
       "status": "implemented"
+    },
+    {
+      "id": "polar-hit-lessened",
+      "source": "Core Book Vol. I — pp.162, 170",
+      "summary": "Lessening a status that met its opposite is worked out from the full hit, so it never leaves the Hero worse off.",
+      "marker": "function hitState",
+      "status": "implemented"
+    },
+    {
+      "id": "polar-statuses-typed",
+      "source": "Core Book Vol. I — p.170",
+      "summary": "Opposite statuses marked by hand on the sheet cancel out too.",
+      "marker": "function polarSettle",
+      "status": "implemented"
+    },
+    {
+      "id": "past-limit-permanent",
+      "source": "Core Book Vol. I — p.169",
+      "summary": "A status tier above the Limit is lasting or permanent, whatever the Limit is.",
+      "marker": "past your Limit: permanent",
+      "status": "implemented"
+    },
+    {
+      "id": "cr-six-adds-might",
+      "source": "Core Book Vol. II — p.250",
+      "summary": "A 6 on the Challenge Rating roll adds an Adventure aspect or turns one into Greatness.",
+      "marker": "function pbFinal",
+      "status": "implemented"
+    },
+    {
+      "id": "power-tag-cap-both-ways",
+      "source": "Core Book Vol. II — p.41",
+      "summary": "The optional three-power-tag cap counts every power tag invoked, helping or hindering.",
+      "marker": "At most 3 power tags in one roll",
+      "status": "implemented"
     }
   ]
 }

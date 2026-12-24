@@ -367,7 +367,6 @@ body.dark .outcome.mixed { background: rgba(154,106,16,.22); color: #e7bd66; }
 #coachBar .cbtn.ghost { background: rgba(255,255,255,0.18); color: #fff; }
 #coachBar .cbtn.x { background: transparent; color: #fff; margin-left: auto; opacity: .85; padding: 10px; font-size: 16px; }
 #coachBar .coach-tip { font-size: 12px; opacity: .85; margin-top: 7px; line-height: 1.4; }
-body.coach-active { padding-bottom: 124px; }
 .coach-spot { outline: 3px solid #ffd76a; outline-offset: 3px; border-radius: 12px; animation: coachPulse 1.15s ease-in-out infinite; }
 @keyframes coachPulse { 0%,100% { outline-color: #ffd76a; } 50% { outline-color: rgba(255,215,106,0.3); } }
 #coachDot { position: fixed; right: 12px; bottom: calc(var(--safe-bot, 0px) + 14px); z-index: 119; display: none;
@@ -560,10 +559,17 @@ body.dark #nav .tab.active, body.dark #nav .tab.active .tab-ic { color: var(--te
 .panel { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 90px); }
 .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 14px); }
 .update-banner { bottom: calc(var(--safe-bot) + var(--nav-h) + 14px); }
-#coachBar { bottom: calc(var(--safe-bot) + var(--nav-h)); padding-bottom: 11px; border-radius: var(--r-l) var(--r-l) 0 0; }
-body.coach-active { padding-bottom: 0; }
-body.coach-active .panel { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 190px); }
+#coachBar { bottom: auto; top: var(--hdr-h, 64px); padding-bottom: 10px; border-radius: 0 0 var(--r-l) var(--r-l); z-index: 45; }
+body.coach-active .panel { padding-top: calc(var(--coach-h, 0px) + 8px); }
+body.coach-active .story-hud { position: static; }
+html:has(body.coach-active) { scroll-padding-top: calc(var(--hdr-h, 64px) + var(--coach-h, 0px) + 8px); scroll-padding-bottom: calc(var(--nav-h) + 96px); }
+#coachBar .cbtn.x { position: absolute; top: 2px; right: 6px; min-width: 44px; min-height: 40px; margin: 0; }
+@media (max-width: 360px) { #coachBar .coach-av, #coachBar .coach-tip { display: none; } #coachBar { padding: 8px 12px; } #coachBar .coach-say { padding: 8px 10px; font-size: 13px; } }
+body:has(.overlay.show) #coachBar, body:has(#wzOverlay.show) #coachBar, body:has(#tourLayer.show) #coachBar, body.kb #coachBar { display: none !important; }
+@media (max-height: 500px) { #coachBar .coach-say { font-size: 13px; } #coachBar .coach-tip, #coachBar .coach-av { display: none; } }
 #coachDot { right: auto; left: 12px; bottom: calc(var(--safe-bot) + var(--nav-h) + 14px); }
+body[data-tab=journal] #coachDot { bottom: calc(var(--nav-h) + var(--cmp-h, 114px) + 8px); }
+body:is([data-tab=roll],[data-tab=track]) #coachDot { bottom: calc(var(--safe-bot) + var(--nav-h) + 92px); }
 
 /* per-tab help lives in a sheet now (❓ in the header); inline accordions hidden */
 .panel > details.howto { display: none; }
@@ -608,7 +614,6 @@ body.coach-active .panel { padding-bottom: calc(var(--safe-bot) + var(--nav-h) +
 .hdr-top { position: relative; }
 .save-dot { position: absolute; left: 36px; bottom: 0; font-size: 10px; margin: 0; pointer-events: none; }
 #tourCard .tour-title { font-family: var(--font-display); }
-body.coach-active .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 170px); }
 .roll-fab.away { transform: translateY(90px); opacity: 0; pointer-events: none; }
 .card.theme.collapsed { padding-bottom: 6px; }
 .card.theme.collapsed > *:not(.theme-sum) { display: none !important; }
@@ -1555,6 +1560,14 @@ header.ch-hd::after { display: none; }   /* a chapter heading, not the app heade
 .nx-mini button { border: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; text-decoration: underline; padding: 13px 10px; }
 .nx-card { overflow-wrap: anywhere; }
 .st-grow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
+.btn:disabled { opacity: .45; }
+:is(#campBody, #panel-track, #nsBody, #storyNext) .btn.sm, #panel-roll .seg.sm button { min-height: 44px; }
+.status-card > .ic { border: 1px solid var(--border); background: var(--bg-deep); color: var(--ink); border-radius: 10px; }
+.nr-item .boxes { flex-wrap: wrap; }
+.cmp-btns { flex-wrap: wrap; }
+.cmp-btns > * { min-width: max-content !important; }
+:is(#campBody, #devBody) .row:has(> .stepper) { flex-wrap: wrap; }
+:is(#campBody, #devBody) .row > .stepper { gap: 8px; }
 .nx-more { text-align: center; margin: -4px 0 12px; font-size: 13px; color: var(--ink-soft); }
 .status-wrap.tight .status-meta { display: none; }
 .status-wrap.tight .status-card { margin-bottom: 4px; }
@@ -1572,7 +1585,7 @@ body.dark .nx-mini button { color: var(--ink); }
   background: var(--card-bg); border-top: 1px solid var(--border); box-shadow: 0 -6px 18px -8px var(--shadow); }
 body[data-tab=journal] .composer { display: block; }
 body.kb[data-tab=journal] .composer { bottom: 0; }
-body:has(.overlay.show) .composer, body.coach-active .composer { display: none !important; }
+body:has(.overlay.show) .composer { display: none !important; }
 .composer textarea { width: 100%; min-height: 40px; max-height: 120px; resize: none; border-radius: 14px; font-family: Georgia, serif; font-size: 16px; padding: 9px 12px; line-height: 1.35; }
 .cmp-btns { display: flex; gap: 6px; margin-top: 6px; }
 .cmp-btns button { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; font-weight: 700; font-size: 14px; background: var(--bg-deep); color: var(--teal);
@@ -1665,6 +1678,7 @@ body:has(.wz-ov.show) :is(#composer, #nav, #rollFab, #rollDock, #coachDot, #actB
 body[data-tab=journal] .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 128px); }
 /* messages sit under the header, so they never cover a button you are about to tap */
 body .toast, body.coach-active .toast, body[data-tab=journal] .toast { bottom: auto; top: calc(var(--hdr-h, 64px) + 8px); }
+body.coach-active .toast { top: calc(var(--hdr-h, 64px) + var(--coach-h, 0px) + 8px) !important; }
 /* After the dice are thrown the outcome and Spend panel lead; Roll comes back with the next action */
 #outcomeFlash { pointer-events: none !important; }
 .rl-dice:has(#outcomeBox:not(:empty)) #rollBtn, body[data-tab=roll]:has(#outcomeBox:not(:empty)) #rollDock { display: none !important; }
@@ -1675,7 +1689,7 @@ body .toast, body.coach-active .toast, body[data-tab=journal] .toast { bottom: a
   body[data-tab=roll][data-act="3"]:has(#outcomeBox:empty) #panel-roll { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 96px); }
   body.kb #rollBtn, body:has(.overlay.show) #rollBtn { position: static !important; }
 }
-body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn, body.coach-active[data-tab=track] #actBtn { display: none; }
+body.kb[data-tab=track] #actBtn, body:has(.overlay.show)[data-tab=track] #actBtn { display: none; }
 #panel-track { padding-bottom: calc(var(--safe-bot) + var(--nav-h) + 110px); }
 /* UX-bots pass 2: remaining tap targets → 44px hit boxes (visuals unchanged where the drawing is small) */
 .hdr-title { min-height: 44px; -webkit-box-pack: center; }
@@ -2583,7 +2597,7 @@ function blankHero() {
     sceneBoard: { step: -1, stakes: '', threats: '' },
     journey: { dest: '', max: 3, cur: 0, time: 0, vignettes: [] },
     oracleLog: [],
-    threats: [], foes: [], storyThemes: [], fronts: [], act: 1, grace: { tier: 0, notes: [] }, way: null, hits: []
+    threats: [], foes: [], storyThemes: [], fronts: [], act: 1, grace: { tier: 0, notes: [] }, way: null, hits: [], sacOwe: null
   };
 }
 
@@ -2633,7 +2647,7 @@ function _pushUndoFromSave(){
   _lastUndoT=now; _lastSnap=cur; updateUndoUI();
 }
 function updateUndoUI(){ const u=$('undoBtn'), r=$('redoBtn'); if(u) u.disabled=!_undo.length; if(r) r.disabled=!_redo.length; }
-function _restore(json){ setTimeout(()=>{ if(document.body.dataset.tab==='oracle') renderOracle(); },0); const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
+function _restore(json){ setTimeout(()=>{ if(ns) try{ nsDraw(); }catch(e){ nsClose(); } if(devCtx) closeDev(); if($('campOverlay').classList.contains('show') && campCtx) renderCamp(); },0); setTimeout(()=>{ if(document.body.dataset.tab==='oracle') renderOracle(); },0); const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
   localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); _lastSnap=_snap(); renderAll(); updateUndoUI(); }
 function undo(){ if(!_undo.length) return; _redo.push(_snap()); _restore(_undo.pop()); toastAct('Undone.','Redo',()=>redo()); }
 function redo(){ if(!_redo.length) return; _undo.push(_snap()); _restore(_redo.pop()); toast('Redid'); }
@@ -2644,7 +2658,7 @@ function save() {
   if(typeof updateGlance==='function') try{ updateGlance(); }catch(e){}
   const d=$('saveDot'); if(d){ d.textContent='Saving…'; d.classList.add('show','saving'); }
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
+  saveTimer = setTimeout(() => { saveTimer = null;
     _pushUndoFromSave();
     localStorage.setItem(LS_ROSTER, JSON.stringify(roster));
     localStorage.setItem(LS_ACTIVE, activeId);
@@ -2652,6 +2666,7 @@ function save() {
     flashSaved();
   }, 250);
 }
+addEventListener('pagehide',()=>{ if(!saveTimer) return; clearTimeout(saveTimer); saveTimer=null; localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); });   // closing the app right after a change keeps it
 function saveRolls(){ localStorage.setItem(LS_ROLLS, JSON.stringify(rolls.slice(0,40))); }
 
 // ---------- Helpers ----------
@@ -2673,7 +2688,7 @@ function saveResume(){ try{ if(!_resumeReady || !S) return; const camp=$('campOv
   const r={hero:S.id, tab:document.body.dataset.tab, act:document.body.dataset.act, intent:_pendingIntent||'', camp:camp?campCtx:null, spend:spend||null,
     draft:($('cmpText')||{}).value||'', wc:(wo && wo.classList.contains('show'))?{pv:pvOn?+pvOn.dataset.pm:-1, solo:!!($('wc_solo')||{}).checked}:null,
     out:(document.body.dataset.tab==='roll' && $('outcomeBox'))?$('outcomeBox').innerHTML:''};
-  r.mode=rollMode; r.how=rollHow; r.jb=_journeyBack; r.ec=_endChapter; r.cp=_campPaused?campCtx:null;
+  r.mode=rollMode; r.how=rollHow; r.jb=_journeyBack; r.ec=_endChapter; r.cp=_campPaused?campCtx:null; r.sit=sit; r.cc=_campConseq;
   sessionStorage.setItem(LS_RESUME,JSON.stringify(r)); }catch(e){} }
 function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){} _resumeReady=true;
   if(!r) return;
@@ -2683,12 +2698,12 @@ function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(L
     if(r.wc.pv>=0) setTimeout(()=>{ const b=document.querySelector('#wcGallery .wc-hero[data-pm="'+r.wc.pv+'"]'); if(b && !b.classList.contains('on')) b.click(); },0);
     return; }
   if(!S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
-  _journeyBack=!!r.jb; _endChapter=!!r.ec; if(r.cp && !r.camp){ campCtx=r.cp; _campPaused=true; }
+  _campConseq=!!r.cc; _journeyBack=!!r.jb; _endChapter=!!r.ec; if(r.cp && !r.camp){ campCtx=r.cp; _campPaused=true; }
   if(r.camp){ campCtx=r.camp; _campPaused=true; openCamp();
     if(r.spend && r.spend._camp){ const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); } spend=r.spend; renderSpend(); renderCamp(); }
     return; }
   if(r.tab==='roll' && r.out){ showTab('roll'); actGo(3); $('outcomeBox').innerHTML=r.out; wirePushLuck(); if(r.spend){ spend=r.spend; renderSpend(); } updateRollDock(); return; }
-  if(r.tab==='roll'){ _pendingIntent=r.intent||''; startAct(); if(r.mode==='reaction') setMode('reaction'); setHow(r.how||'detailed'); actGo(+r.act||1); return; }   // mid-ACT: back to the same step (tag picks start fresh)
+  if(r.tab==='roll'){ _pendingIntent=r.intent||''; startAct(); if(r.mode==='reaction') setMode('reaction'); setHow(r.how||'detailed'); sit=r.sit||0; renderRoller(); actGo(+r.act||1); return; }   // mid-ACT: back to the same step (tag picks start fresh)
   if(r.spend && !r.spend._camp){ spend=r.spend; renderSpend(); }   // Power you still hold
   if(r.tab && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); renderStory(); }
 // The outcome flash never catches a tap: any tap dismisses it and still lands on what's underneath.
@@ -2992,12 +3007,14 @@ function endTourLayer(){ _tour.on=false; _tour.await=null; _tour.curEl=null; $('
 function finishTour(keep){
   endTourLayer();
   if(!keep && _tour.gerrinId){ const i=roster.findIndex(h=>h.id===_tour.gerrinId); if(i>=0) roster.splice(i,1); }
+  spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; _pendingIntent='';   // nothing of the tour's roll stays behind
   let pid=_tour.prevId;
+  if(keep){ const g=roster.find(h=>h.id===_tour.gerrinId); if(g){ delete g._tour; const prev=roster.find(h=>h.id===pid); if(prev){ S=prev; if(heroIsUntouched()) roster.splice(roster.indexOf(prev),1); } pid=g.id; } }
   if(!roster.find(h=>h.id===pid)) pid=(roster[0]||{}).id;
   activeId=pid; S=roster.find(h=>h.id===pid)||roster[0]||null;
   rollMods={}; burnId=null; helpTags=[]; might=0; sit=0;
   save(); renderAll(); showTab('hero');
-  toast(keep?'Gerrin saved to your roster':'Tour finished — your Hero is back');
+  toast(keep?'Gerrin is yours to play':'Tour finished — your Hero is back');
   _tour.gerrinId=null; _tour.prevId=null;
 }
 function tourQuit(){ if(confirm('End the tutorial? Gerrin will be discarded.')) finishTour(false); }
@@ -3047,7 +3064,7 @@ function tourReposition(){
   const ch=card.offsetHeight||200, gap=12;
   if(r.bottom+gap+ch < window.innerHeight-8){ card.style.top=(r.bottom+gap)+'px'; }
   else if(r.top-gap-ch > 8){ card.style.top=(r.top-gap-ch)+'px'; }
-  else { card.style.top=Math.max(8, (window.innerHeight-ch)/2)+'px'; }
+  else { card.style.top=Math.max(8, window.innerHeight-ch-gap)+'px'; }   // a tall target: sit at the bottom, so its top stays readable
 }
 function tourOnRoll(tier){
   _tour.lastTier=tier;
@@ -3070,7 +3087,7 @@ const TOUR_STEPS=[
     title:'The Narrator sets the scene',
     html:'Every scene has its own tags and threats. I’ve added a scene tag — <b>Dense forest canopy</b>. Scene tags help (or hinder) rolls just like your own. A wary deer steps into the clearing ahead…' },
   { tab:'roll', setup:()=>{ rollMods={}; burnId=null; tourSelectTag('Stealthy step'); tourSelectTag('Keen senses'); renderRoller(); },
-    target:()=>$('rollTags'),
+    target:()=>{ const c=$('rollTags').querySelector('[aria-pressed=true]'); return c?c.closest('.rt-grp'):$('rollTags'); },
     title:'Take an action: stalk the deer',
     html:'To act you <b>invoke tags</b> and roll <b>2d6 + Power</b>. I’ve tapped Gerrin’s <i>Stealthy step</i> and <i>Keen senses</i> — each helpful tag is <b>+1 Power</b>. Tap any tag to toggle it yourself.' },
   { tab:'roll', target:()=>($('powerNum').closest('.powerbig')||$('powerNum')),
@@ -3091,25 +3108,25 @@ const TOUR_STEPS=[
     title:'Spend your Power on Effects',
     html:'On a Success a <b>Spend panel</b> appears here. Spend Power to <b>give or raise a status</b> (1 per tier), <b>add or recover a tag</b> (2), <b>discover</b> a detail (1), or perform a <b>feat</b> (1). Each button deducts its cost — try one.' },
   { tab:'track', setup:()=>{ let st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); if(!st){ giveStatusTier('hidden',2); } renderStatuses(); },
-    target:()=>$('statusList').closest('.card'),
+    target:()=>$('statusList').querySelector('.status-wrap')||$('statusList').closest('.card'),
     title:'Statuses — tiers 1 to 6',
     html:'A status is a tag with a <b>tier 1–6</b>. I gave Gerrin <b>hidden-2</b> as he slips into cover. Tap a box to set the tier. Positive statuses (hidden, inspired) help you; negative ones (wounded, scared) hinder.' },
   { tab:'track', setup:()=>{ let st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); if(!st){ giveStatusTier('hidden',2); st=S.statuses.find(s=>/^hidden$/i.test((s.name||'').trim())); } if(st && st.boxes.filter(Boolean).length<2){ giveStatusTier('hidden',2); } renderStatuses(); },
-    target:()=>$('statusList').closest('.card'),
+    target:()=>$('statusList').querySelector('.status-wrap')||$('statusList').closest('.card'),
     title:'Statuses stack — and Limits',
     html:'Apply the same status again and it fills the <b>next</b> box — it stacks. A Hero’s <b>Limit is 5</b>: reach it and you’re taken out (overcome, or killed/transformed at 6). Lower a foe’s Limit to take them out sooner.' },
-  { tab:'track', setup:()=>{ if(!S.progress.some(p=>/stalk the deer/i.test(p.name||''))) S.progress.push({name:'Stalk the deer',goal:'close the distance for a clean shot',cur:1,max:4}); renderProgress(); },
+  { tab:'track', setup:()=>{ if(!S.progress.some(p=>/stalk the deer/i.test(p.name||''))) S.progress.push({name:'Stalk the deer',goal:'close the distance for a clean shot',cur:1,max:4}); renderProgress(); applyMode(); },
     target:()=>$('progressList').closest('.card'),
     title:'Progress & Limits — bigger goals',
     html:'Some goals take several successes — a chase, a craft, picking a lock. Track them toward a <b>Limit</b>. The roller’s <b>Advance</b> effect fills these; <b>Discover</b> reveals new details to act on.' },
   { tab:'hero', target:()=>document.querySelector('#themesWrap .card.theme'),
     title:'Weakness, growth & reactions',
-    html:'Invoking an <b>orange weakness tag</b> (Gerrin’s <i>Loner</i>) adds no Power — but <b>marks Improve</b>: your Hero grows through hardship. When trouble hits you, you can also <b>React</b> (the toggle atop the Roll tab) to lessen the blow.' },
+    html:'Invoking an <b>orange weakness tag</b> (Gerrin’s <i>Loner</i>) costs 1 Power (−1), but it <b>marks Improve</b>: your Hero grows through hardship. When trouble hits you, you can also <b>React</b> (the toggle atop the Roll tab) to lessen the blow.' },
   { tab:'hero', target:()=>document.querySelector('#themesWrap .card.theme'),
     title:'Milestones, evolving & Promise',
     html:'Each theme has <b>Improve / Abandon / Milestone</b> tracks. Filling <b>Milestone</b> evolves the theme and marks <b>Promise</b>; filling <b>Abandon</b> replaces it. Reach <b>5 Promise</b> for a <b>Moment of Fulfillment</b> — a fresh start and a permanent <b>Quintessence</b>.' },
   { title:'That’s the loop!',
-    html:'Invoke tags → roll <b>2d6 + Power</b> → spend Power on Effects → grow your Hero. Every rule lives in the <b>📖 Rules</b> tab and the <b>📜 Action Grimoire</b>.<br><br><b>Keep Gerrin</b> to keep practising, or <b>Finish</b> to return to your own Hero.' }
+    html:'Invoke tags → roll <b>2d6 + Power</b> → spend Power on Effects → grow your Hero. Every rule lives on the <b>📖 Lore</b> tab and in the <b>📜 Action Grimoire</b>.<br><br><b>Keep Gerrin</b> to play on with him, or <b>Finish</b> to return to your own Hero.' }
 ];
 
 // ----- Action Grimoire browser (supplement catalog) -----
@@ -3280,7 +3297,7 @@ function renderPromise(){
     const b=document.createElement('button');
     b.className='pip promise'+(i<=S.promise?' on':''); b.setAttribute('aria-label','Promise '+i);
     b.innerHTML='<svg class="ico"><use href="#i-star"/></svg>';
-    b.onclick=()=>{ S.promise = (S.promise===i? i-1 : i); renderPromise(); save(); if(S.promise>=5) openMoF(); };
+    b.onclick=()=>{ if(i===5 && S.promise>=5){ openMoF(); return; } S.promise = (S.promise===i? i-1 : i); renderPromise(); save(); if(S.promise>=5) openMoF(); };
     w.appendChild(b);
   }
 }
@@ -3538,7 +3555,7 @@ function statusCard(st){
   Object.assign(wrap.dataset,{bot:'status',botId:st.id,botName:st.name,botOwner:st.owner||'me',botTarget:st.target||'',botLimit:lim,botTier:st.boxes.lastIndexOf(true)+1,botBoxes:st.boxes.map(x=>x?1:0).join('')});
   const card=document.createElement('div'); card.className='status-card';
   const nm=document.createElement('input'); nm.type='text'; nm.className='nm'; nm.placeholder='status name'; nm.value=st.name;
-  nm.oninput=()=>{ st.name=nm.value; wrap.dataset.botName=nm.value; save(); };
+  nm.oninput=()=>{ st.name=nm.value; wrap.dataset.botName=nm.value; save(); }; nm.onchange=()=>polarSettle(st);
   const boxes=document.createElement('div'); boxes.className='boxes';
   const tier=st.boxes.lastIndexOf(true)+1;
   for(let t=1;t<=6;t++){
@@ -3547,7 +3564,7 @@ function statusCard(st){
     if(t>Math.max(lim,tier)) b.classList.add('over'); if(t===lim) b.title='Limit '+lim+' — reaching this tier takes the target out';
     if(_popKey===st.id+':'+t){ b.classList.add('pop'); _popKey=null; }
     b.onclick=()=>{ const k=st.id+':'+t, now=Date.now(); if(_boxTap.k===st.id && now-_boxTap.at<350) return; _boxTap={k:st.id,at:now};   // a quick double tap must not clear the tier it just set
-      _popKey=k; toggleStatusBox(st,t); renderStatuses(); save(); };
+      _popKey=k; toggleStatusBox(st,t); renderStatuses(); save(); polarSettle(st); };
     boxes.appendChild(b);
   }
   const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none';
@@ -3556,7 +3573,7 @@ function statusCard(st){
   wrap.appendChild(card);
 
   const meta=document.createElement('div'); meta.className='status-meta';
-  const pol=document.createElement('input'); pol.type='text'; pol.className='adv st-polar'; pol.placeholder='opposite (optional, e.g. hostile)'; pol.setAttribute('aria-label','Opposite of '+(st.name||'this status')); pol.value=st.polar||''; pol.oninput=()=>{ st.polar=pol.value; save(); };
+  const pol=document.createElement('input'); pol.type='text'; pol.className='adv st-polar'; pol.placeholder='opposite (optional, e.g. hostile)'; pol.setAttribute('aria-label','Opposite of '+(st.name||'this status')); pol.value=st.polar||''; pol.oninput=()=>{ st.polar=pol.value; save(); }; pol.onchange=()=>polarSettle(st);
   // owner toggle (🧍 Me / 👹 Foe)
   const own=document.createElement('div'); own.className='seg sm owner-seg';
   [['me','🧍 Me'],['foe','👹 Foe']].forEach(([v,lbl])=>{
@@ -3579,16 +3596,19 @@ function statusCard(st){
   meta.appendChild(sel);
   const tight=(st.owner||'me')==='foe' && S.foes.some(f=>f.name===st.target) && !_stMore[st.id];   // a tracked Challenge's Limits stay small
   if(tight){ const m=document.createElement('button'); m.type='button'; m.className='btn sm ghost st-more'; m.textContent='Limit '+lim+' · edit'; m.setAttribute('aria-label','Edit '+(st.name||'status')); m.onclick=()=>{ _stMore[st.id]=1; renderStatuses(); }; wrap.classList.add('tight'); wrap.appendChild(m); }
-  if(tier>=lim){ const warn=document.createElement('span'); warn.className='lim-warn';
-    warn.textContent = (lim>=6 || tier>=6) ? '⚠ Tier '+tier+' — killed or transformed.'
-      : lim===5 ? '⚠ Tier 5 — Limit reached: overcome by this status.'
-      : '⚠ Tier '+tier+' ≥ Limit '+lim+' — taken out.';
+  if(tier>=lim && waySt()!==st){ const warn=document.createElement('span'); warn.className='lim-warn';
+    const me=(st.owner||'me')==='me';   // reaching the Limit = overcome; going past it is permanent (p.169)
+    warn.textContent = !me ? '⚠ Tier '+tier+' ≥ Limit '+lim+' — taken out.' : tier>lim ? '⚠ Tier '+tier+' — past your Limit: permanent, killed or transformed.' : '⚠ Tier '+tier+' — Limit reached: overcome by this status.';
     (tight?wrap:meta).appendChild(warn); }
   meta.appendChild(pol);
   if((st.owner||'me')==='me'){ const g=document.createElement('label'); g.className='st-grow'+(st.grows||/^(drowning|suffocating|on-?fire|burning|poisoned|sick|falling)$/i.test((st.name||'').trim())?'':' adv'); g.innerHTML='<input type="checkbox" data-bot="st-grows"'+(st.grows?' checked':'')+'> gets worse by itself'; g.firstChild.onchange=e=>{ st.grows=e.target.checked; save(); }; meta.appendChild(g); }   // a condition that is also a Challenge (p.105)
   wrap.appendChild(meta);
   return wrap;
 }
+function polarSettle(st){ const t=x=>x.boxes.lastIndexOf(true)+1, o=t(st)&&S.statuses.find(x=>x!==st && (x.owner||'me')===(st.owner||'me') && (x.target||'')===(st.target||'') && t(x) && (isPolar(x,st.name)||isPolar(st,x.name))); if(!o) return;
+  const a=t(st), b=t(o), big=a>=b?st:o, d=Math.abs(a-b), msg=st.name+'-'+a+' and '+o.name+'-'+b+' are opposites: ';
+  if(!d){ S.statuses=S.statuses.filter(x=>x!==st&&x!==o); } else { S.statuses=S.statuses.filter(x=>x===big||(x!==st&&x!==o)); big.boxes=[1,2,3,4,5,6].map(i=>i===d); }
+  save(); renderStatuses(); toastUndo(msg+(d?big.name+'-'+d+' is left.':'they cancel out.')); }
 function statusLimit(st){ const L=+(st&&st.limit); return (L>=1 && L<=6) ? L : 5; }
 function toggleStatusBox(st,t){
   // Tap a box: if it's the current single mark set, treat as "set tier to t" (fill 1..? no — LITM marks single boxes).
@@ -3672,15 +3692,17 @@ function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); if(!
 let _campConseq=false;
 function campGroups(){ const pl=(campCtx&&campCtx.placed)||[]; return expirable().map(g=>[g[0],g[0]==='statuses'?'Foes\' statuses':g[1].replace(/ \(.*/,''),g[2].filter(a=>g[0]==='scene'?!pl.includes(a[0]):g[0]==='statuses'?(S.statuses.find(s=>s.id===a[0])||{}).owner==='foe':true)]).filter(g=>g[2].length); }
 function campTick(k,id){ const t=(campCtx.tk||{})[id]; return t===undefined?!/backpack|storyThemes/.test(k):t; }
-function campExpire(end){ if(!campCtx) return; const gone=[]; campGroups().forEach(g=>g[2].forEach(a=>{ if(!campTick(g[0],a[0])) return; const i=S[g[0]].findIndex(x=>x.id===a[0]); if(i<0) return; const x=S[g[0]].splice(i,1)[0]; gone.push(a[1]); if(g[0]==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===x.name)); }));
-  if(gone.length){ campCtx.log.push('Expired: '+gone.join(', ')); save(); if(end) setTimeout(()=>toastUndo(gone.length+' thing'+(gone.length>1?'s':'')+' expired.'),50); } }
+function campExpire(end){ if(!campCtx) return; const gone=[], back=[]; campGroups().forEach(g=>g[2].forEach(a=>{ if(!campTick(g[0],a[0])) return; const i=S[g[0]].findIndex(x=>x.id===a[0]); if(i<0) return; const x=S[g[0]].splice(i,1)[0]; gone.push(a[1]); back.push([g[0],x]); if(g[0]==='foes') S.statuses=S.statuses.filter(s=>{ const it=(s.owner||'me')==='foe'&&s.target===x.name; if(it) back.push(['statuses',s]); return !it; }); }));
+  if(gone.length){ const line='Expired: '+gone.join(', '); campCtx.log.push(line); save();
+    if(end) setTimeout(()=>toastAct(gone.length+' thing'+(gone.length>1?'s':'')+' expired.','Undo',()=>{ back.forEach(([k,x])=>{ if(!S[k].some(y=>y.id===x.id)) S[k].push(x); });   // only the expiry: the camp and the new chapter stay
+      S.story.chapters.forEach(c=>c.scenes.forEach(sc=>sc.entries.forEach(e=>{ if(e.kind==='camp') e.items=(e.items||[]).filter(i=>i!==line); }))); save(); renderAll(); }),50); } }
 function campPause(){ if(spend && spend._camp){ toast('Finish spending first'); return; } _campPaused=true; $('campOverlay').classList.remove('show'); showTab('journal'); renderStory(); toast('Your camp is waiting in the Story'); }
 function campDrop(){ const used=campCtx&&campCtx.log.length; campCtx=null; _campPaused=false; const e=_endChapter; _endChapter=false; renderStory(); toast(used?'Camp closed — what you did there stays':e?'The chapter goes on':'No camp'); }
 function closeCamp(){ campExpire(true); if(spend && spend._camp){ spend=null; $('spendBox').innerHTML=''; spendBoxHome(); } _campPaused=false;
-  if(campCtx && campCtx.limit===3) _campConseq=true;
-  const log=campCtx&&campCtx.log?campCtx.log.slice():[]; $('campOverlay').classList.remove('show'); campCtx=null;
+  if(campCtx && campCtx.limit===3 && campCtx.used>2) _campConseq=true;
+  const log=campCtx&&campCtx.log?campCtx.log.slice():[]; if(campCtx&&campCtx.soj) log.unshift('A sojourn of '+['','days','weeks','months'][campCtx.soj]); $('campOverlay').classList.remove('show'); campCtx=null;
   if(log.length) storyAdd({kind:'camp', items:log, text:''}, true);
-  if(_endChapter){ _endChapter=false; storyNewChapter(); } else { save(); renderStory(); } }
+  if(_endChapter){ _endChapter=false; spend=null; $('spendBox').innerHTML=''; storyNewChapter(); } else save(); renderAll(); }
 
 // ----- Journey montage helper (Phase 6) -----
 function openJourney(){ if(typeof closeOverlays==='function') closeOverlays(); if(!S.journey) S.journey={dest:'',max:3,cur:0,time:0,vignettes:[]}; renderJourney(); $('journeyOverlay').classList.add('show'); }
@@ -3959,6 +3981,9 @@ function pbMighty(p){ const a=p.adv||0, g=p.great||0;   // → {adv, great, tota
   return {adv:0, great:0, total:0}; }
 function pbSts(p){ return String(p.sts||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{ const m=x.match(/^(.*?)[-\s]+(\d)$/); return m?{name:m[1].trim(),tier:Math.max(1,Math.min(6,+m[2]))}:{name:x,tier:1}; }).filter(x=>x.name); }
 function pbStsNote(p){ const t=pbSts(p).reduce((a,x)=>a+x.tier,0), cr=p.cr||0; return t? ('Tiers so far: <b>'+t+'</b> of '+cr+(t===cr?' ✓':t>cr?' — too many':'')) : ''; }
+// a 6 on the Challenge Rating roll adds an Adventure aspect, or turns one into Greatness (Vol. II p.250)
+function pbFinal(p){ const b=pbMighty(p), m=p.might||0, up=Math.min(p.up||0,m), adv=b.adv+m-2*up; return adv<0?{adv:b.adv+m,great:b.great,total:b.adv+b.great+m}:{adv,great:b.great+up,total:b.adv+b.great+m-up}; }
+function pbAspects(p){ const f=pbFinal(p); return Array.from({length:f.total},(_,i)=>(i<f.great?'Greatness: ':'')+(p.aspects[i]||'a Mighty aspect')); }
 function pbSummary(){ const p=_or.pb, mighty=pbMighty(p).total, cr=p.cr||0;
   const lims=['hard','med','easy'].map(k=>{ if(!p.limits[k]) return null; const cap={hard:cr+1,med:cr,easy:Math.max(0,cr-1)}[k]; return {hard:'Hard',med:'Medium',easy:'Easy'}[k]+' '+p.limits[k]+' ('+cap+')'; }).filter(Boolean);
   let s='CR '+(cr||'—')+(p.might?' (+'+p.might+' Might)':'')+'. Mighty aspects ('+mighty+'): '+(p.aspects.join(', ')||'—')+'. ';
@@ -3976,17 +4001,18 @@ function pbAct(cmd,O){ const p=_or.pb;
   else if(cmd==='rollcr'){ const r1=()=>1+Math.floor(Math.random()*6);
       const act=actNow(), n=crDice(act,p.phase||'mid'); const one=()=> act>1?Math.max(...Array.from({length:n},r1)) : p.phase==='start'?Math.min(r1(),r1()) : p.phase==='end'?Math.max(r1(),r1()) : r1();
       let might=0,cr=0; for(let k=0;k<12;k++){ const r=one(); if(r===6) might++; else { cr=r; break; } } if(!cr) cr=5;
-      p.cr=cr; p.might=might; oracleAdd('Profile Builder · CR','CR '+cr+(might?(' (+'+might+' Might)'):'')); }
+      p.cr=cr; p.might=might; p.up=0; oracleAdd('Profile Builder · CR','CR '+cr+(might?(' (+'+might+' Might)'):'')); }
+  else if(cmd==='up'){ p.up=((p.up||0)+1)%((p.might||0)+1); if(pbMighty(p).adv+(p.might||0)-2*p.up<0) p.up=0; }
   else if(cmd==='threat'){ _or.role=p.role; oracleSel='action'; showTab('oracle'); return; }
   else if(cmd==='log'){ oracleAdd('Challenge Profile', pbSummary()); toast('Profile logged to journal'); return; }
   else if(cmd==='foe'){ const nm=(p.name||'').trim()||'Challenge'; const caps={hard:(p.cr||0)+1,med:p.cr||0,easy:Math.max(0,(p.cr||0)-1)};
       const lims=['hard','med','easy'].filter(k=>p.limits[k] && caps[k]>0);
-      if(!lims.length){ toast('Roll CR and pick its Limits first'); return; }
+      if(!lims.length){ toast('Roll CR and pick its Limits first'); return; } if(S.foes.some(f=>f.name===nm)){ toast(nm+' is already in the scene — give this one another name'); return; }
       lims.forEach(k=>{ const t=p.limits[k]; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===t)) return;
         S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),lim:true,owner:'foe',target:nm}); });
       pbSts(p).forEach(x=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;   // its own starting condition (not a Limit)
         const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
-      const tg=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean), mm=pbMighty(p), up=mm.great; foeAdd(nm,'',tg,p.aspects.slice(0,Math.max(mm.total,0)||0).map((a,i)=>(i<up?'Greatness: ':'')+a));
+      const tg=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean); foeAdd(nm,'',tg,pbAspects(p));
       save(); renderAll(); toast(nm+' added — its Limits and tags are on the Scene tab'); return; }
   renderPB(O);
 }
@@ -4008,7 +4034,7 @@ function renderPB(O){
     +'<div class="seg sm" id="pb_phase"><button data-ph="start"'+(step==='start'?' class="on"':'')+'>Adventure start</button><button data-ph="mid"'+(step==='mid'?' class="on"':'')+'>Middle</button><button data-ph="end"'+(step==='end'?' class="on"':'')+'>Near end</button></div>'
     +'<div class="ch-lb">Act of your series</div><div class="seg sm" id="pb_act">'+[1,2,3].map(n=>'<button data-pa="'+n+'"'+(actNow()===n?' class="on"':'')+'>Act '+ROM[n]+'</button>').join('')+'</div><p class="plain">'+(actNow()===1?'Act I rolls as usual.':'Act '+ROM[actNow()]+' is harder: '+crDice(actNow(),step)+(crDice(actNow(),step)>1?' dice here, keep the highest.':' die here.'))+'</p>'
     +'<button class="btn sm" data-pb="rollcr" style="margin-top:8px">🎲 Roll CR ('+(actNow()>1&&crDice(actNow(),step)>1?crDice(actNow(),step)+'d6, highest':'d6')+')</button>'
-    +'<div class="pb-out">'+(cr?('CR <b style="font-size:20px">'+cr+'</b>'+(p.might?(' · +'+p.might+' Might'):'')):'<span class="hint">not rolled yet</span>')+'</div>'
+    +'<div class="pb-out">'+(cr?('CR <b style="font-size:20px">'+cr+'</b>'+(p.might?(' · +'+p.might+' Might</div><p class="plain">Rolled '+p.might+' six'+(p.might>1?'es':'')+', so it is Mightier: now <b>'+pbFinal(p).adv+' Adventure · '+pbFinal(p).great+' Greatness</b>.</p><div class="or-acts">'+(pbMighty(p).adv+p.might>=2?'<button class="btn sm ghost" data-pb="up">Change: more aspects or a Greater one</button>':'')):'')):'<span class="hint">not rolled yet</span>')+'</div>'
     +pbHelp(pb.steps[1].t)+'</div>';
   // 3 · Limits
   h+='<div class="pb-card"><div class="fmt-h">3 · Limits</div>';
@@ -4032,8 +4058,9 @@ function renderPB(O){
   // Summary
   h+='<span data-bot="pb" data-bot-adv="'+(p.adv||0)+'" data-bot-great="'+(p.great||0)+'" data-bot-mighty="'+mighty+'" data-bot-madv="'+MM.adv+'" data-bot-mgreat="'+MM.great+'" data-bot-cr="'+cr+'" data-bot-might="'+(p.might||0)+'" data-bot-hard="'+caps.hard+'" data-bot-med="'+caps.med+'" data-bot-easy="'+caps.easy+'" data-bot-phase="'+step+'" hidden></span>';
   h+='<div class="pb-card" style="background:var(--bg-deep)"><div class="fmt-h">📋 Profile</div><div class="sub" id="pb_sum">'+esc(pbSummary())+'</div>'
+    +'<label class="fld" style="margin-top:8px"><span>Challenge name</span><input id="pb_name" placeholder="e.g. Ragged Jester" value="'+esc(p.name||'')+'"></label>'
     +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-pb="log">📓 Log to journal</button><button class="btn sm ghost" data-pb="foe">👹 Track this Challenge</button></div>'
-    +'<label class="fld" style="margin-top:8px"><span>Challenge name</span><input id="pb_name" placeholder="e.g. Ragged Jester" value="'+esc(p.name||'')+'"></label></div>';
+    +'</div>';
   b.innerHTML=h;
   b.querySelectorAll('[data-pb]').forEach(el=>{ el.onclick=()=>pbAct(el.dataset.pb,O); });
   if($('pb_name')) $('pb_name').oninput=e=>{ p.name=e.target.value; };
@@ -4220,7 +4247,7 @@ function renderCamp(){
   if(!(spend && spend._camp)) h+='<button class="btn wide" id="camp_done" style="margin-top:14px">🏕️ Finish camp</button>';
   body.innerHTML=h;
   // wire
-  body.querySelectorAll('[data-soj]').forEach(b=>b.onclick=()=>{ campCtx.soj=+b.dataset.soj; renderCamp(); });
+  body.querySelectorAll('[data-soj]').forEach(b=>b.onclick=()=>{ if(campCtx.used && +b.dataset.soj!==(campCtx.soj||0)){ toast('The length of your stay is set once you have taken an activity'); return; } campCtx.soj=+b.dataset.soj; renderCamp(); });
   $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
   body.querySelectorAll('#camp_scene [data-xi]').forEach(c=>c.onchange=()=>{ (campCtx.tk=campCtx.tk||{})[c.dataset.xi]=c.checked; saveResume(); });
   if($('camp_expire')) $('camp_expire').onclick=()=>{ campExpire(); renderAll(); renderCamp(); };
@@ -4417,7 +4444,7 @@ function renderDev(){
       +'<div class="dv-gain">Promise to mark: +'+(1+c)+'</div>'
       +'<button class="btn wide" id="dv_replace" style="margin-top:12px">♻ Replace — mark Promise (+'+(1+c)+')</button>';
     if($('dv_adopt')) $('dv_adopt').onchange=e=>{ const x=S.storyThemes[+e.target.value]; if(e.target.value==='') return; $('dv_ntitle').value=x.name; $('dv_nweak').value=(x.tags.find(t=>t.type==='hindering')||{}).text||''; };
-    $('dv_replace').onclick=()=>{
+    $('dv_replace').onclick=()=>{ if(!($('dv_ntitle').value||'').trim()){ toast('Give the new theme a title first'); $('dv_ntitle').focus(); return; } if(devCtx.sac) S.sacOwe=null;
       const ad=$('dv_adopt')&&$('dv_adopt').value!==''?S.storyThemes[+$('dv_adopt').value]:null;
       const old=th.title||th.type||'A theme';
       const fresh=blankTheme(); fresh.id=th.id;          // keep id so roller references stay valid
@@ -4440,7 +4467,7 @@ const SAC=[null,
   ['Painful','Scratch every tag in a relevant theme (only one tag if lessened).','Something unlikely, or that would normally take far more time or resources. Or match a Might one level away for a scene.'],
   ['Scarring','Replace a relevant theme.','Something extraordinary. Or match a Might two levels away for a scene.'],
   ['Grave','Take a tier-6 status, with no lessening.','Something impossible: save someone from certain death, or bring them back if the moment allows.']];
-function openSacrifice(){ closeOverlays(); devCtx={kind:'sac',th:null,form:{lvl:1,what:'',mod:0,th:0,res:null,st:''}}; renderSac(); $('devOverlay').classList.add('show'); }
+function openSacrifice(){ closeOverlays(); devCtx={kind:'sac',th:null,form:S.sacOwe?S.sacOwe:{lvl:1,what:'',mod:0,th:0,res:null,st:''}}; renderSac(); $('devOverlay').classList.add('show'); }
 function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textContent='Make a Sacrifice';
   const thSel='<label class="fld"><span>Relevant theme</span><select id="sac_th">'+S.themes.map((t,i)=>'<option value="'+i+'"'+(i===f.th?' selected':'')+'>'+esc(t.title||t.type)+'</option>').join('')+'</select></label>';
   if(!f.res){
@@ -4455,7 +4482,7 @@ function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textCon
     $('sac_m').onclick=()=>{ f.mod=Math.max(-6,f.mod-1); renderSac(); }; $('sac_p').onclick=()=>{ f.mod=Math.min(6,f.mod+1); renderSac(); };
     $('sac_no').onclick=closeDev;
     $('sac_roll').onclick=()=>{ const a=d6(), b=d6(), gr=S.grace.tier, t=a+b+f.mod+gr, k=a===1&&b===1?2:a===6&&b===6?0:t>=10?0:t>=7?1:2;
-      S.grace.tier=0; f.res={a,b,t,k,gr,pay:k===0?f.lvl-1:f.lvl,done:false}; const nm=['Miracle','Fate','In Vain'][k];
+      S.grace.tier=0; f.res={a,b,t,k,gr,pay:k===0?f.lvl-1:f.lvl,done:false}; S.sacOwe=f; const nm=['Miracle','Fate','In Vain'][k];
       storyAdd({kind:'milestone',icon:'flame',text:(S.heroName||'The Hero')+' makes a '+SAC[f.lvl][0]+' Sacrifice'+(f.what?' to '+f.what:'')+' — '+nm+' ('+a+' + '+b+(f.mod?(f.mod>0?' + ':' − ')+Math.abs(f.mod):'')+(gr?' + '+gr+' Secret Grace':'')+' = '+t+')'}); renderSac(); };
     return; }
   const R=f.res, nm=['It is a Miracle','It is Fate','In Vain'][R.k], sub=['You succeed, and the price is one level lighter.','You succeed, and pay the full price.','You pay the full price, and nothing comes of it — or it goes terribly wrong.'][R.k];
@@ -4466,7 +4493,7 @@ function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textCon
       +(R.pay<3?thSel:'<label class="fld"><span>Name the tier-6 status</span><input id="sac_st" value="'+esc(f.st)+'" placeholder="e.g. killed, transformed, exiled"></label>')
       +(R.pay===0?'<div class="chips" id="sac_one">'+(tags.map(t=>'<button class="chip" data-one="'+esc(t[0])+'">'+esc(t[1])+'</button>').join('')||'<span class="muted">No unscratched tags in this theme — choose another.</span>')+'</div>':'<button class="btn wide" id="sac_pay" style="margin-top:8px">'+(R.pay===1?'Scratch every tag in this theme':R.pay===2?'Replace this theme':'Take the tier-6 status')+'</button>'))
     +'<button class="btn '+(R.done?'':'ghost ')+'wide" id="sac_done" style="margin-top:10px">'+(R.done?'Done':'I\'ll apply it myself')+'</button>';
-  const fin=m=>{ R.done=m; save(); renderAll(); renderSac(); };
+  const fin=m=>{ R.done=m; S.sacOwe=null; save(); renderAll(); renderSac(); };
   if($('sac_th')) $('sac_th').onchange=e=>{ f.th=+e.target.value; renderSac(); };
   if($('sac_st')) $('sac_st').oninput=e=>f.st=e.target.value;
   w.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>{ const l=scratchTagById(b.dataset.one); fin('Scratched “'+l+'”'); });
@@ -4474,7 +4501,7 @@ function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textCon
     if(R.pay===1){ tags.forEach(t=>scratchTagById(t[0])); fin('Scratched every tag in “'+(th.title||th.type)+'”'); }
     else if(R.pay===2) openDev(th,'abandon',renderAll,{sac:true});
     else { const n=(f.st||'').trim(); if(!n){ toast('Name the status'); $('sac_st').focus(); return; } giveStatusTier(n,6,'me','',true); fin((S.heroName||'The Hero')+' is '+n+'-6'); } };
-  $('sac_done').onclick=()=>{ closeDev(); renderAll(); };
+  $('sac_done').onclick=()=>{ S.sacOwe=null; save(); closeDev(); renderAll(); };
 }
 // ----- Moment of Fulfillment -----
 function litmQuintessences(){ try{ if(typeof LITM_DATA!=='undefined' && Array.isArray(LITM_DATA.quintessences)) return LITM_DATA.quintessences; }catch(e){} return []; }
@@ -4507,7 +4534,7 @@ function renderMoF(){
   $('dv_q').oninput=e=>{ devCtx.form.custom=e.target.value; };
   $('dv_claim').onclick=()=>{
     const custom=($('dv_q').value||'').trim();
-    const chosen=devCtx.form.q;
+    const chosen=devCtx.form.q; if((devCtx.form.pick||'quint')==='quint' && !chosen && !custom){ toast('Pick a Quintessence, or write your own'); return; }
     const add=[]; const pk=devCtx.form.pick||'quint';
     if(pk==='quint'){
       if(chosen){ const q=litmQuintessences().find(x=>x.name===chosen); if(q) add.push(q.name+' — '+q.effect); }
@@ -4552,7 +4579,7 @@ function availableTags(){
   S.storyThemes.forEach(x=>{ const g={grp:'sy'+x.id,gl:x.name||'Story theme',gi:'sparkles'}; if((x.name||'').trim()&&!x.used) out.push({id:x.id,label:x.name,kind:'story',base:1,...g}); x.tags.forEach(t=>{ if((t.text||'').trim()) out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,...g}); }); });
   S.foes.forEach(f=>f.tags.forEach(t=>out.push({id:t.id,label:t.text,kind:'story',base:t.type==='hindering'?-1:1,foeTag:true,grp:'fo'+f.id,gl:f.name,gi:'skull'})));   // a Challenge's tags usually hinder you (p.107)
   // statuses (your own + foes'; foe ones are marked and only count when tapped)
-  S.statuses.forEach(st=>{ const tier=st.boxes.lastIndexOf(true)+1; if(st.name.trim() && tier>0) out.push({id:st.id,label:st.name,kind:'status',tier,foe:(st.owner||'me')==='foe',target:(st.target||'').trim(),...TG}); });
+  S.statuses.forEach(st=>{ const tier=st.boxes.lastIndexOf(true)+1; if(st.name.trim() && tier>0 && waySt()!==st) out.push({id:st.id,label:st.name,kind:'status',tier,foe:(st.owner||'me')==='foe',target:(st.target||'').trim(),...TG}); });
   return out;
 }
 
@@ -4628,7 +4655,7 @@ function cycleMod(t){
   } else if(t.foeTag && t.base<0){
     rollMods[t.id] = cur==='hind' ? 'help' : cur==='help' ? undefined : 'hind';
   } else if(t.kind==='power' && t.grp!=='rel' && !cur && powerCapHit()){
-    toast('Only 3 power tags can help one roll (your optional rule)'); return;
+    toast('At most 3 power tags in one roll (your optional rule)'); return;
   } else if(t.kind==='status'){
     rollMods[t.id] = cur==='help' ? 'hind' : cur==='hind' ? undefined : 'help';
   } else {
@@ -4780,6 +4807,7 @@ function rollDice(){
       + '<div class="sub">Rolled '+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' Power = <b>'+total+'</b></div>'
       + '<div class="sub">'+sub+'</div>'+detail+weakNote+blNote+agNote+burnNote+bridge+'</div>';
     rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero'});
+    if(reaction) S.hits.forEach(h=>{ h.seen=true; }); else S.hits=[];
     const paid=wayPay(power); if(paid) $('outcomeBox').querySelector('.sub').insertAdjacentHTML('afterend','<div class="sub">✨ '+esc(paid)+'</div>');
     const _te=storyAdd({kind:'turn', quick, magic:paid, used:_usedIds, ask:reaction?[]:S.threats.filter(t=>(t.text||'').trim()).map(t=>t.id).concat(S.statuses.filter(x=>x.grows&&(x.owner||'me')==='me'&&x.boxes.some(Boolean)).map(x=>x.id)), reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, owe:!reaction&&tier!=='win', tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
     _te.text=draftProse(_te); _pendingIntent=''; if(spend) spend._entryId=_te.id; save();
@@ -4792,7 +4820,6 @@ function rollDice(){
     if(navigator.vibrate) navigator.vibrate(tier!=='lose'?20:[10,40,10]);
     const of=$('outcomeFlash'); if(of){ of.className='oc-flash '+cls+(crit||''); of.innerHTML='<div class="ocf-in"><div class="ocf-ic">'+icoSVG(ocIc)+'</div><div class="ocf-big">'+big+'</div><div class="ocf-sub">'+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' = '+total+'</div></div>';
       requestAnimationFrame(()=>of.classList.add('show')); clearTimeout(of._t); of._t=setTimeout(()=>of.classList.remove('show'), document.body.classList.contains('rm')?900:1500); }
-    if(reaction) S.hits.forEach(h=>{ h.seen=true; }); else S.hits=[];
     dipped=reaction?[]:_usedIds; trade=0;
     rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; rollHow='detailed'; renderRoller();   // the next action starts fresh
     if(typeof tourOnRoll==='function') tourOnRoll(tier);
@@ -4916,7 +4943,7 @@ function spForm(t){
   spend._form = (spend._form&&spend._form.type===t)?null:{type:t,tier:1,amt:1};
   renderSpend();
 }
-function renderSpend(){
+function renderSpend(){ coachSync();
   const box=$('spendBox'); if(!spend){ box.innerHTML=''; return; }
   if(spend._entryId){ const e=storyFind(spend._entryId); if(e){ e.effects=spend.log.slice(); } }
   const r=spend.remaining;
@@ -5048,7 +5075,7 @@ function drawSpForm(){
   }
 }
 // ----- Action / Reaction mode toggle -----
-function setMode(m){
+function setMode(m){ coachSync();
     rollMode=m; if(rollMode==='reaction') dipped.forEach(id=>{ rollMods[id]=undefined; if(burnId===id) burnId=null; });
     document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.mode===rollMode));
     $('rollHead').textContent = rollMode==='reaction'?'🛡️ Roll a Reaction':'🎲 Roll an Action';
@@ -5273,91 +5300,84 @@ function welcomeGo(what){
 function openPlayGuide(){ if(typeof closeOverlays==='function') closeOverlays(); $('playGuideOverlay').classList.add('show'); }
 function closePlayGuide(){ $('playGuideOverlay').classList.remove('show'); }
 
-// ================= "Play with me" coach — a persistent companion beside your real game =================
-// It never "steps aside": after setup it loops the play cycle forever, always answering "what do I do now?",
-// and leaves a floating re-summon button so you can never get stranded on the sheet.
-let _coach = { on:false, used:false, state:'intro', await:null, lastTier:null };
+// ================= "Play with me" coach — a companion that reads the screen you are on =================
+// After a short setup (held states) it is "live": coachSync() looks at the open screen and the Story's top card and says the next tap.
+// The bar sits under the header, so it never covers Act, Next, Roll or a sheet; sheets hide it while they are open.
+let _coach = { on:false, used:false, state:'intro', key:'', lastTier:null };
 function coachSpotClear(){ document.querySelectorAll('.coach-spot').forEach(e=>e.classList.remove('coach-spot')); }
-function coachSpot(sel){ coachSpotClear(); if(!sel) return; const el=document.querySelector(sel); if(el){ actRevealFor(el); el.classList.add('coach-spot'); try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } }
+function coachSpot(sel,still){ coachSpotClear(); if(!sel) return; const el=document.querySelector(sel); if(el){ el.classList.add('coach-spot'); if(!still) try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } }
 function coachSetup(){
   // Non-destructive: only spin up Gerrin if the current hero is untouched; only frame a scene if empty.
-  try { if(heroIsUntouched()){ const c=tourFindGerrin && tourFindGerrin(); if(c){ const g=heroFromPremade(c); roster.push(g); switchHero(g.id); } } } catch(e){}
+  try { if(heroIsUntouched()){ const c=tourFindGerrin && tourFindGerrin(); if(c){ const g=heroFromPremade(c), k=roster.findIndex(x=>x.id===S.id); if(k>=0) roster.splice(k,1); roster.push(g); switchHero(g.id); } } } catch(e){}
   if(!soloOn()){ localStorage.setItem(LS_SOLO,'1'); applySolo(); }
   try {
     if(!S.scene.some(t=>(t.text||'').trim())){
-      S.scene.push({id:uid(), text:'Thornwood at dusk \u2014 thick fog', type:'story', scratched:false});
+      S.scene.push({id:uid(), text:'Thornwood at dusk — thick fog', type:'story', scratched:false});
       S.scene.push({id:uid(), text:'Fresh tracks leaving the path', type:'hindering', scratched:false});
     }
     if(!S.sceneBoard) S.sceneBoard={step:-1,stakes:'',threats:''};
     if(!(S.sceneBoard.stakes||'').trim()){ S.sceneBoard.stakes='Find what is taking the sheep before the new moon'; S.sceneBoard.step=0; }
+    const sc=curScene(); if(sc && !(sc.stakes||'').trim()) sc.stakes=S.sceneBoard.stakes;
     save(); renderAll();
   } catch(e){}
 }
-function coachStates(){
-  const t=_coach.lastTier;
-  const branch = t==='win' ? '\u2705 <b>Success!</b> Spend your Power in the panel that popped up \u2014 that\'s how you make something happen (give a foe a status, grab a tag). Then start your next turn.'
-    : t==='mixed' ? '\u26a0\ufe0f <b>Success \u2014 with a cost.</b> Spend your Power below, then tap <b>\ud83d\udd2e Roll a Consequence</b> to see what bites back. Then next turn.'
-    : t==='lose' ? '\u274c <b>It went wrong.</b> Tap <b>\ud83d\udd2e Roll a Consequence</b> to find out what happens, then <b>\ud83d\udcd3 Log it</b>. Then next turn.'
-    : 'Read the coloured result \u2014 it tells you what happened. Then start your next turn.';
-  return {
-    intro:{ hd:'Get ready', say:'\ud83d\udc4b I\'ll set up a real game and <b>stay with you the whole time</b>, telling you what to tap every turn. Ready?',
-      btns:[{label:'Let\'s play \u25b8', act:()=>{ coachSetup(); coachSet('hero'); }}] },
-    hero:{ hd:'Meet your hero', tab:'hero', say:'This is <b>Gerrin</b>, a hunter. The yellow words on his cards are <b>tags</b> \u2014 things he\'s good at; you tap them to act. Have a peek, then Next.',
-      btns:[{label:'Next \u25b8', act:()=>coachSet('scene')}] },
-    scene:{ hd:'Your scene', tab:'track', spot:'#loopSeg', say:'Your <b>scene</b>: dusk in foggy Thornwood, something is killing sheep. Your goal is in <i>Stakes</i>: find its den. Ready to play a turn.',
-      btns:[{label:'Start playing \u25b8', act:()=>coachSet('hub')}] },
-    hub:{ hd:'Your turn \u2014 what now?', tip:true,
-      say:'Decide (out loud or in your head) <b>what your hero tries to do next</b>. Then pick one:',
-      btns:[
-        {label:'\ud83d\udd2e Ask the Oracle first', cls:'ghost', act:()=>{ oracleSel='question'; showTab('oracle'); coachSet('afterAsk'); }},
-        {label:'\ud83c\udfb2 Take an action', act:()=>coachSet('act')},
-        {label:'Wrap up \u25be', cls:'ghost', act:()=>coachSet('endMenu')}
-      ] },
-    afterAsk:{ hd:'Ask the Oracle', tab:'oracle', say:'Type a yes/no question (there\'s an example filled in) and tap <b>\ud83c\udfb2 Ask</b>. The answer shapes what\'s true. Then take your action.',
-      btns:[{label:'\ud83c\udfb2 Take an action \u25b8', act:()=>coachSet('act')},{label:'\u25c2 Back', cls:'ghost', act:()=>coachSet('hub')}] },
-    act:{ hd:'Take an action', tab:'roll', spot:'#rollTags', awaitRoll:true,
-      say:'Say what your hero does, then <b>tap the glowing tags</b> that help and hit the big <b>Roll</b> button.' },
-    resolve:{ hd:'What happened', say:branch,
-      btns:[{label:'\u25b6 Next turn', act:()=>coachSet('hub')},{label:'Wrap up \u25be', cls:'ghost', act:()=>coachSet('endMenu')}] },
-    endMenu:{ hd:'Wrapping up', say:'How much are you ending?',
-      btns:[{label:'End this scene', act:()=>coachSet('endScene')},{label:'End the session', act:()=>coachSet('endSession')},{label:'End the story', act:()=>coachSet('endStory')},{label:'\u25c2 Keep playing', cls:'ghost', act:()=>coachSet('hub')}] },
-    endScene:{ hd:'End the scene', tab:'track', spot:'#loopSeg', say:'Goal settled? Tap <b>\u2462 Consequences</b> and say what changed \u2014 then a fresh scene begins.',
-      btns:[{label:'\u25b6 Back to play', act:()=>coachSet('hub')}] },
-    endSession:{ hd:'End the session', say:'Stopping for today? <b>Camp</b> to heal and grow, then note the loose threads so you can pick up next time.',
-      btns:[{label:'\ud83c\udfd5\ufe0f Open Camp', act:()=>openCamp()},{label:'\u25b6 Back to play', cls:'ghost', act:()=>coachSet('hub')}] },
-    endStory:{ hd:'End the story', say:'Your <b>story</b> ends when a theme\'s <b>Quest</b> is done \u2014 that fills <b>Promise</b>, and at 5 you get a <b>Moment of Fulfillment</b>: the finale, and a permanent reward.',
-      btns:[{label:'\u25b6 Back to play', act:()=>coachSet('hub')}] }
-  };
+function coachName(){ return esc(((S.heroName||'').trim().split(/\s+/)[0])||'your Hero'); }
+const coachBack=()=>[{label:'◂ Keep playing', cls:'ghost', act:()=>coachSet('live')}];
+function coachStates(){ return {
+  intro:{ hd:'Get ready', say:'👋 I\'ll set up a real game and <b>stay with you</b>, telling you what to tap. Ready?', btns:[{label:'Let\'s play ▸', act:()=>{ coachSetup(); coachSet('hero'); }}] },
+  hero:{ hd:'Meet your hero', tab:'hero', say:'This is <b>'+coachName()+'</b>. The yellow words are <b>tags</b>: what your Hero is good at. The orange ones get in the way. Have a peek, then Next.', btns:[{label:'Next ▸', act:()=>coachSet('scene')}] },
+  scene:{ hd:'Your scene', tab:'track', say:'Here is where you are and what\'s at stake: <b>'+esc((S.sceneBoard||{}).stakes||'')+'</b>. Ready to play a turn?', btns:[{label:'Start playing ▸', act:()=>coachSet('live')}] },
+  endMenu:{ hd:'Wrapping up', say:'How much are you ending?', btns:[{label:'This scene', act:()=>coachSet('endScene')},{label:'The session', act:()=>coachSet('endSession')},{label:'The story', act:()=>coachSet('endStory')}].concat(coachBack()) },
+  endScene:{ hd:'End the scene', tab:'journal', say:'Goal won or lost? Start a new scene. The app then asks what has passed, and you say what\'s at stake now.', btns:[{label:'🎬 New scene', act:()=>{ coachSet('live'); storyNewScene(); }}].concat(coachBack()) },
+  endSession:{ hd:'End the session', tab:'journal', say:'Stopping for today? <b>Camp</b> to heal and grow. Finishing camp starts the next chapter, ready for next time.', btns:[{label:'🏕️ End chapter', act:()=>{ coachSet('live'); storyEndChapter(); }}].concat(coachBack()) },
+  endStory:{ hd:'End the story', say:'A story ends when a theme\'s <b>Quest</b> is settled. That marks <b>Promise</b>, and at 5 you get a <b>Moment of Fulfillment</b>: a finale and a lasting reward.', btns:coachBack() }
+}; }
+// what the screen asks for right now → {key, hd, say, spot, btns}
+function coachLive(){
+  const tab=document.body.dataset.tab||'journal', act=+(document.body.dataset.act||1), re=rollMode==='reaction', n=coachName();
+  const wrap={label:'Wrap up ▾', cls:'ghost', act:()=>coachSet('endMenu')}, home={label:'📜 Back to the story', act:()=>showTab('journal')};
+  if(tab==='roll'){
+    if(!$('outcomeBox').innerHTML.trim()){
+      if(actWide()) return {key:'r0'+re, hd:re?'Defend yourself':'Take an action', spot:'#rollTags', still:1, say:'Tap the tags that help'+(re?' you defend':'')+', then <b>Roll</b>.', btns:[]};
+      if(act===1) return {key:'r1'+re, hd:re?'Step 1 · What protects you?':'Step 1 · What helps?', spot:'#rollTags', still:1, say:'Tap each tag that fits what '+n+' is doing. Each one is +1 Power. Then <b>Next ›</b>.', btns:[]};
+      if(act===2) return {key:'r2'+re, hd:'Step 2 · Might', say:'Is this far harder or easier than '+n+' is used to? If not, leave it on <b>Matched</b> and tap <b>Next ›</b>.', btns:[]};
+      return {key:'r3'+re, hd:'Step 3 · Roll!', spot:'#rollBtn', still:1, say:'Tap the big <b>Roll</b> button at the bottom.', btns:[]}; }
+    const t=_coach.lastTier, sp=spend&&spend.remaining>0;
+    return {key:'o'+t+(sp?1:0)+re, hd:'What happened', say:(t==='win'?'<b>It worked.</b> ':t==='mixed'?(re?'<b>You soften the blow.</b> ':'<b>It worked, at a cost.</b> '):t==='lose'?'<b>It went wrong.</b> ':'')+(sp?'Spend your Power in the panel below: pick what you want to happen. Tap <b>Done</b> when finished.':'Go back to the Story to see what comes next.'), btns:sp?[]:[home]}; }
+  if(tab==='journal'){
+    const c=document.querySelector('#storyNext .nx-card'), k=c?(c.dataset.bot||''):'';
+    if(c && c.querySelector('[data-bot=owe-done]')) return {key:'owe', hd:'Something bites back', spot:'#storyNext .nx-card', say:(c.querySelector('[data-bot=next-spend]')?'Spend your Power first. Then ':'')+'<b>🔮 Roll a Consequence</b> to see what goes wrong, or write it yourself. Once it is settled, tap <b>✓ Taken</b>.', btns:[]};
+    if(c && c.querySelector('[data-bot=next-spend]')) return {key:'power', hd:'You have Power left', spot:'#storyNext .nx-card', say:'Tap <b>Spend Power</b> to make something happen, or <b>Skip</b>.', btns:[]};
+    if(k==='ask-react') return {key:k, hd:'It\'s about to hurt', spot:'#storyNext .nx-card', say:'Can '+n+' dodge, block or resist? Tap <b>🛡 React</b> to lessen it. If not, <b>Take it</b>.', btns:[]};
+    if(k==='ask-threat') return {key:k, hd:'The danger you left hanging', spot:'#storyNext .nx-card', say:'Did your last action stop it? <b>Yes</b>, or <b>No, it happens</b>.', btns:[]};
+    if(k==='ask-grow') return {key:k, hd:'It gets worse', spot:'#storyNext .nx-card', say:'Did you do something about it? If not, it rises.', btns:[]};
+    if(c) return {key:'card'+(c.textContent||'').length, hd:'One thing to settle', spot:'#storyNext .nx-card', say:'Read the card at the end of your story and pick an answer.', btns:[wrap]};
+    return {key:'hub', hd:'Your turn', spot:'#composer', still:1, say:'What does <b>'+n+'</b> try next? Type it at the bottom and tap <b>⚔️ Act</b>. Not sure what\'s true? Type a yes/no question and tap <b>🔮 Ask</b>.', tip:true,
+      btns:[{label:'⚠ Add some danger', cls:'ghost', act:()=>{ showTab('track'); newThreat(); }},wrap]}; }
+  if(tab==='track') return {key:'track', hd:'Your scene', spot:'#threatList', say:'Write a <b>Threat</b>: what is about to go wrong? If your next action doesn\'t deal with it, it happens.', btns:[home]};
+  if(tab==='oracle') return {key:'oracle', hd:'The Oracle', say:'It plays the Narrator. Read the result and tap the button that fits, then go back to your story.', btns:[home]};
+  return {key:tab, hd:'Have a look around', say:'Nothing to do here. Your story is waiting.', btns:[home]};
 }
-function coachSet(state){ _coach.state=state; coachRenderState(); const cb=$('coachBar'); if(cb){ cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); } }
-function coachRenderState(){
-  const def=coachStates()[_coach.state]; if(!def) return;
+function coachSet(state){ _coach.state=state; _coach.key=''; if(state==='live') showTab('journal'); coachRender(); }
+function coachRender(){ if(!_coach.on) return; const live=_coach.state==='live', def=live?coachLive():coachStates()[_coach.state]; if(!def) return;
+  const key=live?def.key:_coach.state; if(key===_coach.key) return; _coach.key=key;
   $('coachHd').textContent=def.hd||'Play with me';
-  $('coachSay').innerHTML=(def.say||'')+(def.tip?'<div class="coach-tip">Momentum trick: after each turn ask \u201cwhat did that change, and what\'s the new danger?\u201d \u2014 that\'s your next turn.</div>':'');
+  $('coachSay').innerHTML=def.say+(def.tip?'<div class="coach-tip">After each turn, ask “what did that change, and what\'s the new danger?”</div>':'');
   if(def.tab) showTab(def.tab);
-  coachSpot(def.spot);
-  _coach.await = def.awaitRoll ? 'roll' : null;
-  if(_coach.state==='afterAsk'){ const q=$('or_q'); if(q && !(q.value||'').trim()) q.value='Are the tracks fresh enough to follow?'; }
-  const wrap=$('coachBtns'); wrap.innerHTML='';
-  const mk=(label,cls,fn)=>{ const b=document.createElement('button'); b.className='cbtn'+(cls?(' '+cls):''); b.textContent=label; b.onclick=fn; wrap.appendChild(b); };
-  (def.btns||[]).forEach(b=>mk(b.label,b.cls||'',b.act));
-  if(def.awaitRoll) mk('Skip \u25b8','ghost',()=>{ _coach.await=null; coachSet('resolve'); });   // never a dead end
-  mk('\u2715','x',coachClose);
-}
-function startCoach(){ if(typeof closeOverlays==='function') closeOverlays(); $('welcomeOverlay').classList.remove('show'); $('playGuideOverlay').classList.remove('show');
-  _coach.on=true; _coach.used=true; _coach.await=null; _coach.lastTier=null;
-  document.body.classList.add('coach-active'); coachHideDot(); $('coachBar').classList.add('show'); coachSet('intro');
-}
-function coachClose(){ _coach.on=false; _coach.await=null; coachSpotClear();
-  document.body.classList.remove('coach-active'); $('coachBar').classList.remove('show'); coachShowDot(); }
-function coachResume(){
-  if(!_coach.used){ startCoach(); return; }
-  _coach.on=true; document.body.classList.add('coach-active'); coachHideDot(); $('coachBar').classList.add('show');
-  coachSet((_coach.state==='intro')?'intro':'hub');   // drop straight back into the live loop
-}
+  coachSpot(def.spot,def.still);
+  const w=$('coachBtns'); w.innerHTML=''; const mk=(label,cls,fn,aria)=>{ const b=document.createElement('button'); b.className='cbtn'+(cls?(' '+cls):''); b.textContent=label; if(aria) b.setAttribute('aria-label',aria); b.onclick=fn; w.appendChild(b); };
+  (def.btns||[]).forEach(b=>mk(b.label,b.cls||'',b.act)); mk('✕','x',coachClose,'Close the guide');
+  const cb=$('coachBar'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); coachSize(); }
+function coachSize(){ document.documentElement.style.setProperty('--coach-h',(_coach.on?$('coachBar').offsetHeight:0)+'px'); }
+let _coachT=0; function coachSync(){ const c=$('composer'); if(c&&c.offsetHeight) document.documentElement.style.setProperty('--cmp-h',c.offsetHeight+'px'); if(!_coach.on || _coach.state!=='live') return; clearTimeout(_coachT); _coachT=setTimeout(coachRender,60); }
+addEventListener('resize',()=>{ if(_coach.on) coachSize(); });
+function coachOpen(state){ _coach.on=true; _coach.used=true; document.body.classList.add('coach-active'); coachHideDot(); $('coachBar').classList.add('show'); coachSet(state); }
+function startCoach(){ if(typeof closeOverlays==='function') closeOverlays(); $('welcomeOverlay').classList.remove('show'); $('playGuideOverlay').classList.remove('show'); coachOpen('intro'); }
+function coachClose(){ _coach.on=false; coachSpotClear(); document.body.classList.remove('coach-active'); $('coachBar').classList.remove('show'); coachSize(); coachShowDot(); }
+function coachResume(){ if(!_coach.used || _coach.state==='intro'){ startCoach(); return; } coachOpen('live'); }
 function coachShowDot(){ const d=$('coachDot'); if(d && _coach.used) d.classList.add('show'); }
 function coachHideDot(){ const d=$('coachDot'); if(d) d.classList.remove('show'); }
-function coachOnRoll(tier){ if(_coach.on && _coach.await==='roll'){ _coach.await=null; _coach.lastTier=tier; coachSet('resolve'); } }
+function coachOnRoll(tier){ _coach.lastTier=tier; _coach.key=''; coachSync(); }
 
 // ============================================================
 //  UI REFRESH — emoji → inline SVG icons (consistent cross-platform, ink-line style)
@@ -5483,7 +5503,9 @@ function storyNextHTML(){
       +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>'
       +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'<button class="gh" data-bot="owe-done" onclick="oweDone();save();renderStory()">✓ Taken</button></div></div>');
   else if(left) Q.push('<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button><button class="gh" onclick="spend=null;$(\'spendBox\').innerHTML=\'\';save();renderStory()">Skip</button></div></div>');
+  if(S.sacOwe) Q.unshift('<div class="nx-card lose" data-bot="sac-owe"><div class="nx-h">🔥 Your Sacrifice still has a price</div><div class="nx-btns"><button onclick="openSacrifice()">Pay the price</button></div></div>');
   Q.push(...askCards(e));
+  if((S.promise||0)>=5) Q.push('<div class="nx-card win" data-bot="mof-ready"><div class="nx-h">🌟 Your Promise is full</div><p class="plain" style="margin:0 0 8px">Claim it when the moment feels right.</p><div class="nx-btns"><button onclick="openMoF()">Moment of Fulfillment</button></div></div>');
   if(Q.length) h=Q[0]+(Q.length>1?'<p class="nx-more" data-bot="nx-more" data-bot-n="'+(Q.length-1)+'">Then '+(Q.length-1)+' more to answer</p>':'');
   else if(e && last===e && !e.weakHit && weakTags().length) h='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
   if(sc && sc.askExp && !ents.some(x=>x.kind==='turn') && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
@@ -5527,7 +5549,7 @@ function entryHTML(e){
   if(e.kind==='conseq') return '<article '+botE(e)+' class="se se-conseq">'+del+'<div class="se-k">⚠️ Consequence</div>'+prose()+'</article>';
   return '<article '+botE(e)+' class="se se-note">'+del+prose()+'</article>';
 }
-function renderStory(){
+function renderStory(){ coachSync();
   const feed=$('storyFeed'); if(!feed || !S) return;
   const st=storyEnsure();
   let h='';
@@ -5620,25 +5642,33 @@ function lastTurn(){ const sc=curScene()||{entries:[]}, E=sc.entries; for(let i=
   const c=sc.carry&&storyFind(sc.carry); return c&&c.owe?c:null; }
 function oweDone(){ const e=S&&S.story&&lastTurn(); if(e) e.owe=false; }
 // a status that just hit you: a reaction can still lower it (p.162)
-function hitMe(name,tier){ const f=()=>S.statuses.find(x=>(x.owner||'me')==='me' && (x.name||'').trim().toLowerCase()===name.trim().toLowerCase()), b=f(), before=b?b.boxes.slice():null; giveStatusTier(name,tier); const st=f(); if(st) S.hits.push({id:uid(),name:st.name,tier,cut:0,before,after:st.boxes.map(Number).join('')}); }
+function mine(nm){ return S.statuses.find(x=>(x.owner||'me')==='me' && (x.name||'').trim().toLowerCase()===String(nm).trim().toLowerCase()); }
+function hitState(h){ return [h.name,h.opp&&h.opp.name].filter(Boolean).map(n=>{ const x=mine(n); return x?x.name+x.boxes.map(Number).join(''):'-'; }).join('|'); }
+function hitMe(name,tier){ const b=mine(name), before=b?b.boxes.slice():null, o=S.statuses.find(s=>(s.owner||'me')==='me' && s.boxes.some(Boolean) && isPolar(s,name)), opp=o?JSON.parse(JSON.stringify(o)):null;
+  giveStatusTier(name,tier); const h={id:uid(),name:(mine(name)||{name}).name,tier,cut:0,before,opp}; h.after=hitState(h); S.hits.push(h); }
 function openHits(){ return (S.hits||[]).filter(h=>h.tier>h.cut); }
-function cutHit(h,n){ const nm=h.name.toLowerCase(), i=S.statuses.findIndex(x=>(x.owner||'me')==='me' && x.name.toLowerCase()===nm); h.cut+=n; if(i<0) return; const st=S.statuses[i], L=S.hits.filter(x=>x.name.toLowerCase()===nm), z=L[L.length-1];
-  if(st.boxes.map(Number).join('')!==z.after) reduceStatusByAmt(st,n);   // changed since: simply ease it
-  else { const bx=(L[0].before||[0,0,0,0,0,0]).map(Boolean); L.forEach(x=>{ let b=x.tier-x.cut-1; if(b<0) return; while(b<6 && bx[b]) b++; if(b<6) bx[b]=true; }); st.boxes=bx; z.after=bx.map(Number).join(''); if(!bx.some(Boolean)) S.statuses.splice(i,1); renderStatuses(); save(); } }
+function cutHit(h,n){ const nm=h.name.toLowerCase(), L=S.hits.filter(x=>x.name.toLowerCase()===nm), z=L[L.length-1], st=mine(h.name), same=hitState(z)===z.after; h.cut+=n;
+  if(!same){ if(st) reduceStatusByAmt(st,n); return; }   // changed since: simply ease it
+  S.statuses=S.statuses.filter(x=>x!==st && !(L[0].opp && x===mine(L[0].opp.name)));   // back to just before the first hit, then each hit again with what is left of it
+  if(L[0].opp) S.statuses.push(JSON.parse(JSON.stringify(L[0].opp))); else if(L[0].before) S.statuses.push(Object.assign({},st||{id:uid(),name:h.name,limit:heroLim(),owner:'me',target:''},{boxes:L[0].before.slice()}));
+  L.forEach(x=>{ if(x.tier-x.cut>0) giveStatusTier(x.name,x.tier-x.cut); }); L.forEach(x=>{ x.after=hitState(z); }); renderStatuses(); save(); }
 function startReact(){ const H=openHits(); if(ns) nsClose(); _pendingIntent=H.length?'react to '+H.map(h=>h.name).join(' and '):''; startAct(); setMode('reaction'); }
 function hitsSeen(){ S.hits.forEach(h=>{ h.seen=true; }); save(); renderStory(); }
 function isLimit(st){ return !!st.lim || statusLimit(st)<6; }
 function askDrop(id){ const e=lastTurn(); if(e&&e.ask) e.ask=e.ask.filter(x=>x!==id); save(); renderStory(); }
 function growUp(id){ const st=S.statuses.find(x=>x.id===id); if(!st) return; const t=st.boxes.lastIndexOf(true)+1; if(t<6) st.boxes[t]=true; const n=Math.min(6,t+1);
-  storyAdd({kind:'conseq',side:1,text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>=statusLimit(st)?' — Limit reached':'')); }
+  storyAdd({kind:'conseq',side:1,text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>statusLimit(st)?' — past your Limit':n===statusLimit(st)?' — Limit reached':'')); }
 function askCards(e){ const Q=[], H=S.hits.filter(h=>!h.seen&&h.tier>h.cut);
-  if(H.length) Q.push('<div class="nx-card" data-bot="ask-react"><div class="nx-h">🛡 '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(', ')+' — can your Hero defend?</div><div class="nx-btns"><button data-bot="react" onclick="startReact()">🛡 React</button><button class="gh" onclick="hitsSeen()">Take it</button></div></div>');
+  if(H.length) Q.push('<div class="nx-card" data-bot="ask-react"><div class="nx-h">🛡 '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(', ')+' — can your Hero defend?</div>'+H.filter(h=>h.opp).map(h=>{ const x=mine(h.name)||mine(h.opp.name); return '<p class="plain" style="margin:0 0 8px">Against '+esc(h.opp.name)+' it leaves '+(x?esc(x.name)+'-'+(x.boxes.lastIndexOf(true)+1):'nothing')+' for now.</p>'; }).join('')+'<div class="nx-btns"><button data-bot="react" onclick="startReact()">🛡 React</button><button class="gh" onclick="hitsSeen()">Take it</button></div></div>');
   if(e && e.id!==(curScene()||{}).carry) (e.ask||[]).forEach(id=>{ const t=S.threats.find(x=>x.id===id), st=S.statuses.find(x=>x.id===id), n=st?st.boxes.lastIndexOf(true)+1:0;
     if(t) Q.push('<div class="nx-card" data-bot="ask-threat"><div class="nx-h">⚠️ Did that deal with the Threat?</div><p class="plain" style="margin:0 0 8px">“'+esc(t.text||'…')+'”'+(e.tier!=='lose'?' — a success aimed at it stops it; so does an extra feat.':' — your action failed, so it most likely happens.')+'</p><div class="nx-btns"><button onclick="threatDone('+jq(id)+')">✓ Yes</button><button data-bot="ask-hit" onclick="threatHit('+jq(id)+')">⚡ No, it happens</button><button class="gh" onclick="askDrop('+jq(id)+')">Not yet</button></div></div>');
     else if(st && n) Q.push('<div class="nx-card" data-bot="ask-grow"><div class="nx-h">⏳ '+esc(st.name)+'-'+n+' gets worse by itself</div><div class="nx-btns"><button data-bot="grow-up" onclick="growUp('+jq(id)+')">'+(n<6?'It rises to '+(n+1):'It stays at 6')+'</button><button class="gh" onclick="askDrop('+jq(id)+')">I acted on it</button></div></div>'); });
   S.statuses.filter(s=>(s.owner||'me')==='foe' && !s.kept && isLimit(s) && s.boxes.lastIndexOf(true)+1>=statusLimit(s) && S.foes.some(f=>f.name===s.target)).forEach(s=>{ const f=S.foes.find(x=>x.name===s.target), c=foeProfile(f), l=c&&c.limits.find(x=>x.name===s.name);
     Q.push('<div class="nx-card win" data-bot="limit-full"><div class="nx-h">🎯 '+esc(f.name)+': '+esc(s.name)+' is full</div><p class="plain" style="margin:0 0 8px">'+(l&&l.then?esc(l.then):'Its Limit is reached — you have overcome it this way.')+'</p><div class="nx-btns"><button data-bot="limit-gone" onclick="foeGone('+jq(f.id)+')">✓ It is out of the scene</button><button class="gh" onclick="limitKeep('+jq(s.id)+')">It stays</button></div></div>'); });
+  S.statuses.filter(s=>(s.owner||'me')==='me' && s!==waySt()).forEach(s=>{ const t=s.boxes.lastIndexOf(true)+1, l=statusLimit(s); if(t<l || (s.ack||0)>=t) return;
+    Q.push('<div class="nx-card lose" data-bot="own-limit"><div class="nx-h">⚠️ '+esc(s.name)+'-'+t+(t>l?' — past your Limit':' — Limit reached')+'</div><p class="plain" style="margin:0 0 8px">'+(t>l?'This is lasting or permanent: death, or a deep change. Decide what it means for your Hero.':'Your Hero is overcome by it, and can\'t act where it matters until it eases.')+'</p><div class="nx-btns"><button data-bot="own-limit-ok" onclick="limitAck('+jq(s.id)+')">I understand</button></div></div>'); });
   return Q; }
+function limitAck(id){ const s=S.statuses.find(x=>x.id===id); if(s) s.ack=s.boxes.lastIndexOf(true)+1; save(); renderStory(); }
 function limitKeep(id){ const s=S.statuses.find(x=>x.id===id); if(s) s.kept=true; save(); renderStory(); }
 
 // ----- A weakness tag invoked for Consequences (p.35) -----
@@ -5740,17 +5770,17 @@ NS_DRAW.series=()=>{ const a=actNow(), g=S.grace;
     +'<label class="fld"><span>What happened?</span><input id="ns_gn" placeholder="e.g. spared the wolf that bit them"></label><div class="or-acts"><button class="btn sm" id="ns_ga" data-bot="grace-add"'+(g.tier>=6?' disabled':'')+'>✨ Mark a moment of grace</button>'+(g.tier?'<button class="btn sm ghost" id="ns_gr">Spent as help — back to 0</button>':'')+'</div>'
     +(g.notes.length?'<ul class="camp-log">'+g.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<button class="btn wide" style="margin-top:14px" onclick="nsClose()">Done</button>',
     wire:w=>{ w.querySelectorAll('[data-front]').forEach(d=>{ const f=S.fronts[+d.dataset.front]; d.ontoggle=()=>{ if(ns) ns.open=d.open?f.id:ns.open===f.id?'':ns.open; };
-        d.querySelectorAll('[data-ff]').forEach(x=>x.onchange=x.oninput=()=>{ const k=x.dataset.ff; f[k]=k==='max'?+x.value:x.value; if(k==='name') d.querySelector('summary b').textContent=f.name||'Unnamed Front'; if(k==='max'){ f.cur=Math.min(f.cur,f.max); ns.open=f.id; nsDraw(); } save(); });
+        d.querySelectorAll('[data-ff]').forEach(x=>x.onchange=x.oninput=()=>{ const k=x.dataset.ff, was=f.max; f[k]=k==='max'?+x.value:x.value; if(k==='name') d.querySelector('summary b').textContent=f.name||'Unnamed Front'; if(k==='max'){ const full=f.cur>=was; f.cur=Math.min(f.cur,f.max); if(!full && f.cur>=f.max) frontMove(f,1); ns.open=f.id; nsDraw(); } save(); });
         d.querySelectorAll('[data-ft]').forEach(x=>x.oninput=()=>{ const k=+x.dataset.ft; (f.tiers[k]=f.tiers[k]||{})[x.dataset.w]=x.value; const nt=d.querySelector('[data-nt]'); if(nt && k===f.cur) nt.textContent=f.tiers[k].t||'write it below'; save(); }); });
       if($('ns_fr')) $('ns_fr').onclick=()=>{ const f=S.fronts[Math.floor(Math.random()*S.fronts.length)]; ns.open=f.id; nsDraw(); toast('🎲 '+(f.name||'Unnamed Front')); };
       $('ns_ga').onclick=()=>{ const v=$('ns_gn').value.trim(); if(!v){ toast('Note the moment first'); $('ns_gn').focus(); return; } g.tier=Math.min(6,g.tier+1); g.notes.push(v); save(); nsDraw(); };
       if($('ns_gr')) $('ns_gr').onclick=()=>{ g.tier=0; save(); nsDraw(); }; }}; };
 function frontAdd(){ const f={id:uid(),name:'',goal:'',max:4,cur:0,tiers:[],notes:''}; S.fronts.push(f); save(); ns.open=f.id; nsDraw(); }
-function frontMove(f,d){ f.cur=Math.max(0,Math.min(f.max,f.cur+d)); const c=((f.tiers[f.cur-1]||{}).c||'').trim();
+function frontMove(f,d){ S.threats=S.threats.filter(t=>t.front!==f.id); renderThreats(); f.cur=Math.max(0,Math.min(f.max,f.cur+d)); const c=((f.tiers[f.cur-1]||{}).c||'').trim();
   storyAdd({kind:'milestone',icon:'flag',text:(f.name||'A Front')+(d>0?(f.cur>=f.max?' reaches its Limit':' moves up to tier '+f.cur):' is pushed back to tier '+f.cur)+(d>0&&c?' — '+c:'')}); }
 function frontStep(i,d){ const f=S.fronts[i]; if(!f) return; frontMove(f,d); ns.open=f.id; nsDraw(); }
 function frontThreat(i){ if(addTwice('frT')) return; const f=S.fronts[i]; if(S.threats.some(t=>t.front===f.id)){ toast('Its Threat is already hanging'); return; } const t=f.tiers[f.cur]||{}; if(!(t.t||'').trim()){ toast('Write its Threat for tier '+(f.cur+1)+' first'); return; } addThreat(t.t,f.name||'Front',(t.c||'').trim()?[t.c]:[],f.id); toast('Threat made — if it happens, the Front moves up'); }
-function frontEnd(i){ const f=S.fronts.splice(i,1)[0]; storyAdd({kind:'milestone',icon:'trophy',text:(f.name||'A Front')+' is resolved'}); nsDraw(); toastUndo('Front resolved.'); }
+function frontEnd(i){ const f=S.fronts.splice(i,1)[0]; S.threats=S.threats.filter(t=>t.front!==f.id); storyAdd({kind:'milestone',icon:'trophy',text:(f.name||'A Front')+' is resolved'}); nsDraw(); toastUndo('Front resolved.'); }
 
 // ----- A Way of Magic of your own (pp.82–96, optional): a price, a supply -----
 function syncMagic(){ const b=$('magicBox'), w=S.way; if(!b) return; const on=!!(w&&(w.price||w.supply)); b.style.display=on?'':'none'; if(!on) magicOn=false; const c=$('magicChk'); if(c) c.checked=magicOn;
@@ -5760,7 +5790,7 @@ function wayLeft(){ const s=waySt(); return s?s.boxes.lastIndexOf(true)+1:0; }
 function wayStop(p){ const w=S.way; if(!magicOn||!w||!w.supply) return ''; const l=wayLeft(); return l<1?'No '+w.supply+' left — this magic can\'t be used until it is restored':w.cap&&p>l?'This spell\'s Power ('+p+') is more than your '+w.supply+' ('+l+')':''; }
 function wayPay(p){ const w=S.way, out=[]; if(!magicOn||!w) return ''; magicOn=false; const n=Math.max(1,Math.min(6,p));
   if(w.supply){ const s=waySt(), k=w.scost==='p'?n:1; if(s) reduceStatusByAmt(s,k); out.push('−'+k+' '+w.supply+' ('+wayLeft()+' left)'); }
-  if(w.price){ const t=w.ptier==='p'?n:+w.ptier; giveStatusTier(w.price,t); out.push(w.price+'-'+t); } return out.join(' · '); }
+  if(w.price){ const t=w.ptier==='p'?n:+w.ptier; hitMe(w.price,t); out.push(w.price+'-'+t); } return out.join(' · '); }
 NS_DRAW.way=()=>{ const w=S.way=S.way||{name:'',rules:'',price:'',ptier:'1',supply:'',scost:'1',cap:false}; const o=(v,L)=>L.map(x=>'<option value="'+x[0]+'"'+(String(v)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('');
   return {t:'A Way of Magic', h:'<p class="plain" style="margin-top:0">Optional, and agreed with your Narrator. Give your magic a rule or two. Then tick <b>✨</b> above the Roll button when you cast, and the app applies them.</p>'
     +'<label class="fld"><span>Name</span><input data-wy="name" value="'+esc(w.name)+'" placeholder="e.g. Hedge magic"></label>'
@@ -5768,7 +5798,7 @@ NS_DRAW.way=()=>{ const w=S.way=S.way||{name:'',rules:'',price:'',ptier:'1',supp
     +'<div class="ch-lb">A supply that runs out</div><div class="row" style="gap:8px"><label class="fld" style="flex:1"><span>Status it uses</span><input data-wy="supply" value="'+esc(w.supply)+'" placeholder="e.g. mana"></label><label class="fld" style="flex:1"><span>Each spell uses</span><select data-wy="scost">'+o(w.scost,[['1','1 tier'],['p','Its Power']])+'</select></label></div>'
     +'<label class="dv-trade"><input type="checkbox" id="ns_wc"'+(w.cap?' checked':'')+'> A spell\'s Power can\'t be higher than the supply</label><div class="or-acts" style="align-items:center"><span class="sub">Fill the supply to</span>'+[2,3,4,5,6].map(n=>'<button class="btn sm ghost" data-wf="'+n+'">'+n+'</button>').join('')+'</div>'
     +'<label class="fld" style="margin-top:12px"><span>Other rules, taboos, how to refill</span><textarea data-wy="rules">'+esc(w.rules)+'</textarea></label><p class="hint">A favour that can turn on you works as two opposite statuses: use the status\'s own “opposite” field on the Scene tab. The Narrator may let you react to lessen a price.</p>'
-    +'<button class="btn wide" style="margin-top:8px" onclick="nsClose()">Done</button><button class="btn wide ghost danger-text" style="margin-top:8px" onclick="S.way=null;save();nsClose()">Remove this Way</button>',
+    +'<button class="btn wide" style="margin-top:8px" onclick="nsClose()">Done</button><button class="btn wide ghost danger-text" style="margin-top:8px" onclick="S.way=null;magicOn=false;save();nsClose();toastUndo(\'Way of Magic removed.\')">Remove this Way</button>',
     wire:b=>{ b.querySelectorAll('[data-wy]').forEach(x=>x.oninput=x.onchange=()=>{ w[x.dataset.wy]=x.value; save(); }); $('ns_wc').onchange=e=>{ w.cap=e.target.checked; save(); };
       b.querySelectorAll('[data-wf]').forEach(x=>x.onclick=()=>{ if(!w.supply.trim()){ toast('Name the supply first'); return; } let s=waySt(); if(!s){ s={id:uid(),name:w.supply.trim(),boxes:[],limit:6,owner:'me',target:''}; S.statuses.push(s); } s.limit=6; s.boxes=[1,2,3,4,5,6].map(i=>i===+x.dataset.wf); save(); toast(w.supply+'-'+x.dataset.wf); }); }}; };
 
@@ -5777,11 +5807,11 @@ function setHow(h){ rollHow=h; syncHow(); }
 function syncHow(){ const b=$('howBox'); if(!b) return; const re=rollMode==='reaction'; if(re) rollHow='detailed'; b.style.display=re?'none':''; b.classList.toggle('has',rollHow==='quick');
   b.querySelectorAll('[data-how]').forEach(x=>x.classList.toggle('on',x.dataset.how===rollHow)); $('howTxt').textContent=rollHow==='quick'?'Quick: the dice only say whether it works. No Power to spend.':'Detailed: on a success you spend your Power on Effects.'; }
 function heroLim(){ const n=+uiPrefs().hlim; return n>=1&&n<=6?n:5; }
-function powerCapHit(){ return uiPrefs().cap3==='on' && availableTags().filter(t=>t.kind==='power'&&t.grp!=='rel'&&rollMods[t.id]==='help').length>=3; }
+function powerCapHit(){ return uiPrefs().cap3==='on' && availableTags().filter(t=>t.kind==='power'&&t.grp!=='rel'&&rollMods[t.id]).length>=3; }
 
 // ----- Redesign: ACT flow (one step at a time on phones; all visible ≥900px) -----
 function actWide(){ return window.matchMedia && matchMedia('(min-width: 900px)').matches; }
-function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n; if(typeof saveResume==='function') setTimeout(saveResume,0);
+function actGo(n){ n=Math.max(1,Math.min(3,n|0)); document.body.dataset.act=n; coachSync(); if(typeof saveResume==='function') setTimeout(saveResume,0);
   document.querySelectorAll('#actSteps [data-go]').forEach(b=>{ const g=+b.dataset.go; b.classList.toggle('on',g===n); b.classList.toggle('done',g<n); });
   if(!actWide()) window.scrollTo(0,0); updateRollDock(); kbFocusIn(document.querySelector('.act-step[data-s="'+n+'"]'), n===3?$('rollBtn'):null); }
 document.querySelectorAll('#actSteps [data-go]').forEach(b=>b.onclick=()=>actGo(+b.dataset.go));
@@ -5796,14 +5826,14 @@ function renderStage(){
   $('psTags').innerHTML=(S.scene||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag'+(t.type==='hindering'?' h':'')+'">'+esc(t.text)+'</span>').join('')+(S.threats||[]).filter(t=>(t.text||'').trim()).map(t=>'<span class="ps-tag h">⚠ '+esc(t.text)+'</span>').join('');
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean));
   $('psTokens').innerHTML=toks.map(x=>{ const tier=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe', lim=statusLimit(x);
-    return '<button class="ps-tok'+(foe?' foe':'')+(tier>=lim?' out':'')+'" onclick="focusStatus(\''+x.id+'\')" title="'+esc(x.name)+'-'+tier+(foe&&x.target?' ('+esc(x.target)+')':'')+'">'
+    return '<button class="ps-tok'+(foe?' foe':'')+(tier>=lim&&waySt()!==x?' out':'')+'" onclick="focusStatus(\''+x.id+'\')" title="'+esc(x.name)+'-'+tier+(foe&&x.target?' ('+esc(x.target)+')':'')+'">'
       +'<span class="tk-n">'+tier+'</span><span class="tk-l">'+(foe?'👹 ':'')+esc(x.name)+'</span></button>'; }).join('');
 }
 function focusStakes(){ const i=$('sb_stakes'); if(i){ try{ i.scrollIntoView({block:'center'}); }catch(e){} i.focus(); } }
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
 function renderJournal(){ if(typeof renderStory==='function') renderStory(); }
-function startAct(){ rollHow='detailed'; if(rollMode!=='action') setMode('action'); if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
+function startAct(){ rollHow='detailed'; sit=0; if(rollMode!=='action') setMode('action'); if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
   showTab('roll'); if(typeof actGo==='function') actGo(1); const b=$('actIntent'); if(b){ b.textContent=_pendingIntent?('“'+_pendingIntent+'”'):''; b.style.display=_pendingIntent?'':'none'; } }
 
 // ----- UI refresh R7: scratch embers, tag drag-reorder, display settings -----
@@ -5848,7 +5878,7 @@ function renderUISettings(){ const u=uiPrefs(), b=$('uiBody'); if(!b) return;
     +'<h3 class="ui-h">'+icoSVG('sun-moon')+' Theme</h3>'+seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],th)
     +'<h3 class="ui-h">'+icoSVG('sparkles')+' Motion</h3>'+seg('motion',[['auto','Follow device'],['reduce','Reduce']],u.motion)
     +'<h3 class="ui-h">'+icoSVG('vibrate')+' Haptics</h3>'+seg('haptics',[['true','On'],['false','Off']],String(u.haptics!==false))
-    +'<h3 class="ui-h">'+icoSVG('scale')+' Harder game (optional rules)</h3><p class="plain" style="margin:0 0 4px">At most 3 power tags can help one roll</p>'+seg('cap3',[['off','Off'],['on','On']],u.cap3||'off')+'<p class="plain" style="margin:8px 0 4px">Your Hero\'s Limit</p>'+seg('hlim',[['5','5 (normal)'],['4','4'],['3','3']],String(u.hlim||5));
+    +'<h3 class="ui-h">'+icoSVG('scale')+' Harder game (optional rules)</h3><p class="plain" style="margin:0 0 4px">At most 3 power tags in one roll</p>'+seg('cap3',[['off','Off'],['on','On']],u.cap3||'off')+'<p class="plain" style="margin:8px 0 4px">Your Hero\'s Limit</p>'+seg('hlim',[['5','5 (normal)'],['4','4'],['3','3']],String(u.hlim||5));
   b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{ const k=x.dataset.k, v=x.dataset.v;
     if(k==='theme'){ if(v==='auto') localStorage.removeItem(LS_THEME); else localStorage.setItem(LS_THEME,v); document.body.classList.remove('dark'); applyTheme(); renderUISettings(); return; }
     if(k==='hlim'){ const was=heroLim(); S.statuses.forEach(s=>{ if((s.owner||'me')==='me' && statusLimit(s)===was) s.limit=+v; }); }
@@ -5991,7 +6021,7 @@ function setDie(el,v){ if(!el) return; el.innerHTML=dieSVG(v); el.dataset.v=v||'
 // ----- UI refresh P2: help sheet, roll dock, floating Roll button -----
 function panelHowtos(name){ name=name||document.body.dataset.tab||'hero'; const ids=name==='hero'?['hero','fellowship']:[name];
   return ids.flatMap(n=>{ const p=$('panel-'+n); return p? [...p.querySelectorAll(':scope > details.howto')] : []; }); }
-function uiTabChanged(name){
+function uiTabChanged(name){ coachSync();
   const hb=$('helpBtn'); if(hb) hb.style.visibility=panelHowtos(name).length?'':'hidden';
   updateRollDock();
 }

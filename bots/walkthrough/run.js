@@ -477,6 +477,10 @@ async function main() {
     do: "☰ → Your series → ＋ New Front. Name it “The marsh sickness”, give it a Limit of 4, and write a Threat and a Consequence for tier 1. Tap ▶ It moves up when you ignore it.",
     why: "A Front is a danger that keeps moving in the background, one tier at a time, until its Limit. A scene that goes well holds it or pushes it back.", ref: N2 + "The Crossroads: Fronts (p.72–75)" },
     async () => { await ev(() => nsOpen("series")); await tap('[data-bot="front-add"]'); await fill("[data-ff=name]", "The marsh sickness"); await fill('[data-ft="0"][data-w=t]', "Sheep fall ill by the marsh"); await fill('[data-ft="0"][data-w=c]', "No wool to sell this winter"); await tap('[data-bot="front-up"]'); const f = await read1("front"); return [ok("Front at tier 1 of 4", f.cur === "1" && f.max === "4")]; });
+  await step({ title: "The Front reaches its Limit", hl: '[data-bot="front"] summary',
+    do: "Gerrin was busy elsewhere, so tap ▶ three more times: the sickness moves up to tier 4 of 4. The Story writes down that it reached its Limit.",
+    why: "At its Limit the Front gets what it wanted. That changes the world for good: play out what happened, then let new trouble grow from it.", ref: N2 + "The Crossroads: Fronts (p.72–75)" },
+    async () => { for (let k = 0; k < 3; k++) { await tap('[data-bot="front-up"]'); await sleep(250); } const f = await read1("front"); const txt = await ev(() => curScene().entries.map((e) => e.text || "").join("\n")); return [ok("Front at its Limit, 4 of 4", f.cur === "4"), ok("the Story says so", /reaches its Limit/.test(txt))]; });
   await step({ title: "Secret Grace", hl: '[data-bot="grace"]',
     do: "Further down the same sheet: note a truly kind or brave moment (“spared the wolf that bit him”) and tap ✨ Mark a moment of grace.",
     why: "The world quietly repays a true heart. The tier is added to the next Sacrifice roll, then starts again from 0.", ref: N2 + "The Secret Grace (p.78)" },
@@ -489,6 +493,18 @@ async function main() {
     do: "☰ → A Way of Magic (optional). Name it, choose a price every spell costs (fatigued-1) and a supply it uses (mana). Tick ✨ above the Roll button when you cast, and the app applies both.",
     why: "With your Narrator you can give magic its own rules, such as a price or a limited supply.", ref: N2 + "Ways of Magic (p.82–96)" },
     async () => { await ev(() => closeDev()); await sleep(300); await ev(() => nsOpen("way")); await fill("[data-wy=name]", "Hedge magic"); await fill("[data-wy=price]", "fatigued"); await fill("[data-wy=supply]", "mana"); await tap('[data-wf="3"]'); return [ok("supply filled to 3", (await ev(() => wayLeft())) === 3)]; });
+  await step({ title: "A long stay: Sojourn", hl: ".camp-len",
+    do: "Tap End chapter, then ⏳ Sojourn → Weeks. The village lets Gerrin stay until the marsh clears.",
+    why: "A sojourn is a camp that lasts days, weeks or months. Reflect then gives a whole improvement instead of one mark, and Camp Actions get extra Power: +1 for days, +2 for weeks, +3 for months.", ref: "Core Book · Sojourn (p.181)" },
+    async () => { await ev(() => { nsClose(); showTab("journal"); }); await sleep(700); await tap('[data-bot="story-end-chapter"]'); await sleep(400); await tap('[data-soj="1"]'); await tap('[data-soj="2"]'); return [ok("a stay of weeks", (await ev(() => campCtx.soj)) === 2)]; });
+  await step({ title: "Reflect on a long stay", hl: "#devBody",
+    do: "Tap 🤔 Reflect. Because it’s a sojourn, you choose a whole improvement right away. Pick a reward here, or close it and take it from the theme card later.",
+    why: "The theme’s Improve marks stay as they are: this improvement is extra.", ref: "Core Book · Sojourn (p.181)" },
+    async () => { const b = await ev(() => S.themes.map((t) => t.improve || 0).join()); await tap("#camp_reflect"); await sleep(500); return [ok("a whole improvement is offered", await ev(() => document.getElementById("devOverlay").classList.contains("show"))), ok("Improve marks unchanged", (await ev(() => S.themes.map((t) => t.improve || 0).join())) === b)]; });
+  await step({ title: "Chapter 3 begins", hl: ".story-feed .chapter:last-child, #storyNext",
+    do: "Tap 🏕️ Finish camp. The Story notes “A sojourn of weeks”, and a new chapter opens. If something expired by mistake, tap Undo: only that comes back.",
+    why: "What no longer makes sense ends when time passes; everything else stays.", ref: "Core Book · Camping (p.179–181)" },
+    async () => { const n0 = await ev(() => S.story.chapters.length); await ev(() => closeDev()); await sleep(600); await tap("#camp_done"); await sleep(700); return [ok("new chapter started", (await ev(() => S.story.chapters.length)) === n0 + 1), ok("the stay is written down", /sojourn of weeks/i.test(await ev(() => JSON.stringify(S.story))))]; });
   await step({ title: "End an act", hl: "#orResult",
     do: "Oracle → Revelations. When the story reaches the end of an act, tap 🎲 3 dice (or 4). The two highest are your Revelation. Then start Act II, where new Challenges get harder.",
     why: "A solo Mountain series has three acts. Higher dice bring the bigger Revelations that close one.", ref: N2 + "Playing a Solo Mountain Series (p.71)" },
@@ -500,7 +516,7 @@ async function main() {
     ["Rules reference (Lore tab)", "#refSearch", "Lore tab: the Quick rules and your books on one front page, with a search box over all of them (try “burn”).", async () => { await tap('[data-bot="tab"][data-bot-tab="ref"]'); await fill("#refSearch", "burn"); }],
     ["Guided tour", "#tutorialOverlay .sheet", "☰ → 📖 Tutorial: a hands-on 15-step tour with Gerrin over the live app, or the Core Book’s walkthrough to read.", async () => { await fill("#refSearch", ""); await ev(() => openTutorial()); }],
     ["Run-a-game guide", "#playGuideOverlay .sheet", "☰ → Run-a-game guide: starting, sustaining and ending a solo game, in plain steps.", async () => { await ev(() => { closeOverlays(); openPlayGuide(); }); }],
-    ["“Play with me” coach", "#coachBar", "☰ → Play with me: a lantern guide that tells you the next tap, forever looping the play cycle.", async () => { await ev(() => { closeOverlays(); startCoach(); }); }],
+["“Play with me” coach", "#coachBar", "☰ → Play with me: a lantern guide under the title bar. It reads the screen you are on and tells you the next tap, turn after turn. ✕ hides it; ❓ brings it back.", async () => { await ev(() => { closeOverlays(); startCoach(); coachSet("live"); }); await sleep(400); }],
     ["Display settings", "#uiOverlay .sheet", "☰ → Display settings: text size, theme, motion, haptics, Beginner/Full experience.", async () => { await ev(() => { if (typeof coachClose === "function") coachClose(); closeOverlays(); openUISettings(); }); }],
     ["Dark mode", "header", "☰ → toggle theme: the night-ink look with a starfield.", async () => { await ev(() => { closeOverlays(); toggleTheme(); showTab("hero"); }); }],
     ["Roster: several Heroes", "#rosterOverlay .sheet, .overlay.show .sheet", "Tap the crest or title: switch Heroes, create a new one, delete one.", async () => { await ev(() => { toggleTheme(); openRoster(); }); }],

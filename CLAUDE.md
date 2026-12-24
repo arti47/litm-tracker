@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6682 lines / ~1836 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6712 lines / ~1846 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v100` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v101` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (8)**:
@@ -299,7 +299,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
   storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
-  hits:[{id,name,tier,cut,before,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept; threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit
+  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit
   journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 80
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
@@ -1041,6 +1041,19 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Playtest 2 fixes (2026-12-24, v101) ✅ (owner: "Fix all the problems this playtest finds too")
+31 findings from playing the parts the first playtest skipped. These notes replace older ones where they differ.
+- **"Play with me" coach rebuilt**: the bar sits **under the header** (z 45, `--coach-h` pads the panels), never over Act / Next / Roll or a sheet; hidden while a sheet, the wizard, the tour or the keyboard is
+  open. After intro → hero → scene it is `live`: `coachSync()` → `coachLive()` reads the open screen and the Story's top card and says the next tap (no more fixed resolve states). `coachSetup` also sets the scene's own stakes. ❓ (`#coachDot`) sits above the composer (`--cmp-h`).
+- **Rules** (all with a page): a hit that met its opposite is re-worked when lessened (`hitMe` keeps `opp`, `hitState`, `cutHit`; Vol. I pp. 162, 170) · opposites typed on the Scene tab cancel (`polarSettle`, p. 170) ·
+  a tier **above** the Limit is permanent, whatever the Limit (p. 169) · a 6 on the CR roll adds an Adventure aspect or turns one into Greatness (`pbFinal`, Vol. II p. 250) · the 3-tag cap counts every power tag invoked (p. 41) ·
+  a magic price can be lessened with a Reaction; the supply can't be invoked and never warns "killed" (p. 91).
+- **Nothing gets lost**: Story cards for an unpaid **Sacrifice** (`S.sacOwe`), a full **Promise** and **your own Limit**; reload also keeps Situational ± (`sit`) and the third-activity prompt (`cc`); a change made just before closing is saved (`pagehide`).
+  `startAct` resets Situational; Finish camp clears unspent Power; the expiry toast's Undo brings back only what expired; Undo redraws an open sheet.
+- **Fronts**: a tier's Threat goes when the Front moves or is resolved; lowering the Limit to the current tier counts as reaching it. **Camp**: the length of stay locks after the first activity; the Story says "A sojourn of weeks".
+- **Tour**: highlights stay readable, Loner costs 1 Power, *Keep Gerrin* leaves you on Gerrin, nothing of its roll stays behind. **Asks first**: Replace needs a title, a Moment of Fulfillment needs a choice, a Challenge can't be tracked twice, *Remove this Way* has Undo.
+- Small buttons on Camp / Scene / Story / the Quick switch are ≥44px; XL text at 320px wraps.
+
 ### Playtest fixes (2026-12-24, v99) ✅ (owner: "Fix all the problems the playtest finds")
 An AI playtest of a full solo session found 19 problems, mostly in what happens after a Consequence. These notes replace older ones where they differ.
 - **One card at a time** (`storyNextHTML` + `askCards`): Consequence (with *Spend N Power first*, *✓ Taken*) or unspent Power → *can your Hero defend?* → each Threat → statuses that get worse → a full Limit → a third camp activity's Consequences; "Then N more to answer".
@@ -1302,7 +1315,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **115 entries** (109 implemented / 2 partial / 3 deliberately-omitted
+  `note`. Prints per-status counts. **120 entries** (114 implemented / 2 partial / 3 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook
@@ -1505,7 +1518,7 @@ checks** (`bots/adapters/litm/referee.js`). Output `bots/walkthrough/out/` (git-
 `shots/*.jpg`, `run.log`; `build.js` renders `out/index.html` (parts rail, roll strip, rules-checked table, lightbox).
 **App bug found**: the Welcome sheet's "Build my own" created a blank Hero instead of opening the wizard — now
 `welcomeGo('premade')` calls `startCreator()`.
-Published: https://claude.ai/artifact/StBDDsdwMg21La2neyyKnu (87 steps · 118/118 checks · 0 page errors, 2026-12-24, app v99; Part 6 = the v98 Narrator rules). To
+Published: https://claude.ai/artifact/StBDDsdwMg21La2neyyKnu (91 steps · 125/125 checks · 0 page errors, 2026-12-24, app v101; Part 6 = the Narrator rules, a Front to its Limit and a sojourn). To
 refresh: `npm run walkthrough`, then republish `bots/walkthrough/out/index.html` with `shots/*.jpg` as its files.
 
 ## CI (GitHub Actions) — `.github/workflows/bots.yml`
