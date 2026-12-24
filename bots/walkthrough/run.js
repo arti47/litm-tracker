@@ -261,7 +261,7 @@ async function main() {
   await step({ title: "🔮 Roll a Consequence", hl: "#orResult",
     do: "Tap 🔮 Roll a Consequence: the Consequences oracle rolls d66 for a category and d6 for a specific consequence. “Hero is …” results get a ＋ status button; instructions get ✍ Write it.",
     why: "Solo, the Consequences oracle decides what goes wrong. “Roll again twice” isn’t explained by the book; the app rolls twice more and lists both.", ref: "Core Book Vol. II · The Consequence Oracle (p.254)" },
-    async () => { await ev(() => oracleJump("conseq", "or_cq")); await sleep(400); let rows = await readAll("cq-row"); for (let i = 0; i < 60 && !/status\)/.test(await page.locator("#orResult").innerText()); i++) { await page.locator("#or_cq").click(); await sleep(60); } rows = await readAll("cq-row");
+    async () => { await ev(() => oracleJump("conseq", "or_cq")); await sleep(400); let rows = await readAll("cq-row"); for (let i = 0; i < 60 && !/status\)/.test(await page.locator("#orResult").textContent()); i++) { await page.locator("#or_cq").click(); await sleep(60); } await page.locator("#orResult details").evaluate((d) => { d.open = true; }); rows = await readAll("cq-row");
       return fromRef("valid d66/d6 and roll-again handling", ref.consequenceRows(rows)); });
   await step({ title: "Status stacking", hl: '[data-bot="status"]',
     do: "Gerrin is hurt: give him “wounded-2”, then a second “wounded-2” from the wolf’s snap. On the Scene tab the second mark can’t go in box 2 (taken), so it spills to box 3: wounded-3.",

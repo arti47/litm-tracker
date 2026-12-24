@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6982 lines / ~1909 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7061 lines / ~1925 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v107` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v108` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -300,7 +300,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
   storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
-  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet)
+  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet); Consequence rolls: picks[] (what each choice did, so it can be undone), cqSkip; conseq entries: cq (id of its roll)
   journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 400
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
@@ -1041,6 +1041,12 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Guided Consequences, with "Choose again" (2026-12-24, v108) ✅ (no rule changes) — from the owner's coached game
+A rolled Consequence read "A NEW DANGER … Scratch ally tag(s)" with only *Write it*. Now a plain line and **✨ Choose what happens** (`NS_DRAW.cq`, `CQ`: nine kinds × six specifics from Vol. II p. 254, sentences ours): three finished ideas, *Show me three more*, one editable line, **This happens**.
+- Each idea says what it does and does it (`cqApply`): a status on you (how bad 1–3, then *React* is offered) · a new Threat · a hindering scene tag · a tag lost · a good status down 1 · a foe's down 1 · *time-passes* up 1 · story only. Ideas needing an ally, tag or foe you don't have are left out (`cqPool`).
+- **↺ Choose again** on the roll's Story card takes back the last choice (`cqUndo`) and replaces its line; a line typed by hand right after the roll is replaced too, and the sheet says so. A double result asks for each part. Until settled, the Story asks *What goes wrong?* (`cqDone`, *Already settled* = `cqSkip`).
+- The rulebook's words and the old buttons are folded below (`.cq-own`).
 
 ### Clear results + "What does Finn get?" (2026-12-24, v107) ✅ (no rule changes) — from the owner's coached game
 Owner: "The 7-9 Is very misleading. I thought I have that number of success and consequences", "You rolled a 9? … How to phrase properly", and of the nine Effect tiles "How to know which to tap? Not idiot proof". These notes replace older ones where they differ.

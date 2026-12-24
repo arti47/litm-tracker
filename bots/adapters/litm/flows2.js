@@ -49,6 +49,17 @@ async function oracleConsequence(ctx, bot) {
     await report(ctx, bot, ref.consequenceRows(await ctx.screen.all("cq-row")), "oracle-consequences");
     if ((await oracleCount(ctx)) !== n0 + 1) { await bad(ctx, bot, "oracle-consequences", "consistency", "A Consequence roll should add one story entry", ""); } else await ok(ctx, bot, "oracle-consequences");
   }
+  // Take the last one with a finished idea: one Consequence line per rolled part.
+  const lines = async () => (await readAny(ctx, "story-entry", { kind: "conseq" })).length;
+  const parts = (await ctx.screen.all("cq-row")).filter((r) => r.twice !== "1").length;
+  await ctx.need(bot, "cq-open", null, "Consequence: choose what happens");
+  for (let k = 0; k < 9 && await ctx.screen.has("cq-card"); k++) {
+    const c = bot.rng.pick(await ctx.screen.all("cq-card"));
+    await ctx.need(bot, "cq-card", { where: { k: c.k } }, "Consequence: pick an idea");
+    await ctx.need(bot, "cq-use", null, "Consequence: this happens");
+  }
+  if (await ctx.screen.has("cq-card")) { await bad(ctx, bot, "oracle-consequences", "consistency", `The Consequence sheet is still open after every part (${parts}) was chosen`, ""); }
+  if (!(await lines())) { await bad(ctx, bot, "oracle-consequences", "consistency", "The chosen Consequence is not in the story", ""); }
 }
 async function oracleRevelation(ctx, bot) {
   await oracleTool(ctx, bot, "revel");
