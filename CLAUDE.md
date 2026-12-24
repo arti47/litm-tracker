@@ -61,16 +61,16 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~6274 lines / ~1765 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~6353 lines / ~1772 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v95` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v96` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
-- **localStorage keys (7)**:
+- **localStorage keys (8)**:
   - `litm-roster-v1` — array of all heroes (each hero is the full state object)
   - `litm-active-v1` — id of the currently open hero
   - `litm-rolls-v1` — last 40 dice rolls
@@ -78,6 +78,7 @@ As of last verification:
   - `litm-solo` — `'1'` when Solo Play Mode is on (reveals the 🔮 Oracle tab); app-level, not per-hero
   - `litm-seen` — `'1'` once the first-run **Welcome** overlay has been dismissed; app-level, not per-hero
   - `litm-ui` — Display settings JSON `{size:'s'|'m'|'l'|'xl', motion:'auto'|'reduce', haptics:bool}`; app-level
+  - `litm-lore` — where you stopped reading in Lore `{src,title,y}`; app-level
   - (`litm-hero` appears only as the default export filename stem, not a storage key)
   - **sessionStorage** `litm-splashed` — `'1'` once the launch splash has shown this browser session (UI only)
   - **sessionStorage** `litm-resume` — `{hero, tab, act, intent, camp, spend, out, draft, wc}`: where you were (open camp, a roll outcome still being
@@ -1037,6 +1038,15 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Lore page rebuilt (2026-12-24, v96) ✅ (layout only — no text removed)
+Owner: "so cluttered and such a long scroll" (78 boxes, 8 screens). Now **front page → book → chapter** (`_lore {v,src,title,find}`, `loreRender`):
+- **Front page** (`loreHomeDraw`, ~1 screen): search · *Continue reading* (`litm-lore`) · **Quick rules** · one tile per book (`LORE_BOOKS` order + icon) · Guides (Action Grimoire, Tutorial, Run a game, Play with me).
+- **Book** (`loreBookDraw`): chapters with short names (`loreShort`) and pages, under small headings (`loreGroup`: e.g. The Dales / Heroes, magic & crafting / Narrator’s secrets / Wake of the Oldways).
+  A one-chapter book opens straight into it. **Chapter** (`loreChDraw`): *On this page* list, text, Previous / Next, Back.
+- **Search** (`loreFindAll`) covers the Quick rules (`filterRef`, `#loreRules`) and every book: jump chips with counts, results per book with a snippet (4 + "N more"); opening one highlights the
+  matches with a ‹ n of N › bar (`loreMarks`, `#loreFb`); Back returns to the same results. Tapping the Lore tab again goes to the front page; coming back from another tab keeps your place.
+- `loreLibrary()` builds the shelf from `LITM_DATA.supLore` + `factions` (`factionBody`); chapters are drawn only when opened. This replaces the older Lore / Rules-tab layout notes in this file.
+
 ### Missing Vol. I rules added (2026-12-24, v95) ✅ (owner: "Fix all")
 - **Sojourn** (p.181): Camp / Sojourn switch + Days / Weeks / Months (`campCtx.soj` 0–3). Reflect → a whole improvement (`owedImp`, `openDev(th,'improve',cb,{free:true})`; the
   Improve track is untouched), Camp Action Power +1/+2/+3 (rolled ones pre-set Situational). **Reflect on the Fellowship** is in the list (`value="fel"`).
@@ -1056,7 +1066,7 @@ start by `booksBoot` → `applyBooks` (adds by name + src; a Lore chapter with t
 - **Contents**: theme kits (7 Core Book kits the public data lacks — *Forged in War*, five Prodigious Ability kits, *Mastermind General*; 48 Dalish; 12 valley People
   kits; 32 Ways of Magic kits, `might`; Peddler's Cart), Dalish + Cart tropes (with `desc`, `src`), the 18 *Wake of the Oldways* Challenges, *Harvest Hag*, Cart
   Challenges (12), Journeys / vignette sets (12 in all), the books' General Stores, and full-text Lore chapters of Core Book Vol. I and II, Hearts of Ravensdale and the Cart.
-- **Lore is lazy**: a supplement chapter's text is only drawn when opened or when the search (2+ letters) finds it (`sec._lz`, `loreText`, `loreBuild`, `loreBody`).
+- **Lore is lazy**: a chapter's text is only drawn when opened (`loreText` for searching, `loreBody` to draw).
 - **Wizard**: tropes grouped by book with their description; a kit's Might shows in the kit list ("Greenkeeper · Origin").
 - **5e Crossover Tool** (D&D 5e → Hero): class / spell-list / race / ability / background theme kits. A kit may carry `pick` (power tags to choose, default 2) and
   `note` (shown in the wizard); spell lists use `pick:3` and leave the title empty, as the book says (p. 4). A theme with power tags but no title shows its type.

@@ -133,6 +133,7 @@ async function spendPower(ctx, bot) {
     const lessen = sp.lessen === "1";   // a 7–9 reaction may only lessen the Consequences
     const e = lessen ? r.weighted([["lsin", 4], ["lskeep", 1], ["lstag", left >= 2 ? 1 : 0], ["lsloss", left >= 2 ? 1 : 0]])[0]
       : !bot.mem.stacked && mine.some((m) => ref.tierOf(m.boxes) >= 1 && ref.tierOf(m.boxes) <= left) ? "status"   // stack onto a marked box at the first chance
+      : !bot.mem.cleared && mine.some((m) => ref.tierOf(m.boxes) <= left) ? "reduce"
       : r.weighted([["status", 4], ["detail", 2], ["feat", 1], ["bag", left >= 2 ? 2 : 0.5], ["reduce", mine.length ? 3 : 0], ["lsin", sp.reaction === "1" ? 2 : 0]])[0];
     if (lessen) {
       const tiles = (await ctx.screen.all("spend-effect")).map((t) => t.e);
@@ -171,12 +172,13 @@ async function spendPower(ctx, bot) {
       const now = own(await readAny(ctx, "status")).find((s) => s.name.trim().toLowerCase() === name);
       await report(ctx, bot, ref.statusAfter(`Gave yourself ${name}-${tier}`, ref.giveBoxes(prev && prev.boxes, tier), now), "status-stacking");
     } else if (e === "reduce") {
-      const target = r.pick(mine);
+      const clear = bot.mem.cleared ? null : mine.find((m) => ref.tierOf(m.boxes) <= left);   // each bot clears one status completely when it can
+      const target = clear || r.pick(mine); if (clear) bot.mem.cleared = true;
       const sel = await ctx.screen.read("spend-status");
       const opt = sel && sel.options.find((o) => o.id === target.id);
       if (!opt) { await ctx.find("stall", `The reduce picker does not list ${target.name}-${target.tier}`, "", bot); break; }
       // Sometimes clear it completely (below tier 1 the status is removed, p.168).
-      const amt = Math.min(left, r.chance(0.4) ? ref.tierOf(target.boxes) : r.int(1, 2));
+      const amt = Math.min(left, clear || r.chance(0.4) ? ref.tierOf(target.boxes) : r.int(1, 2));
       await ctx.screen.choose("spend-status", opt.value);
       for (let k = 1; k < amt; k++) await ctx.screen.tap("spend-amt-plus");
       await ctx.need(bot, "spend-apply", null, label);

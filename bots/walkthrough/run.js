@@ -418,7 +418,7 @@ async function main() {
   /* ============================ APPENDIX ============================ */
   part = "Appendix · Every other feature";
   const app = [
-    ["Rules reference (Lore tab)", "#refSearch", "Lore tab: every core rule in collapsible sections, with a search box (try “burn”).", async () => { await tap('[data-bot="tab"][data-bot-tab="ref"]'); await fill("#refSearch", "burn"); }],
+    ["Rules reference (Lore tab)", "#refSearch", "Lore tab: the Quick rules and your books on one front page, with a search box over all of them (try “burn”).", async () => { await tap('[data-bot="tab"][data-bot-tab="ref"]'); await fill("#refSearch", "burn"); }],
     ["Guided tour", "#tutorialOverlay .sheet", "☰ → 📖 Tutorial: a hands-on 15-step tour with Gerrin over the live app, or the Core Book’s walkthrough to read.", async () => { await fill("#refSearch", ""); await ev(() => openTutorial()); }],
     ["Run-a-game guide", "#playGuideOverlay .sheet", "☰ → Run-a-game guide: starting, sustaining and ending a solo game, in plain steps.", async () => { await ev(() => { closeOverlays(); openPlayGuide(); }); }],
     ["“Play with me” coach", "#coachBar", "☰ → Play with me: a lantern guide that tells you the next tap, forever looping the play cycle.", async () => { await ev(() => { closeOverlays(); startCoach(); }); }],
