@@ -64,7 +64,7 @@ Three kits had one tag split in two (*Skirmisher*, *Dockmaster*, *Archfiend of B
 | 208–225 | *The Heap-Thing of Skunk Glen* starter adventure: full text in Lore (read-aloud boxes, sidebars, ⚠ spoiler marks) · 4 Challenges (Cursed Bonfire, Enchanted Villagers, Animated Effigy, The Heap-Thing) · 2 Journeys (Ceremony Preparations chores, Skunk Glen with 6 vignettes) | `core-narrator.json` → `challenges`, `journeys`, `supLore` |
 | 227 | Adventure Ideas (44, in 4 groups) | `core-narrator.json` → `supLore` |
 | 228–229 | Mountain / Crossroads series maps — blank worksheets, not added | — |
-| 238–255 | The Oracle — the app already has these tables from the Oracle supplement; **not yet compared entry by entry** with this printing | `oracle.json` |
+| 238–255 | The Oracle — the app already has these tables from the Oracle supplement; compared row by row on 2026-12-24, see `RULES-CHECK.md` | `oracle.json` |
 | 256 | Challenge-by-Rating index — not added (each Challenge already shows its rating) | — |
 
 ## Hearts of Ravensdale (setting book)
