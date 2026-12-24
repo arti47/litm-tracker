@@ -1565,6 +1565,13 @@ changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* 
   (`markPromise`/`refreshSheet` now re-render `heroIdent`); a milestone card logged after a roll hid the "Take the
   Consequence" prompt (`storyNextHTML` skips milestone cards).
 
+## Comprehension bot (`bots/comprehend/`, dev-only, 2026-12-24) — does a beginner understand it?
+Owner: the other bots check that the app works; this one checks that a person knows what to do next, which button, what to type, what not to do and where to go. Owner's choices: fixed checks + AI beginners; two of them (**careful**, **hurried**); full game + every part; wrong, unsure (<70%) or needing help = fail; **one list, the owner picks, nothing is fixed unasked**; **changed screens are read by both beginners before every release**, the whole app only when asked.
+- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (49 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix.
+- **AI beginners on screens**: `scan.js` → `pack.js <scan> <blind dir> [ids]` (numbered pictures + words, no truth) → one fresh agent per beginner with `READER.md` → `mark.js` (+ `judged.json`, rules in `MARKER.md`) → `report.js`. Never tell a reader the version, the truth or what the owner said; never let one read the repo.
+- **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
+- Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.
+
 ## Walkthrough generator (`npm run walkthrough`) — `bots/walkthrough/`
 A scripted bot plays one **full solo game with Gerrin the Deerstalker** and records it as a step-by-step web page for
 newcomers (published as a claude.ai Artifact). `run.js` (Playwright via `play-bots/core/env`) drives the real UI —

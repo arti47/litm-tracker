@@ -1,0 +1,57 @@
+# What confuses a beginner — list of 2026-12-24 (app v113)
+
+From the comprehension bot (`bots/comprehend/`): two AI beginners, a full game and 49 screens. Owner picks what to fix; tick when done.
+Also verified in the app by script: g-mist, g-write, g-solo, g-guide.
+
+- [ ] [Stuck] Adding something you already know: Only offer facts that make sense on their own: finished results should name who and what ('The farmers saw the beast last night'), never 'they' or 'it'.
+- [ ] [Stuck] Camp: the start: Rebuild like the other steps: one question at a time ('What is no longer true?'), with plain words and a clear Next.
+- [ ] [Stuck] Journey: Ask 'Where is Finn going?' then 'How far is it?', then one Start button; use one word for steps; ready-made journeys come second.
+- [ ] [Stuck] Profile Builder: Ask 'What is Finn up against?' and make the opponent from two or three plain choices; keep the numbers folded away.
+- [ ] [Stuck] Camp: activities: Say what Rest, Reflect and Camp Action each give; hide fellow-Hero parts when playing alone; say which steps may be skipped.
+- [ ] [Stuck] A theme changes (Milestone): Say first what must change; offer finished choices; explain Expand and Promise.
+- [ ] [Stuck] Playing: A tag that works against you adds +1: Make the first tap do what the tag says: −1.
+- [ ] [Stuck] Playing: Write it, then Act, loses your words: Write it opens the same guided sheet as the others: three finished ideas and one button.
+- [ ] [Stuck] Playing: Picking a Hero hides “I’m playing solo”: Ask “Are you playing alone?” Yes / No on the Hero card, before Play.
+- [ ] [Stuck] Playing: There is no way to end the story: Add “End the story here”: three finished last lines, then a closing page with your whole story.
+- [ ] [Stuck] Playing: Resting is a long form: Guided steps, one question at a time; keep good statuses unless you let them go.
+- [ ] [Stuck] Playing: “What does Finn get?” doesn’t fit the action: Know more kinds of action (shelter, moving things, travel) and use the words you typed.
+- [ ] [Stuck] Playing: The help pages name things that no longer exist: Rewrite the guide and the tab help with today’s buttons.
+- [ ] [Stuck] What has passed?: Don't tick a danger that is still open; the hurried beginner would have thrown the smoke away.
+- [ ] [Guessed] Scene tab: where to start: Make 'What's at stake?' the one clear first step when it is empty, and hide or explain ① Establish ② Action ③ Consequences.
+- [ ] [Guessed] Hero tab: Say at the top: 'This is Finn. Nothing to do here.' Put words on ○ and ✓ beside each item.
+- [ ] [Guessed] Improve / Abandon / Milestone: One plain line under each track: when to fill a circle, and what three give you.
+- [ ] [Guessed] Oracle: more tools: Name each tool by what it is for ('Who is against us?', 'What goes wrong?') with a line under it.
+- [ ] [Guessed] A weakness gets in the way: Say why you'd want this (your Hero grows) and what happens after you pick.
+- [ ] [Guessed] Help for the Scene tab: Rewrite it: it still speaks of a Roll tab, the roller and loop beats.
+- [ ] [Guessed] First launch: Say it in order: 1 pick a Hero, 2 alone or with a group, 3 start. Say whether 'Play with me' picks a Hero for you.
+- [ ] [Guessed] Making a Hero: Put Ready-made first and mark it 'easiest'; drop Trope and Themebook from the headings.
+- [ ] [Guessed] Scene tab, mid-game: Fill the Stakes box from the headline; hide or explain ① ② ③; stop the ACT button covering text.
+- [ ] [Guessed] Statuses: Say what happens at the red box (Limit), and what Me / Foe does. Move away when nothing is needed: 'Nothing to do here'.
+- [ ] [Guessed] Moment of Fulfillment: Say in one line what each of the six choices means; keep the confirm button in sight; stop words running over the edges.
+- [ ] [Guessed] Your series: Start with 'For long stories. You can ignore this.' Explain Front and Secret Grace in one line each.
+- [ ] [Guessed] Lore: search results: Put the best answer first, not the tutorial button; there is no Roll tab any more.
+- [ ] [Guessed] Menu: A line under the unusual ones (Sojourn, Journey montage, Sacrifice, Your series).
+- [ ] [Guessed] Playing: “Take the Consequence” doesn’t say what or how: One main button, Choose what goes wrong; a small “It’s already in my story”.
+- [ ] [Guessed] Playing: How do I know I reached my goal?: After a success ask: “Is that it, or is there more to do?”
+- [ ] [Guessed] Playing: Good and bad look swapped: Green helps, red hurts; “them” instead of foe; no defend question for a cost you chose.
+- [ ] [Rough] After an Oracle answer: Explain or move the ±0 list; show one way to act, not three.
+- [ ] [Rough] Story: your turn: Explain or move ±0; explain the (2+3) after an answer.
+- [ ] [Rough] Step 1: tapping tags: Say what Reaction is for, why anyone taps a −1, and that Next with 0 Power is fine.
+- [ ] [Rough] What goes wrong?: Explain (−1) after each thing found; say what '1 more to answer' is.
+- [ ] [Rough] The very first story screen: Two texts give different first steps ('write what your hero does' and 'first, what could Finn win or lose'). Keep one.
+- [ ] [Rough] Defending yourself: Head it 'Something is about to hurt Finn'; explain in one line how this differs from acting.
+- [ ] [Rough] Can your Hero defend?: Say what each button does; say how bad wounded-2 is; say that Take it keeps the wound.
+- [ ] [Rough] Oracle: asking: Only one Ask button; hide or explain Power ±; drop 2d6 and d66 from the buttons.
+- [ ] [Rough] Improving a theme: Name the theme; offer finished tags to tap; say what each choice gives; explain Promise.
+- [ ] [Rough] A Way of Magic: Start with 'Only if Finn uses magic'; explain price and supply with one example.
+- [ ] [Rough] Make a Sacrifice: Say in plain words what Finn loses and whether it comes back.
+- [ ] [Rough] Lore: front page: One line under each book saying what is in it.
+- [ ] [Rough] Display settings: 'Haptics' → 'Vibration'; explain Limit.
+- [ ] [Rough] Playing: The story reads like a list: Write what you found into the sentence; add a “Read my story” view without buttons.
+- [ ] [Rough] Playing: Finished things are offered again: Don’t offer what was already done; let the newest fact replace the old one.
+- [ ] [Rough] Playing: It talks as if others are with you: Leave those ideas out in Solo Play.
+- [ ] [Rough] Ideas for what Finn does: Keep 'Act on this' in sight; say that Look / Talk / Help only change the ideas.
+- [ ] [Rough] Is this danger over?: Drop the extra feat line.
+- [ ] [Rough] Step 3: rolling: Say what total is good before the roll (10 or more works, 7–9 works at a cost).
+- [ ] [Rough] This scene is over: Hide the second New scene / End chapter pair here.
+- [ ] [Rough] Coming back another day: 'That is settled now' → 'This scene is over'.
