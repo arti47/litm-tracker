@@ -140,7 +140,7 @@ async function main() {
   /* ============================ PART 1 — Gerrin ============================ */
   part = "Part 1 · Meet Gerrin";
   await step({ title: "Choose Gerrin, playing solo", hl: "#storyHud",
-    do: "Close the wizard (✕ → Discard). On the Welcome sheet tick “I’m playing solo (no GM)”, then tap Gerrin the Deerstalker.",
+    do: "Close the wizard (✕ → Discard). On the Welcome sheet tick “I’m playing solo”, then tap Gerrin the Deerstalker.",
     why: "Solo Play turns on the 🔮 Oracle, which answers the questions a Narrator would. Gerrin is the hero of the Core Book’s own tutorial.",
     story: "Gerrin, a young deerstalker of the Dales, has lost the trail of the great white stag his father once hunted." },
     async () => { await page.locator("#wzClose").click(); await sleep(300); await ev(() => { if (!document.getElementById("welcomeOverlay").classList.contains("show")) { localStorage.removeItem("litm-seen"); maybeWelcome(); } }); await sleep(400);
@@ -348,11 +348,11 @@ async function main() {
     do: "Scene tab → 🧭 Journey montage. Destination “the Stag’s Hollow”, 3 legs, and three vignettes: “a frozen ford”, “the charcoal-burners’ camp”, “a whiteout”.",
     why: "A journey is played as a montage of short vignettes; time-passes is a progress status — at tier 4 the Oracle’s Consequences get much worse.", ref: "Core Book · Progress statuses (p.166) · Vol. II Consequence Oracle" },
     async () => { await ev(() => openJourney()); await fill("#jr_dest", "the Stag’s Hollow"); await page.selectOption("#jr_max", "3"); for (const v of ["a frozen ford", "the charcoal-burners’ camp", "a whiteout"]) { await tap("#jr_addv"); await fill('[data-bot="jr-vig"]:last-of-type', v); } return [ok("3 vignettes", (await readAll("jr-vig")).length === 3)]; });
-  await step({ title: "Clear the vignettes · arrive", hl: '[data-bot="journey"]',
-    do: "Tap 🎲 on a vignette to play it as an action (it opens the ACT flow with the vignette as your intent, then 🧭 Back to the journey). Tap ✓ on each cleared vignette: one leg each. Tap ⏳ + once as the whiteout costs time.",
-    why: "Each cleared vignette advances the journey; reaching the last leg logs “Arrived” in the Story.",
+  await step({ title: "Play the vignettes · arrive", hl: '[data-bot="journey"]',
+    do: "Tap 🎲 on a vignette to play it as an action (it opens the ACT flow with the vignette as your intent, then 🧭 Back to the journey. It starts as a Quick roll.) Tap ✓ on each one you overcome: one leg each. The whiteout went badly, so tap “Failed, but you move on”. Tap ⏳ + once as the whiteout costs time.",
+    why: "A Journey has 1–6 steps, one vignette each. Some must be overcome; others are over even if you fail (Vol. II p.108–109). Reaching the last leg logs “Arrived” in the Story.",
     story: "Three days through snow and smoke, and the Stag’s Hollow opens below." },
-    async () => { for (let i = 0; i < 3; i++) await tap(`[data-bot="jr-vig-done"][data-bot-i="${i}"]`); await tap("#jr_tp"); const j = await read1("journey");
+    async () => { for (let i = 0; i < 2; i++) await tap(`[data-bot="jr-vig-done"][data-bot-i="${i}"]`); await tap('[data-bot="jr-vig-fail"]'); await tap("#jr_tp"); const j = await read1("journey");
       const arrived = (await readAll("story-entry", { kind: "milestone" })).some((e) => /Arrived/.test(e.text)); return [ok("3/3 legs", j.cur === "3"), ok("“Arrived” card in the Story", arrived)]; });
 
   /* ============================ PART 4 — Development ============================ */
@@ -414,6 +414,85 @@ async function main() {
     why: "The third activity came at the expense of Consequences — the book leaves their timing open; the app prompts right after camp.",
     story: "By the fire, Gerrin fletches arrows and thinks of his father. Tomorrow, the long walk home." },
     async () => { await tap("#camp_done"); await sleep(400); const txt = await page.locator("#storyNext").innerText(); const chs = await ev(() => S.story.chapters.length); return [ok("new chapter started", chs >= 2), ok("3rd-activity Consequence prompt", /third camp activity/.test(txt))]; });
+
+  /* ============================ PART 6 — the Narrator rules (Core Book Vol. II), played solo ============================ */
+  part = "Part 6 · Chapter 2 — Threats, Fronts and magic";
+  const N2 = "Core Book Vol. II · ", scrollTab = async (t) => { await ev(() => { if (document.getElementById("nsOverlay").classList.contains("show")) nsClose(); }); await sleep(700); await tap(`[data-bot="tab"][data-bot-tab="${t}"]`); };
+  await step({ title: "Track a ready-made Challenge", hl: '[data-bot="foe"]',
+    do: "Oracle → More tools → Ready-made Challenges. Pick one with tags and a Mighty aspect, then tap 👹 Track this Challenge. On the Scene tab it now has a card: its tags, its Might and its Limits.",
+    why: "A Challenge’s tags count on your rolls, usually against you. Its Might decides when you are Favored or Imperiled.", ref: N2 + "Challenge Profiles (p.106–107)",
+    story: "At the edge of the Hollow, someone is already waiting." },
+    async () => { await scrollTab("oracle"); await ev(() => { _or.ch = litmChallenges().findIndex((c) => c.tags.length > 1 && c.mighty.length && c.threats.filter((t) => t.desc && t.cons.length).length > 1); oracleSel = "ready"; renderOracle(); }); await tap('[data-bot="ch-track"]'); await scrollTab("track");
+      const f = (await readAll("foe")).pop(); return [ok("Challenge card with its tags", f && +f.tags > 1)]; });
+  await step({ title: "Make a Threat", hl: '[data-bot="threat"]',
+    do: "On the Challenge’s card tap ⚠ Make a Threat and pick what it is about to do. It joins the Threats list on the Scene tab. You can also write your own.",
+    why: "A Threat says what is about to go wrong, so you can act to stop it.", ref: N2 + "Making Threats (p.28)" },
+    async () => { await tap('[data-bot="foe-threat"]'); await sleep(200); await tap('[data-bot="threat-pick"]', "first"); await sleep(700); return [ok("one Threat hanging", (await readAll("threat")).length === 1)]; });
+  await step({ title: "The Challenge’s tags on your roll", staged: "dice staged at 6 + 5", hl: '[data-bot="roll-tag"][data-bot-foetag="1"]',
+    do: "Act: “look for another way in”. Step 1 reminds you of the Threat. Tap one of the Challenge’s tags: it starts at −1, because it is against you.",
+    why: "Tags of the opposition count like any other tag, for or against you.", ref: N2 + "Tags, Statuses & Might (p.107)" },
+    async () => { await act("look for another way in"); const seen = await page.locator("#thrLine").isVisible(); await tap('[data-bot="roll-tag"][data-bot-foetag="1"]', "first"); return [ok("Threat shown on step 1", seen), ...(await powerCheck())]; });
+  await step({ title: "Its Might", hl: "#foeMight",
+    do: "Next › to step 2. The Challenge’s Mighty aspects are listed. If your action goes up against one, tap it and say what Might you bring. Here the action avoids it, so leave it at Matched.",
+    why: "Adventure against Origin makes you Imperiled (−3). A vulnerability in brackets cancels the aspect.", ref: N2 + "Challenges and Might (p.107) · Vol. I p.171" },
+    async () => { await nextStepTo(2); return [ok("Mighty aspects listed", await page.locator("#foeMight").isVisible())]; });
+  await step({ title: "A success, but the Threat still happens", staged: "dice staged at 6 + 5", hl: '[data-bot="ask-threat"]',
+    do: "Roll a 10+, tap Done, and go back to the Story. It asks: did that deal with the Threat? Looking for a way in did not, so tap ⚡ No, it happens.",
+    why: "A Threat nobody deals with brings its Consequences, even when your action succeeds. A success aimed at it, or an extra feat, stops it.", ref: N2 + "Unaddressed Threats (p.34)" },
+    async () => { await nextStepTo(3); await stage(6, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal"); return [...checks, ok("asked about the Threat after a clean success", (await page.locator('[data-bot="ask-threat"]').count()) === 1)]; });
+  await step({ title: "Take the Threat’s Consequences", hl: "#nsBody",
+    do: "The sheet lists what the Challenge does. Give yourself the status with ＋, roll one on the Oracle, or write it.",
+    why: "Consequences follow from the Threat that was made. If your Hero could defend, roll a Reaction to lessen them.", ref: N2 + "Reactions (p.37)" },
+    async () => { await tap('[data-bot="ask-hit"]'); await sleep(300); return [ok("Consequences offered", await page.locator("#nsBody").isVisible()), ok("the Threat is spent", (await ev(() => S.threats.length)) === 0)]; });
+  await step({ title: "A weakness gets in the way", staged: "dice staged at 5 + 5", hl: "#nsBody",
+    do: "Act again and succeed. Under the turn, tap ⚑ A weakness gets in the way and pick one that fits. Its theme marks Improve, and you decide what goes wrong.",
+    why: "A weakness tag you didn’t already use can bring Consequences even on a clean success. In return you grow.", ref: N2 + "Invoking a Weakness Tag for Consequences (p.35)" },
+    async () => { await ev(() => nsClose()); await sleep(700); await act("slip past unseen"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal");
+      const before = await ev(() => JSON.stringify([...S.themes, S.fellowship].map((t) => [t.improve, t.grow || 0, t.nascent || 0]))); await tap('[data-bot="weak-open"]'); await sleep(250); await page.locator('[data-bot="weak-pick"]:not([disabled])').first().click(); await sleep(400);
+      return [...checks, ok("Improve marked on its theme", before !== (await ev(() => JSON.stringify([...S.themes, S.fellowship].map((t) => [t.improve, t.grow || 0, t.nascent || 0])))))]; });
+  await step({ title: "Attack of Opportunity", staged: "dice staged at 2 + 1", hl: "#storyNext .nx-card",
+    do: "A failed action: the Story offers 👹 “… strikes” next to rolling or writing a Consequence.",
+    why: "When your action causes Consequences, a Challenge can use the opening, even if it made no Threat first.", ref: N2 + "Consequences from Actions (p.36)" },
+    async () => { await ev(() => { if (typeof devCtx !== "undefined" && devCtx) closeDev(); nsClose(); }); await sleep(700); await act("run for the trees"); await nextStepTo(3); await stage(2, 1); await tap("#rollBtn"); const { checks } = await rollChecks(); await scrollTab("journal"); return [...checks, ok("the Challenge can strike", (await page.getByText("strikes").count()) > 0)]; });
+  await step({ title: "A status that gets worse by itself", staged: "dice staged at 5 + 5", hl: '[data-bot="ask-grow"]',
+    do: "Gerrin is poisoned-2. On the Scene tab tick “gets worse by itself” on it. After your next action the Story asks whether you acted on it. You didn’t, so it rises to 3.",
+    why: "Poison, drowning or fire are Challenges of their own: they rise until someone deals with them.", ref: N2 + "Conditions That Are Also Challenges (p.105)" },
+    async () => { await ev(() => { giveStatusTier("poisoned", 2); }); await scrollTab("track"); await page.locator('[data-bot="status"][data-bot-name="poisoned"] [data-bot="st-grows"]').check(); await act("push on toward the stag"); await nextStepTo(3); await stage(5, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal");
+      return [...checks, ok("asked about the poison", (await page.locator('[data-bot="ask-grow"]').count()) === 1)]; });
+  await step({ title: "New scene: what has passed?", hl: "#nsBody",
+    do: "Tap 🎬 New scene, then “Clear what’s over”. Tick what no longer makes sense and let it go.",
+    why: "Short-lived tags and statuses end when the scene is set again.", ref: N2 + "Expire Short-Lived Tags (p.21)" },
+    async () => { await tap('[data-bot="grow-up"]'); const t = await ev(() => { const s = S.statuses.find((x) => x.name === "poisoned"); return s ? s.boxes.lastIndexOf(true) + 1 : 0; }); await tap('[data-bot="story-new-scene"]'); await sleep(300); await tap('[data-bot="expire-open"]'); await sleep(250);
+      await page.locator('#nsBody [data-xk="foes"]').first().check(); return [ok("poisoned rose to 3", t === 3, "tier " + t), ok("things to let go are listed", (await page.locator("#nsBody [data-xi]").count()) > 0)]; });
+  await step({ title: "A story theme: a companion", hl: '[data-bot="story-theme"]',
+    do: "Hero tab → Backpack → ＋ Story theme → pick a companion. Its name and two good tags help on rolls; its flaw can get in the way.",
+    why: "A story theme is a few story tags kept together: a special item, a friend, a blessing. Companions suit a Hero who travels alone.", ref: "Core Book · Story Themes (Vol. I p.165) · Companions (Vol. II p.42)",
+    story: "A stubborn farm mule has decided to follow Gerrin home." },
+    async () => { await tap('[data-bot="expire-ok"]'); await scrollTab("hero"); await tap('[data-bot="sth-new"]'); await sleep(250); await tap('#nsBody [data-mk="c0"]'); await sleep(200); await ev(() => nsClose()); await sleep(600); return [ok("its tags can be used on rolls", await ev(() => { const x = S.storyThemes[0]; return availableTags().filter((t) => t.grp === "sy" + x.id).length === x.tags.length + 1; }))]; });
+  await step({ title: "A Quick roll", staged: "dice staged at 4 + 5", hl: '[data-bot="roll-result"]',
+    do: "Act, and on step 3 switch Detailed to Quick. The dice only say whether it works. There is no Power to spend.",
+    why: "Use Quick when a yes or no is enough. Journey vignettes are usually Quick, so their 🎲 picks it for you.", ref: N2 + "Quick outcomes (p.31) · Vignettes (p.108)" },
+    async () => { await act("coax the mule across the ice"); await nextStepTo(3); await tap('[data-how="quick"]'); await stage(4, 5); await tap("#rollBtn"); await page.waitForSelector('[data-bot="roll-result"]'); await sleep(1700); return [ok("Quick: nothing to spend", await ev(() => spend === null))]; });
+  await step({ title: "Your series: a Front", hl: '[data-bot="front"]',
+    do: "☰ → Your series → ＋ New Front. Name it “The marsh sickness”, give it a Limit of 4, and write a Threat and a Consequence for tier 1. Tap ▶ It moves up when you ignore it.",
+    why: "A Front is a danger that keeps moving in the background, one tier at a time, until its Limit. A scene that goes well holds it or pushes it back.", ref: N2 + "The Crossroads: Fronts (p.72–75)" },
+    async () => { await ev(() => nsOpen("series")); await tap('[data-bot="front-add"]'); await fill("[data-ff=name]", "The marsh sickness"); await fill('[data-ft="0"][data-w=t]', "Sheep fall ill by the marsh"); await fill('[data-ft="0"][data-w=c]', "No wool to sell this winter"); await tap('[data-bot="front-up"]'); const f = await read1("front"); return [ok("Front at tier 1 of 4", f.cur === "1" && f.max === "4")]; });
+  await step({ title: "Secret Grace", hl: '[data-bot="grace"]',
+    do: "Further down the same sheet: note a truly kind or brave moment (“spared the wolf that bit him”) and tap ✨ Mark a moment of grace.",
+    why: "The world quietly repays a true heart. The tier is added to the next Sacrifice roll, then starts again from 0.", ref: N2 + "The Secret Grace (p.78)" },
+    async () => { await fill("#ns_gn", "spared the wolf that bit him"); await tap('[data-bot="grace-add"]'); return [ok("Secret Grace 1", (await read1("grace")).tier === "1")]; });
+  await step({ title: "Make a Sacrifice", hl: "#devBody",
+    do: "☰ → Make a Sacrifice. Choose how much you give up (Painful, Scarring or Grave) and what for. You roll 2d6 with no Power; Secret Grace adds its +1.",
+    why: "When all else fails, you can pay a terrible price for something extraordinary.", ref: "Core Book · Making a Sacrifice (p.159)" },
+    async () => { await ev(() => nsClose()); await sleep(600); await ev(() => openSacrifice()); await sleep(250); await fill("#sac_what", "heal the sick village"); return [ok("Secret Grace is offered", /Secret Grace adds \+1/.test(await page.locator("#devBody").innerText()))]; });
+  await step({ title: "A Way of Magic", hl: "#nsBody",
+    do: "☰ → A Way of Magic (optional). Name it, choose a price every spell costs (fatigued-1) and a supply it uses (mana). Tick ✨ above the Roll button when you cast, and the app applies both.",
+    why: "With your Narrator you can give magic its own rules, such as a price or a limited supply.", ref: N2 + "Ways of Magic (p.82–96)" },
+    async () => { await ev(() => closeDev()); await sleep(300); await ev(() => nsOpen("way")); await fill("[data-wy=name]", "Hedge magic"); await fill("[data-wy=price]", "fatigued"); await fill("[data-wy=supply]", "mana"); await tap('[data-wf="3"]'); return [ok("supply filled to 3", (await ev(() => wayLeft())) === 3)]; });
+  await step({ title: "End an act", hl: "#orResult",
+    do: "Oracle → Revelations. When the story reaches the end of an act, tap 🎲 3 dice (or 4). The two highest are your Revelation. Then start Act II, where new Challenges get harder.",
+    why: "A solo Mountain series has three acts. Higher dice bring the bigger Revelations that close one.", ref: N2 + "Playing a Solo Mountain Series (p.71)" },
+    async () => { await scrollTab("oracle"); await ev(() => { oracleSel = "revel"; renderOracle(); }); await tap('[data-ea="3"]'); return [ok("Revelation for the end of Act I", /End of Act I/.test(await page.locator("#orResult").innerText()))]; });
 
   /* ============================ APPENDIX ============================ */
   part = "Appendix · Every other feature";
