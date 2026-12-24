@@ -17,7 +17,7 @@ def page_lines(pg,rawicons=False):
                 if k in seen: continue
                 seen.add(k)
                 if abs(a)>1 : continue
-                if o[1]>742 and s['size']<16 or t.startswith('(Order'): continue
+                if (o[1]>752 and s['size']<16 or o[1]>742 and s['size']<=8.6) or t.startswith('(Order'): continue
                 ca,sa=math.cos(-a),math.sin(-a)
                 e=s['chars'][-1]; ex=(e['bbox'][2],e['origin'][1])
                 sp.append(dict(t=t,a=a,x=o[0]*ca-o[1]*sa,y=o[0]*sa+o[1]*ca,x1=ex[0]*ca-ex[1]*sa,size=round(s['size'],1),font=s['font'].split('+')[-1],col='%06x'%s['color'],ox=o[0],oy=o[1],

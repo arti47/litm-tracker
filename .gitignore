@@ -5,3 +5,6 @@ node_modules/
 bots/walkthrough/out/
 # play-bots
 bots/.ux-drive/
+
+mist-books*.json
+mist-book-archive*

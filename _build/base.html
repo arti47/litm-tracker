@@ -2202,6 +2202,16 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 </section>
 </main>
 
+<!-- MY BOOKS (private book pack, kept on this device only) -->
+<div class="overlay" id="booksOverlay" onclick="if(event.target===this)closeBooks()">
+  <div class="sheet">
+    <h2>📚 My books</h2>
+    <div id="booksBody"></div>
+    <input type="file" id="booksFile" accept="application/json,.json" style="display:none" onchange="importBooks(event)">
+    <button class="btn ghost wide" style="margin-top:10px" onclick="closeBooks()">Close</button>
+  </div>
+</div>
+
 <!-- MENU OVERLAY -->
 <div class="overlay" id="menuOverlay" onclick="if(event.target===this)closeOverlays()">
   <div class="sheet">
@@ -2224,6 +2234,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="menu-item" onclick="document.getElementById('importFile').click()"><span class="em">⬆️</span> Import hero (JSON file)</button>
     <button class="menu-item" onclick="exportFellowship()"><span class="em">🤝</span> Share Fellowship (JSON file)</button>
     <button class="menu-item" onclick="document.getElementById('fellowFile').click()"><span class="em">🔗</span> Import / sync Fellowship</button>
+    <button class="menu-item" onclick="openBooks()"><span class="em">📚</span> <span id="booksLbl">My books (private file)</span></button>
     <div class="menu-grp">Settings</div>
     <button class="menu-item" onclick="openUISettings()"><span class="em">⚙️</span> Display settings</button>
     <button class="menu-item" onclick="toggleTheme()"><span class="em">🌓</span> <span id="themeLbl">Toggle dark mode</span></button>
@@ -2658,7 +2669,7 @@ function showTab(name){
 function attachRefAccordion(){
   document.querySelectorAll('#panel-ref .ref-sec').forEach(sec=>{
     const h=sec.querySelector(':scope > h3');
-    if(h && !h._acc){ h._acc=1; h.onclick=()=>sec.classList.toggle('collapsed');
+    if(h && !h._acc){ h._acc=1; h.onclick=()=>{ loreBuild(sec); sec.classList.toggle('collapsed'); };
       const RI=[[/getting/i,'feather'],[/counting/i,'scale'],[/might/i,'swords'],[/roll/i,'dices'],[/spending/i,'zap'],[/reaction/i,'shield'],[/status/i,'dot-status'],
         [/development/i,'arrow-up'],[/quintess/i,'star'],[/camp/i,'tent'],[/solo|oracle/i,'orb']];
       const m=RI.find(r=>r[0].test(h.textContent)); if(m && !h.querySelector('.ref-ic')){ const sp=document.createElement('span'); sp.className='ref-ic'; sp.innerHTML=icoSVG(m[1]); h.insertBefore(sp,h.firstChild); } }
@@ -2670,7 +2681,7 @@ function filterRef(){
   document.querySelectorAll('#panel-ref .ref-sec').forEach(sec=>{
     const h=sec.querySelector(':scope > h3');
     const headMatch=!q || (h && h.textContent.toLowerCase().indexOf(q)>=0);
-    let any=false;
+    let any=false; if(sec._lz && q.length>1 && (headMatch||loreText(sec._lz).indexOf(q)>=0)) loreBuild(sec);
     sec.querySelectorAll('.ref-row').forEach(row=>{
       const m=headMatch || row.textContent.toLowerCase().indexOf(q)>=0;
       row.style.display=m?'':'none'; if(m) any=true;
@@ -2692,8 +2703,13 @@ function loreP(t){   // a supplement paragraph: bullets as a list, a leading "It
 function renderSupLoreRef(){   // supplement rules & lore chapters (Hearts of Ravensdale)
   const host=$('refSupLore'); if(!host) return; let S=[]; try{ S=LITM_DATA.supLore||[]; }catch(e){}
   host.innerHTML=S.map(src=>src.chapters.map(c=>{
-    let h='<div class="ref-sec lore-sec" data-bot="sup-lore" data-bot-name="'+esc(c.title)+'"><h3>'+esc(src.src)+' — '+esc(c.title)+'</h3>'
-      +'<p class="ref-row muted" style="margin:0 0 8px">'+esc(src.src)+', pp. '+c.from+'–'+c.to+'</p>'
+    return '<div class="ref-sec lore-sec collapsed" data-bot="sup-lore" data-bot-name="'+esc(c.title)+'"><h3>'+esc(src.src)+' — '+esc(c.title)+'</h3><div class="lore-body"></div></div>'; }).join('')).join('');
+  const flat=[]; S.forEach(src=>src.chapters.forEach(c=>flat.push([src,c])));
+  host.querySelectorAll('.lore-sec').forEach((sec,i)=>{ sec._lz=flat[i]; }); }
+function loreText([src,c]){ if(!c._tx) Object.defineProperty(c,'_tx',{value:c.items.map(i=>(i.t||'')+' '+(i.aside||'')+' '+(i.p||'')).join('\n').toLowerCase()}); return c._tx; }
+function loreBuild(sec){ if(!sec._lz||sec._built) return; sec._built=1; const b=sec.querySelector('.lore-body'); if(b) b.innerHTML=loreBody(sec._lz[0],sec._lz[1]); }   // a chapter's text is only drawn when opened or found by the search
+function loreBody(src,c){
+    let h='<p class="ref-row muted" style="margin:0 0 8px">'+esc(src.src)+', pp. '+c.from+'–'+c.to+'</p>'
       +(typeof c.secret==='string'?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ For the Narrator.</b> '+esc(c.secret)+'</p>'
         :c.secret?'<p class="ref-row hint" style="line-height:1.4"><b>⚠ Narrator’s secrets.</b> The book says “Heroes, read no further!” — these truths are best revealed during your stories. Playing solo, you are your own Narrator: read on only if you want to know.</p>':'');
     c.items.forEach(i=>{
@@ -2706,7 +2722,7 @@ function renderSupLoreRef(){   // supplement rules & lore chapters (Hearts of Ra
     if(/Uncanny Hero/.test(c.title)){ let C=[]; try{ C=LITM_DATA.companions||[]; }catch(e){}
       if(C.length) h+='<div class="ref-row"><div class="lore-h4">Companions (story themes)</div><table><tbody>'+C.map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.group)+'</span></td><td>'+x.power.map(esc).join(', ')+'<br><span class="muted">weakness:</span> '+x.weak.map(esc).join(', ')+'</td></tr>').join('')+'</tbody></table></div>';
       h+='<p class="ref-row hint">The Uncanny Hero, Oldways and Craggen theme kits are in the New Hero wizard under their theme types (“Hearts of Ravensdale”).</p>'; }
-    return h+'</div>'; }).join('')).join(''); }
+    return h; }
 function renderFactionRef(){   // supplement factions (e.g. Beaver Kin): lore, motifs, theme kits
   const host=$('refFactions'); if(!host) return; let F=[]; try{ F=(LITM_DATA.factions||[]); }catch(e){}
   host.innerHTML=F.map(f=>{ const kits=[]; try{ Object.entries(LITM_DATA.themekits||{}).forEach(([t,l])=>l.forEach(k=>{ if(k.src && f.name.indexOf(k.src)>=0) kits.push([t,k]); })); }catch(e){}
@@ -4772,6 +4788,45 @@ function exportFellowship(){
   a.download='fellowship-'+((S.fellowship&&S.fellowship.title)||'shared').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.json';
   a.click(); URL.revokeObjectURL(a.href); closeOverlays();
 }
+// ----- My books: a private book pack (theme kits, tropes, Challenges, Journeys, stores, full-text chapters) kept in this
+// device's IndexedDB and merged into LITM_DATA at start. It is never part of the published app. -----
+let _books=null;
+function booksDB(mode,fn){ return new Promise((ok,no)=>{ let rq; try{ rq=indexedDB.open('litm-books',1); }catch(e){ no(e); return; }
+  rq.onupgradeneeded=()=>rq.result.createObjectStore('packs'); rq.onerror=()=>no(rq.error);
+  rq.onsuccess=()=>{ const db=rq.result, tx=db.transaction('packs',mode), q=fn(tx.objectStore('packs')); tx.oncomplete=()=>{ db.close(); ok(q&&q.result); }; tx.onerror=tx.onabort=()=>{ db.close(); no(tx.error); }; }; }); }
+function applyBooks(pk){
+  const D=LITM_DATA, add=(k,l)=>{ const a=D[k]=D[k]||[]; (l||[]).forEach(x=>{ if(!a.some(y=>y.name===x.name&&(y.src||'')===(x.src||''))) a.push(x); }); };
+  (pk.themekits||[]).forEach(k=>{ const a=(D.themekits[k.type]=D.themekits[k.type]||[]); if(!a.some(y=>y.name===k.name&&(y.src||'')===(k.src||''))) a.push(k); });
+  add('tropes',pk.tropes); add('challenges',pk.challenges); add('journeys',pk.journeys); add('companions',pk.companions);
+  D.generalStore=Object.assign(D.generalStore||{},pk.generalStore||{});
+  D.supLore=D.supLore||[];
+  (pk.lore||[]).forEach(l=>{ let s=D.supLore.find(x=>x.src===l.src); if(!s) D.supLore.push(s={src:l.src,chapters:[]});
+    l.chapters.forEach(c=>{ const i=s.chapters.findIndex(x=>x.title===c.title); if(i>=0) s.chapters[i]=c; else s.chapters.push(c); }); s.chapters.sort((a,b)=>a.from-b.from); });
+  _books=pk; const lb=$('booksLbl'); if(lb) lb.textContent='My books — added'; }
+function booksBoot(){ booksDB('readonly',st=>st.get('pack')).then(pk=>{ if(!pk) return; applyBooks(pk);
+    if(document.body.dataset.tab==='ref') renderRefData(); if(document.body.dataset.tab==='oracle') renderOracle(); }).catch(()=>{}); }
+function booksCounts(pk){ const n=k=>(pk[k]||[]).length; return [[(pk.lore||[]).reduce((a,l)=>a+l.chapters.length,0),'book chapters in Lore'],[n('themekits'),'theme kits'],[n('tropes'),'tropes'],[n('challenges'),'ready-made Challenges'],[n('journeys'),'ready-made Journeys']].filter(x=>x[0]); }
+function closeBooks(){ $('booksOverlay').classList.remove('show'); }
+function openBooks(){ closeOverlays(); drawBooks(); $('booksOverlay').classList.add('show'); }
+function drawBooks(){ const pk=_books;
+  $('booksBody').innerHTML='<p style="line-height:1.45;margin:0 0 10px">'+(pk?'Your books are in the app on this device:':'Add the file with the books you own. Their text and data stay on this device and are never put online.')+'</p>'
+    +(pk?'<ul class="lore-ul">'+booksCounts(pk).map(x=>'<li><b>'+x[0]+'</b> '+x[1]+'</li>').join('')+'</ul>':'')
+    +'<button class="btn wide" data-bot="books-import" onclick="document.getElementById(\'booksFile\').click()">'+(pk?'Replace with a newer file':'Choose the book file')+'</button>'
+    +(pk?'<button class="btn ghost wide" style="margin-top:8px" onclick="removeBooks()">Remove my books from this device</button>':''); }
+function importBooks(ev){
+  const file=ev.target.files[0]; if(!file) return; const fr=new FileReader(); ev.target.value='';
+  fr.onerror=()=>alert('Could not read that file.');
+  fr.onload=()=>{ let pk; try{ pk=JSON.parse(fr.result); }catch(e){ alert('Could not read that file.'); return; }
+    if(!pk||pk._litm!=='books'){ alert('That is not a book file. Choose mist-books.json.'); return; }
+    const had=!!_books;
+    booksDB('readwrite',st=>st.put(pk,'pack')).then(()=>{ try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{}); }catch(e){}
+      if(had){ location.reload(); return; }
+      applyBooks(pk); drawBooks(); if(document.body.dataset.tab==='ref') renderRefData(); if(document.body.dataset.tab==='oracle') renderOracle(); })
+      .catch(()=>alert('This browser would not store the book file. Check that you are not in a private window and that there is free space.')); };
+  fr.readAsText(file); }
+function removeBooks(){ if(!confirm('Remove your books from this device? Your Heroes stay. You can add the file again later.')) return;
+  booksDB('readwrite',st=>st.delete('pack')).then(()=>location.reload()).catch(()=>alert('Could not remove the books.')); }
+
 function importFellowship(ev){
   const file=ev.target.files[0]; if(!file) return;
   const fr=new FileReader();
@@ -5441,6 +5496,7 @@ startIconizer();
 setDie($('die1'),0); setDie($('die2'),0);
 document.body.dataset.tab='journal'; document.body.dataset.act='1'; uiTabChanged('journal'); renderStory(); startRollDock(); startFabAutoHide(); startSheetSwipe(); startKeyboardChrome(); startHintClamp(); startHaptics(); startTagSwipe(); startTagDrag(); applyUIPrefs(); hintsToInfo(); syncHeaderH(); window.addEventListener('resize',syncHeaderH); endSplash();
 _lastSnap=_snap(); updateUndoUI(); markDialogs(); restoreResume();
+setTimeout(booksBoot,0);   // LITM_DATA is defined later in the script
 
 
 // Service worker + update banner

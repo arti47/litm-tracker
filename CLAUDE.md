@@ -47,7 +47,7 @@ and *Narrator-side* content (Challenges, bestiary) are intentionally **not** in 
 
 ### Current state (verify before quoting — figures drift)
 
-Last verified: **2026-12-18** (Hearts of Ravensdale pp.140–243: kits, magic, lore; Core Book pp.194–207: Undertakings, travel vignettes, Add-ons; ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
+Last verified: **2026-12-24** (private book pack) (Hearts of Ravensdale pp.140–243: kits, magic, lore; Core Book pp.194–207: Undertakings, travel vignettes, Add-ons; ready-made Journeys; Hearts of Ravensdale + Core Book Challenges; play-bots 1.7.0 UI pass; UX-bots pass; Phase 2 + polish + Phase 5 play loop + Phase 3 Special
 Improvements + Phase 4 development automation + Phase 6 scene board & camp/sojourn + Phase 7
 searchable reference + the Oracle + the Character-Pack ready-made Heroes + Solo Play in-app guide + the UI refresh + Story mode + the play-bots port + the playtest rules pass). Re-run to refresh:
 
@@ -64,7 +64,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v91` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v92` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (7)**:
@@ -84,7 +84,7 @@ As of last verification:
 - **Pure HTML5 + CSS + vanilla JS** — no frameworks, no runtime dependencies.
 - **Single file at runtime**: `character-tracker.html`, mirrored verbatim to `index.html`.
   Still works offline from `file://` with zero config.
-- **Storage**: `localStorage` only. No network calls at runtime.
+- **Storage**: `localStorage`; the optional private book pack uses IndexedDB (`litm-books`). No network calls at runtime.
 - **A small build step now assembles the file** (Phase 2 added a large rules dataset). The
   shipped HTML is still one self-contained file — see **Build process** below.
 
@@ -1021,6 +1021,19 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Lore → Core Book Vol. II — The Heap-Thing of Skunk Glen**: the whole starter adventure (scenes, read-aloud boxes, sidebars; the book's ⚠ spoiler
   sections are marked) and **Adventure Ideas**. **Oracle → Ready-made Challenges** gains its 4 Challenges; **Journey montage → Ready-made Journey** gains
   *Ceremony Preparations* (chores) and *Skunk Glen*. Sources for everything: `docs/SOURCES.md`.
+
+### My books — private book pack (2026-12-24) ✅ (data only — no rule changes)
+Owner: "Add everything to app". The repo and site are public, so the full book text is **not** published: it lives in one file, **`mist-books.json`**
+(`_litm:'books'`), that the owner imports once per device: ☰ → *Data & sharing* → **My books (private file)** (`#booksOverlay`, `openBooks`/`drawBooks`/
+`importBooks`/`removeBooks`/`closeBooks`). Stored in **IndexedDB** `litm-books` / store `packs` / key `pack` (`booksDB`; not localStorage — too big), merged into `LITM_DATA` at
+start by `booksBoot` → `applyBooks` (adds by name + src; a Lore chapter with the same src + title is replaced; chapters sort by page).
+- **Contents**: theme kits (7 Core Book kits the public data lacks — *Forged in War*, five Prodigious Ability kits, *Mastermind General*; 48 Dalish; 12 valley People
+  kits; 32 Ways of Magic kits, `might`; Peddler's Cart), Dalish + Cart tropes (with `desc`, `src`), the 18 *Wake of the Oldways* Challenges, *Harvest Hag*, Cart
+  Challenges, Journeys / vignette sets, the books' General Stores, and full-text Lore chapters of Core Book Vol. I and II, Hearts of Ravensdale and the Cart.
+- **Lore is lazy**: a supplement chapter's text is only drawn when opened or when the search (2+ letters) finds it (`sec._lz`, `loreText`, `loreBuild`, `loreBody`).
+- **Wizard**: tropes grouped by book with their description; a kit's Might shows in the kit list ("Greenkeeper · Origin").
+- **Rebuild the pack**: `_build/extract/mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored).
+- Kit tag fixes in the public data (checked against the book): *Skirmisher*, *Dockmaster*, *Archfiend of Bedlam* each had one tag split in two.
 
 ### App-level
 - **Multi-hero roster** (create / switch / delete). Deleting the **last** Hero opens the Welcome gallery (`showWelcome`) instead of

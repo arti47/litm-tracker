@@ -72,7 +72,7 @@
   // ---------- Wizard state ----------
   let draft=null, path=null, ti=0, steps=[], stepIdx=0;
   function kitOptions(kits,sel){ const g=[]; kits.forEach(k=>{ const src=k.src||'Core Book'; let o=g.find(x=>x.s===src); if(!o) g.push(o={s:src,k:[]}); o.k.push(k); });
-  const opt=k=>`<option value="${esc(k.name)}" ${sel===k.name?'selected':''}>${esc(k.name)}</option>`;
+  const opt=k=>`<option value="${esc(k.name)}" ${sel===k.name?'selected':''}>${esc(k.name)}${k.might?' · '+esc(k.might):''}</option>`;
   return g.length<2 ? g.map(o=>o.k.map(opt).join('')).join('') : g.map(o=>`<optgroup label="${esc(o.s)}">${o.k.map(opt).join('')}</optgroup>`).join(''); }
 function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}; }
 
@@ -248,10 +248,12 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     setFoot(true,true,'Skip / manual');
     const tropes=D.tropes||[];
     let html=`<h2 class="wz-h">Pick a Trope</h2><p class="wz-sub">A recipe of three themes plus a suggested fourth. Tap one — you'll fill in each theme next. Or tap "Skip / manual" to choose theme types yourself.</p>`;
+    let tsrc=null; const multi=tropes.some(t=>t.src);
     tropes.forEach((tr,i)=>{
+      const src=tr.src||'Core Book'; if(multi&&src!==tsrc){ tsrc=src; html+=`<div class="wz-fld" style="margin:14px 0 6px"><span>${esc(src)}</span></div>`; }
       const ic=t=>(typeof icoSVG==='function' && typeof THEME_ICON!=='undefined')?icoSVG(THEME_ICON[t]||'feather'):'';
       const ts=tr.themes.map(x=>'<span class="wz-tt">'+ic(x.type)+esc(x.type)+'</span>').join('<span class="wz-dot">·</span>');
-      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Trope '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div></button>`;
+      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Trope '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
     });
     $b().innerHTML=html;
     $b().querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{

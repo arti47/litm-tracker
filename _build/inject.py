@@ -54,6 +54,10 @@ for _t,_k in [('Relic',{"name": "Heirloom Longsword", "power": ["mastercrafted w
     _L=data['themekits'][_t]
     for _i,_x in enumerate(_L):
         if _x['name']==_k['name']: _L[_i]=dict(_x,**_k)
+for _n,_f,_a,_b in [('Skirmisher','weak',['confuses “strong”','with “slow”'],'confuses “strong” with “slow”'),('Dockmaster','power',['“unfortunate”','bureaucracy'],'“unfortunate” bureaucracy'),('Archfiend of Bedlam','weak',['“no rules”','is still a rule'],'“no rules” is still a rule')]:
+    for _L in data['themekits'].values():
+        for _x in _L:
+            if _x['name']==_n and _a[0] in _x[_f]: _i=_x[_f].index(_a[0]); _x[_f][_i:_i+2]=[_b]
 for sup in ['core-challenges.json','core-narrator.json','ravensdale-challenges.json','ravensdale-kits.json','ravensdale-lore.json','beaver-kin.json']:
     sp=os.path.join(B,sup)
     if not os.path.exists(sp): continue

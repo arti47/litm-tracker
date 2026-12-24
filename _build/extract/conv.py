@@ -100,6 +100,8 @@ def page(pg,num):
     for i,t in enumerate(T):
         y0=t[0]['y']-14; y1=T[i+1][0]['y']-14 if i+1<len(T) else 999
         labs=[m for m in main if m['k']=='plabel' and y0<m['y']<y1]
+        below=[m['y'] for m in main if labs and m['y']>max(q['y'] for q in labs)+12 and m['y']<y1 and (m['k'] in('h2','h3','vig') or m['col']=='f7f5f4')]
+        if below: y1=min(below)-6
         xmin=min([m['x'] for m in labs+t] or [0])-75; 
         P=[m for m in main if pst(m) and y0<=m['y']<y1 and m['x']>=min(xmin,t[0]['x']-10) and m not in t]
         P=[m for m in P if not (m['font'].startswith('Labrada') and m['size']==11 and labs and m['y']<min(q['y'] for q in labs))]

@@ -26,9 +26,10 @@ what the app already ships; ask the owner first.
 `_build/extract/` holds the tools: `extract_all.py <pdf folder>` then `merge.py` (needs `pip install pymupdf`); `prof.py` turns Challenge
 pages into data.
 
-**Checked 2026-12-23 against the Vol. I PDF:** every tag, Quest, question and effect text of the 113 theme kits, 100 Special Improvements,
-18 Quintessences, 20 themebooks and 6 Fellowship kits in the app was found word for word in the book. **Gap found:** the extra theme kits in the
-Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are not in the app.
+**Checked 2026-12-23 against the Vol. I PDF:** every tag, Quest, question and effect text of the app's 113 theme kits, 100 Special Improvements,
+18 Quintessences, 20 themebooks and 6 Fellowship kits in the app was found word for word in the book. **Gaps found and
+filled in the private pack:** 7 of the book's 120 themebook kits (*Forged in War*, *Mastermind General*, and five Prodigious Ability kits) and 32 Ways of Magic kits.
+Three kits had one tag split in two (*Skirmisher*, *Dockmaster*, *Archfiend of Bedlam*): fixed.
 
 ## Legend in the Mist — Core Book, Vol. I (the player's book)
 
@@ -44,14 +45,14 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 | Gerrin deer-stalker tutorial | 11 steps | `tutorial.json` → `tutorial` |
 | General Store | **Not the book's table.** A curated list of ~217 suggestions in 17 categories | `general-store.json` → `generalStore` |
 
-**Received 2026-12-23, not in the app yet:** General Store list (pp. 132–137), the Ways of Magic and their kits (pp. 198–229), glossary (pp. 231–233), example of play (pp. 234–236).
+**In the private book pack** (`mist-books.json`, added 2026-12-24): full text pp. 54–236 (without the comic, themebooks and trope pages), the 7 theme kits the public data lacks, 32 Ways of Magic kits, the General Store list.
 
 ## Legend in the Mist — Core Book, Vol. II (The Narrator)
 
 | Pages | What the app uses | Build file |
 |---|---|---|
-| 8–100 | **Uploaded 2026-12-23, being added** — Narrator chapters: game loop, scenes, Challenges, Consequences, rewards & treasures, difficulty, adventure & series design (The Mountain, The Crossroads), making your own Magic | (pending) |
-| 104–111 | Received; how Challenges, Journeys and roles work (rules text, not in the app yet) | (pending) |
+| 8–100 | **In the private book pack** — Narrator chapters: game loop, scenes, Challenges, Consequences, rewards & treasures, difficulty, adventure & series design (The Mountain, The Crossroads), making your own Magic | `mist-books.json` (private) |
+| 104–111 | **In the private book pack** — how Challenges, Journeys and roles work | `mist-books.json` |
 | 112–193 (ch. V Challenges) | 72 ready-made Challenges · 15 Journeys | `core-challenges.json` → `challenges`, `journeys` |
 | 175 (screenshot) | Noble Banquet's 7 vignettes | `core-challenges.json` |
 | 194–207 | 3 Undertakings (Crafting, Provisioning, Ritual) · 5 vignette sets (Chance Encounters, Environmental Conditions, Mishaps, Locks & Traps, Poignant Moments) · 6 Challenge Add-ons | `core-challenges.json` |
@@ -65,11 +66,11 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 
 | Pages | What the app uses | Build file |
 |---|---|---|
-| 18–139 | **Uploaded 2026-12-23, being added** — introduction, the Dales, people, creatures, Dalish life, Bands & Brotherhoods, valley-by-valley guide, Making a Dalish Hero (8 Dalish tropes pp. 110–117, theme kits pp. 118–125), General Stores, cooking & recipes, crafting | (pending) |
+| 18–139 | **In the private book pack** — introduction, the Dales, people, creatures, Dalish life, Bands & Brotherhoods, valley-by-valley guide, Making a Dalish Hero (24 Dalish tropes pp. 110–117, 48 theme kits pp. 118–125, 12 valley People kits pp. 77–100), General Stores, cooking & recipes, crafting | `mist-books.json` (private) |
 | 140–243 | 59 theme kits (with Special Improvements) · 12 Companions · 2 Quintessences (Budding / Great Thaumaturge) · *One More Step* · 8 Lore chapters (Crafting Designs, Oldways Magic, Past the Bounds, Of Spirit & Stars, Winds of Change, Secrets of the Dales, Making an Uncanny Hero, The Unseen Magic) | `ravensdale-kits.json`, `ravensdale-lore.json` |
 | 244–307 (ch. II The Dales) | 55 Challenges · 8 Add-ons · Speaking Beasts template · 7 Journeys | `ravensdale-challenges.json` |
 
-| 310–419 | **Uploaded 2026-12-23, being added** — *Wake of the Oldways* campaign: 7 adventures (A Shadow in the Barley, An Important Letter, A Fox in the Dales, The Green Maiden, The Painted Beast, The Barleytown Fair, The Lost Hermitage) with their Challenges (Waken Sentry, Sorrowbalm, Mireling, Azeria, Ashenepitaph, The Green Maiden, The Painted Beast, …), campaign aftermath, Revelations Oracle, Lore Revelations, Hearts of Ravensdale Premade Profile Oracle, Challenge by Rating | (pending) |
+| 310–419 | **In the private book pack** — *Wake of the Oldways* campaign: 7 adventures (A Shadow in the Barley, An Important Letter, A Fox in the Dales, The Green Maiden, The Painted Beast, The Barleytown Fair, The Lost Hermitage) with their Challenges (Waken Sentry, Sorrowbalm, Mireling, Azeria, Ashenepitaph, The Green Maiden, The Painted Beast, …), campaign aftermath, Revelations Oracle, Lore Revelations, Hearts of Ravensdale Premade Profile Oracle, Challenge by Rating | `mist-books.json` (private) |
 
 
 
@@ -82,11 +83,14 @@ Ways of Magic section (pp. 208–229, e.g. *Greenkeeper*, *Runescribing*) are no
 | **Character Pack** | 20 ready-made Heroes | `premades.json` → `premades` |
 | **Beaver Kin** (faction for Hearts of Ravensdale) | 4 theme kits · faction lore · 5 Challenges | `beaver-kin.json` |
 
-**The Twilight Deck** (received 2026-12-23, saved in the archive, not in the app yet) compared with the books: only *Harvest Hag* (card 11) is a new
+**The Twilight Deck** (received 2026-12-23, saved in the archive; *Harvest Hag* is in the private pack) compared with the books: only *Harvest Hag* (card 11) is a new
 Challenge. The Limits match the books except **Hexia** (book p. 292: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
 **Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
 
-**Not uploaded yet:** The Peddler's Cart (LaunchFest PDF collection: theme kits, Challenges, Tropes, Journeys, recipes, Ways of Magic) · Winter Creature Pack · any 5E crossover document · any other supplement.
+**The Peddler's Cart** — pp. 5–46 received 2026-12-24, **in the private book pack** (tropes, kits, Challenges, Journeys, recipes, full text). Later pages: add each file as `cartN/in.pdf`
+and re-run `mkpack.py`.
+
+**Not uploaded yet:** The Peddler's Cart from p. 47 on · Winter Creature Pack · any 5E crossover document · any other supplement.
 
 ## Not from a book
 
