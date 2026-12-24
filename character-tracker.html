@@ -832,6 +832,7 @@ body.dark .modchip.k-status:not(.help):not(.hind) { border-color: #4e7a4a; }
 .prog-card .sbox.lim { font-size: 0; }
 .prog-card { border-left-color: var(--teal-light); }
 #devOverlay { z-index: 101; } #specialOverlay { z-index: 102; }   /* open on top of the Camp sheet */
+#panel-roll:has(#outcomeBox:not(:empty)) #tradeBox { display: none !important; }   /* only before the roll */
 .modchip.dipped { opacity: .45; border-style: dashed; }
 .st-polar { flex: 1 1 160px; min-width: 0; font-size: 13px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--mist); border-radius: 7px; background: var(--card-bg); color: var(--ink); }
 .camp-len { margin-bottom: 6px; }
