@@ -2253,7 +2253,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
   </details>
   <div class="card">
     <h2>🔮 The Oracle</h2>
-    <p class="hint" style="margin:-2px 0 8px">Solo &amp; co-op tools — roll for answers, scenes, challenges, and consequences, then interpret them in your story. Results log below.</p>
+    
     <div id="oracleBody"></div>
   </div>
   <div class="card">
@@ -3673,50 +3673,80 @@ function closeCamp(){ campExpire(true); if(spend && spend._camp){ spend=null; $(
   if(log.length) storyAdd({kind:'camp', items:log, text:''}, true);
   if(_endChapter){ _endChapter=false; spendGone(); storyNewChapter(); } else save(); renderAll(); }
 
-// ----- Journey montage helper (Phase 6) -----
-function openJourney(){ if(typeof closeOverlays==='function') closeOverlays(); if(!S.journey) S.journey={dest:'',max:3,cur:0,time:0,vignettes:[]}; renderJourney(); $('journeyOverlay').classList.add('show'); }
+// ----- Journey (Vol. II p.108–109): 1–6 steps, one Vignette each. One question at a time: where, how far, then what you meet -----
+const JR_DEST=['the village across the hills','the old mill past the marsh','the ruined tower on the ridge','the market town by the river','the deep wood where nobody goes','the shrine at the spring','the pass over the mountain','the farm at the end of the road'];
+const JR_FAR=[[1,'Close by','1 step: one thing happens on the way'],[3,'A day or two away','3 steps: three things happen on the way'],[6,'A long way off','6 steps: this can fill a whole evening']];
+const JR_MEET=['An icy river with no bridge','A fallen tree blocks the road','Wolves follow between the trees','A gatekeeper who wants more than coins','Thick fog hides the path','A lost child sits beside the road','A rope bridge with rotten planks','A sudden storm, and no roof in sight','A cart stuck deep in the mud, and its angry owner','A warning is painted on a stone','A cliff path, barely one foot wide','Strangers at a campfire call out','Every signpost points the wrong way','The food bag is empty'];
+let _jr={}; const jrNew=()=>({dest:'',max:3,cur:0,time:0,vignettes:[]});
+function openJourney(){ if(typeof closeOverlays==='function') closeOverlays(); if(!S.journey) S.journey=jrNew(); _jr={}; renderJourney(); $('journeyOverlay').classList.add('show'); }
 function closeJourney(){ $('journeyOverlay').classList.remove('show'); }
+function jrDeal(R,j){ const used=new Set((j.vignettes||[]).map(v=>v.ref||v.text)), src=R&&(R.vignettes||[]).some(v=>!used.has(v.name))?R.vignettes.filter(v=>!used.has(v.name)).map(v=>[v.name+' — '+v.desc,v]):JR_MEET.filter(x=>!used.has(x)).map(x=>[x,null]);
+  _jr.seen=_jr.seen||{}; let L=src.filter(x=>!_jr.seen[x[0]]); if(L.length<3){ _jr.seen={}; L=src; } const keep=(_jr.cards||[]).find(x=>x[0]===_jr.line);
+  _jr.cards=keepPick(keep,L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3),x=>x[0]); _jr.cards.forEach(x=>{ _jr.seen[x[0]]=1; }); }
+function jrWhat(v){ return v.ref?v.ref:(v.text||'').trim().replace(/[.!]+$/,''); }
+function jrIntent(v){ const t=jrWhat(v); return t?'get past this: '+t[0].toLowerCase()+t.slice(1):'keep going on the road'; }
 function renderJourney(){
-  const j=S.journey; const w=$('journeyBody'); if(!w||!j) return;
-  const max=Math.min(10,Math.max(1,j.max||3)), cur=Math.min(max,Math.max(0,j.cur||0));
-  let h=jrReadyHTML(j)+'<label class="fld"><span>Destination</span><input id="jr_dest" placeholder="e.g. the North Slope, above the treeline" value="'+esc(j.dest||'')+'"></label>';
-  h+='<h3 style="margin:12px 0 4px">Legs to arrival</h3><p class="hint" style="margin:0 0 6px">A Journey has 1–6 steps, one Vignette each. Tap a box to set how far you\'ve come; finishing a vignette also moves you on one. Some Vignettes must be overcome before you can go on. Others are over even if you fail and take the Consequences.</p><div class="boxes" id="jr_boxes"></div>';
-  h+='<div class="status-meta"><span>Legs</span><select id="jr_max"></select>'+(cur>=max?'<span class="lim-warn" style="color:var(--teal)">✓ Arrived at '+esc(j.dest||'your destination')+'!</span>':'')+'</div>';
-  h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — <i>time-passes</i> is a progress status: bump it when a Consequence (or an ignored road Threat) gives time-passes. At tier 4 the Oracle\'s Consequence gets much worse.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>'+((j.time||0)>=4?'<p class="hint" style="color:var(--hind,#b3261e);margin:4px 0 0">⚠ time-passes-4 — things turn much worse.</p>':'');
-  h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
-  h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button><button class="btn wide" style="margin-top:8px" onclick="closeJourney()">Done</button>';
+  const j=S.journey, w=$('journeyBody'); if(!w||!j) return; const n=esc(spWho());
+  const max=Math.min(10,Math.max(1,j.max||3)), cur=Math.min(max,Math.max(0,j.cur||0)), V=j.vignettes=j.vignettes||[], here=j.on||V.length||cur, R=jrReady(j), dest=(j.dest||'').trim(), at=cur>=max, now=V.find(v=>!v.done);
+  const fold=(k,l,h)=>'<details class="camp-fold jr-fold" data-jf="'+k+'"'+((_jr.open||{})[k]?' open':'')+'><summary>'+l+'</summary>'+h+'</details>';
+  let h='';
+  if(!here){ if(!_jr.dests) _jr.dests=JR_DEST.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3);
+    h+='<p class="plain" style="margin-top:0">For when '+n+' travels somewhere far. The trip is a few short scenes, one for each step.</p><h3 class="jr-q">1 · Where is '+n+' going?</h3><div class="stk-cards">'+_jr.dests.map((x,i)=>'<button type="button" class="stk-card'+(dest===x?' on':'')+'" aria-pressed="'+(dest===x)+'" data-bot="jr-dest-card" data-jd="'+i+'">'+esc(x[0].toUpperCase()+x.slice(1))+'</button>').join('')+'</div>'
+      +'<label class="fld"><span>Or write your own place</span><input id="jr_dest" placeholder="e.g. the lake below the mountain" value="'+esc(j.dest||'')+'"></label>'
+      +'<h3 class="jr-q">2 · How far is it?</h3><div class="stk-cards">'+JR_FAR.map(f=>'<button type="button" class="stk-card'+(max===f[0]?' on':'')+'" aria-pressed="'+(max===f[0])+'" data-bot="jr-far" data-bot-n="'+f[0]+'" data-jm="'+f[0]+'"><b>'+f[1]+'</b><small>'+f[2]+'</small></button>').join('')+'</div>'
+      +'<button class="btn wide" id="jr_start" data-bot="jr-start">🧭 Start the journey</button>'
+      +fold('book','📖 Or use a journey from the books'+(R?' ('+esc(R.name)+')':''),jrReadyHTML(j));
+  } else {
+    h+='<p class="plain" style="margin-top:0">On the way to <b>'+esc(dest||'a far place')+'</b>. '+(at?'':'Step '+(cur+1)+' of '+max+'.')+'</p>';
+    if(at) h+='<div class="nx-card win" data-bot="jr-arrived"><div class="nx-h">🏁 '+n+' has arrived!</div><p class="plain">The journey is over. Go on with your story there.</p><div class="nx-btns"><button onclick="_journeyBack=false;closeJourney();showTab(\'journal\')">📜 Back to the story</button><button class="gh" id="jr_again">🧭 Plan another journey</button></div></div>';
+    else if(now){ const e=lastTurn(), did=e&&e.intent===jrIntent(now)&&!e.reaction?e.tier:'', rv=now.ref&&jrVig(j,now), i=V.indexOf(now), bt=(tag,id,l,sm,gh)=>'<button id="'+id+'" data-bot="'+tag+'" data-bot-i="'+i+'"'+(gh?' class="gh"':'')+'>'+l+'<small>'+sm+'</small></button>';
+      const roll=bt('jr-roll','jr_roll','🎲 '+(did?'Try something else':'Try to get past it'),'You roll the dice, then come back here',!!did), good=bt('jr-vig-done','jr_good','✓ It went well: go on',did&&did!=='lose'?'Your roll worked, so this is the usual answer':n+' gets past it and moves one step on',did?did==='lose':true), badb=bt('jr-vig-fail','jr_bad','✕ It went badly, but go on',did==='lose'?'Your roll failed, so this is the usual answer':n+' pays a price and still moves one step on',did!=='lose');
+      h+='<div class="nx-card" data-bot="jr-now"><div class="nx-h">On the way, '+n+' meets this:</div><p class="jr-what">'+esc(jrWhat(now)||'something on the road')+'</p>'+(rv?'<p class="plain">'+esc(rv.desc)+'</p>':'')+(did?'<p class="plain"><b>Your roll:</b> '+esc(ocWords(did).big)+'</p>':'')+'<div class="nx-btns nx-col">'+(did==='lose'?badb+good+roll:did?good+badb+roll:roll+good+badb)+'</div>'
+        +(rv?'<details class="jr-vd"><summary>What can go wrong here (from the book)</summary>'+rv.cons.map(x=>chConsHTML(x,'')).join('')+'</details>':'')+'</div>';
+    } else { if(!_jr.cards) jrDeal(R,j);
+      h+='<h3 class="jr-q">What does '+n+' meet on the way?</h3><p class="plain" style="margin:0">Tap the one you like best.</p><div class="stk-cards">'+_jr.cards.map((x,i)=>'<button type="button" class="stk-card'+(_jr.line===x[0]?' on':'')+'" aria-pressed="'+(_jr.line===x[0])+'" data-bot="jr-card" data-jc="'+i+'">'+(x[1]?'<b>'+esc(x[1].name)+'</b><small>'+esc(x[1].desc)+'</small>':esc(x[0]))+'</button>').join('')+'</div>'
+        +'<button class="btn ghost wide" id="jr_more" data-bot="jr-more">🎲 Show me three more</button><label class="fld" style="margin-top:14px"><span>On the way (change the words if you like)</span><textarea id="jr_line" data-bot="jr-line" rows="2" placeholder="Tap one above and it appears here">'+esc(_jr.line||'')+'</textarea></label><button class="btn wide" id="jr_addv" data-bot="jr-add">Meet this</button>'; }
+  }
+  h+='<div id="jr_boxes"'+(here?'':' hidden')+'></div>';
+  if(here){
+    h+=(V.length?fold('past','What happened so far ('+V.filter(v=>v.done).length+')','<div id="jr_vigs"></div>'):'')
+      +fold('time','⏳ Is '+n+' in a hurry?','<p class="plain">Only if being late would matter. Tap + each time something slows '+n+' down. At 4, being late makes things much worse.</p><div class="stepper"><button id="jr_tm" aria-label="Less time lost">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp" aria-label="More time lost">+</button></div>'+((j.time||0)>=4?'<p class="plain lim-warn">⚠ '+n+' is very late now. Things turn much worse.</p>':'')+'<p class="plain">In the rulebook this is the status <i>time-passes</i>.</p>')
+      +fold('book','📖 Journeys from the books'+(R?' ('+esc(R.name)+')':''),jrReadyHTML(j))
+      +fold('edit','✎ Change this journey','<label class="fld"><span>Where to</span><input id="jr_dest" value="'+esc(j.dest||'')+'"></label><label class="fld"><span>Steps in all</span><select id="jr_max"></select></label><button class="btn ghost wide danger-text" id="jr_reset">Start over with a new journey</button>');
+  }
+  h+='<button class="btn ghost wide" style="margin-top:12px" onclick="closeJourney()">Close</button>';
   w.innerHTML=h; jrReadyWire(j);
-  const bx=$('jr_boxes'); bx.className='jr-trail'; Object.assign(bx.dataset,{bot:'journey',botCur:j.cur||0,botMax:max,botTime:j.time||0,botVigs:(j.vignettes||[]).length,botDone:(j.vignettes||[]).filter(v=>v.done).length});
+  w.querySelectorAll('[data-jf]').forEach(d=>d.ontoggle=()=>{ (_jr.open=_jr.open||{})[d.dataset.jf]=d.open; });
+  const bx=$('jr_boxes'); bx.className='jr-trail'; Object.assign(bx.dataset,{bot:'journey',botCur:j.cur||0,botMax:max,botTime:j.time||0,botVigs:V.length,botDone:V.filter(v=>v.done).length});
   bx.innerHTML=journeyTrailSVG(max,cur);
+  const arrive=was=>{ if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
   bx.querySelectorAll('[data-leg]').forEach(g=>{ const t=+g.dataset.leg;
-    const go=()=>{ const was=j.cur||0; j.cur=(cur===t?t-1:t); save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
+    const go=()=>{ const was=j.cur||0; j.cur=(cur===t?t-1:t); save(); renderJourney(); arrive(was); };
     g.addEventListener('click',go); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
-  const sel=$('jr_max'); for(let L=1;L<=Math.max(6,max);L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
-  sel.onchange=()=>{ j.max=+sel.value; if((j.cur||0)>j.max)j.cur=j.max; save(); renderJourney(); };
-  $('jr_dest').oninput=e=>{ j.dest=e.target.value; save(); };
-  $('jr_tm').onclick=()=>{ j.time=Math.max(0,(j.time||0)-1); save(); renderJourney(); };
-  $('jr_tp').onclick=()=>{ j.time=(j.time||0)+1; save(); renderJourney(); };
-  const vw=$('jr_vigs');
-  if(!(j.vignettes||[]).length) vw.innerHTML=emptyHTML('compass','No vignettes yet.');
-  (j.vignettes||[]).forEach((v,i)=>{
-    const row=document.createElement('div'); row.className='tagrow';
-    const inp=document.createElement('input'); inp.dataset.bot='jr-vig'; inp.dataset.botI=i; inp.type='text'; inp.placeholder='the challenge this leg (e.g. an icy ford, bandits, a sudden storm)'; inp.value=v.text||''; if(v.done) inp.style.textDecoration='line-through';
-    inp.oninput=()=>{ v.text=inp.value; save(); };
-    const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=v.ref?'face '+v.ref:(v.text||'').trim()?'face '+v.text.trim():'face this leg of the journey'; startAct(); setHow('quick'); };
-    const done=document.createElement('button'); done.className='ic'; done.dataset.bot='jr-vig-done'; done.dataset.botI=i; done.dataset.botDone=v.done?'1':''; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'overcome — move on a leg'; done.setAttribute('aria-label',done.title); done.style.flex='none';
-    const fin=bad=>{ const was=j.cur||0; if(!v.done){ v.done=true; v.failed=bad; j.cur=Math.min(max,(j.cur||0)+1); } else { v.done=false; v.failed=false; } save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
-    done.onclick=()=>fin(false);
-    const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.style.flex='none'; del.onclick=()=>{ j.vignettes.splice(i,1); save(); renderJourney(); };
-    row.appendChild(inp); row.appendChild(roll); row.appendChild(done); row.appendChild(del); vw.appendChild(row);
-    if(v.failed) vw.insertAdjacentHTML('beforeend','<p class="sub muted" style="margin:0 0 6px">It went badly, but you moved on.</p>');
-    else if(!v.done && (v.text||'').trim()){ const f=document.createElement('button'); f.className='btn sm ghost'; f.style.marginBottom='6px'; f.dataset.bot='jr-vig-fail'; f.dataset.botI=i; f.textContent='Failed, but you move on'; f.onclick=()=>fin(true); vw.appendChild(f); }
-    const rv=v.ref&&jrVig(j,v); if(rv){ const d=document.createElement('details'); d.className='jr-vd'; d.innerHTML='<summary>'+esc(rv.name)+' — what can happen</summary><p class="sub" style="margin:4px 0">'+esc(rv.desc)+'</p>'+rv.cons.map(x=>chConsHTML(x,'')).join(''); vw.appendChild(d); }
-  });
-  $('jr_addv').onclick=()=>{ (j.vignettes=j.vignettes||[]).push({id:uid(),text:'',done:false}); save(); renderJourney(); };
-  $('jr_reset').onclick=()=>{ if(confirm('Reset this journey? Clears progress, clock, and vignettes.')){ S.journey={dest:'',max:3,cur:0,time:0,vignettes:[]}; save(); renderJourney(); } };
+  if($('jr_dest')) $('jr_dest').oninput=e=>{ j.dest=e.target.value; save(); };
+  w.querySelectorAll('[data-jd]').forEach(b=>b.onclick=()=>{ j.dest=_jr.dests[+b.dataset.jd]; save(); renderJourney(); });
+  w.querySelectorAll('[data-jm]').forEach(b=>b.onclick=()=>{ j.max=+b.dataset.jm; save(); renderJourney(); });
+  if($('jr_start')) $('jr_start').onclick=()=>{ if(!(j.dest||'').trim()){ toast('First, say where '+spWho()+' is going'); $('jr_dest').focus(); return; } j.on=true; save(); storyAdd({kind:'note',text:spWho()+' sets out for '+j.dest.trim().replace(/[.]+$/,'')+'.'},true); renderJourney(); toTop(); };
+  if($('jr_max')){ const sel=$('jr_max'); for(let L=1;L<=Math.max(6,max);L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===max)o.selected=true; sel.appendChild(o); }
+    sel.onchange=()=>{ j.max=+sel.value; if((j.cur||0)>j.max)j.cur=j.max; save(); renderJourney(); };
+    $('jr_reset').onclick=()=>{ if(confirm('Start over? This journey and what happened on it are cleared. Your story stays.')){ S.journey=jrNew(); _jr={}; save(); renderJourney(); toTop(); } };
+    $('jr_tm').onclick=()=>{ j.time=Math.max(0,(j.time||0)-1); save(); renderJourney(); };
+    $('jr_tp').onclick=()=>{ j.time=(j.time||0)+1; save(); renderJourney(); }; }
+  function toTop(){ const s=document.querySelector('#journeyOverlay .sheet'); if(s) s.scrollTop=0; }
+  if($('jr_again')) $('jr_again').onclick=()=>{ S.journey=jrNew(); _jr={}; save(); renderJourney(); toTop(); };
+  if($('jr_line')){ const L=$('jr_line'); L.oninput=()=>{ _jr.line=L.value; };
+    w.querySelectorAll('[data-jc]').forEach(b=>b.onclick=()=>{ _jr.line=_jr.cards[+b.dataset.jc][0]; renderJourney(); $('jr_addv').scrollIntoView({block:'nearest'}); });
+    $('jr_more').onclick=()=>{ jrDeal(R,j); renderJourney(); };
+    $('jr_addv').onclick=()=>{ const t=(L.value||'').trim(); if(!t){ toast('Tap one of the ideas first'); return; } const c=_jr.cards.find(x=>x[0]===t); _jr.line=''; _jr.cards=null; if(c&&c[1]) jrAddVig(j,c[1]); else { V.push({id:uid(),text:t,done:false}); save(); renderJourney(); } toTop(); }; }
+  const fin=(v,bad)=>{ const was=j.cur||0; v.done=true; v.failed=bad; j.cur=Math.min(max,was+1); save(); renderJourney(); arrive(was); toTop(); };
+  if($('jr_roll')){ $('jr_roll').onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=jrIntent(now); startAct(); setHow('quick'); }; $('jr_good').onclick=()=>fin(now,false); $('jr_bad').onclick=()=>fin(now,true); }
+  const vw=$('jr_vigs'); if(vw) V.forEach((v,i)=>{
+    const row=document.createElement('div'); row.className='jr-row'; Object.assign(row.dataset,{bot:'jr-vig',botI:i});
+    row.innerHTML='<span>'+(v.done?v.failed?'✕ ':'✓ ':'· ')+esc(jrWhat(v)||'Something on the road')+'<small>'+(v.done?v.failed?'It went badly, but '+n+' went on':'It went well':v===now?'Now':'Still to come')+'</small></span>';
+    if(v.done){ const b=document.createElement('button'); b.className='btn sm ghost'; b.textContent='Play it again'; b.onclick=()=>{ v.done=false; v.failed=false; j.cur=Math.max(0,(j.cur||0)-1); save(); renderJourney(); toTop(); }; row.appendChild(b); }
+    const del=document.createElement('button'); del.className='ic'; del.textContent='✕'; del.setAttribute('aria-label','Remove '+(jrWhat(v)||'this')); del.onclick=()=>{ V.splice(i,1); save(); renderJourney(); }; row.appendChild(del); vw.appendChild(row); });
 }
 // ----- Ready-made Journeys (Core Book + Hearts of Ravensdale) -----
-let _jrOpen=null;   // transient: the Ready-made Journey box's open state (null = automatic)
 function litmJourneys(){ try{ return LITM_DATA.journeys||[]; }catch(e){ return []; } }
 function jrReady(j){ const r=j&&j.ready; return r?litmJourneys().find(x=>x.name===r.name&&x.src===r.src)||null:null; }
 function jrVig(j,v){ const f=v.from, R=f?litmJourneys().find(x=>x.name===f.name&&x.src===f.src):jrReady(j); return R?(R.vignettes||[]).find(x=>x.name===v.ref)||null:null; }
@@ -3725,32 +3755,30 @@ function jrReadyHTML(j){
   const R=jrReady(j), g=[];
   J.forEach((x,i)=>{ const k=(x.src||'')+(x.area?' — '+x.area:''); let o=g.find(y=>y.k===k); if(!o) g.push(o={k,i:[]}); o.i.push(i); });
   const cur=R?J.indexOf(R):-1;
-  const op=_jrOpen!==null?_jrOpen:(!R||!(j.vignettes||[]).length);
-  let h='<details class="jr-ready" id="jr_ready"'+(op?' open':'')+'><summary>📖 Ready-made Journey'+(R?' — '+esc(R.name):'')+'</summary>'
+  let h='<div class="jr-ready" id="jr_ready"><p class="plain">These come with places, dangers and things to meet. The ideas you are offered then come from the book.</p>'
     +'<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center"><select id="jr_sel" aria-label="Ready-made Journey" style="flex:1;min-width:0">'
     +g.map(o=>'<optgroup label="'+esc(o.k)+'">'+o.i.map(i=>'<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(J[i].name)+' ('+esc(J[i].kind==='Vignettes'?'vignettes':J[i].kind)+')</option>').join('')+'</optgroup>').join('')
-    +'</select><button class="btn sm" id="jr_load" data-bot="jr-load">'+(R?'Switch':'Load')+'</button></div>';
+    +'</select><button class="btn sm" id="jr_load" data-bot="jr-load">'+(R?'Change':'Use this one')+'</button></div>';
   if(R){
     h+='<div class="ch-card" data-bot="jr-ready" data-bot-name="'+esc(R.name)+'"><div class="ch-hd"><b>'+esc(R.name)+'</b> <span class="muted">'+(R.kind==='Vignettes'?'Vignettes':'Journey — '+esc(R.kind))+'</span></div>'
       +'<div class="sub muted" style="margin-top:2px">'+esc(R.src||'')+(R.page?', p. '+R.page:'')+(R.area?' · '+esc(R.area):'')+'</div>'
       +'<p class="sub" style="margin:6px 0">'+esc(R.desc)+'</p>'+(R.notes||[]).map(n=>'<p class="sub muted" style="margin:0 0 4px">'+esc(n)+'</p>').join('')
-      +(R.kind==='Vignettes'?'<p class="plain" style="margin:6px 0">A set of Vignettes to use on any Journey — draw one, or tap one to add it.</p>':'<p class="plain" style="margin:6px 0">Play it in 1–6 steps (three is an involved engagement; six can be a whole adventure). Each step is a short scene with one Vignette.</p>')
-      +'<div class="row" style="gap:8px;flex-wrap:wrap">'+(R.kind==='Vignettes'?'':'<button class="btn sm ghost" id="jr_steps">🎲 Steps (d6)</button>')+((R.tags||[]).length?'<button class="btn sm ghost" id="jr_tags">＋ Scene tags</button>':'')+'<button class="btn sm" id="jr_draw" data-bot="jr-draw">🎲 Draw a vignette</button></div>'
+      +(R.kind==='Vignettes'?'<p class="plain" style="margin:6px 0">Things to meet on any journey. Tap one to meet it, or let the dice pick.</p>':'<p class="plain" style="margin:6px 0">Play it in 1 to 6 steps. Each step is a short scene with one thing to meet.</p>')
+      +'<div class="row" style="gap:8px;flex-wrap:wrap">'+(R.kind==='Vignettes'?'':'<button class="btn sm ghost" id="jr_steps">🎲 Let the dice say how many steps</button>')+((R.tags||[]).length?'<button class="btn sm ghost" id="jr_tags">＋ Add its tags to the scene</button>':'')+'<button class="btn sm" id="jr_draw" data-bot="jr-draw">🎲 Meet something (dice pick)</button></div>'
       +((R.tags||[]).length?'<div class="ch-lb">Tags</div><div class="sub">'+R.tags.map(esc).join(' · ')+'</div>':'')
-      +((R.general||[]).length?'<details class="jr-vd"><summary>General Consequences</summary>'+R.general.map(x=>chConsHTML(x,'')).join('')+'</details>':'')
-      +'<div class="ch-lb">Vignettes — tap to add one</div><div class="jr-chips">'+(R.vignettes||[]).map((v,i)=>{ const used=(j.vignettes||[]).some(x=>x.ref===v.name&&(!x.from||x.from.name===R.name)); return '<button class="modchip'+(used?' help':'')+'" data-jrv="'+i+'"'+(used?' disabled':'')+'>'+esc(v.name)+'</button>'; }).join('')+'</div></div>';
+      +((R.general||[]).length?'<details class="jr-vd"><summary>What can go wrong here</summary>'+R.general.map(x=>chConsHTML(x,'')).join('')+'</details>':'')
+      +'<div class="ch-lb">Things to meet (tap one)</div><div class="jr-chips">'+(R.vignettes||[]).map((v,i)=>{ const used=(j.vignettes||[]).some(x=>x.ref===v.name&&(!x.from||x.from.name===R.name)); return '<button class="modchip'+(used?' help':'')+'" data-jrv="'+i+'"'+(used?' disabled':'')+'>'+esc(v.name)+'</button>'; }).join('')+'</div></div>';
   }
-  return h+'</details>';
+  return h+'</div>';
 }
 function jrAddVig(j,v){ const R=jrReady(j); (j.vignettes=j.vignettes||[]).push({id:uid(),text:v.name+' — '+v.desc,done:false,ref:v.name,from:R?{name:R.name,src:R.src}:undefined}); save(); renderJourney(); }
 function jrReadyWire(j){
   const sel=$('jr_sel'); if(!sel) return; const J=litmJourneys();
-  $('jr_ready').ontoggle=e=>{ _jrOpen=e.target.open; };
   $('jr_load').onclick=()=>{ const R=J[+sel.value]; if(!R) return; const old=jrReady(j);
     const mix=R.kind==='Vignettes';   // a vignette set adds to the Journey you're on
-    if(!mix && old!==R && (j.vignettes||[]).length && !confirm('Load '+R.name+'? Your vignettes, legs and clock start over.')) return;
+    if(!mix && old!==R && (j.vignettes||[]).length && !confirm('Load '+R.name+'? This journey starts over.')) return;
     if(!mix && old!==R){ j.vignettes=[]; j.cur=0; j.time=0; }
-    j.ready={name:R.name,src:R.src}; if(!mix && (!j.dest || (old && j.dest===old.name))) j.dest=R.name; save(); renderJourney(); toast(R.name+' loaded'); };
+    j.ready={name:R.name,src:R.src}; if(!mix && (!j.dest || (old && j.dest===old.name))) j.dest=R.name; _jr.cards=null; _jr.line=''; save(); renderJourney(); toast(R.name+' is ready'); };
   const R=jrReady(j); if(!R) return;
   if($('jr_steps')) $('jr_steps').onclick=()=>{ const n=d6(); j.max=n; if((j.cur||0)>n) j.cur=n; save(); renderJourney(); toast('🎲 '+n+' step'+(n>1?'s':'')); };
   if($('jr_tags')) $('jr_tags').onclick=()=>{ let n=0; (R.tags||[]).forEach(t=>{ if(/-\d$/.test(t)||S.scene.some(x=>x.text===t)) return; S.scene.push({id:uid(),text:t,type:'story',scratched:false}); n++; }); save(); renderAll(); toast(n?n+' scene tag'+(n>1?'s':'')+' added':'Already on the scene'); };
@@ -3776,14 +3804,14 @@ let oracleSel='question';
 let _or={ pow:0, role:'Aggressor', act:1, area:null, conflict:{},
   pb:{ adv:1, great:0, aspects:[], phase:'mid', cr:0, might:0, limits:{hard:'',med:'',easy:''}, role:'Aggressor' } };
 function setRes(html, cls){ (_or.res=_or.res||{})[oracleSel]={html,cls}; const r=$('orResult'); if(r) r.innerHTML='<div class="outcome '+(cls||'win')+' or-reveal" style="margin-top:10px">'+html+'</div>'; }
-const ORACLES=[['question','Question'],['conflict','Conflict / Scene'],['premade','Premade Profile'],['builder','Profile Builder'],['action','Challenge Action'],['conseq','Consequences'],['revel','Revelations'],['ready','Ready-made Challenges']];
+const ORACLES=[['question','Ask a question'],['conflict','What is this scene about?','Trouble, where, and to whom'],['premade','Who or what is here?','A creature, a person or a place'],['builder','Make an opponent','For a fight that takes more than one try'],['action','What does the opponent do?','Its next move'],['conseq','What goes wrong?','After a roll that costs you'],['revel','A secret comes out','A twist in the story'],['ready','Opponents from the books','Ready to use, with all their details']];   // rulebook names: Question, Conflict, Premade Profile, Profile Builder, Challenge Action, Consequences, Revelations
 function renderOracle(){
   const O=litmOracle(); const w=$('oracleBody'); if(!w) return;
   if(!O){ w.innerHTML='<p class="hint">Oracle data not loaded.</p>'; return; }
   const OR_IC={question:'message-circle-question',conflict:'swords',premade:'users',builder:'clipboard-list',action:'skull',conseq:'triangle-alert',revel:'sparkles',ready:'shield'};
-  const tile=o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[0]==='question'?'Ask a question':o[1])+'</span></button>';
+  const tile=o=>'<button class="or-tile'+(oracleSel===o[0]?' on':'')+'" data-or="'+o[0]+'" data-bot="oracle-tool" data-bot-tool="'+o[0]+'">'+icoSVG(OR_IC[o[0]]||'orb')+'<span>'+esc(o[1])+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></button>';
   w.innerHTML='<div class="or-tiles or-main">'+tile(ORACLES[0])+'</div>'
-    +'<details class="or-more"'+(oracleSel!=='question'?' open':'')+'><summary>More tools — scenes, consequences, challenges, revelations</summary><div class="or-tiles">'+ORACLES.slice(1).map(tile).join('')+'</div></details><div id="orBody"></div>';
+    +'<details class="or-more"'+(oracleSel!=='question'?' open':'')+'><summary>More tools, for when you need an idea (you never have to)</summary><div class="or-tiles">'+ORACLES.slice(1).map(tile).join('')+'</div></details><div id="orBody"></div>';
   w.querySelectorAll('[data-or]').forEach(b=>b.onclick=()=>{ oracleSel=b.dataset.or; renderOracle(); });
   drawOracle(O);
   const lr=_or.res && _or.res[oracleSel], rb=$('orResult');   // the last result stays until you roll again
@@ -3810,28 +3838,23 @@ function premadeLinks(nm){   // open the rolled Challenge's full profile
 function drawOracle(O){
   const b=$('orBody'); if(!b) return; const res='<div id="orResult" class="or-result"></div>'; let h='';
   if(oracleSel==='question'){
-    h='<h3>Ask a yes/no question</h3><p class="plain" style="margin-top:0">Type a question about the story; the Oracle answers. Add Power if your hero\'s tags make a Yes likelier (− for No).</p><label class="fld"><span>Question (optional)</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
-      +'<div class="row" style="align-items:center;gap:10px"><span class="hint" style="margin:0;flex:1">Power — tags swaying <b>Yes</b> +, <b>No</b> −</span><div class="stepper"><button id="or_pm">−</button><b id="or_pv" style="min-width:28px;text-align:center">'+(_or.pow>0?'+':'')+_or.pow+'</b><button id="or_pp">+</button></div></div>'
-      +'<button class="btn sm" id="or_yn" style="margin-top:8px">🎲 Ask (2d6 + Power)</button>'
-      +'<button class="btn sm ghost" id="or_toroll" style="margin-top:8px">⚔️ Act — go to Roll</button>'+res
-      +'<h3 style="margin-top:16px">Or roll a symbol for inspiration</h3><button class="btn sm ghost" id="or_interp">🎲 Roll a symbol (d66 = two dice read as tens and ones)</button>';
-    b.innerHTML=h;
-    $('or_toroll').onclick=()=>showTab('roll');
+    h='<h3>Ask a yes/no question</h3><p class="plain" style="margin-top:0">Ask about anything '+esc(spWho())+' doesn’t know yet. The dice answer yes or no, and you decide why.</p><label class="fld"><span>Your question</span><input id="or_q" placeholder="e.g. Are there bandits in these woods?"></label>'
+      +'<label class="fld"><span>How likely is a yes?</span><select id="or_pow">'+[...$('cmpPow').options].map(o=>'<option value="'+o.value+'"'+(+o.value===_or.pow?' selected':'')+'>'+esc(o.textContent)+'</option>').join('')+'</select></label>'
+      +'<button class="btn wide" id="or_yn" style="margin-top:4px">🔮 Ask</button>'+res
+      +'<details class="camp-fold" id="or_sym"'+(_or.sym?' open':'')+'><summary>✨ No question? Get a word to spark an idea</summary><button class="btn ghost wide" id="or_interp">🎲 Give me a symbol</button></details>';
+    b.innerHTML=h; $('or_sym').ontoggle=()=>{ _or.sym=$('or_sym').open; }; $('or_pow').onchange=e=>{ _or.pow=+e.target.value; };
     $('or_interp').onclick=()=>{ const r=d66(), i=d66idx(r), s=O.interpretive[i], c=O.interpretiveCols[i];
       setRes('<b>d66 '+r+' — '+esc(s.symbol)+'</b><div class="sub">'+esc(s.text)+'</div><div class="sub" style="opacity:.85">Attitude: '+esc(c.attitude)+' · Magical being: '+esc(c.being)+' · Terrain: '+esc(c.terrain)+' · Item: '+esc(c.item)+'</div>');
       oracleAdd('Question · Interpretive','d66 '+r+' — '+s.symbol+': '+s.text); };
-    $('or_pm').onclick=()=>{ _or.pow--; $('or_pv').textContent=(_or.pow>0?'+':'')+_or.pow; };
-    $('or_pp').onclick=()=>{ _or.pow++; $('or_pv').textContent=(_or.pow>0?'+':'')+_or.pow; };
     $('or_yn').onclick=()=>{ const a=d6(),c2=d6(),tot=a+c2+_or.pow,d1=a===1&&c2===1,d6b=a===6&&c2===6;
       const band=d1?O.yesno[0]:d6b?O.yesno[4]:tot<=6?O.yesno[1]:tot<=9?O.yesno[2]:O.yesno[3];
       const q=($('or_q').value||'').trim();
       const bi=O.yesno.indexOf(band), seal=String(band.answer).split(/\s+—\s+|\.\s*$/)[0];
-      setRes('<div class="yn-seal yn-'+bi+'">'+esc(seal)+'</div><b>'+a+' + '+c2+(_or.pow?(_or.pow>0?' + '+_or.pow:' − '+Math.abs(_or.pow)):'')+' = '+tot+'</b><div class="sub"><b>'+esc(band.label)+'</b> — '+esc(band.answer)+'</div>'+(bi<=1?'<p class="plain">A No closes that door, not the story. Ask about another way in, or ⚔️ Act to change things.</p>':''), ['lose','lose','mixed','win','win'][bi]||'win');
+      setRes('<div class="yn-seal yn-'+bi+'">'+esc(seal)+'</div><b>'+a+' + '+c2+(_or.pow?(_or.pow>0?' + '+_or.pow:' − '+Math.abs(_or.pow)):'')+' = '+tot+'</b><div class="sub"><b>'+esc(band.label)+'</b> — '+esc(band.answer)+'</div>'+'<p class="plain">'+(bi<=1?'A No closes that door, not the story. ':'')+'It is in your story now. Go there to say what it means.</p><button class="btn wide" data-bot="or-back" onclick="showTab(\'journal\')">📜 Back to the story</button>', ['lose','lose','mixed','win','win'][bi]||'win');
       if(bi===4) setTimeout(()=>celebrate($('orResult')),80);
       oracleAdd('Question · Yes/No',(q?q+' → ':'')+band.label+': '+band.answer); };
   } else if(oracleSel==='conflict'){
-    b.innerHTML='<button class="btn sm" id="or_call">🎲 Roll a whole scene</button><p class="hint" style="margin:8px 0 2px">Each column, tap 🎲 to (re)roll just that one:</p><div id="or_cols"></div><button class="btn sm ghost" id="or_toroll" style="margin-top:10px">⚔️ Act — go to Roll</button>';
-    $('or_toroll').onclick=()=>showTab('roll');
+    b.innerHTML='<button class="btn sm" id="or_call">🎲 Roll a whole scene</button><p class="hint" style="margin:8px 0 2px">Each column, tap 🎲 to (re)roll just that one:</p><div id="or_cols"></div><button class="btn sm ghost" style="margin-top:10px" onclick="showTab(\'journal\')">📜 Back to the story</button>';
     // "Roll again twice" (64–66) isn't explained by the book: the app rolls that column twice more and shows both (re-rolling any further "again")
     const rollCol=key=>{ const one=()=>{ let r,g,n=0; do{ r=d66(); g=d66g12(r); }while(g===11 && ++n<24); if(g===11) g=10; return {r,text:O.conflict[key][g]}; };
       const r=d66(), g=d66g12(r); if(g!==11) return {r,text:O.conflict[key][g]};
@@ -3959,21 +3982,43 @@ function pbAct(cmd,O){ const p=_or.pb;
   else if(cmd==='rollcr'){ const r1=()=>1+Math.floor(Math.random()*6);
       const act=actNow(), n=crDice(act,p.phase||'mid'); const one=()=> act>1?Math.max(...Array.from({length:n},r1)) : p.phase==='start'?Math.min(r1(),r1()) : p.phase==='end'?Math.max(r1(),r1()) : r1();
       let might=0,cr=0; for(let k=0;k<12;k++){ const r=one(); if(r===6) might++; else { cr=r; break; } } if(!cr) cr=5;
-      p.cr=cr; p.might=might; p.up=0; oracleAdd('Profile Builder · CR','CR '+cr+(might?(' (+'+might+' Might)'):'')); }
+      p.cr=cr; p.might=might; p.up=0; p.diced=true; if((p.ways||[]).length) pbWays(p); oracleAdd('Opponent · strength','CR '+cr+(might?(' (+'+might+' Might)'):'')); }
   else if(cmd==='up'){ p.up=((p.up||0)+1)%((p.might||0)+1); if(pbMighty(p).adv+(p.might||0)-2*p.up<0) p.up=0; }
   else if(cmd==='threat'){ _or.role=p.role; oracleSel='action'; showTab('oracle'); return; }
   else if(cmd==='log'){ oracleAdd('Challenge Profile', pbSummary()); toast('Profile logged to journal'); return; }
   else if(cmd==='foe'){ const nm=(p.name||'').trim()||'Challenge'; const caps={hard:(p.cr||0)+1,med:p.cr||0,easy:Math.max(0,(p.cr||0)-1)};
       const lims=['hard','med','easy'].filter(k=>p.limits[k] && caps[k]>0);
-      if(!lims.length){ toast('Roll CR and pick its Limits first'); return; } if(S.foes.some(f=>f.name===nm)){ toast(nm+' is already in the scene — give this one another name'); return; }
+      if(!lims.length){ toast('Say how strong it is and how to beat it first'); return; } if(S.foes.some(f=>f.name===nm)){ toast(nm+' is already in the scene — give this one another name'); return; }
       lims.forEach(k=>{ const t=p.limits[k]; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===t)) return;
         S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),lim:true,owner:'foe',target:nm}); });
       pbSts(p).forEach(x=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;   // its own starting condition (not a Limit)
         const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
       const tg=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean); foeAdd(nm,'',tg,pbAspects(p));
-      save(); renderAll(); toast(nm+' added — its Limits and tags are on the Scene tab'); return; }
+      save(); renderAll(); p.done=nm; renderPB(O); try{ $('orBody').scrollIntoView({block:'center'}); }catch(e){} toast(nm+' is in the scene'); return; }
   renderPB(O);
 }
+// three plain choices fill the same profile (Vol. II pp.250–251: hard = CR+1, medium = CR, easy = CR−1; CR tags)
+const PB_WHO=['An angry bear','Three hungry wolves','A sly thief','A troll under the bridge','A greedy landlord','The ghost in the mill','A river in flood','A locked and trapped door','Bandits on the road','A proud old wizard'];
+const PB_WAYS=[['harm','Fight it'],['trick','Trick it'],['convince','Talk it round'],['threaten','Scare it off'],['subdue','Hold it down'],['escape','Get away from it'],['catch','Catch it'],['destroy','Break it'],['dispel','Undo its magic'],['banish','Send it away']];
+const PB_HELPS=['big and strong','quick on its feet','knows this place','many of them','hard to fool','well hidden','never tires','thick skin','has friends nearby'];
+function pbWays(p){ const W=p.ways||[], K=(p.cr||0)>1?['easy','med','hard']:['med','hard']; p.limits={hard:'',med:'',easy:''}; W.slice(0,K.length).forEach((w,i)=>{ p.limits[K[i]]=w; }); }
+function pbFront(p){ const n=esc(spWho()), W=p.ways||[], T=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean), cr=p.cr||0, m=cr>1?3:2;
+  if(p.done) return '<div class="nx-card win" data-bot="pb-done"><div class="nx-h">✓ '+esc(p.done)+' is in the scene now</div><p class="plain">When '+n+' acts against it, the app shows what makes it hard. When your roll works, you can bring it closer to beaten.</p><div class="nx-btns"><button onclick="_or.pb.done=\'\';showTab(\'journal\')">📜 Back to the story</button><button class="gh" id="pb_again">Make another one</button></div></div>';
+  if(!p.whos) p.whos=PB_WHO.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3);
+  const card=(a,on,l,sm)=>'<button type="button" class="stk-card'+(on?' on':'')+'" aria-pressed="'+!!on+'" '+a+'>'+l+(sm?'<small>'+sm+'</small>':'')+'</button>', chip=(a,on,l,x)=>'<button type="button" class="modchip'+(on?' help':'')+'" aria-pressed="'+!!on+'" '+a+'>'+l+(x||'')+'</button>';
+  return '<p class="plain" style="margin-top:0">Use this when '+n+' meets somebody or something that takes more than one try to beat. The app then keeps count for you.</p>'
+    +'<h3 class="jr-q">1 · What is '+n+' up against?</h3><div class="stk-cards">'+p.whos.map((x,i)=>card('data-pw="'+i+'" data-bot="pb-who"',p.name===x,esc(x))).join('')+'</div><button class="btn ghost wide" id="pb_whomore">🎲 Show me three more</button><label class="fld" style="margin-top:8px"><span>Or write your own</span><input id="pb_name" placeholder="e.g. the miller’s dog" value="'+esc(p.name||'')+'"></label>'
+    +'<h3 class="jr-q">2 · How strong is it?</h3><div class="stk-cards">'+[[1,'A small problem','One or two good tries'],[2,'A real fight','A few good tries'],[3,'Very dangerous','Many tries. It hits hard']].map(x=>card('data-pc="'+x[0]+'" data-bot="pb-cr"',cr===x[0]&&!p.diced,'<b>'+x[1]+'</b>',x[2])).join('')+card('data-pb="rollcr"',p.diced,'<b>🎲 Let the dice decide</b>',p.diced?'The dice say: strength '+cr+' of 5':'Anything from weak to deadly')+'</div>'
+    +'<h3 class="jr-q">3 · How could '+n+' beat it?</h3><p class="plain" style="margin:0 0 6px">Tap one or more ways, the easiest first.</p><div class="pb-chips">'+PB_WAYS.map(w=>{ const i=W.indexOf(w[0]); return chip('data-pway="'+w[0]+'" data-bot="pb-way"',i>=0&&i<m,esc(w[1]),i>=0&&i<m&&cr?' · '+['easiest','harder','hardest'][i]:''); }).join('')+'</div>'
+    +'<h3 class="jr-q">4 · What makes it hard to beat?</h3><p class="plain" style="margin:0 0 6px">'+(cr?'Tap up to '+cr+'. ':'')+'Each one can take 1 off a roll against it. You can skip this.</p><div class="pb-chips">'+PB_HELPS.map(x=>chip('data-ph2="'+x+'"',T.includes(x),esc(x))).join('')+'</div>'
+    +'<button class="btn wide" id="pb_go" data-bot="pb-go" style="margin-top:14px">👁 Put it in the scene</button>'; }
+function pbFrontWire(p,O){ const q=(k,f)=>$('orBody').querySelectorAll('['+k+']').forEach(b=>b.onclick=()=>{ f(b); renderPB(O); });
+  q('data-pw',b=>{ p.name=p.whos[+b.dataset.pw]; }); q('data-pc',b=>{ p.cr=+b.dataset.pc; p.might=0; p.up=0; p.diced=false; pbWays(p); const T=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean); p.tags=T.slice(0,p.cr).join(', '); });
+  q('data-pway',b=>{ const w=b.dataset.pway, W=p.ways=p.ways||[], i=W.indexOf(w); if(i>=0) W.splice(i,1); else { W.push(w); if(W.length>((p.cr||0)>1?3:2)) W.shift(); } pbWays(p); });
+  q('data-ph2',b=>{ const x=b.dataset.ph2, T=(p.tags||'').split(',').map(y=>y.trim()).filter(Boolean), i=T.indexOf(x); if(i>=0) T.splice(i,1); else { T.push(x); if(T.length>Math.max(1,p.cr||1)) T.shift(); } p.tags=T.join(', '); });
+  if($('pb_whomore')) $('pb_whomore').onclick=()=>{ const keep=p.whos.find(x=>x===p.name); p.whos=keepPick(keep,PB_WHO.filter(x=>!p.whos.includes(x)).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3)); renderPB(O); };
+  if($('pb_go')) $('pb_go').onclick=()=>{ if(!(p.name||'').trim()){ toast('First, say what '+spWho()+' is up against'); $('pb_name').focus(); return; } if(!p.cr){ toast('Say how strong it is'); return; } if(!['hard','med','easy'].some(k=>p.limits[k])){ toast('Tap at least one way to beat it'); return; } pbAct('foe',O); };
+  if($('pb_again')) $('pb_again').onclick=()=>{ _or.pb={adv:p.adv,great:p.great,_seeded:true,aspects:[],phase:p.phase,cr:0,might:0,limits:{hard:'',med:'',easy:''},role:p.role}; renderPB(O); }; }
 function renderPB(O){
   const b=$('orBody'); if(!b) return; const p=_or.pb, pb=O.profileBuilder;
   if(!p._seeded && S){ p._seeded=true; p.adv=S.themes.filter(t=>mightOf(t)==='adventure').length; p.great=S.themes.filter(t=>mightOf(t)==='greatness').length; }   // start from this Hero's themes
@@ -4016,10 +4061,10 @@ function renderPB(O){
   // Summary
   h+='<span data-bot="pb" data-bot-adv="'+(p.adv||0)+'" data-bot-great="'+(p.great||0)+'" data-bot-mighty="'+mighty+'" data-bot-madv="'+MM.adv+'" data-bot-mgreat="'+MM.great+'" data-bot-cr="'+cr+'" data-bot-might="'+(p.might||0)+'" data-bot-hard="'+caps.hard+'" data-bot-med="'+caps.med+'" data-bot-easy="'+caps.easy+'" data-bot-phase="'+step+'" hidden></span>';
   h+='<div class="pb-card" style="background:var(--bg-deep)"><div class="fmt-h">📋 Profile</div><div class="sub" id="pb_sum">'+esc(pbSummary())+'</div>'
-    +'<label class="fld" style="margin-top:8px"><span>Challenge name</span><input id="pb_name" placeholder="e.g. Ragged Jester" value="'+esc(p.name||'')+'"></label>'
     +'<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" data-pb="log">📓 Write it in the story</button><button class="btn sm ghost" data-pb="foe">👹 Track this Challenge</button></div>'
     +'</div>';
-  b.innerHTML=h;
+  b.innerHTML='<div class="pb-front">'+pbFront(p)+'</div>'+'<details class="camp-fold" id="pb_full"'+(p.full?' open':'')+'><summary>🔧 I’d rather set every number (the rulebook’s Profile Builder)</summary>'+h+'</details>';
+  $('pb_full').ontoggle=()=>{ p.full=$('pb_full').open; }; pbFrontWire(p,O);
   b.querySelectorAll('[data-pb]').forEach(el=>{ el.onclick=()=>pbAct(el.dataset.pb,O); });
   if($('pb_name')) $('pb_name').oninput=e=>{ p.name=e.target.value; };
   if($('pb_sts')) $('pb_sts').oninput=e=>{ p.sts=e.target.value; const n=$('pb_stsum'); if(n) n.innerHTML=pbStsNote(p); const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
@@ -4302,6 +4347,15 @@ function toggleSpecial(th, sp){
 // ============================================================
 let devCtx = null; // { kind:'improve'|'milestone'|'abandon'|'mof', th, rerender, form }
 
+// finished answers for a theme, from the ready-made kits of its type
+const MW={origin:'Everyday',adventure:'Heroic',greatness:'Legendary',any:'Any size'};
+const TYPE_ABOUT={'Circumstance':'the life they were born into','Devotion':'someone or something they love','Past':'what they used to be','People':'the folk they belong to','Personality':'the kind of person they are','Skill or Trade':'what they are good at','Trait':'a gift of body or mind','Duty':'a task they must carry','Influence':'the power they have over others','Knowledge':'what they have learned','Prodigious Ability':'a skill beyond other people’s','Relic':'a thing of great power','Uncanny Being':'something not quite human in them','Destiny':'what they are meant to become','Dominion':'a place or people they rule','Mastery':'being the best there is','Monstrosity':'the monster they are turning into','Companion':'a faithful friend at their side','Magic':'the magic they can do','Possessions':'the things they own'};
+function dvPool(th,type,kind){ let K=[]; try{ K=th===S.fellowship?LITM_DATA.fellowshipKits:LITM_DATA.themekits[type]||[]; }catch(e){} const have=new Set([th.title].concat((th.power||[]).map(t=>t.text),(th.weak||[]).map(t=>t.text),[th.quest]).map(x=>(x||'').toLowerCase()));
+  return [...new Set(kind==='title'?K.map(k=>k.name):kind==='quest'?K.map(k=>k.quest):K.flatMap(k=>k[kind]||[]))].filter(x=>x&&!have.has(x.toLowerCase())); }
+function dvIdeas(id,kind){ return '<div class="dv-ideas'+(kind==='quest'?' long':'')+'" data-for="'+id+'" data-kind="'+kind+'"></div>'; }
+function dvFill(w,th,typeOf){ w.querySelectorAll('.dv-ideas').forEach(d=>{ const I=devCtx.ideas=devCtx.ideas||{}, k=d.dataset.for+'|'+typeOf(), inp=$(d.dataset.for), draw=()=>{ const P=dvPool(th,typeOf(),d.dataset.kind); let L=I[k]||[]; if(!L.length){ L=P.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3); I[k]=L; }
+      d.innerHTML=L.map((x,i)=>'<button type="button" class="modchip'+(inp.value===x?' help':'')+'" data-bot="dv-idea" data-ix="'+i+'">'+esc(x)+'</button>').join('')+(P.length>3?'<button type="button" class="modchip dv-more" data-more="1">🎲 Others</button>':'');
+      d.querySelectorAll('[data-ix]').forEach(b=>b.onclick=()=>{ inp.value=L[+b.dataset.ix]; inp.dispatchEvent(new Event('input')); draw(); }); const m=d.querySelector('[data-more]'); if(m) m.onclick=()=>{ I[k]=P.filter(x=>!L.includes(x)).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,3); draw(); }; }; draw(); }); }
 function typeOptionsHTML(sel){
   let h='';
   for(const grp in THEME_TYPES){
@@ -4340,20 +4394,23 @@ function renderDev(){
   if(!devCtx) return;
   const k=devCtx.kind, th=devCtx.th, f=devCtx.form, w=$('devBody');
   if(k==='improve'){ const isFel=th===S.fellowship, free=!!devCtx.free, rst=()=>{ if(free) th.owedImp=Math.max(0,(th.owedImp||0)-1); else th.improve=0; };
-    $('devTitle').textContent='Improve — gain an improvement';
+    const NM=esc(th.title||th.type||'This theme'), who=esc(spWho()), W=(th.weak||[]).filter(x=>(x.text||'').trim());
+    $('devTitle').textContent='“'+(th.title||th.type||'This theme')+'” gets better';
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 12px">'+(free?'“'+esc(th.title||th.type)+'” gains an improvement'+(th.owedImp>1?' ('+th.owedImp+' to choose)':'')+'. Its Improve track stays as it is. Choose <b>one</b>:':'This theme filled its <b>Improve</b> track. The track resets and you choose <b>one</b> improvement:')+' a new power tag, add or remove a weakness tag, a Special Improvement, '+(isFel?'or reset Abandon/Milestones. (The Fellowship\'s improvements can\'t mark Promise.)':'reset Abandon/Milestones, or mark Promise.')+'</p>'
-      +'<label class="fld"><span>New power tag</span><input id="dv_pt" placeholder="e.g. Quick on my feet"></label>'
-      +'<button class="btn wide" id="dv_addpt" style="margin:4px 0 14px">＋ Gain this power tag</button>'
-      +'<button class="btn ghost wide" id="dv_sp" style="margin-bottom:8px">🔖 Choose a Special Improvement</button>'
-      +'<div class="row" style="align-items:flex-end;gap:6px;margin-bottom:8px"><label class="fld" style="flex:1;margin:0"><span>Add a weakness tag</span><input id="dv_wk" placeholder="e.g. Reckless when angry"></label><button class="btn sm ghost" id="dv_addwk">＋ Add</button></div>'
-      +((th.weak||[]).filter(x=>(x.text||'').trim()).length?'<div class="row" style="align-items:flex-end;gap:6px;margin-bottom:8px"><label class="fld" style="flex:1;margin:0"><span>…or remove a weakness tag</span><select id="dv_rmwk">'+th.weak.map((x,i)=>(x.text||'').trim()?'<option value="'+i+'">'+esc(x.text)+'</option>':'').join('')+'</select></label><button class="btn sm ghost" id="dv_rmwkb">− Remove</button></div>':'')
-      +'<button class="btn ghost wide" id="dv_rsam" style="margin-bottom:8px">Reset Abandon and Milestones on this theme</button>'
-      +(isFel?'':'<button class="btn ghost wide" id="dv_prom" style="margin-bottom:8px">★ Mark Promise</button>')
-      +'<p class="hint" style="margin:6px 0 8px">Whenever you improve a theme you may also rewrite one of its tags on the sheet.</p>'
-      +'<button class="btn ghost wide" id="dv_reset">'+(free?'Later':'Reset track only')+'</button>';
+      '<p class="plain" style="margin:0 0 10px">'+(free?'This part of '+who+' gets better.'+(th.owedImp>1?' You can do this '+th.owedImp+' times.':''):who+' got into trouble because of this and learned from it.')+' Choose <b>one</b> thing. Not sure? Take a new power tag.</p>'
+      +'<div class="dv-box"><b>A new power tag</b><p class="plain">One more thing '+who+' can do. It adds 1 to a roll when it helps. Tap one, or write your own.</p>'+dvIdeas('dv_pt','power')+'<label class="fld"><span>New power tag</span><input id="dv_pt" placeholder="Tap one above, or write your own"></label>'
+      +'<button class="btn wide" id="dv_addpt">＋ Take this power tag</button></div>'
+      +'<div class="dv-box"><b>A Special Improvement</b><p class="plain">A special rule that only this kind of theme has. You see the list on the next page.</p><button class="btn ghost wide" id="dv_sp">🔖 Show me the list</button></div>'
+      +'<details class="camp-fold" id="dv_other_ways"><summary>Other choices</summary>'
+      +'<div class="dv-box"><b>One more weakness</b><p class="plain">It gets '+who+' into trouble, and each time it does, this theme moves on faster.</p>'+dvIdeas('dv_wk','weak')+'<div class="row" style="align-items:flex-end;gap:6px"><label class="fld" style="flex:1;margin:0"><span>New weakness</span><input id="dv_wk" placeholder="Tap one above, or write your own"></label><button class="btn sm ghost" id="dv_addwk">＋ Add</button></div></div>'
+      +(W.length?'<div class="dv-box"><b>One weakness less</b><p class="plain">'+who+' has got over it.</p><div class="row" style="align-items:flex-end;gap:6px"><label class="fld" style="flex:1;margin:0"><span>Which one?</span><select id="dv_rmwk">'+th.weak.map((x,i)=>(x.text||'').trim()?'<option value="'+i+'">'+esc(x.text)+'</option>':'').join('')+'</select></label><button class="btn sm ghost" id="dv_rmwkb">− Remove</button></div></div>':'')
+      +'<div class="dv-box"><b>Start Abandon and Milestone again</b><p class="plain">Both go back to 0. Good if you don’t want to lose or change this theme yet.</p><button class="btn ghost wide" id="dv_rsam">Set both back to 0</button></div>'
+      +(isFel?'':'<div class="dv-box"><b>★ One Promise</b><p class="plain">Promise is the row of five stars. '+who+' has '+(S.promise||0)+'. Five stars bring one big reward.</p><button class="btn ghost wide" id="dv_prom">★ Mark one Promise</button></div>')
+      +'<div class="dv-box"><b>'+(free?'Decide later':'Nothing')+'</b><p class="plain">'+(free?'The choice waits on the card of this theme.':'Improve goes back to 0 and you take nothing.')+'</p><button class="btn ghost wide" id="dv_reset">'+(free?'Later':'Take nothing')+'</button></div></details>'
+      +'<p class="plain">You may also change the words of one of its tags on the Hero tab.</p>';
+    dvFill(w,th,()=>th.type);
     const TN=th.title||th.type||'A theme';
-    $('dv_addpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); th.power.push({id:uid(),text:v,scratched:false}); rst(); save(); devCard('improve',TN+' improves — new power tag'+(v?' “'+v+'”':'')); toast('Improvement gained — new power tag'); endDev(); };
+    $('dv_addpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); if(!v){ toast('Tap a power tag, or write one'); $('dv_pt').focus(); return; } th.power.push({id:uid(),text:v,scratched:false}); rst(); save(); devCard('improve',TN+' improves — new power tag'+(v?' “'+v+'”':'')); toast('Improvement gained — new power tag'); endDev(); };
     $('dv_sp').onclick=()=>{ rst(); save(); devCard('improve',TN+' improves — a Special Improvement'); const r=devCtx.rerender; closeDev(); refreshSheet(); openSpecialPicker(th, r||refreshSheet); };
     $('dv_reset').onclick=()=>{ if(free){ const rr=devCtx.rerender; refreshSheet(); closeDev(); if(rr) rr(); return; } rst(); save(); toast('Improve track reset'); endDev(); };
     $('dv_addwk').onclick=()=>{ const v=($('dv_wk').value||'').trim(); if(!v){ toast('Write the weakness tag'); return; } th.weak.push({id:uid(),text:v}); rst(); save(); devCard('improve',TN+' improves — new weakness “'+v+'”'); toast('Improvement — weakness tag added'); endDev(); };
@@ -4362,65 +4419,68 @@ function renderDev(){
     if($('dv_prom')) $('dv_prom').onclick=()=>{ rst(); markPromise(1); devCard('improve',TN+' improves — Promise marked'); toast('Improvement — Promise marked'); endDev(); };
   } else if(k==='grow'){
     $('devTitle').textContent='The new theme grows';
-    w.innerHTML='<p class="hint" style="margin:0 0 12px">“'+esc(th.title||th.type)+'” is still nascent, so marking Improve gives it a <b>new power tag</b> at once.</p>'
-      +'<label class="fld"><span>New power tag</span><input id="dv_pt" placeholder="e.g. Quick on my feet"></label><button class="btn wide" id="dv_growpt" style="margin-top:8px">＋ Gain this power tag</button>'
+    w.innerHTML='<p class="plain" style="margin:0 0 12px">“'+esc(th.title||th.type)+'” is still new, so it gets a <b>new power tag</b> right away: one more thing '+esc(spWho())+' can do. Tap one, or write your own.</p>'+dvIdeas('dv_pt','power')
+      +'<label class="fld"><span>New power tag</span><input id="dv_pt" placeholder="Tap one above, or write your own"></label><button class="btn wide" id="dv_growpt" style="margin-top:8px">＋ Gain this power tag</button>'
       +'<button class="btn ghost wide" id="dv_later" style="margin-top:8px">Later</button>';
+    dvFill(w,th,()=>th.type);
     $('dv_growpt').onclick=()=>{ const v=($('dv_pt').value||'').trim(); if(!v){ toast('Write the power tag'); $('dv_pt').focus(); return; } th.power.push({id:uid(),text:v,scratched:false}); th.grow=Math.max(0,(th.grow||0)-1); save(); devCard('improve',(th.title||th.type)+' grows — new power tag “'+v+'”'); toast('New power tag'); endDev(); };
     $('dv_later').onclick=()=>endDev();
   } else if(k==='milestone'){
     const isF=th===S.fellowship, others=isF?[]:S.themes.map((t,n)=>({t,n})).filter(x=>x.t!==th), parts=tradeableParts(th), exp=f.mode==='expand' && others.length;
     if(others.length && !others.some(x=>x.n===f.other)) f.other=others[0].n;
-    $('devTitle').textContent='Milestone — the theme evolves';
+    const who=esc(spWho()), NM=esc(th.title||th.type), LV=['origin','adventure','greatness'], now=LV.indexOf(mightOf(th)), sel=(t,m)=>f.type===t&&f.might===m;
+    if(!f.cards){ const ty=Object.keys(MIGHT_OF).filter(t=>t!==th.type&&[mightOf(th),LV[Math.min(2,now+1)]].includes(MIGHT_OF[t])).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,2);
+      f.cards=(now>=0&&now<2?[[th.type,LV[now+1]]]:[]).concat(ty.map(t=>[t,MIGHT_OF[t]])).slice(0,3); }
+    const card=c=>'<button type="button" class="stk-card'+(sel(c[0],c[1])?' on':'')+'" aria-pressed="'+sel(c[0],c[1])+'" data-bot="dv-way" data-way="'+f.cards.indexOf(c)+'">'+(c[0]===th.type?'<b>The same, but greater</b><small>Good for bigger tasks: from '+MW[mightOf(th)]+' to '+MW[c[1]]+'</small>':'<b>It turns into something else: '+esc(c[0])+'</b><small>Now it is about '+esc(TYPE_ABOUT[c[0]]||c[0])+' ('+MW[c[1]]+')</small>')+'</button>';
+    $('devTitle').textContent='“'+(th.title||th.type)+'” changes';
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 10px">You achieved this theme\'s Quest, so it <b>evolves</b>. You <b>mark Promise</b> once, and the track resets.</p>'
-      +(others.length?'<div class="seg" style="margin-bottom:10px"><button id="dv_mev"'+(exp?'':' class="on"')+'>Evolve this theme</button><button id="dv_mex"'+(exp?' class="on"':'')+'>Expand it instead</button></div>':'')
-      +(exp?'<p class="hint" style="margin:0 0 10px">“'+esc(th.title||th.type)+'” stays as it is and only gets a new Quest. <b>Another</b> theme is replaced with a new one that expands on it.</p>'
-          +'<label class="fld"><span>New Quest for “'+esc(th.title||th.type)+'”</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="The next goal this theme pursues…"></label>'
-          +'<label class="fld"><span>Which theme makes room?</span><select id="dv_other">'+others.map(x=>'<option value="'+x.n+'"'+(x.n===f.other?' selected':'')+'>'+esc(x.t.title||x.t.type)+'</option>').join('')+'</select></label>'
-          +'<button class="btn wide" id="dv_expand" style="margin-top:12px">Next — the new theme</button>'
-        :'<label class="fld"><span>New title tag</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
-          +'<label class="fld"><span>Theme type</span><select id="dv_type">'+typeOptionsHTML(f.type)+'</select></label>'
-          +'<label class="fld"><span>Might</span><select id="dv_might">'+[['origin','Origin'],['adventure','Adventure'],['greatness','Greatness'],['any','Any']].map(m=>'<option value="'+m[0]+'"'+(f.might===m[0]?' selected':'')+'>'+m[1]+'</option>').join('')+'</select></label>'
-          +'<p class="hint" id="dv_samehint" style="margin:-2px 0 8px">Choose a new type, or change its Might — an evolved theme can\'t stay the same as it was.</p>'
-          +'<label class="fld"><span>New Quest</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="The next goal this theme pursues…"></label>'
-          +'<p class="hint" style="margin:6px 0 0">Its tags and Special Improvements carry over; rewrite them on the sheet to fit.</p>'
-          +(parts.length?'<h3 style="margin:14px 0 4px;font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px">Trade parts for improvements (optional)</h3><p class="hint" style="margin:0 0 6px">Each part you give up is one improvement for the evolved theme (it can be Promise).</p>'
-            +parts.map((p,n)=>'<label class="dv-trade"><input type="checkbox" data-tr="'+n+'"'+(f.trade[n]?' checked':'')+' aria-label="Trade '+esc(p.label)+'"> '+esc(p.label)+'</label>').join(''):'')
-          +'<button class="btn wide" id="dv_evolve" style="margin-top:12px">✨ Evolve — mark Promise</button>');
-    if($('dv_mev')){ $('dv_mev').onclick=()=>{ f.mode='evolve'; renderDev(); }; $('dv_mex').onclick=()=>{ f.mode='expand'; renderDev(); }; }
+      '<p class="plain" style="margin:0 0 8px">'+who+' reached the goal of this theme'+((th.quest||'').trim()?': <i>“'+esc(th.quest)+'”</i>':'')+'. So it turns into something new. '+who+' also gets one star of <b>Promise</b> (five stars bring one big reward).</p>'
+      +(exp?'<p class="plain" style="margin:0 0 10px">“'+NM+'” <b>stays as it is</b> and gets a new goal. A <b>second theme grows out of it</b>, and takes the place of another theme.</p>'
+          +'<h3 class="jr-q">1 · The new goal of “'+NM+'”</h3>'+dvIdeas('dv_quest','quest')+'<label class="fld"><span>New goal (Quest)</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="Tap one above, or write your own"></label>'
+          +'<h3 class="jr-q">2 · Which theme makes room?</h3><label class="fld"><span>This one is gone afterwards</span><select id="dv_other">'+others.map(x=>'<option value="'+x.n+'"'+(x.n===f.other?' selected':'')+'>'+esc(x.t.title||x.t.type)+'</option>').join('')+'</select></label>'
+          +'<div class="dv-stick"><button class="btn wide" id="dv_expand">Next: the new theme</button></div><button class="btn ghost wide" id="dv_mev" style="margin-top:8px">‹ Back: change this theme instead</button>'
+        :'<h3 class="jr-q">1 · How does it change? <small>(you must choose one)</small></h3><div class="stk-cards">'+f.cards.map(card).join('')+'</div>'
+          +'<details class="camp-fold" id="dv_self"'+(f.self?' open':'')+'><summary>Choose the kind and the size myself</summary><label class="fld"><span>Kind of theme</span><select id="dv_type">'+typeOptionsHTML(f.type)+'</select></label>'
+          +'<label class="fld"><span>Size (Might)</span><select id="dv_might">'+['origin','adventure','greatness','any'].map(m=>'<option value="'+m+'"'+(f.might===m?' selected':'')+'>'+MW[m]+'</option>').join('')+'</select></label></details>'
+          +'<h3 class="jr-q">2 · Its new name</h3>'+dvIdeas('dv_title','title')+'<label class="fld"><span>Name (it is also a power tag)</span><input id="dv_title" value="'+esc(f.title)+'"></label>'
+          +'<h3 class="jr-q">3 · Its new goal</h3>'+dvIdeas('dv_quest','quest')+'<label class="fld"><span>Goal (Quest)</span><input id="dv_quest" value="'+esc(f.quest)+'" placeholder="Tap one above, or write your own"></label>'
+          +'<p class="plain">Its tags stay. You can change their words later on the Hero tab.</p>'
+          +(parts.length?'<details class="camp-fold" id="dv_trade"'+(Object.values(f.trade).some(Boolean)?' open':'')+'><summary>Swap something old for something new (optional)</summary><p class="plain">For each thing you give up, this theme gets one improvement.</p>'
+            +parts.map((p,n)=>'<label class="dv-trade"><input type="checkbox" data-tr="'+n+'"'+(f.trade[n]?' checked':'')+' aria-label="Trade '+esc(p.label)+'"> '+esc(p.label)+'</label>').join('')+'</details>':'')
+          +(others.length?'<details class="camp-fold" id="dv_exf"><summary>Or keep it, and let a second theme grow from it</summary><p class="plain">This theme stays as it is. A new one that grows out of it takes the place of another theme.</p><button class="btn ghost wide" id="dv_mex">Do this instead</button></details>':'')
+          +'<div class="dv-stick"><button class="btn wide" id="dv_evolve">✨ Change it, and mark one Promise</button></div>');
+    if($('dv_mev')) $('dv_mev').onclick=()=>{ f.mode='evolve'; renderDev(); }; if($('dv_mex')) $('dv_mex').onclick=()=>{ f.mode='expand'; if(f.quest===th.quest) f.quest=''; renderDev(); };
     $('dv_quest').oninput=e=>f.quest=e.target.value;
-    if(exp){ $('dv_other').onchange=e=>f.other=+e.target.value;
+    if(exp){ dvFill(w,th,()=>th.type); $('dv_other').onchange=e=>f.other=+e.target.value;
       $('dv_expand').onclick=()=>{ const o=S.themes[f.other]; if(!o) return; openDev(o,'abandon',devCtx.rerender,{expandOf:th,expandQuest:f.quest}); }; return; }
     $('dv_title').oninput=e=>f.title=e.target.value;
-    $('dv_type').onchange=e=>{ f.type=e.target.value; f.might=MIGHT_OF[f.type]||'any'; $('dv_might').value=f.might; };
-    $('dv_might').onchange=e=>f.might=e.target.value;
+    dvFill(w,th,()=>f.type); $('dv_self').ontoggle=()=>{ f.self=$('dv_self').open; };
+    $('dv_type').onchange=e=>{ f.type=e.target.value; f.might=MIGHT_OF[f.type]||'any'; f.self=true; renderDev(); };
+    $('dv_might').onchange=e=>{ f.might=e.target.value; f.self=true; renderDev(); };
+    w.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>{ const c=f.cards[+b.dataset.way]; f.type=c[0]; f.might=c[1]; renderDev(); });
     w.querySelectorAll('[data-tr]').forEach(cb=>cb.onchange=()=>{ f.trade[cb.dataset.tr]=cb.checked; });
-    $('dv_evolve').onclick=()=>{ if(f.type===th.type && f.might===mightOf(th)){ toast('An evolved theme needs a new type or a new Might'); $('dv_type').focus(); return; }
+    $('dv_evolve').onclick=()=>{ if(f.type===th.type && f.might===mightOf(th)){ toast('First choose how it changes'); w.querySelector('.stk-cards').scrollIntoView({block:'center'}); return; }
       const old=th.title||th.type||'A theme', gone=parts.filter((p,n)=>f.trade[n]);
       gone.forEach(p=>{ const a=th[p.arr], at=a.findIndex(x=>p.id?x.id===p.id:x.name===p.name); if(at>=0) a.splice(at,1); });
       th.title=f.title; th.type=f.type; th.might=f.might===(MIGHT_OF[f.type]||'any')?'':f.might; th.quest=f.quest; th.owedImp=(th.owedImp||0)+gone.length; th.milestone=0; markPromise(1);
       devCard('milestone',old+' evolves into “'+(f.title||f.type)+'”'+(f.quest?' — new Quest: '+f.quest:'')+(gone.length?' (traded '+gone.length+' part'+(gone.length>1?'s':'')+' for improvements)':'')); toast('Theme evolved — Promise marked'); endDev(); };
   } else if(k==='abandon'){
     const ex=devCtx.expandOf;
-    $('devTitle').textContent=ex?'Expand — a new theme':devCtx.sac?'Scarring Sacrifice — the theme is replaced':'Abandon — the theme is replaced';
-    const parts=tradeableParts(th);
-    let trade='';
-    if(parts.length){
-      trade='<h3 style="margin:14px 0 4px;font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px">Extra Promise</h3>'
-        +'<p class="hint" style="margin:0 0 6px">You also mark Promise for each power tag beyond the third (the title counts as one), each weakness beyond the first, and each Special Improvement:</p><ul class="camp-log">'
-        +parts.map(p=>'<li>'+esc(p.label)+'</li>').join('')+'</ul>';
-    }
-    const c=parts.length;
+    const who=esc(spWho()), NM=esc(th.title||th.type), parts=tradeableParts(th), c=parts.length;
+    $('devTitle').textContent=ex?'A new theme grows':'“'+(th.title||th.type)+'” is lost';
     w.innerHTML=
-      '<p class="hint" style="margin:0 0 12px">'+(ex?'“'+esc(th.title||th.type)+'” makes room for a new theme that expands on “'+esc(ex.title||ex.type)+'”: this theme is no more.':devCtx.sac?'The price of your Sacrifice: this theme is <b>replaced</b>. It is no more.':'You betrayed or abandoned this theme\'s Quest, so the theme is <b>replaced</b>: this theme is no more.')+' You <b>mark Promise</b> once'+(c?', plus once for each extra part below':'')+'. The new theme starts <b>nascent</b>: one title tag, a weakness tag and a Quest. The next two times you mark Improve on it, it gains a power tag.</p>'
-      +trade+(S.storyThemes.length?'<label class="fld" style="margin-top:10px"><span>Make a story theme one of your four?</span><select id="dv_adopt"><option value="">No, a brand-new theme</option>'+S.storyThemes.map((x,i)=>'<option value="'+i+'">'+esc(x.name||'Story theme')+'</option>').join('')+'</select></label>':'')+'<label class="fld" style="margin-top:10px"><span>New theme title (its one power tag for now)</span><input id="dv_ntitle" placeholder="e.g. Searching for a new purpose"></label>'
-      +'<label class="fld"><span>Theme type / Might</span><select id="dv_ntype">'+typeOptionsHTML(th.type)+'</select></label>'
-      +'<label class="fld"><span>Weakness tag</span><input id="dv_nweak" placeholder="e.g. Easily discouraged"></label>'
-      +'<label class="fld"><span>Quest</span><input id="dv_nquest" placeholder="A goal, belief, or journey…"></label>'
-      +'<div class="dv-gain">Promise to mark: +'+(1+c)+'</div>'
-      +'<button class="btn wide" id="dv_replace" style="margin-top:12px">♻ Replace — mark Promise (+'+(1+c)+')</button>';
+      '<p class="plain" style="margin:0 0 8px">'+(ex?'“'+NM+'” makes room for a new theme that grows out of “'+esc(ex.title||ex.type)+'”.':devCtx.sac?'The price of your Sacrifice: '+who+' loses this theme for good, and a new one takes its place.':who+' turned away from the goal of this theme. It is gone for good, and a new one takes its place.')+'</p>'
+      +'<p class="plain" style="margin:0 0 8px">The new theme starts small: a name, a weakness and a goal. The next two times it improves, it gets a power tag.</p>'
+      +'<p class="plain" style="margin:0 0 8px">'+who+' gets <b>'+(1+c)+'</b> star'+(c?'s':'')+' of <b>Promise</b> (five stars bring one big reward)'+(c?': one for the change, and one for each extra thing that is lost:</p><ul class="camp-log">'+parts.map(p=>'<li>'+esc(p.label)+'</li>').join('')+'</ul>':'.</p>')
+      +(S.storyThemes.length?'<label class="fld"><span>Use a story theme you already have?</span><select id="dv_adopt"><option value="">No, a brand-new theme</option>'+S.storyThemes.map((x,i)=>'<option value="'+i+'">'+esc(x.name||'Story theme')+'</option>').join('')+'</select></label>':'')
+      +'<h3 class="jr-q">1 · What is the new theme about?</h3><label class="fld"><span>Kind of theme</span><select id="dv_ntype">'+typeOptionsHTML(th.type)+'</select></label><p class="plain" id="dv_nabout"></p>'
+      +'<h3 class="jr-q">2 · Its name</h3>'+dvIdeas('dv_ntitle','title')+'<label class="fld"><span>Name (its first power tag)</span><input id="dv_ntitle" placeholder="Tap one above, or write your own"></label>'
+      +'<h3 class="jr-q">3 · Its weakness</h3>'+dvIdeas('dv_nweak','weak')+'<label class="fld"><span>What gets '+who+' into trouble?</span><input id="dv_nweak" placeholder="Tap one above, or write your own"></label>'
+      +'<h3 class="jr-q">4 · Its goal</h3>'+dvIdeas('dv_nquest','quest')+'<label class="fld"><span>Goal (Quest)</span><input id="dv_nquest" placeholder="Tap one above, or write your own"></label>'
+      +'<div class="dv-stick"><button class="btn wide" id="dv_replace">♻ Start the new theme (+'+(1+c)+' Promise)</button></div>';
+    { const ab=()=>{ $('dv_nabout').textContent='It is about '+(TYPE_ABOUT[$('dv_ntype').value]||'')+'.'; dvFill(w,th,()=>$('dv_ntype').value); }; $('dv_ntype').onchange=ab; ab(); }
     if($('dv_adopt')) $('dv_adopt').onchange=e=>{ const x=S.storyThemes[+e.target.value]; if(e.target.value==='') return; $('dv_ntitle').value=x.name; $('dv_nweak').value=(x.tags.find(t=>t.type==='hindering')||{}).text||''; };
-    $('dv_replace').onclick=()=>{ if(!($('dv_ntitle').value||'').trim()){ toast('Give the new theme a title first'); $('dv_ntitle').focus(); return; } if(devCtx.sac) S.sacOwe=null;
+    $('dv_replace').onclick=()=>{ if(!($('dv_ntitle').value||'').trim()){ toast('Give the new theme a name first'); $('dv_ntitle').focus(); return; } if(devCtx.sac) S.sacOwe=null;
       const ad=$('dv_adopt')&&$('dv_adopt').value!==''?S.storyThemes[+$('dv_adopt').value]:null;
       const old=th.title||th.type||'A theme';
       const fresh=blankTheme(); fresh.id=th.id;          // keep id so roller references stay valid
@@ -4483,7 +4543,7 @@ function renderSac(){ const f=devCtx.form, w=$('devBody'); $('devTitle').textCon
 function litmQuintessences(){ try{ if(typeof LITM_DATA!=='undefined' && Array.isArray(LITM_DATA.quintessences)) return LITM_DATA.quintessences; }catch(e){} return []; }
 function hasQuintessence(name){ return (S.quintessences||'').toLowerCase().indexOf((name||'').toLowerCase())>=0; }
 
-const MOF_CHOICES=[['quint','Gain a Quintessence'],['end','Arrive at Journey\'s End (Retirement)'],['reforge','Be Reforged (Rebuild Hero)'],['magic','Shake the Foundations of Magic (New Magic)'],['words','Speak Words Eternal (Enchantment)'],['truths','Unearth Lost Truths (Discovery)']];
+const MOF_CHOICES=[['quint','Gain a Quintessence','A special gift that is yours for good. You pick it from a list.'],['end','Arrive at Journey\'s End','Your Hero stops here. Their story gets its ending.'],['reforge','Be Reforged','Build your Hero again: new themes for a changed person.'],['magic','Shake the Foundations of Magic','A new kind of magic comes into the world because of your Hero.'],['words','Speak Words Eternal','Your Hero’s words turn into a lasting enchantment.'],['truths','Unearth Lost Truths','Your Hero finds out something about the world that nobody knew.']];
 function openMoF(){ setTimeout(()=>{ const sh=document.querySelector('#devOverlay .sheet'); celebrate(sh&&sh.offsetParent?sh:document.body); },120); devCtx={ kind:'mof', form:{q:null, custom:'', pick:'quint'} }; renderMoF(); $('devOverlay').classList.add('show'); }
 function renderMoF(){
   $('devTitle').textContent='🌟 Moment of Fulfillment';
@@ -4498,15 +4558,14 @@ function renderMoF(){
     : '<p class="hint">Quintessence list unavailable.</p>';
   const pk=devCtx.form.pick||'quint';
   $('devBody').innerHTML=
-    '<p class="hint" style="margin:0 0 10px">Your Promise is full. Claim a <b>Moment of Fulfillment</b>: Promise resets'
-    +(carry?(' (carrying over <b>'+carry+'</b>)'):'')+' and your Fulfillments counter goes up. Choose one:</p>'
-    +'<div class="seg mof-seg" style="flex-wrap:wrap">'+MOF_CHOICES.map(c=>'<button data-mof="'+c[0]+'"'+(pk===c[0]?' class="on"':'')+'>'+esc(c[1])+'</button>').join('')+'</div>'
-    +(pk==='quint'?'<p class="hint" style="margin:10px 0 6px">A Quintessence is a permanent, rule-breaking quality. Pick one'+(list.length?'':' (or note it below)')+':</p><div class="q-list">'+cards+'</div>':'<p class="hint" style="margin:10px 0 0">Talk it through with your table (or decide, solo) — it is recorded in your Notes and the story.</p>')
-    +'<label class="fld" style="margin-top:10px"><span>'+(pk==='quint'?'Custom / notes (optional)':'What happens?')+'</span><textarea id="dv_q" placeholder="'+(pk==='quint'?'A Quintessence not listed, or notes about how you gained it…':'Describe it…')+'">'+esc(devCtx.form.custom||'')+'</textarea></label>'
-    +'<button class="btn wide" id="dv_claim">Claim Moment of Fulfillment</button>'
-    +'<button class="btn ghost wide" id="dv_later" style="margin-top:8px">Not yet</button>';
+    '<p class="plain" style="margin:0 0 8px">All five stars are full: this is the big reward. The stars then start again from '+carry+'.</p>'
+    +'<h3 class="jr-q">1 · What kind of reward? <small>Not sure? Keep the first.</small></h3><div class="stk-cards">'+MOF_CHOICES.map(c=>'<button type="button" class="stk-card'+(pk===c[0]?' on':'')+'" aria-pressed="'+(pk===c[0])+'" data-mof="'+c[0]+'"><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></button>').join('')+'</div>'
+    +(pk==='quint'?'<h3 class="jr-q">2 · Pick your gift</h3><div class="q-list">'+cards+'</div>':'')
+    +'<label class="fld" style="margin-top:10px"><span>'+(pk==='quint'?'Or write your own (you can leave this empty)':'2 · What happens? One sentence is enough')+'</span><textarea id="dv_q" rows="2" placeholder="'+(pk==='quint'?'':{end:'e.g. Finn goes home and opens an inn',reforge:'e.g. Finn is no longer a farmhand, but a captain',magic:'e.g. from now on, songs can calm storms',words:'e.g. no wolf will ever harm this village',truths:'e.g. the old king never died'}[pk]||'').replace('Finn',esc(spWho()))+'">'+esc(devCtx.form.custom||'')+'</textarea></label>'
+    +'<div class="dv-stick"><button class="btn wide" id="dv_claim">🌟 '+(pk==='quint'?(sel?'Take “'+esc(sel)+'”':'Take this gift'):'This is my reward')+'</button></div>'
+    +'<button class="btn ghost wide" id="dv_later" style="margin-top:8px">Decide later</button>';
   $('devBody').querySelectorAll('.q-pick').forEach(b=>{ b.onclick=()=>{ devCtx.form.q=(devCtx.form.q===b.dataset.q?null:b.dataset.q); renderMoF(); }; });
-  $('devBody').querySelectorAll('[data-mof]').forEach(b=>{ b.onclick=()=>{ devCtx.form.custom=$('dv_q').value; devCtx.form.pick=b.dataset.mof; renderMoF(); }; });
+  $('devBody').querySelectorAll('[data-mof]').forEach(b=>{ b.onclick=()=>{ devCtx.form.custom=$('dv_q').value; devCtx.form.pick=b.dataset.mof; renderMoF(); $('dv_q').closest('label').scrollIntoView({block:'nearest'}); }; });
   $('dv_q').oninput=e=>{ devCtx.form.custom=e.target.value; };
   $('dv_claim').onclick=()=>{
     const custom=($('dv_q').value||'').trim();
@@ -5600,7 +5659,7 @@ function entryHTML(e){
   if(e.kind==='oracle'){
     const parts=String(e.result||'').split(' | ');
     return '<article '+botE(e)+' class="se se-oracle">'+del+'<div class="se-k">🔮 '+esc(e.okind||'Oracle')+'</div>'
-      +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>'+(e.seal<=1?'<p class="plain">A No closes that door, not the story — ask about another way in, or Act to change things.</p>':''):'')
+      +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>'+(e.seal<=1?'<p class="plain">A No closes that door, not the story.</p>':''):'')
       +(e.okind==='Consequence'?'<div class="se-res">'+cqHead(e)+'</div>'+(!cqDone(e)&&((curScene()||{}).entries||[]).slice(-1)[0]===e?'':'<button class="btn sm'+(cqDone(e)?' ghost':'')+' se-idea" data-bot="cq-open" onclick="nsOpen(\'cq\',{id:'+jq(e.id)+'})">'+(cqDone(e)?'↺ Choose again':'✨ Choose what happens')+'</button>'):'')
       +(e.okind==='Consequence'?'':parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+(e.seal!=null?esc(String(e.result).replace(/ → .*$/,''))+(m=>m?' <small class="muted">dice '+esc(m[1])+'</small>':'')(String(e.result).match(/\(([^()]*)\)$/)):esc(e.result))+'</div>')
       +(e.threat?'<div class="sub"><b>Threat:</b> '+esc(e.threat)+'</div>':'')
