@@ -131,11 +131,12 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     document.getElementById('wzTitle').textContent='New Hero';
     $b().innerHTML=`
       <h2 class="wz-h">How will you build your Hero?</h2>
-      <p class="wz-sub">A Hero is four <b>themes</b>, each a set of tags + a Quest. Pick a method — you can edit everything afterward.</p>
-      <button class="wz-pick" data-p="quickest"><div class="nm">⚡ Quickest — pick a Trope</div><div class="fl">Choose a ready-made recipe (3 themes + a 4th), then pick your tags from each theme's kit. Fastest way to a playable Hero.</div></button>
-      <button class="wz-pick" data-p="detailed"><div class="nm">📖 Detailed — answer Themebooks</div><div class="fl">Build each theme by answering its themebook questions. Most thoughtful and personal.</div></button>
-      <button class="wz-pick" data-p="simplest"><div class="nm">✍️ Simplest — free-form</div><div class="fl">Start with a blank sheet and write your four themes yourself.</div></button>
-      ${(D.premades&&D.premades.length)?`<button class="wz-pick" data-p="premade"><div class="nm">📦 Ready-made — pick a pre-built Hero</div><div class="fl">Choose one of ${D.premades.length} fully-built Heroes from the Character Pack — themes, tags, Quests, Special Improvements, and backpack all done. Edit afterward.</div></button>`:''}`;
+      <p class="wz-sub">Not sure? Take the first one. You can change everything later.</p>
+      ${(D.premades&&D.premades.length)?`<button class="wz-pick sel" data-p="premade"><div class="nm">📦 Ready-made <span class="wz-tier">easiest</span></div><div class="fl">Pick one of ${D.premades.length} finished Heroes and play right away.</div></button>`:''}
+      <button class="wz-pick" data-p="quickest"><div class="nm">⚡ Half ready — pick a kind of Hero</div><div class="fl">Choose, for example, a hunter or a healer. Then tap what they are good at. About 10 minutes.</div></button>
+      <button class="wz-pick" data-p="detailed"><div class="nm">📖 Answer questions</div><div class="fl">Questions about who your Hero is, and your answers make the Hero. The most personal way, and the longest.</div></button>
+      <button class="wz-pick" data-p="simplest"><div class="nm">✍️ Blank page</div><div class="fl">Write everything yourself. Best if you already know the game.</div></button>
+`;
     $b().querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{
       path=btn.dataset.p; stepIdx=0;
       if(path==='premade'){ draft._pm=null; }
@@ -236,7 +237,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
         <label class="wz-fld"><span>Hero Name</span><input id="wz_hn" placeholder="e.g. Gerrin"></label>
         <label class="wz-fld"><span>Player Name</span><input id="wz_pn"></label>
       </div>
-      <p class="wz-sub">${path==='quickest'?'Next: choose a Trope.':path==='detailed'?'Next: build each theme from its themebook.':'Next: a blank sheet — fill it in on the Hero tab.'}</p>`;
+      <p class="wz-sub">${path==='quickest'?'Next: choose a kind of Hero.':path==='detailed'?'Next: questions about your Hero.':'Next: a blank page. Fill it in on the Hero tab.'}</p>`;
     const hn=document.getElementById('wz_hn'), pn=document.getElementById('wz_pn');
     hn.value=draft.heroName; pn.value=draft.playerName;
     hn.oninput=()=>draft.heroName=hn.value; pn.oninput=()=>draft.playerName=pn.value;
@@ -244,16 +245,16 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
 
   // ---------- Step: trope ----------
   function renderTrope(){
-    document.getElementById('wzTitle').textContent='Choose a Trope';
+    document.getElementById('wzTitle').textContent='What kind of Hero?';
     setFoot(true,true,'Skip / manual');
     const tropes=D.tropes||[];
-    let html=`<h2 class="wz-h">Pick a Trope</h2><p class="wz-sub">A recipe of three themes plus a suggested fourth. Tap one — you'll fill in each theme next. Or tap "Skip / manual" to choose theme types yourself.</p>`;
+    let html=`<h2 class="wz-h">What kind of Hero?</h2><p class="wz-sub">Tap the one you like best. Next you choose what they are good at. (The rulebook calls these Tropes.)</p>`;
     let tsrc=null; const multi=tropes.some(t=>t.src);
     tropes.forEach((tr,i)=>{
       const src=tr.src||'Core Book'; if(multi&&src!==tsrc){ tsrc=src; html+=`<div class="wz-fld" style="margin:14px 0 6px"><span>${esc(src)}</span></div>`; }
       const ic=t=>(typeof icoSVG==='function' && typeof THEME_ICON!=='undefined')?icoSVG(THEME_ICON[t]||'feather'):'';
       const ts=tr.themes.map(x=>'<span class="wz-tt">'+ic(x.type)+esc(x.type)+'</span>').join('<span class="wz-dot">·</span>');
-      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Trope '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
+      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Hero '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
     });
     $b().innerHTML=html;
     $b().querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{
@@ -343,9 +344,9 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     document.getElementById('wzTitle').textContent=`Theme ${idx+1} of 4`;
     setFoot(true,true);
     const tb=(D.themebooks||{})[th.type]||{};
-    let html=`<h2 class="wz-h">Theme ${idx+1}: ${esc(th.type)} Themebook</h2>`;
-    html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>Choose this theme's themebook — ${allTypes().length} to pick from</span></div>`;
-    html+=`<p class="wz-note" style="margin:0 0 6px">Tap a type to load its themebook. Each is a different set of questions; the highlighted one is selected.</p>`;
+    let html=`<h2 class="wz-h">Theme ${idx+1} of 4: ${esc(th.type)}</h2>`;
+    html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>What is this part of your Hero about?</span></div>`;
+    html+=`<p class="wz-note" style="margin:0 0 6px">Tap one. Each has its own questions, further down.</p>`;
     html+=themebookChipsHTML(th.type);
     html+=mightWarn(th.type);
     if(tb.concept) html+=`<p class="wz-sub" style="margin:8px 0 0"><b>${esc(th.type)}:</b> ${esc(tb.concept)}</p>`;

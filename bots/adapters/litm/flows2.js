@@ -72,6 +72,7 @@ async function oracleRevelation(ctx, bot) {
 }
 async function oracleProfile(ctx, bot) {
   await oracleTool(ctx, bot, "builder");
+  await ctx.page.evaluate(() => { const b = document.getElementById("pb_again"); if (b) b.click(); document.getElementById("pb_full").open = true; }); await wait(ctx, 120);
   const ths = await themes(ctx);
   const pb0 = (await readAny(ctx, "pb"))[0];
   const adv = ths.filter((t) => ADVENTURE.includes(t.type)).length, grt = ths.filter((t) => GREATNESS.includes(t.type)).length;
@@ -110,14 +111,15 @@ async function journey(ctx, bot) {
   await ctx.need(bot, "tab", { where: { tab: "track" } }, "Scene tab:");
   if (!(await ctx.need(bot, "open-journey", null, "Open the Journey:"))) return;
   // A later session starts a new journey (an earlier one may already have arrived).
-  if (await ctx.page.$("#jr_reset")) { ctx.page.once("dialog", (d) => d.accept().catch(() => {})); await ctx.page.click("#jr_reset").catch(() => {}); await wait(ctx, 200); }
+  if (await ctx.page.$("#jr_reset")) { await ctx.page.evaluate(() => { document.querySelector("[data-jf=edit]").open = true; }); ctx.page.once("dialog", (d) => d.accept().catch(() => {})); await ctx.page.click("#jr_reset").catch(() => {}); await wait(ctx, 200); }
   await ctx.screen.type("jr-dest", "the Drowned Chapel");
-  await ctx.screen.choose("jr-max", "3");
-  for (let i = 0; i < 3; i++) { await ctx.need(bot, "jr-add", null, "Journey: add a vignette"); await ctx.screen.type("jr-vig", ["a bog", "will-o'-wisps", "a tollgate of bones"][i], { where: { i } }); }
+  await ctx.need(bot, "jr-far3", null, "Journey: how far"); await ctx.need(bot, "jr-go", null, "Journey: start");
   const arrivedBefore = (await readAny(ctx, "story-entry", { kind: "milestone" })).filter((e) => /Arrived/.test(e.text)).length;
   for (let i = 0; i < 3; i++) {
+    if (bot.rng.chance(0.5)) await ctx.need(bot, "jr-card", { index: 0 }, "Journey: an idea"); else await ctx.screen.type("jr-text", ["a bog", "will-o'-wisps", "a tollgate of bones"][i]);
+    await ctx.need(bot, "jr-add", null, "Journey: meet it");
     const j0 = await ctx.screen.read("journey");
-    await ctx.need(bot, "jr-vig-done", { where: { i } }, "Journey: clear a vignette");
+    await ctx.need(bot, bot.rng.chance(0.7) ? "jr-vig-done" : "jr-vig-fail", { where: { i } }, "Journey: clear a vignette");
     const j1 = await ctx.screen.read("journey");
     const want = Math.min(ref.num(j0.max), ref.num(j0.cur) + 1);
     if (ref.num(j1.cur) !== want) { await bad(ctx, bot, "journey-legs", "consistency", `Clearing a vignette moved the journey ${j0.cur} → ${j1.cur}, expected ${want}`, ""); } else await ok(ctx, bot, "journey-legs");
@@ -128,11 +130,13 @@ async function journey(ctx, bot) {
 }
 
 // ---------- theme development ----------
+const openFolds = (ctx) => ctx.page.evaluate(() => document.querySelectorAll("#devBody details").forEach((d) => { d.open = true; }));
 async function resolveDev(ctx, bot, th0) {
+  await openFolds(ctx);
   const h0 = await hero(ctx);
   if (await ctx.screen.has("dv-evolve")) {
     await ctx.screen.type("dv-title", (th0.title || "Theme") + " Reborn");
-    await ctx.screen.choose("dv-type", th0.type === "Past" ? "Destiny" : "Past");   // an evolved theme needs a new type or Might (p.190)
+    if (bot.rng.chance(0.5) && (await ctx.screen.has("dv-way"))) await ctx.need(bot, "dv-way", { index: 0 }, "Milestone: how it changes"); else await ctx.screen.choose("dv-type", th0.type === "Past" ? "Destiny" : "Past");   // an evolved theme needs a new type or Might (p.190)
     await ctx.need(bot, "dv-evolve", null, "Milestone: evolve");
     const t = (await themes(ctx)).find((x) => x.id === th0.id), h = await hero(ctx);
     if (ref.num(h.promise) !== ref.num(h0.promise) + 1) { await bad(ctx, bot, "milestone-evolve", "rules", `Evolving a theme marks Promise once (p.190): ${h0.promise} → ${h.promise}`, ""); } else await ok(ctx, bot, "milestone-evolve");

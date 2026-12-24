@@ -111,14 +111,14 @@ async function main() {
     why: "Every Hero in Legend in the Mist is four themes (each a title, power tags, a weakness and a Quest), a backpack and a Fellowship. You can take a ready-made one or build your own.",
     ref: "Core Book · Making Heroes" }, async () => [ok("Welcome gallery shows Heroes", (await readAll("wc-hero")).length >= 20)]);
   await step({ title: "Build my own: choose a method", hl: ".wz-pick[data-p=quickest]",
-    do: "Tap “Build my own”. The creation wizard offers four ways: ⚡ Quickest (a Trope), 📖 Detailed (Themebooks), ✍️ Simplest (blank) and 📦 Ready-made.",
+    do: "Tap “Build my own”. The creation wizard offers four ways: 📦 Ready-made (easiest), ⚡ Half ready (a Trope), 📖 Answer questions (Themebooks) and ✍️ Blank page.",
     why: "The Core Book gives three ways to build a Hero — the Quickest Way with Tropes and Theme Kits, the Detailed Way with Themebooks, and free-form — plus the Character Pack’s ready-made Heroes.",
     ref: "Core Book · Hero creation" }, async () => { await tap(".wc-own"); await sleep(300); return [ok("wizard offers 4 paths", (await page.locator(".wz-pick[data-p]").count()) === 4)]; });
-  await step({ title: "⚡ Quickest: name, then pick a Trope", hl: ".wz-pick[data-i]",
-    do: "Tap ⚡ Quickest, type a name (“Brin”) and tap Next. Each of the 28 Tropes is a recipe: three themes plus a choice of a fourth, and backpack ideas.",
+  await step({ title: "⚡ Half ready: name, then pick a kind of Hero", hl: ".wz-pick[data-i]",
+    do: "Tap ⚡ Half ready, type a name (“Brin”) and tap Next. Each of the 28 Tropes is a recipe: three themes plus a choice of a fourth, and backpack ideas.",
     why: "A Trope is the fastest start: it names the Hero’s concept and picks the theme kits for you.", ref: "Core Book · The Quickest Way" },
     async () => { await tap(".wz-pick[data-p=quickest]"); await fill("#wz_hn", "Brin"); await tap("#wzNext"); return [ok("28 Tropes offered", (await page.locator(".wz-pick[data-i]").count()) === 28)]; });
-  await step({ title: "⚡ Quickest: a Theme Kit", hl: ".chip.pw.sel, .chip.pw",
+  await step({ title: "⚡ Half ready: a Theme Kit", hl: ".chip.pw.sel, .chip.pw",
     do: "Tap the first Trope. For each theme, its kit lists power tags (choose 2) and weakness tags (choose 1) as chips, plus a suggested Quest. Tap two power chips and one weakness chip.",
     why: "Each theme has a title tag, two more power tags, one weakness tag and a Quest. Kits give ready-made options from the book.", ref: "Core Book · Theme Kits" },
     async () => { await tap(".wz-pick[data-i]", "first"); await page.locator(".chip.pw").first().click(); await page.locator(".chip.pw").nth(1).click(); await page.locator(".chip.wk").first().click(); return [ok("kit tags chosen", (await page.locator(".chip.sel").count()) >= 2)]; });
@@ -130,12 +130,12 @@ async function main() {
     do: "Next: choose one of 6 Fellowship kits (its power tags and weakness as chips) and write a relationship tag for each fellow Hero.",
     why: "The Fellowship is a theme shared by the whole group; its power tags and the relationship tags are single-use.", ref: "Core Book · The Fellowship Theme (p.138–140)" },
     async () => { await tap("#wzNext"); return [ok("6 Fellowship kits", (await page.locator(".wz-body [data-k]:not([data-k=none])").count()) === 6)]; });
-  await step({ title: "📖 Detailed: a Themebook", hl: "[data-tb]",
-    do: "Start again with 📖 Detailed: each theme is built from its Themebook — pick one of the 20 theme types (grouped by Might), then answer its power-tag and weakness-tag questions.",
+  await step({ title: "📖 Answer questions: a Themebook", hl: "[data-tb]",
+    do: "Start again with 📖 Answer questions: each theme is built from its Themebook — pick one of the 20 theme types (grouped by Might), then answer its power-tag and weakness-tag questions.",
     why: "Themebooks ask questions whose answers become your tags — the most personal way to build.", ref: "Core Book · The Detailed Way · Themebooks" },
     async () => { await ev(() => startCreator()); await sleep(200); await tap(".wz-pick[data-p=detailed]"); await fill("#wz_hn", "Brin"); await tap("#wzNext"); return [ok("20 theme types", (await page.locator("[data-tb]").count()) === 20)]; });
   await step({ title: "📦 Ready-made Heroes", hl: ".wz-pick[data-i]",
-    do: "📦 Ready-made lists the Character Pack’s 20 Heroes, grouped into Dalesfolk and Uncanny & Powerful Beings. ✍️ Simplest (not shown) starts from a blank sheet.",
+    do: "📦 Ready-made lists the Character Pack’s 20 Heroes, grouped into Dalesfolk and Uncanny & Powerful Beings. ✍️ Blank page (not shown) starts from a blank sheet.",
     why: "Ready-made Heroes come fully built — themes, Quests, Special Improvements and a packed backpack.", ref: "Character Pack" },
     async () => { await ev(() => startCreator()); await sleep(200); await tap(".wz-pick[data-p=premade]"); return [ok("20 ready-made Heroes", (await page.locator(".wz-pick[data-i]").count()) === 20)]; });
 
@@ -187,7 +187,7 @@ async function main() {
   await step({ title: "Interpretive answer", hl: "#orResult",
     do: "Question → 🎲 Roll a symbol (d66): a symbol and its meaning, plus attitude, magical being, terrain and item cues from the same roll.",
     why: "Use the interpretive oracle for open questions (“what do I find?”) rather than yes/no ones.", ref: "Core Book Vol. II · The Question Oracles" },
-    async () => { await tap('[data-bot="oracle-tool"][data-bot-tool="question"]'); await tap("#or_interp"); return [ok("symbol rolled", /d66/.test(await page.locator("#orResult").innerText()))]; });
+    async () => { await tap('[data-bot="oracle-tool"][data-bot-tool="question"]'); await ev(() => { document.getElementById("or_sym").open = true; }); await tap("#or_interp"); return [ok("symbol rolled", /d66/.test(await page.locator("#orResult").innerText()))]; });
 
   // ---- Action 1: a strong success with everything in the Power count ----
   await step({ title: "⚔️ Act: say what you do", hl: "#actIntent",
@@ -318,10 +318,10 @@ async function main() {
     async () => { await tap('[data-bot="spend-done"]'); await act("hold my ground"); await tap('[data-bot="roll-mode"][data-bot-mode="reaction"]'); await nextStepTo(3); await stage(2, 2); await tap("#rollBtn"); const { r, checks } = await rollChecks(true); await ev(() => giveStatusTier("scared", 1)); return [...checks, ok("no spend on 6−", r.spend === "0")]; });
 
   // ---- Foes, progress, recovery ----
-  await step({ title: "Build the wolf: Profile Builder", hl: '[data-bot="pb"] ~ .pb-card, #orBody',
-    do: "Oracle → Profile Builder: the Adventure/Greatness counts start from Gerrin’s themes (0/0 → no Mighty aspects). Roll CR, pick Limits (harm, scare… within the caps), name it “Grey Wolf”, starting statuses “alert-2, hungry-1”, then 👹 Track this Challenge.",
+  await step({ title: "Make an opponent: the wolf", hl: '[data-bot="pb"] ~ .pb-card, #orBody',
+    do: "Oracle → More tools → Make an opponent. The quick way is three plain choices; here you see every number (🔧 I’d rather set every number): the Adventure/Greatness counts start from Gerrin’s themes (0/0 → no Mighty aspects). Roll CR, pick Limits (harm, scare… within the caps), name it “Grey Wolf”, starting statuses “alert-2, hungry-1”, then 👹 Track this Challenge.",
     why: "Challenge Rating sets the Limits (hard CR+1, medium CR, easy CR−1) and the Challenge’s own starting statuses, whose tiers add up to its CR.", ref: "Core Book Vol. II · The Profile Builder (Steps 1–4)" },
-    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await ev(() => document.querySelectorAll(".or-more").forEach((d) => { d.open = true; })); await tap('[data-bot="oracle-tool"][data-bot-tool="builder"]'); await tap("[data-pb='rollcr']"); const pb = (await readAll("pb"))[0];
+    async () => { await tap('[data-bot="tab"][data-bot-tab="oracle"]'); await ev(() => document.querySelectorAll(".or-more").forEach((d) => { d.open = true; })); await tap('[data-bot="oracle-tool"][data-bot-tool="builder"]'); await ev(() => { document.getElementById("pb_full").open = true; }); await tap("[data-pb='rollcr']"); const pb = (await readAll("pb"))[0];
       await page.selectOption("select[data-pblim=hard]", "harm"); if (+pb.med > 0) await page.selectOption("select[data-pblim=med]", "escape");
       await fill("#pb_name", "Grey Wolf"); const cr = +pb.cr; await fill("#pb_sts", cr >= 2 ? `alert-${cr - 1}, hungry-1` : "alert-1"); await tap("[data-pb='foe']");
       const foe = (await readAll("status")).filter((s) => s.target === "Grey Wolf"); return [...fromRef("Mighty count, CR 1–5, Limit caps", ref.profile(pb)), ok("Challenge tracked with its Limits + statuses", foe.length >= 2)]; });
@@ -347,14 +347,14 @@ async function main() {
   /* ============================ PART 3 — Journey ============================ */
   part = "Part 3 · Journey to the Stag’s Hollow";
   await step({ title: "Plan the journey", hl: "#jr_boxes",
-    do: "Scene tab → 🧭 Journey montage. Destination “the Stag’s Hollow”, 3 legs, and three vignettes: “a frozen ford”, “the charcoal-burners’ camp”, “a whiteout”.",
+    do: "Scene tab → 🧭 Journey. Write where you go (“the Stag’s Hollow”), tap how far it is (3 steps), then 🧭 Start the journey.",
     why: "A journey is played as a montage of short vignettes; time-passes is a progress status — at tier 4 the Oracle’s Consequences get much worse.", ref: "Core Book · Progress statuses (p.166) · Vol. II Consequence Oracle" },
-    async () => { await ev(() => openJourney()); await fill("#jr_dest", "the Stag’s Hollow"); await page.selectOption("#jr_max", "3"); for (const v of ["a frozen ford", "the charcoal-burners’ camp", "a whiteout"]) { await tap("#jr_addv"); await fill('[data-bot="jr-vig"]:last-of-type', v); } return [ok("3 vignettes", (await readAll("jr-vig")).length === 3)]; });
+    async () => { await ev(() => openJourney()); await fill("#jr_dest", "the Stag’s Hollow"); await tap("[data-jm='3']"); await tap("#jr_start"); return [ok("0 of 3 steps", (await read1("journey")).max === "3")]; });
   await step({ title: "Play the vignettes · arrive", hl: '[data-bot="journey"]',
-    do: "Tap 🎲 on a vignette to play it as an action (it opens the ACT flow with the vignette as your intent, then 🧭 Back to the journey. It starts as a Quick roll.) Tap ✓ on each one you overcome: one leg each. The whiteout went badly, so tap “Failed, but you move on”. Tap ⏳ + once as the whiteout costs time.",
+    do: "For each step, tap an idea or write what you meet (“a frozen ford”, “the charcoal-burners’ camp”, “a whiteout”) and tap Meet this. 🎲 Try to get past it starts a roll, then brings you back here. Tap ✓ It went well for the first two and ✕ It went badly for the whiteout. Under ⏳ tap + once, because the whiteout costs time.",
     why: "A Journey has 1–6 steps, one vignette each. Some must be overcome; others are over even if you fail (Vol. II p.108–109). Reaching the last leg logs “Arrived” in the Story.",
     story: "Three days through snow and smoke, and the Stag’s Hollow opens below." },
-    async () => { for (let i = 0; i < 2; i++) await tap(`[data-bot="jr-vig-done"][data-bot-i="${i}"]`); await tap('[data-bot="jr-vig-fail"]'); await tap("#jr_tp"); const j = await read1("journey");
+    async () => { for (const [v, b] of [["a frozen ford", "good"], ["the charcoal-burners’ camp", "good"], ["a whiteout", "bad"]]) { await fill("#jr_line", v); await tap("#jr_addv"); await tap("#jr_" + b); } await ev(() => { document.querySelector("[data-jf=time]").open = true; }); await tap("#jr_tp"); const j = await read1("journey");
       const arrived = (await readAll("story-entry", { kind: "milestone" })).some((e) => /Arrived/.test(e.text)); return [ok("3/3 legs", j.cur === "3"), ok("“Arrived” card in the Story", arrived)]; });
 
   /* ============================ PART 4 — Development ============================ */
@@ -368,7 +368,7 @@ async function main() {
     do: "Gerrin finds the stag — a Quest milestone for Devoted to Family. Mark Milestone to 3: the theme evolves. Rename it “Keeper of Father’s Hunt”, then ✨ Evolve.",
     why: "After the third Milestone the theme evolves (tags and Special Improvements carry over) and you mark Promise once.", ref: "Core Book · Evolving a Theme (p.190)",
     story: "The white stag stands in the Hollow, unafraid — just as his father described." },
-    async () => { const th = await themeR("Devoted to Family"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="milestone"][data-bot-i="3"]`); await fill("#dv_title", "Keeper of Father’s Hunt"); await page.selectOption("#dv_type", "Duty"); await tap("#dv_evolve");
+    async () => { const th = await themeR("Devoted to Family"); const h0 = await heroR(); await tap(`[data-bot="theme-pip"][data-bot-th="${th.id}"][data-bot-tk="milestone"][data-bot-i="3"]`); await fill("#dv_title", "Keeper of Father’s Hunt"); await ev(() => { document.getElementById("dv_self").open = true; }); await page.selectOption("#dv_type", "Duty"); await tap("#dv_evolve");
       const h1 = await heroR(); return [ok("Promise +1", +h1.promise === +h0.promise + 1, `${h0.promise} → ${h1.promise}`)]; });
   await step({ title: "Abandon: the theme is replaced", hl: "#devBody",
     do: "Gerrin lowers his bow and lets the stag go — betraying Spirited Youth’s Quest. Mark Abandon to 3. Its extra parts are listed; name the new theme “Quiet Wisdom”, write its weakness and Quest, ♻ Replace.",

@@ -617,7 +617,7 @@
       "id": "evolve-trade",
       "source": "Core Book Vol. I — p.190",
       "summary": "Evolving needs a new type or Might; extra parts may be traded for improvements.",
-      "marker": "An evolved theme needs a new type or a new Might",
+      "marker": "First choose how it changes",
       "status": "implemented"
     },
     {
@@ -701,7 +701,7 @@
       "id": "journey-failed-vignette",
       "source": "Core Book Vol. II — p.109",
       "summary": "A Vignette can be finished even when it failed.",
-      "marker": "Failed, but you move on",
+      "marker": "It went badly, but go on",
       "status": "implemented"
     },
     {

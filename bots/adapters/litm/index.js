@@ -81,7 +81,7 @@ module.exports = {
     "pb-lim-hard": { css: "select[data-pblim=hard]" }, "pb-lim-med": { css: "select[data-pblim=med]" }, "pb-lim-easy": { css: "select[data-pblim=easy]" },
     "pb-name": { css: "#pb_name" }, "pb-sts": { css: "#pb_sts" },
     // Journey
-    "open-journey": { css: "#panel-track button[onclick='openJourney()']" }, "jr-dest": { css: "#jr_dest" }, "jr-max": { css: "#jr_max" }, "jr-add": { css: "#jr_addv" },
+    "open-journey": { css: "#panel-track button[onclick='openJourney()']" }, "jr-dest": { css: "#jr_dest" }, "jr-far3": { css: "[data-jm='3']" }, "jr-go": { css: "#jr_start" }, "jr-text": { css: "#jr_line" },
     // Development & Moment of Fulfillment
     "dv-evolve": { css: "#dv_evolve" }, "dv-title": { css: "#dv_title" }, "dv-type": { css: "#dv_type" }, "dv-replace": { css: "#dv_replace" }, "dv-ntitle": { css: "#dv_ntitle" }, "dv-nweak": { css: "#dv_nweak" }, "dv-nquest": { css: "#dv_nquest" },
     "dv-addpt": { css: "#dv_addpt" }, "dv-pt": { css: "#dv_pt" }, "dv-addwk": { css: "#dv_addwk" }, "dv-wk": { css: "#dv_wk" },
