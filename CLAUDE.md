@@ -20,7 +20,7 @@ rule-correct **2d6 + Power** dice roller.
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### ⚖️ Rules check
-> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, all fixed in v97). Vol. II's Narrator rules: N1–N10, waiting for the owner.
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, all fixed in v97). Vol. II's Narrator rules: N1–N15, waiting for the owner.
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same

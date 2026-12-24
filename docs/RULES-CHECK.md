@@ -53,6 +53,7 @@ Waiting for the owner's go-ahead (tick when done).
 
 **Different from the book**
 - [ ] **N1 Journey length** (p. 109) — a Journey has 1–6 steps. The app allows up to 10 legs.
+- [ ] **N11 Failed Vignettes** (p. 109) — some Vignettes count as completed even if you fail; others block the way. The app only says that clearing one advances a leg.
 
 **In the book, missing from the app** (most useful solo first)
 - [ ] **N2 Threats** (pp. 28, 34, 241) — a Threat you don't deal with brings its Consequence even when your action succeeds. The app has only a free-text threats box, and after a 10+ it moves on.
@@ -64,6 +65,10 @@ Waiting for the owner's go-ahead (tick when done).
 - [ ] **N8 Secret Grace** (p. 78) — a status per Hero, added to a Sacrifice roll and then reset. The Sacrifice screen only has a modifier.
 - [ ] **N9 Statuses that grow by themselves** (p. 105) — drowning, poisoned, on fire: they rise if nobody acts.
 - [ ] **N10 Optional difficulty rules** (p. 41) — at most 3 power tags per roll; lower Hero Limits by default.
+- [ ] **N12 A tracked Challenge's tags and Might** (p. 107) — they should count for or against your rolls. *Track this Challenge* adds only its Limits and statuses.
+- [ ] **N13 Expiring between scenes** (p. 21) — short-lived tags and statuses end when a scene is set again. The app offers this only at Camp.
+- [ ] **N14 Attack of Opportunity** (p. 36) — a Challenge can strike when your action gives it an opening, with or without a Threat first. Not mentioned.
+- [ ] **N15 Making a Way of Magic** (pp. 82–96) — optional rules such as a price after every spell, or a mana or favour status. Can be tracked by hand; nothing automatic.
 
 **Match:** game loop · Simple outcome needs no roll · Effects and costs · Mighty Consequences (3 tiers / 1 tag, 6 / 3) · Challenge profiles, ratings, roles, Special Features · immune Limits · progress Limits ·
 Limits you invent · Journey steps by d6, one Vignette per step · General Dangers · Profile Builder · reactions only lessen Effects.
