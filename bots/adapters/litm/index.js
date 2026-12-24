@@ -41,6 +41,7 @@ module.exports = {
   // Rulebook checks (npx play-bots rules): dice hook, dice odds, worked examples and edges, random heroes, planted data changes.
   rulebook: require("./rulebook"),
   // UI checks (npx play-bots ui): every main screen, opened through the screen; pictures approved by a person.
+  understand: require("./understand"),
   ui: require("./ui"),
   // Planted bugs (npx play-bots mutate): each must be caught by the referee. File = what the bots load.
   mutants: [

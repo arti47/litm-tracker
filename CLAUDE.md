@@ -1582,6 +1582,8 @@ Owner: the other bots check that the app works; this one checks that a person kn
 - **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
 - Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.
 
+**Since 2026-12-24 the engine is in play-bots 1.8.0** (`npm run bots:understand`, adapter block `bots/adapters/litm/understand.js`, agents `comprehension-beginner` / `comprehension-marker`); `bots/comprehend/scenes.js` stays the list of screens. When npm keeps an old play-bots after `init --update`: `npm install --save-dev github:arti47/play-bots#vX.Y.Z`.
+
 ## Walkthrough generator (`npm run walkthrough`) — `bots/walkthrough/`
 A scripted bot plays one **full solo game with Gerrin the Deerstalker** and records it as a step-by-step web page for
 newcomers (published as a claude.ai Artifact). `run.js` (Playwright via `play-bots/core/env`) drives the real UI —
