@@ -3714,6 +3714,23 @@ function renderOracle(){
   if(lr && rb && !rb.innerHTML) rb.innerHTML='<div class="outcome '+(lr.cls||'win')+'" style="margin-top:10px">'+lr.html+'</div>';
   renderOracleLog();
 }
+// ---------- Premade Profile (Vol. II pp.248–249; Hearts of Ravensdale p.418) ----------
+function drawVig(O,ci){   // one Vignette; category 6 = pick from a randomly selected Journey
+  const c=ci===undefined?d6()-1:ci; if(c<5){ const cat=O.vignettes[c]; return cat.cat+': '+cat.items[d6()-1]; }
+  const J=litmJourneys().filter(j=>/Landscape|Occasion/.test(j.kind)&&(j.vignettes||[]).length); if(!J.length) return 'Pick from a randomly selected Journey';
+  const j=J[Math.floor(Math.random()*J.length)]; return j.name+' (Journey): '+j.vignettes[Math.floor(Math.random()*j.vignettes.length)].name; }
+function premadeTables(O){
+  const T=[{name:'Core Book',areas:O.premade.map((a,i)=>Object.assign({name:O.premadeAreas[i]},a)),group:r=>{ const g=d66g12(r); return g>10?-1:g; }}];
+  let c=null; try{ c=(LITM_DATA.supLore.find(x=>x.src==='Hearts of Ravensdale')||{chapters:[]}).chapters.find(x=>/^Premade Profile Oracle/.test(x.title)); }catch(e){}
+  if(!c) return T;   // the Dales table is read from the owner's private book file
+  const list=t=>[...t.matchAll(/\((\d(?:-\d)?)\)\s*(.+?)(?=\s*\(\d(?:-\d)?\)\s|$)/g)].map(m=>({r:m[1],name:m[2].replace(/\s*\(pXX\)/g,'').replace(/\(CBII (\d+)\)/g,'(Core Book p$1)').trim()}));
+  const P=c.items.filter(i=>i.p).map(i=>i.p), A=[]; let rolled=0;
+  for(let i=0;i+2<P.length;i++){ const m=/^(\d\d-\d\d|–)\s*([A-Z][^(]+?)\s*\(1/.exec(P[i]); if(!m) continue; A.push({name:m[2],creatures:list(P[i].slice(P[i].indexOf('(1'))),persons:list(P[i+1]),places:list(P[i+2])}); if(m[1]!=='–') rolled++; }
+  if(A.length===9 && A.every(a=>a.creatures.length&&a.persons.length&&a.places.length)) T.push({name:'The Dales',areas:A,group:r=>{ const g=d66g9(r); return g<rolled?g:-1; }});   // Aldenweald and the Craggen Highlands are picked, not rolled
+  return T; }
+function premadeLinks(nm){   // open the rolled Challenge's full profile
+  const nz=x=>x.toLowerCase().replace(/\s*\(.*$/,'').replace(/^the /,'').replace(/&/g,'and').replace(/[^a-z]/g,''), C=litmChallenges();
+  return nm.split(/ or (?=[A-Z])/).map(x=>{ const k=nz(x), i=[a=>a===k,a=>a.slice(0,8)===k.slice(0,8)&&k.length>7,a=>a.slice(-7)===k.slice(-7)&&k.length>6].reduce((f,t)=>f>=0?f:C.findIndex(c=>t(nz(c.name))),-1); return i<0?'':'<button class="btn sm ghost" style="margin:4px 4px 0 0" onclick="_or.ch='+i+';oracleSel=\'ready\';renderOracle()">Open '+esc(C[i].name)+'</button>'; }).join(''); }
 function drawOracle(O){
   const b=$('orBody'); if(!b) return; const res='<div id="orResult" class="or-result"></div>'; let h='';
   if(oracleSel==='question'){
@@ -3751,24 +3768,31 @@ function drawOracle(O){
     $('or_call').onclick=()=>{ O.conflictCols.forEach(([key])=>_or.conflict[key]=rollCol(key)); draw();
       oracleAdd('Conflict · Scene', O.conflictCols.map(([key,label])=>label+': '+_or.conflict[key].text).join(' | ')); };
   } else if(oracleSel==='premade'){
-    h='<button class="btn sm" id="or_area">🎲 Random area</button> <span id="or_areaName" class="hint"></span>'
+    const T=premadeTables(O), t=T[_or.pt]||(_or.pt=0,T[0]), at=(_or.areas||[]).filter(i=>i<t.areas.length), AS=at.length?at:[0];
+    h=(T.length>1?'<div class="seg" style="margin-bottom:8px">'+T.map((x,i)=>'<button data-pt="'+i+'"'+(x===t?' class="on"':'')+'>'+esc(x.name)+'</button>').join('')+'</div>':'')
+      +'<div class="row" style="align-items:flex-end;gap:8px"><label class="fld" style="flex:1;margin:0"><span>Area</span><select id="or_areaSel" aria-label="Area">'+(AS.length>1?'<option value="" selected>'+esc(AS.map(i=>t.areas[i].name).join(' + '))+'</option>':'')+t.areas.map((a,i)=>'<option value="'+i+'"'+(AS.length===1&&AS[0]===i?' selected':'')+'>'+esc(a.name)+'</option>').join('')+'</select></label><button class="btn sm" id="or_area">🎲 Random area</button></div>'
+      +(_or.twice?'<p class="plain" style="margin:6px 0 0">Roll again twice — this scene mixes <b>'+AS.map(i=>esc(t.areas[i].name)).join('</b> and <b>')+'</b>.</p>':'')
       +'<div class="ag-fx" style="margin:10px 0"><button class="btn sm" id="or_cre">Creatures</button><button class="btn sm" id="or_per">People</button><button class="btn sm" id="or_pla">Places &amp; Events</button></div>'
       +'<button class="btn sm ghost" id="or_vig">🎲 Vignette</button>'+res; b.innerHTML=h;
-    if(_or.area==null) _or.area=0;
-    $('or_areaName').textContent='— '+O.premadeAreas[_or.area];
-    $('or_area').onclick=()=>{ let r,g,n=0; do{ r=d66(); g=d66g12(r); }while(g>=11 && ++n<24); if(g>=11) g=10; _or.area=g; $('or_areaName').textContent='— '+O.premadeAreas[g]; };
-    const pick=(k,label)=>{ const list=O.premade[_or.area][k], roll=d6(), e=list.find(x=>inR(x.r,roll))||list[0];
-      setRes('<b>'+esc(O.premadeAreas[_or.area])+'</b><div class="sub">'+label+' (d6 '+roll+'): '+esc(e.name)+'</div>'); oracleAdd('Premade · '+label, O.premadeAreas[_or.area]+' — '+e.name); };
+    b.querySelectorAll('[data-pt]').forEach(x=>x.onclick=()=>{ _or.pt=+x.dataset.pt; _or.areas=[0]; _or.twice=false; drawOracle(O); });
+    $('or_areaSel').onchange=e=>{ if(e.target.value==='') return; _or.areas=[+e.target.value]; _or.twice=false; if(_or.res) delete _or.res.premade; drawOracle(O); };
+    $('or_area').onclick=()=>{ const one=()=>{ const g=t.group(d66()); return g<0?null:g; }, a=one(); _or.twice=a===null;   // 64–66: roll again twice (p.249)
+      if(a!==null) _or.areas=[a]; else { const L=[]; for(let n=0;L.length<2&&n<60;n++){ const g=one(); if(g!==null) L.push(g); } _or.areas=L.length?L:[0]; }
+      if(_or.res) delete _or.res.premade; drawOracle(O); };
+    const pick=(k,label)=>{ if(k==='places' && _or.twice){ const n=d6(), V=Array.from({length:n},()=>drawVig(O));   // "Roll d6. Make a Journey out of that many Vignettes."
+        setRes('<b>A Journey of '+n+' Vignette'+(n>1?'s':'')+'</b>'+V.map(v=>'<div class="sub">'+esc(v)+'</div>').join('')); oracleAdd('Premade · Journey', V.join(' | ')); return; }
+      const out=AS.map(i=>{ const a=t.areas[i], roll=d6(), e=a[k].find(x=>inR(x.r,roll))||a[k][0], nm=/^Roll in Locks/.test(e.name)?drawVig(O,3):e.name; return {a:a.name,roll,nm}; });
+      setRes(out.map(o=>'<b>'+esc(o.a)+'</b><div class="sub">'+label+' (d6 '+o.roll+'): '+esc(o.nm)+'</div>'+premadeLinks(o.nm)).join('')); oracleAdd('Premade · '+label, out.map(o=>o.a+' — '+o.nm).join(' | ')); };
     $('or_cre').onclick=()=>pick('creatures','Creature'); $('or_per').onclick=()=>pick('persons','Person'); $('or_pla').onclick=()=>pick('places','Place/Event');
-    $('or_vig').onclick=()=>{ const cat=O.vignettes[d6()-1], it=cat.items[Math.min(cat.items.length-1,d6()-1)]; setRes('<b>Vignette — '+esc(cat.cat)+'</b><div class="sub">'+esc(it)+'</div>'); oracleAdd('Vignette', cat.cat+': '+it); };
+    $('or_vig').onclick=()=>{ const v=drawVig(O); setRes('<b>Vignette</b><div class="sub">'+esc(v)+'</div>'); oracleAdd('Vignette', v); };
   } else if(oracleSel==='builder'){
     renderPB(O); return;
   } else if(oracleSel==='action'){
     const roles=Object.keys(O.challengeAction);
     h='<label class="fld"><span>Challenge Role</span><select id="or_role">'+roles.map(r=>'<option'+(_or.role===r?' selected':'')+'>'+r+'</option>').join('')+'</select></label><button class="btn sm" id="or_ca">🎲 Roll an action (d6)</button>'+res; b.innerHTML=h;
     $('or_role').onchange=e=>_or.role=e.target.value;
-    $('or_ca').onclick=()=>{ const list=O.challengeAction[_or.role]; let r=d6(); if(r>list.length) r=1+Math.floor(Math.random()*list.length); const line=list[r-1]; _orLastApply=line;
-      setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b><div class="sub">'+esc(line)+'</div>'+oracleActsHTML(line), 'mixed'); oracleAdd('Challenge Action · '+_or.role, line); };
+    $('or_ca').onclick=()=>{ const list=O.challengeAction[_or.role], r=d6(), line=list[r-1], m=/^([A-Z ]+) — (.+)$/.exec(line), th=m&&((O.challengeThreats||{})[_or.role]||{})[m[1]]; _orLastApply=line;
+      setRes('<b>'+esc(_or.role)+' (d6 '+r+')</b>'+(th?'<div class="sub"><b>Threat — '+esc(m[1].charAt(0)+m[1].slice(1).toLowerCase())+':</b> '+esc(th)+'</div>':'')+'<div class="sub">'+(th?'<b>If nobody stops it:</b> '+esc(m[2]):esc(line))+'</div>'+oracleActsHTML(line), 'mixed'); oracleAdd('Challenge Action · '+_or.role, line, th?{threat:th}:null); };
   } else if(oracleSel==='conseq'){
     b.innerHTML='<button class="btn sm" id="or_cq">🎲 Roll a Consequence (d66 + d6)</button>'+res;
     $('or_cq').onclick=()=>{
@@ -5389,6 +5413,7 @@ function entryHTML(e){
     return '<article '+botE(e)+' class="se se-oracle">'+del+'<div class="se-k">🔮 '+esc(e.okind||'Oracle')+'</div>'
       +(e.seal!=null?'<div class="yn-seal yn-'+e.seal+' se-seal">'+esc(e.sealText||'')+'</div>'+(e.seal<=1?'<p class="plain">A No closes that door, not the story — ask about another way in, or Act to change things.</p>':''):'')
       +(parts.length>1?'<ul class="orl-parts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="se-res">'+esc(e.result)+'</div>')
+      +(e.threat?'<div class="sub"><b>Threat:</b> '+esc(e.threat)+'</div>':'')
       +(/^(Consequence|Challenge Action)/.test(e.okind||'')?parts.map(x=>x.replace(/^[^—]*—\s*/,'').trim()).filter(Boolean).map(x=>oracleActsHTML(x)).join(''):'')
       +prose('se-note','What does it mean?')+'</article>';
   }

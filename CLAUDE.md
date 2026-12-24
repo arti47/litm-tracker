@@ -20,7 +20,7 @@ rule-correct **2d6 + Power** dice roller.
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
 > ### ⚖️ Rules check
-> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, waiting for the owner).
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (2026-12-24: all mismatches fixed in v94–v95 and the 8 missing rules added in v95). The Oracle tables vs Vol. II pp. 242–255 are in the same file (O1–O7, all fixed in v97).
 
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
@@ -67,7 +67,7 @@ As of last verification:
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v96` (bump on every deploy)
+- **`sw.js` `CACHE_VERSION`**: `litm-v97` (bump on every deploy)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (8)**:
@@ -1038,6 +1038,13 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Oracle check fixes (2026-12-24, v97) ✅ — tables corrected to Core Book Vol. II pp.248–254 (owner: "Fix all")
+- **Challenge Action**: Aggressor and Countdown have their own six results; every Role except Obstacle and Mystery (none in the book) shows its **Threat** line (`oracle.challengeThreats`, story entry `threat`).
+  **Consequences**: Loss of Advantage results 1–6 as printed. **Blighted Badlands** places in the right order.
+- **Premade Profile**: pick or roll an area; **64–66 rolls two areas** (`_or.areas`, `_or.twice`) and Places give a *Journey of d6 Vignettes*; vignette 6 draws from a random Journey (`drawVig`); *Roll in Locks & Traps* is
+  rolled; **Open <Challenge>** jumps to its profile (`premadeLinks`).
+- **The Dales table** (Hearts of Ravensdale p.418) appears as a second tab when the private book file is loaded: `premadeTables` reads it from the Lore chapter, so no book text is in the repo. Aldenweald and Craggen Highlands are picked, not rolled.
+
 ### Lore page rebuilt (2026-12-24, v96) ✅ (layout only — no text removed)
 Owner: "so cluttered and such a long scroll" (78 boxes, 8 screens). Now **front page → book → chapter** (`_lore {v,src,title,find}`, `loreRender`):
 - **Front page** (`loreHomeDraw`, ~1 screen): search · *Continue reading* (`litm-lore`) · **Quick rules** · one tile per book (`LORE_BOOKS` order + icon) · Guides (Action Grimoire, Tutorial, Run a game, Play with me).
@@ -1266,7 +1273,7 @@ They are deterministic — **do not** wrap them in a retry loop.
   implements documented rules features. Fails if any `implemented`/`partial`/`unknown` entry's
   **marker** (a code substring that would vanish if the feature were removed) is missing from
   `character-tracker.html`, if an entry lacks `source`/`marker`, or if a non-`implemented` entry lacks a
-  `note`. Prints per-status counts. **93 entries** (86 implemented / 2 partial / 4 deliberately-omitted
+  `note`. Prints per-status counts. **96 entries** (89 implemented / 2 partial / 4 deliberately-omitted
   / 1 unknown).
   - ⚠️ **`docs/coverage.json` is SEEDED from this CLAUDE.md, NOT verified against the Core Rulebook**
     (the rulebook text isn't in this repo). So `_meta.omissionDetectionActive=false`: a genuine rulebook

@@ -598,7 +598,9 @@
       "ATTACK — Strike defensively (give a weak harmful status, and gain parry-1 or guarded-1)",
       "ATTACK — Strike with force (give a harmful status such as wounded)",
       "ATTACK — Lash out with a violent strike (give a strong harmful status, but gain exposed-1)",
-      "MANEUVER — Put in a compromised position (a positional status such as prone) or block movement (Blocked)"
+      "MANEUVER — Put in a compromised position (a positional status such as prone) or block movement (Blocked)",
+      "MANEUVER — Disarm or lower defenses (scratch a tag or reduce a positive status) or strike with fear or confusion (intimidated or confused)",
+      "RALLY — Reinforcements arrive (New Challenge or increase Might)"
     ],
     "Charge": [
       "FOLLOW — Make too much noise or distract (Exposure, remove hidden, or distracted)",
@@ -610,10 +612,8 @@
     ],
     "Countdown": [
       "GET WORSE — Advance (gain progress-1)",
-      "GET WORSE — Disarm/lower defenses (scratch a tag or reduce a positive status) or strike with fear (intimidated or confused)",
       "GET WORSE — Advance aggressively, harming opposition (gain progress-1 and give a harmful status)",
       "GET WORSE — Worsen in an obvious, terrifying way (gain progress-1 and give worried or scared)",
-      "RALLY — Reinforcements arrive (New Challenge or increase Might)",
       "BREAK OUT — Shatter through a hindrance (scratch tags or remove hindering statuses)",
       "DEFEND — Summon a new defender (New Challenge or increase Might of defenders)",
       "DEFEND — A defender of the process attacks (roll on Aggressor or Influence)"
@@ -621,7 +621,7 @@
     "Influence": [
       "ENTICE — Make an impression (gain friendly or give curious)",
       "ENTICE — Discern or reveal a secret/weakness (Exposure and gain a tag for it)",
-      "ENTICE — Attract, offering something desired (give interested or beguiled, or gain a desirable tag)",
+      "ENTICE — Attract, offering something desired (give a compelling status such as interested or beguiled, or gain a desirable tag)",
       "CONVINCE — Disarm resistance or sow self-doubt (scratch a tag or reduce a positive status)",
       "CONVINCE — Strongly influence (give a compelling status such as convinced or tempted)",
       "CONVINCE — Make a deal or press to choose (give indebted and a desired tag, or Force the Hero to Choose)"
@@ -767,12 +767,12 @@
       "title": "LOSS OF ADVANTAGE",
       "desc": "The Hero lost an advantage they had or worked for. (Remove/reduce a beneficial status or scratch beneficial tags)",
       "specific": [
+        "Scratch Hero tool or weapon",
         "Reduce a Hero positive status",
         "Lose favorable position",
         "Block best path to goal (Blocked)",
         "Reduce an opponent's negative status",
-        "Scratch a positive scene tag",
-        "Roll again twice"
+        "Scratch a positive scene tag"
       ]
     },
     {
@@ -1309,11 +1309,11 @@
       "places": [
         {
           "r": "1-2",
-          "name": "Morose Mire — Journey (p150)"
+          "name": "Desolate Wasteland — Journey (p186)"
         },
         {
           "r": "3-4",
-          "name": "Desolate Wasteland — Journey (p186)"
+          "name": "Morose Mire — Journey (p150)"
         },
         {
           "r": "5-6",
@@ -1449,5 +1449,46 @@
         "t": "Pick the Challenge's Role and use the Challenge Action Oracle for its Threats & Consequences. Main Consequence: a status of tier = CR (or half-CR in tags, rounded up). Others: tier = half-CR rounded up (or one tag for CR 1–4, two for CR 5)."
       }
     ]
+  },
+  "challengeThreats": {
+    "Aggressor": {
+      "ATTACK": "Rush or clash with obvious violent intent",
+      "MANEUVER": "Harry, harass, or threaten",
+      "RALLY": "Call or signal for reinforcements"
+    },
+    "Charge": {
+      "FOLLOW": "Try to match the Hero's steps, inadequately",
+      "BLUNDER": "Move toward danger in a panicked or oblivious state",
+      "BE HURT": "Come under attack or immediate danger"
+    },
+    "Countdown": {
+      "GET WORSE": "Continue to progress",
+      "BREAK OUT": "Begin to undermine restraints or limitations on its progress",
+      "DEFEND": "Signal or call upon defenders to ensure its progress"
+    },
+    "Influence": {
+      "ENTICE": "Beckon someone to engage in conversation",
+      "CONVINCE": "Speak in a compelling way"
+    },
+    "Pursuer": {
+      "GIVE CHASE": "Move with haste towards the quarry",
+      "HINDER": "Prepare an attack or a trick that would slow its quarry down"
+    },
+    "Quarry": {
+      "FLEE": "Escape its pursuers with great speed or cunning",
+      "HINDER": "Maneuver or devise a way to put obstacles in the way of its pursuer"
+    },
+    "Support": {
+      "AID": "Rush to the help of their allies"
+    },
+    "Sapper": {
+      "MEASURE": "Study the Hero and their actions, seeking a weak point",
+      "WEAKEN": "Make a move against a Hero's very strength or capabilities"
+    },
+    "Watcher": {
+      "PATROL": "Look out for anything suspicious",
+      "CLOSE IN": "Approach steadily, narrowing down the options",
+      "STUDY": "Work to figure out what is going on"
+    }
   }
 }

@@ -676,6 +676,27 @@
       "summary": "The title counts as one of a theme's three power tags when counting extras.",
       "marker": "keep=3-((th.title||'').trim()?1:0)",
       "status": "implemented"
+    },
+    {
+      "id": "oracle-threats",
+      "source": "Core Book Vol. II — pp.251–253",
+      "summary": "Challenge Action: six results per Role, each with its Threat line.",
+      "marker": "challengeThreats",
+      "status": "implemented"
+    },
+    {
+      "id": "oracle-premade-twice",
+      "source": "Core Book Vol. II — p.249",
+      "summary": "Premade Profile 64–66: roll the area twice; places become a Journey of d6 Vignettes.",
+      "marker": "_or.twice",
+      "status": "implemented"
+    },
+    {
+      "id": "oracle-vignette-journey",
+      "source": "Core Book Vol. II — p.248",
+      "summary": "Vignette 6 picks from a random Journey.",
+      "marker": "function drawVig",
+      "status": "implemented"
     }
   ]
 }

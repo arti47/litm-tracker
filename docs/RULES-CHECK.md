@@ -35,13 +35,13 @@ relationship examples and the Might examples.
 
 # Oracle check — app vs Core Book Vol. II pp. 242–255
 
-Done 2026-12-24, every row; O1–O4 confirmed on the page pictures. Waiting for the owner's go-ahead (tick when fixed).
-- [ ] **O1 Challenge Action, Aggressor and Countdown** (p. 251) — two Aggressor results (5 Disarm or strike with fear, 6 Reinforcements arrive) sit in the Countdown list. Aggressor has only 4 results; Countdown has 8, so a d6 never reaches its own two DEFEND results.
-- [ ] **O2 Consequences, Loss of Advantage** (p. 254) — result 1 (Scratch Hero tool or weapon) is missing, the others are one number too low, and 6 says "Roll again twice" instead of Scratch positive scene tag.
-- [ ] **O3 Premade Profile, Blighted Badlands places** (p. 249) — 1–2 and 3–4 are swapped (book: Desolate Wasteland, then Morose Mire).
-- [ ] **O4 Premade Profile, 64–66** (p. 249) — book: roll the area twice; for places, a Journey of d6 Vignettes. The app quietly rerolls once.
-- [ ] **O5 Challenge Action, Threats** (pp. 251–253) — the table also gives a Threat line to warn the Hero; the app shows only its one-word name (ATTACK, FOLLOW…).
-- [ ] **O6 Vignette 6** (p. 248) — "pick from a randomly selected Journey": the app shows the sentence and doesn't pick one.
-- [ ] **O7 Dales version** (Hearts of Ravensdale p. 418) — that book has its own Premade Profile table; the app has it only as Lore text.
+Done 2026-12-24, every row; O1–O4 confirmed on the page pictures. All fixed or added in v97; the lines describe the app before.
+- [x] **O1 Challenge Action, Aggressor and Countdown** (p. 251) — two Aggressor results (5 Disarm or strike with fear, 6 Reinforcements arrive) sit in the Countdown list. Aggressor has only 4 results; Countdown has 8, so a d6 never reaches its own two DEFEND results.
+- [x] **O2 Consequences, Loss of Advantage** (p. 254) — result 1 (Scratch Hero tool or weapon) is missing, the others are one number too low, and 6 says "Roll again twice" instead of Scratch positive scene tag.
+- [x] **O3 Premade Profile, Blighted Badlands places** (p. 249) — 1–2 and 3–4 are swapped (book: Desolate Wasteland, then Morose Mire).
+- [x] **O4 Premade Profile, 64–66** (p. 249) — book: roll the area twice; for places, a Journey of d6 Vignettes. The app quietly rerolls once.
+- [x] **O5 Challenge Action, Threats** (pp. 251–253) — the table also gives a Threat line to warn the Hero; the app shows only its one-word name (ATTACK, FOLLOW…).
+- [x] **O6 Vignette 6** (p. 248) — "pick from a randomly selected Journey": the app shows the sentence and doesn't pick one.
+- [x] **O7 Dales version** (Hearts of Ravensdale p. 418) — that book has its own Premade Profile table; the app has it only as Lore text.
 
 **Match:** Yes/No bands · Interpretive (36 rows × 6 columns) · Conflict (7 columns) · the other 9 Challenge Action roles · the other 8 Consequence rows · Revelations (3 Acts) · the other Premade Profile rows · Vignettes 1–5 · Profile Builder steps. Some lines are shortened, with the same meaning.
