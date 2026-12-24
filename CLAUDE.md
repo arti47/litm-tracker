@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7061 lines / ~1925 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7077 lines / ~1928 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v108` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v109` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,11 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### "Add something you already know?" (2026-12-24, v109) ✅ (no rule changes) — from the owner's coached game
+Owner: "How to know what to write?", then "I can't see those text and I have forgotten... need reminder to know what extra to write here" (the sheet covers the Story). *What goes wrong?* and *What does it mean?* now list the three newest facts (`storyClues`: details found, items still in the backpack,
+Oracle readings, earlier Consequences), each as a finished sentence to add with one tap ("It comes from near the river."), with where it came from; tap again to take it out; picking another idea keeps it (`cluesHTML`/`cluesWire`/`cluesKeep`). *What do you do?* shows them as a plain reminder.
+**Lesson:** a sheet that asks for words must show what to remember; never expect the player to recall a covered screen.
 
 ### Guided Consequences, with "Choose again" (2026-12-24, v108) ✅ (no rule changes) — from the owner's coached game
 A rolled Consequence read "A NEW DANGER … Scratch ally tag(s)" with only *Write it*. Now a plain line and **✨ Choose what happens** (`NS_DRAW.cq`, `CQ`: nine kinds × six specifics from Vol. II p. 254, sentences ours): three finished ideas, *Show me three more*, one editable line, **This happens**.

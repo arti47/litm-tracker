@@ -1691,6 +1691,8 @@ body:has(.wz-ov.show) :is(#composer, #nav, #rollFab, #rollDock, #coachDot, #actB
 #panel-roll:has(#spendBox [data-bot=spend-done]) #outcomeBox [data-bot=back-to-story] { display: none; }   /* one way back: the Spend panel's */
 .se-mech b small { font-size: .72em; font-weight: 600; opacity: .8; }
 @media (min-width: 900px) { .act-how .ph-only { display: none; } }
+#cq_line, #mean_line, #do_line, #sp_line { field-sizing: content; min-height: 62px; } .stk-q { margin-bottom: 14px; }
+.clue-cards .stk-card { padding: 9px 13px; border-style: dashed; } .clue-cards .stk-card b { font-weight: 600; font-size: 14px; }
 details.cq-own { margin-top: 10px; text-align: left; color: var(--ink); } .se-oracle .se-res .sub { font-weight: 400; margin-top: 2px; }
 /* after the roll on phones: "Back to the story" waits in thumb reach */
 @media (max-width: 899px) and (min-height: 501px) {
@@ -5864,15 +5866,30 @@ function meanDeal(){ const e=storyFind(ns.id)||{}, k=e.seal!=null?e.seal:'x', O=
   const one=x=>x.toLowerCase().split(/,| or | and\/or /)[0].trim(), many=x=>/^(birds|mud|someone|intelligent)/i.test(x)||/(gloves|boots|socks|tongs|dice|beads)$/i.test(x), art=x=>many(x)?x:(/^[aeiou]/i.test(x)?'an ':'a ')+x, up=x=>x[0].toUpperCase()+x.slice(1);
   const T=[up(art(c.being.toLowerCase()))+(/^birds/i.test(c.being)?' are':' is')+' behind it.','The answer is near the '+one(c.terrain)+'.','There is one clue: '+art(one(c.item))+'.','Someone '+c.attitude.toLowerCase()+' is hiding the truth.'].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   let P=MEAN[k].filter(x=>!_mean.seen[x]); if(!P.length){ _mean.seen={}; P=MEAN[k]; } const p=P[Math.floor(Math.random()*P.length)]; _mean.seen[p]=1;
-  _mean.cards=keepPick((_mean.cards||[]).find(x=>x===_mean.line),[p.replace('{n}',n),lead+T[0],lead+T[1]]); _mean.sym=O.interpretive[i]; _mean.r=r; }
+  _mean.cards=keepPick((_mean.cards||[]).find(x=>(_mean.line||'').startsWith(x)),[p.replace('{n}',n),lead+T[0],lead+T[1]]); _mean.sym=O.interpretive[i]; _mean.r=r; }
 NS_DRAW.mean=()=>{ const e=storyFind(ns.id)||{result:''}; if(!_mean||_mean.id!==ns.id){ _mean={id:ns.id,seen:{},line:''}; meanDeal(); } const m=_mean, q=String(e.result||'').split(' → ');
   return {t:'What does it mean?', h:'<p class="plain" style="margin-top:0">'+(e.seal!=null?(q.length>1?'You asked: <b>“'+esc(q[0])+'”</b><br>':'')+'The answer was <b>'+esc(e.sealText||'')+'</b>. ':'The Oracle said: <b>'+esc(String(e.result||'').slice(0,160))+'</b><br>')+'Why? You decide. <b>Tap the one you like best.</b></p>'
-    +'<div class="stk-cards">'+m.cards.map((x,i)=>'<button type="button" class="stk-card'+(m.line===x?' on':'')+'" aria-pressed="'+(m.line===x)+'" data-bot="mean-card" data-mc="'+i+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" data-bot="mean-more" id="mean_more">🎲 Show me three more</button>'
+    +'<div class="stk-cards">'+m.cards.map((x,i)=>'<button type="button" class="stk-card'+(m.line.startsWith(x)?' on':'')+'" aria-pressed="'+m.line.startsWith(x)+'" data-bot="mean-card" data-mc="'+i+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" data-bot="mean-more" id="mean_more">🎲 Show me three more</button>'
     +'<p class="plain" style="margin:12px 0 0">Or picture this: <b>'+esc(m.sym.symbol)+'</b>. '+esc(m.sym.text)+'</p>'
-    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="mean_line" data-bot="mean-line" rows="2" placeholder="Tap one above and it appears here">'+esc(m.line)+'</textarea></label><button class="btn wide" id="mean_use" data-bot="mean-use">Use this</button>',
-  wire:b=>{ const L=$('mean_line'); L.oninput=()=>{ m.line=L.value; }; $('mean_more').onclick=()=>{ meanDeal(); nsDraw(); };
-    b.querySelectorAll('[data-mc]').forEach(x=>x.onclick=()=>{ m.line=m.cards[+x.dataset.mc]; nsDraw(); $('mean_use').scrollIntoView({block:'nearest'}); });
+    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="mean_line" data-bot="mean-line" rows="2" placeholder="Tap one above and it appears here">'+esc(m.line)+'</textarea></label>'+cluesHTML(m.line,e.id)+'<button class="btn wide" id="mean_use" data-bot="mean-use">Use this</button>',
+  wire:b=>{ const L=$('mean_line'); L.oninput=()=>{ m.line=L.value; }; cluesWire(b,e.id,()=>m.line,v=>{ m.line=v; nsDraw(); }); $('mean_more').onclick=()=>{ meanDeal(); nsDraw(); };
+    b.querySelectorAll('[data-mc]').forEach(x=>x.onclick=()=>{ m.line=cluesKeep(m.line,m.cards[+x.dataset.mc],e.id); nsDraw(); $('mean_use').scrollIntoView({block:'nearest'}); });
     $('mean_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the ideas first'); return; } const x=storyFind(ns.id); if(x) x.text=((x.text||'').trim()?x.text.trim()+'\n':'')+v; _mean=null; save(); nsClose(); toast('Written in your story'); }; }}; };
+// ----- What you already know: the newest facts of the story, each with a finished sentence to add (ours) -----
+function storyClues(skip){ const out=[], seen={}, hero=spWho().toLowerCase(), low=x=>x.split(/\s/)[0].replace(/’s$|'s$/,'').toLowerCase()===hero?x:x[0].toLowerCase()+x.slice(1), cut=x=>String(x).replace(/\s+/g,' ').trim().replace(/[.!…]+$/,'');
+  const add=(what,add,src)=>{ const k=what.toLowerCase(); if(!what||what.length>110||seen[k]) return; seen[k]=1; out.push({what,add,src}); };
+  const L=S.story.chapters.flatMap(c=>c.scenes.flatMap(z=>z.entries)).slice().reverse();
+  for(const e of L){ if(out.length>=3) break; if(skip&&(e.id===skip||e.cq===skip)) continue; let m;
+    if(e.kind==='turn') (e.effects||[]).slice().reverse().forEach(x=>{ if(m=x.match(/^discovered: (.+?) \(−\d+\)$/)){ const t=cut(m[1]); add(t+'.','This may explain why '+low(t)+'.','You found this out'); }
+      else if((m=x.match(/^added (.+?)(?: \(single-use\))? \(−\d+\)$/)) && S.backpack.some(b=>b.text===m[1])){ add(m[1][0].toUpperCase()+m[1].slice(1),'It is linked to '+(/^(an?|the) /i.test(m[1])?m[1].replace(/^(an?|the) /i,'the '):'“'+m[1]+'”')+'.','In your backpack'); } });
+    else if(e.kind==='oracle' && e.seal!=null && (e.text||'').trim()){ const t=cut(e.text.split('\n').pop().replace(/^(Not at all|No|Partly|Yes, and more|Yes)[.,] /,'')), n=t.match(/^The answer is (near the .+)$/); if(t) add(t[0].toUpperCase()+t.slice(1)+'.',n?'It comes from '+n[1]+'.':'This may explain why '+low(t)+'.','The Oracle told you'); }
+    else if(e.kind==='conseq' && (e.text||'').trim()){ const t=cut(e.text.split('\n')[0]); add(t+'.','This may be because '+low(t)+'.','This went wrong earlier'); } }
+  return out; }
+function cluesHTML(line,skip,read){ const C=storyClues(skip); if(!C.length) return ''; if(read) return '<div class="ch-lb" style="margin-top:12px">What you know so far</div><ul class="stk-q" data-bot="clue-list">'+C.map(c=>'<li>'+esc(c.what)+'</li>').join('')+'</ul>';
+  return '<div class="ch-lb" style="margin-top:12px">Add something you already know? (you can skip this)</div><div class="stk-cards clue-cards">'+C.map((c,i)=>{ const on=line.includes(c.add); return '<button type="button" class="stk-card'+(on?' on':'')+'" aria-pressed="'+on+'" data-bot="clue-add" data-clue="'+i+'"><b>'+(on?'':'＋ ')+esc(c.add)+'</b><small>'+esc(c.src)+': '+esc(c.what)+'</small></button>'; }).join('')+'</div>'; }
+function cluesWire(b,skip,get,set){ const C=storyClues(skip); b.querySelectorAll('[data-clue]').forEach(x=>x.onclick=()=>{ const a=C[+x.dataset.clue].add, l=get().trim(); if(l.includes(a)) set(l.replace(a,'').replace(/\s{2,}/g,' ').trim()); else set((l?l+(/[.!?…]$/.test(l)?' ':'. '):'')+a); }); }
+// tapping another idea keeps the facts you added
+function cluesKeep(old,neu,skip){ return storyClues(skip).filter(c=>old.includes(c.add)&&!neu.includes(c.add)).reduce((l,c)=>l+(/[.!?…]$/.test(l)?' ':'. ')+c.add,neu); }
 // ----- What goes wrong? — finished Consequences to tap, for the kind the dice chose (Vol. II p. 254 table; the sentences are ours) -----
 // each idea: [sentence, effect]. st:x = a status on you · th = a new Threat · sc:x = a hindering scene tag · tool / power / good = you lose a tag · ease = a good status drops 1 · foe = a foe recovers 1 · time = time-passes +1 · '' = story only
 const CQ={
@@ -5921,9 +5938,9 @@ NS_DRAW.cq=()=>{ const e=storyFind(ns.id)||{result:''}, P=cqParts(e), i=Math.max
     +'<div class="stk-cards">'+c.cards.map((x,j)=>'<button type="button" class="stk-card'+(c.sel===x?' on':'')+'" aria-pressed="'+(c.sel===x)+'" data-bot="cq-card" data-bot-k="'+x.k+'" data-cq="'+j+'"><b>'+esc(x.t)+'</b><small>'+esc(cqSmall(x,n))+'</small></button>').join('')+'</div>'
     +'<button class="btn ghost wide" data-bot="cq-more" id="cq_more">🎲 Show me three more</button>'
     +(c.sel&&c.sel.k==='st'?'<div class="ch-lb" style="margin-top:12px">How bad is it?</div><div class="seg">'+[1,2,3].map(t=>'<button type="button" data-ct="'+t+'" aria-pressed="'+(c.tier===t)+'"'+(c.tier===t?' class="on"':'')+'>'+t+' · '+CQ_TIERS[t]+'</button>').join('')+'</div>':'')
-    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label><button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>',
-  wire:b=>{ const L=$('cq_line'); L.oninput=()=>{ c.line=L.value; }; $('cq_more').onclick=()=>{ cqDeal(); nsDraw(); };
-    b.querySelectorAll('[data-cq]').forEach(x=>x.onclick=()=>{ c.sel=c.cards[+x.dataset.cq]; c.line=c.sel.t; nsDraw(); $('cq_use').scrollIntoView({block:'nearest'}); });
+    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label>'+cluesHTML(c.line,e.id)+'<button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>',
+  wire:b=>{ const L=$('cq_line'); L.oninput=()=>{ c.line=L.value; }; cluesWire(b,e.id,()=>c.line,v=>{ c.line=v; nsDraw(); }); $('cq_more').onclick=()=>{ cqDeal(); nsDraw(); };
+    b.querySelectorAll('[data-cq]').forEach(x=>x.onclick=()=>{ c.sel=c.cards[+x.dataset.cq]; c.line=cluesKeep(c.line,c.sel.t,e.id); nsDraw(); $('cq_use').scrollIntoView({block:'nearest'}); });
     b.querySelectorAll('[data-ct]').forEach(x=>x.onclick=()=>{ c.tier=+x.dataset.ct; nsDraw(); });
     $('cq_use').onclick=()=>{ const v=L.value.trim(); if(!v){ toast('Tap one of the ideas first'); return; }
       if(old) cqUndo(e,i); else if(hand) cqDrop(hand.id); _campConseq=false; cqApply(e,i,c.sel||{k:''},v,c.tier); _cq=null; save();
@@ -5976,8 +5993,8 @@ NS_DRAW.do=()=>{ const d=_do, n=esc((S.heroName||'').trim().split(/\s+/)[0]||'yo
     +(d.tab==='act'?'<div class="do-kinds" role="group" aria-label="Kind of action">'+Object.keys(DO_KINDS).map(k=>'<button type="button" data-dk="'+k+'" aria-pressed="'+(d.kind===k)+'"'+(d.kind===k?' class="on"':'')+'>'+k+'</button>').join('')+'</div>':'')
     +'<button class="btn ghost wide" data-bot="do-more" id="do_more">🎲 Show me three more</button>'
     +'<label class="fld" style="margin-top:14px"><span>'+(d.tab==='ask'?'Your yes/no question':d.tab==='conseq'?'In your story':'What '+n+' tries')+' (change the words if you like)</span><textarea id="do_line" data-bot="do-line" rows="2" placeholder="Tap one above and it appears here">'+esc(d.line)+'</textarea></label>'
-    +'<button class="btn wide" id="do_use" data-bot="do-use">'+{act:'⚔ Act on this',ask:'🔮 Ask this',conseq:'Write this'}[d.tab]+'</button>',
-  wire:b=>{ const L=$('do_line'); L.oninput=()=>{ d.line=L.value; }; $('do_more').onclick=()=>{ doDeal(); nsDraw(); };
+    +(d.tab==='conseq'?cluesHTML(d.line):cluesHTML('','',true))+'<button class="btn wide" id="do_use" data-bot="do-use">'+{act:'⚔ Act on this',ask:'🔮 Ask this',conseq:'Write this'}[d.tab]+'</button>',
+  wire:b=>{ const L=$('do_line'); L.oninput=()=>{ d.line=L.value; }; cluesWire(b,'',()=>d.line,v=>{ d.line=v; nsDraw(); }); $('do_more').onclick=()=>{ doDeal(); nsDraw(); };
     b.querySelectorAll('[data-dt]').forEach(x=>x.onclick=()=>{ if(d.tab===x.dataset.dt) return; d.tab=x.dataset.dt; d.kind=''; d.line=''; doDeal(); nsDraw(); });
     b.querySelectorAll('[data-dk]').forEach(x=>x.onclick=()=>{ d.kind=d.kind===x.dataset.dk?'':x.dataset.dk; doDeal(); nsDraw(); });
     b.querySelectorAll('[data-dc]').forEach(x=>x.onclick=()=>{ d.line=d.cards[+x.dataset.dc]; nsDraw(); $('do_use').scrollIntoView({block:'nearest'}); });
@@ -6327,7 +6344,7 @@ function startRollDock(){
 }
 
 // ================= PROBLEM REPORT + "Record my taps" (☰ → Settings). Nothing is ever sent anywhere. =================
-const APP_VERSION='v108';   // inject.py fills this from sw.js
+const APP_VERSION='v109';   // inject.py fills this from sw.js
 const LS_TAPS='litm-taps', TAPS_MAX=500;   // kept apart from the game save; [{t,k,x,id?,h}]
 let _taps=null;
 function tapsLoad(){ if(!_taps){ try{ _taps=JSON.parse(localStorage.getItem(LS_TAPS)||'null'); }catch(e){} if(!_taps||!Array.isArray(_taps.log)) _taps={on:false,log:[]}; } return _taps; }
