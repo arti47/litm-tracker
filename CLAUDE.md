@@ -19,6 +19,9 @@ rule-correct **2d6 + Power** dice roller.
 > **Never ask the owner to re-upload a listed page**: the full text is in their private Artifact **"Mist book archive"**. This repo is public — don't commit book text
 > to it without asking. PDF → text/Challenge tools: `_build/extract/`.
 
+> ### ⚖️ Rules check
+> App vs Core Book Vol. I, item by item with pages: **`docs/RULES-CHECK.md`** (8 mismatches, 8 missing rules found 2026-12-24; each needs the owner's OK before the app changes).
+
 > ### 📌 Standing rule: keep this file current
 > **Every time an update is made to the app, this `CLAUDE.md` MUST be updated in the same
 > change** — before the work is considered done. This includes new/changed features, the

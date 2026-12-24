@@ -1,0 +1,33 @@
+# Rules check — app vs Core Book Vol. I
+
+Done 2026-12-24: pp. 72–79 and 138–195 and the glossary (231–233), read against `_build/base.html`. **A** and **R** items were confirmed by running the app
+or reading the code. Nothing below has been changed yet: rule changes need the owner's go-ahead (tick when done).
+
+## A. The app does something the book says otherwise
+- [ ] **A1 Might in reactions** (p. 175) — Imperiled/Favored must not change a reaction's Power; the *Consequences* go up/down by 3 tiers or 1 tag (6 tiers / 3 tags when extreme). The app adds ±3/±6 to the reaction.
+- [ ] **A2 Ally help can burn** (p. 158) — a helping tag can't be burned. The app's help value cycles to 🔥 +3, on any number of allies. (Exception: in a group roll one Hero may burn one tag.)
+- [ ] **A3 Progress adds up** (pp. 155, 167–169) — progress is a status, so it stacks: 2 on top of 2 = 3. The app makes it 4. Limits run 1–6; the app allows 2–10.
+- [ ] **A4 Nascent theme** (p. 192) — it starts with a title tag, **a weakness tag and a Quest**, and its next **two** Improve marks each give a power tag at once. The app makes the title only (its text calls that the "only tag") and waits for 3 marks.
+- [ ] **A5 Reflect and Rest once each per camp** (p. 180) — the app lets you repeat them.
+- [ ] **A6 Fellowship improvement → Promise** (p. 187) — not allowed for the Fellowship theme. The app offers it.
+- [ ] **A7 Fellowship Special Improvements** (p. 141) — it has its own five. The app shows the Companion type's list.
+- [ ] **A8 Scratched story tags** (p. 76) — they are removed. The backpack keeps them and Spend → Recover can bring them back.
+
+## R. In the book, missing from the app
+- [ ] **R1 Sojourn** (p. 181) — long stay: Reflect gives a whole improvement; Camp Actions get +1 / +2 / +3 Power (days / weeks / months); Rest also heals grave injuries.
+- [ ] **R2 Reflect on the Fellowship theme** (p. 181) — only the Hero's themes are offered.
+- [ ] **R3 Evolving a theme** (p. 190) — trade extra tags / Special Improvements for improvements (optional); type or Might must change; or *expand* instead.
+- [ ] **R4 No double dipping** (p. 162) — tags used in an action can't be used in the reaction right after it. No reminder.
+- [ ] **R5 Trade Power** (p. 158) — Throw caution to the wind / Hedge your risks.
+- [ ] **R6 Making a Sacrifice** (p. 159) — Painful / Scarring / Grave roll without Power.
+- [ ] **R7 Playing alone** (p. 139) — the book suggests three starting backpack tags, or a companion.
+- [ ] **R8 Polar statuses** (p. 170) — opposites cancel out; by hand for now.
+
+## Matches the book
+Power counting · highest helpful / hindering status · burn +3, one tag, not single-use · outcome tiers, double 6, double 1 · Rule of Minimum One · reaction
+tiers and minimums · lessening costs · Effect costs · extra feat only after a main spend · Push your luck · Might ±3 / ±6 on actions · status stacking and
+reducing · Hero Limit 5 · Improve per invoked weakness · the five improvement choices · replacing marks Promise for extra parts · Promise overflow · six
+Moments of Fulfillment · Quintessence texts (18) · Camp Action half rounded up · third activity · Fellowship tags single-use · Fellowship kits (6),
+relationship examples and the Might examples.
+
+**Not checked in this pass:** Vol. II (Narrator rules) and the printed Oracle tables (Vol. II pp. 238–255).
