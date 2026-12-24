@@ -1555,6 +1555,13 @@ header.ch-hd::after { display: none; }   /* a chapter heading, not the app heade
 .nx-mini button { border: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; text-decoration: underline; padding: 13px 10px; }
 .nx-card { overflow-wrap: anywhere; }
 .st-grow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
+.nx-more { text-align: center; margin: -4px 0 12px; font-size: 13px; color: var(--ink-soft); }
+.status-wrap.tight .status-meta { display: none; }
+.status-wrap.tight .status-card { margin-bottom: 4px; }
+.st-more { margin: 0 0 8px; }
+.jr-x { position: absolute; right: 12px; top: 12px; z-index: 3; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; color: var(--ink); background: var(--card-bg); }
+.status-wrap.tight .sbox.over { display: none; }
+#journeyOverlay .sheet { position: relative; }
 .thr-line { border-left: 3px solid var(--bad); padding-left: 10px; }
 body.dark .nx-mini button { color: var(--ink); }
 .story-tools { display: flex; gap: 8px; justify-content: center; margin: 6px 0 0; }
@@ -1656,6 +1663,8 @@ body:has(.wz-ov.show) :is(#composer, #nav, #rollFab, #rollDock, #coachDot, #actB
   body.kb #outcomeBox [data-bot=back-to-story], body:has(.overlay.show) #outcomeBox [data-bot=back-to-story] { position: static; }
 }
 body[data-tab=journal] .toast { bottom: calc(var(--safe-bot) + var(--nav-h) + 128px); }
+/* messages sit under the header, so they never cover a button you are about to tap */
+body .toast, body.coach-active .toast, body[data-tab=journal] .toast { bottom: auto; top: calc(var(--hdr-h, 64px) + 8px); }
 /* After the dice are thrown the outcome and Spend panel lead; Roll comes back with the next action */
 #outcomeFlash { pointer-events: none !important; }
 .rl-dice:has(#outcomeBox:not(:empty)) #rollBtn, body[data-tab=roll]:has(#outcomeBox:not(:empty)) #rollDock { display: none !important; }
@@ -1940,7 +1949,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
     <button class="addbtn" data-bot="threat-add" onclick="newThreat()">＋ Add a Threat</button>
     <div id="foeBox"><div class="ch-lb">Challenges here</div><div id="foeList"></div></div>
     <label class="fld" style="margin-top:10px"><span>Notes on the scene</span><textarea id="sb_threats" placeholder="Who and what is here…"></textarea></label>
-    <div class="or-acts"><button class="btn sm ghost" onclick="nsOpen('expire')">🎬 What has passed?</button><button class="btn sm ghost" onclick="nsOpen('weak')">⚑ A weakness gets in the way</button></div>
+    <div class="or-acts"><button class="btn sm ghost" onclick="nsOpen('expire')">🎬 What has passed?</button><button class="btn sm ghost adv" onclick="nsOpen('weak')">⚑ A weakness gets in the way</button></div>
     <button class="btn wide" style="margin-top:6px" onclick="openCamp()">🏕️ Camp / Sojourn…</button>
     <button class="btn wide ghost" style="margin-top:6px" onclick="openJourney()">🧭 Journey montage…</button>
   </div>
@@ -2425,7 +2434,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 </div>
 
 <!-- CAMP / SOJOURN OVERLAY (Phase 6) -->
-<div class="overlay" id="campOverlay" onclick="if(event.target===this)closeCamp()">
+<div class="overlay" id="campOverlay" onclick="if(event.target===this)campPause()">
   <div class="sheet">
     <div class="scene-art camp-art" aria-hidden="true"><svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">
   <path class="sa-far" d="M0 70 30 52 52 62 80 40 108 58 132 46 160 60 196 38 226 56 252 44 284 60 312 42 340 56 360 48V96H0z"/>
@@ -2446,6 +2455,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 <!-- JOURNEY MONTAGE OVERLAY (Phase 6) -->
 <div class="overlay" id="journeyOverlay" onclick="if(event.target===this)closeJourney()">
   <div class="sheet">
+    <button type="button" class="sheet-x jr-x" onclick="closeJourney()" aria-label="Close">✕</button>
     <div class="scene-art journey-art" aria-hidden="true"><svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice">
   <path class="sa-far" d="M0 58 40 30 70 46 110 18 150 44 190 26 230 48 270 22 310 42 360 28V96H0z"/>
   <path class="sa-mid" d="M0 72C60 56 110 66 170 60S290 50 360 64V96H0z"/>
@@ -2573,7 +2583,7 @@ function blankHero() {
     sceneBoard: { step: -1, stakes: '', threats: '' },
     journey: { dest: '', max: 3, cur: 0, time: 0, vignettes: [] },
     oracleLog: [],
-    threats: [], foes: [], storyThemes: [], fronts: [], act: 1, grace: { tier: 0, notes: [] }, way: null
+    threats: [], foes: [], storyThemes: [], fronts: [], act: 1, grace: { tier: 0, notes: [] }, way: null, hits: []
   };
 }
 
@@ -2623,7 +2633,7 @@ function _pushUndoFromSave(){
   _lastUndoT=now; _lastSnap=cur; updateUndoUI();
 }
 function updateUndoUI(){ const u=$('undoBtn'), r=$('redoBtn'); if(u) u.disabled=!_undo.length; if(r) r.disabled=!_redo.length; }
-function _restore(json){ const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
+function _restore(json){ setTimeout(()=>{ if(document.body.dataset.tab==='oracle') renderOracle(); },0); const o=JSON.parse(json); roster=o.r; activeId=o.a; S=roster.find(h=>h.id===activeId)||roster[0]; activeId=S.id;
   localStorage.setItem(LS_ROSTER, JSON.stringify(roster)); localStorage.setItem(LS_ACTIVE, activeId); _lastSnap=_snap(); renderAll(); updateUndoUI(); }
 function undo(){ if(!_undo.length) return; _redo.push(_snap()); _restore(_undo.pop()); toastAct('Undone.','Redo',()=>redo()); }
 function redo(){ if(!_redo.length) return; _undo.push(_snap()); _restore(_redo.pop()); toast('Redid'); }
@@ -2663,6 +2673,7 @@ function saveResume(){ try{ if(!_resumeReady || !S) return; const camp=$('campOv
   const r={hero:S.id, tab:document.body.dataset.tab, act:document.body.dataset.act, intent:_pendingIntent||'', camp:camp?campCtx:null, spend:spend||null,
     draft:($('cmpText')||{}).value||'', wc:(wo && wo.classList.contains('show'))?{pv:pvOn?+pvOn.dataset.pm:-1, solo:!!($('wc_solo')||{}).checked}:null,
     out:(document.body.dataset.tab==='roll' && $('outcomeBox'))?$('outcomeBox').innerHTML:''};
+  r.mode=rollMode; r.how=rollHow; r.jb=_journeyBack; r.ec=_endChapter; r.cp=_campPaused?campCtx:null;
   sessionStorage.setItem(LS_RESUME,JSON.stringify(r)); }catch(e){} }
 function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(LS_RESUME)||'null'); }catch(e){} _resumeReady=true;
   if(!r) return;
@@ -2672,12 +2683,14 @@ function restoreResume(){ let r=null; try{ r=JSON.parse(sessionStorage.getItem(L
     if(r.wc.pv>=0) setTimeout(()=>{ const b=document.querySelector('#wcGallery .wc-hero[data-pm="'+r.wc.pv+'"]'); if(b && !b.classList.contains('on')) b.click(); },0);
     return; }
   if(!S || r.hero!==S.id || $('welcomeOverlay').classList.contains('show')) return;
+  _journeyBack=!!r.jb; _endChapter=!!r.ec; if(r.cp && !r.camp){ campCtx=r.cp; _campPaused=true; }
   if(r.camp){ campCtx=r.camp; _campPaused=true; openCamp();
     if(r.spend && r.spend._camp){ const b=$('spendBox'); if(b && !b._home){ b._home={p:b.parentNode,n:b.nextSibling}; $('campSpend').appendChild(b); } spend=r.spend; renderSpend(); renderCamp(); }
     return; }
   if(r.tab==='roll' && r.out){ showTab('roll'); actGo(3); $('outcomeBox').innerHTML=r.out; wirePushLuck(); if(r.spend){ spend=r.spend; renderSpend(); } updateRollDock(); return; }
-  if(r.tab==='roll'){ _pendingIntent=r.intent||''; startAct(); actGo(+r.act||1); return; }   // mid-ACT: back to the same step (tag picks start fresh)
-  if(r.tab && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); }
+  if(r.tab==='roll'){ _pendingIntent=r.intent||''; startAct(); if(r.mode==='reaction') setMode('reaction'); setHow(r.how||'detailed'); actGo(+r.act||1); return; }   // mid-ACT: back to the same step (tag picks start fresh)
+  if(r.spend && !r.spend._camp){ spend=r.spend; renderSpend(); }   // Power you still hold
+  if(r.tab && r.tab!=='journal' && $('panel-'+r.tab)) showTab(r.tab); renderStory(); }
 // The outcome flash never catches a tap: any tap dismisses it and still lands on what's underneath.
 addEventListener('pointerdown',()=>{ const f=$('outcomeFlash'); if(f && f.classList.contains('show')) f.classList.remove('show'); },true);
 // A quick double tap on a checkbox would undo itself: the second toggle within 350 ms is ignored.
@@ -3518,7 +3531,7 @@ function renderStatuses(){
     });
   }
 }
-let _popKey=null;
+let _popKey=null; const _stMore={};
 function statusCard(st){
   const wrap=document.createElement('div'); wrap.className='status-wrap'+((st.owner||'me')==='foe'?' foe':'');
   const lim=statusLimit(st);
@@ -3531,7 +3544,7 @@ function statusCard(st){
   for(let t=1;t<=6;t++){
     const b=document.createElement('button'); b.className='sbox'+(st.boxes[t-1]?' on':'')+(t===tier?' tier':'')+(t===lim?' lim':'');
     b.textContent=t; b.dataset.t=t; b.dataset.bot='status-box'; b.dataset.botT=t;
-    if(t===lim) b.title='Limit '+lim+' — reaching this tier takes the target out';
+    if(t>Math.max(lim,tier)) b.classList.add('over'); if(t===lim) b.title='Limit '+lim+' — reaching this tier takes the target out';
     if(_popKey===st.id+':'+t){ b.classList.add('pop'); _popKey=null; }
     b.onclick=()=>{ const k=st.id+':'+t, now=Date.now(); if(_boxTap.k===st.id && now-_boxTap.at<350) return; _boxTap={k:st.id,at:now};   // a quick double tap must not clear the tier it just set
       _popKey=k; toggleStatusBox(st,t); renderStatuses(); save(); };
@@ -3564,11 +3577,13 @@ function statusCard(st){
   for(let L=1;L<=6;L++){ const o=document.createElement('option'); o.value=L; o.textContent=L; if(L===lim) o.selected=true; sel.appendChild(o); }
   sel.onchange=()=>{ st.limit=+sel.value; renderStatuses(); save(); };
   meta.appendChild(sel);
+  const tight=(st.owner||'me')==='foe' && S.foes.some(f=>f.name===st.target) && !_stMore[st.id];   // a tracked Challenge's Limits stay small
+  if(tight){ const m=document.createElement('button'); m.type='button'; m.className='btn sm ghost st-more'; m.textContent='Limit '+lim+' · edit'; m.setAttribute('aria-label','Edit '+(st.name||'status')); m.onclick=()=>{ _stMore[st.id]=1; renderStatuses(); }; wrap.classList.add('tight'); wrap.appendChild(m); }
   if(tier>=lim){ const warn=document.createElement('span'); warn.className='lim-warn';
     warn.textContent = (lim>=6 || tier>=6) ? '⚠ Tier '+tier+' — killed or transformed.'
       : lim===5 ? '⚠ Tier 5 — Limit reached: overcome by this status.'
       : '⚠ Tier '+tier+' ≥ Limit '+lim+' — taken out.';
-    meta.appendChild(warn); }
+    (tight?wrap:meta).appendChild(warn); }
   meta.appendChild(pol);
   if((st.owner||'me')==='me'){ const g=document.createElement('label'); g.className='st-grow'+(st.grows||/^(drowning|suffocating|on-?fire|burning|poisoned|sick|falling)$/i.test((st.name||'').trim())?'':' adv'); g.innerHTML='<input type="checkbox" data-bot="st-grows"'+(st.grows?' checked':'')+'> gets worse by itself'; g.firstChild.onchange=e=>{ st.grows=e.target.checked; save(); }; meta.appendChild(g); }   // a condition that is also a Challenge (p.105)
   wrap.appendChild(meta);
@@ -3655,7 +3670,13 @@ $('sb_threats').oninput=e=>{ if(!S.sceneBoard)S.sceneBoard={step:-1,stakes:'',th
 let campCtx = null; // { limit, used, log:[] }
 function openCamp(){ if(typeof closeOverlays==='function') closeOverlays(); if(!(_campPaused && campCtx)) campCtx={limit:2,used:0,log:[],fel:null}; _campPaused=false; renderCamp(); $('campOverlay').classList.add('show'); renderStory(); }
 let _campConseq=false;
-function closeCamp(){ if(spend && spend._camp){ spend=null; $('spendBox').innerHTML=''; spendBoxHome(); } _campPaused=false;
+function campGroups(){ const pl=(campCtx&&campCtx.placed)||[]; return expirable().map(g=>[g[0],g[0]==='statuses'?'Foes\' statuses':g[1].replace(/ \(.*/,''),g[2].filter(a=>g[0]==='scene'?!pl.includes(a[0]):g[0]==='statuses'?(S.statuses.find(s=>s.id===a[0])||{}).owner==='foe':true)]).filter(g=>g[2].length); }
+function campTick(k,id){ const t=(campCtx.tk||{})[id]; return t===undefined?!/backpack|storyThemes/.test(k):t; }
+function campExpire(end){ if(!campCtx) return; const gone=[]; campGroups().forEach(g=>g[2].forEach(a=>{ if(!campTick(g[0],a[0])) return; const i=S[g[0]].findIndex(x=>x.id===a[0]); if(i<0) return; const x=S[g[0]].splice(i,1)[0]; gone.push(a[1]); if(g[0]==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===x.name)); }));
+  if(gone.length){ campCtx.log.push('Expired: '+gone.join(', ')); save(); if(end) setTimeout(()=>toastUndo(gone.length+' thing'+(gone.length>1?'s':'')+' expired.'),50); } }
+function campPause(){ if(spend && spend._camp){ toast('Finish spending first'); return; } _campPaused=true; $('campOverlay').classList.remove('show'); showTab('journal'); renderStory(); toast('Your camp is waiting in the Story'); }
+function campDrop(){ const used=campCtx&&campCtx.log.length; campCtx=null; _campPaused=false; const e=_endChapter; _endChapter=false; renderStory(); toast(used?'Camp closed — what you did there stays':e?'The chapter goes on':'No camp'); }
+function closeCamp(){ campExpire(true); if(spend && spend._camp){ spend=null; $('spendBox').innerHTML=''; spendBoxHome(); } _campPaused=false;
   if(campCtx && campCtx.limit===3) _campConseq=true;
   const log=campCtx&&campCtx.log?campCtx.log.slice():[]; $('campOverlay').classList.remove('show'); campCtx=null;
   if(log.length) storyAdd({kind:'camp', items:log, text:''}, true);
@@ -3672,7 +3693,7 @@ function renderJourney(){
   h+='<div class="status-meta"><span>Legs</span><select id="jr_max"></select>'+(cur>=max?'<span class="lim-warn" style="color:var(--teal)">✓ Arrived at '+esc(j.dest||'your destination')+'!</span>':'')+'</div>';
   h+='<h3 style="margin:12px 0 4px">⏳ Time passes</h3><p class="hint" style="margin:0 0 6px">The journey\'s clock — <i>time-passes</i> is a progress status: bump it when a Consequence (or an ignored road Threat) gives time-passes. At tier 4 the Oracle\'s Consequence gets much worse.</p><div class="stepper"><button id="jr_tm">−</button><b id="jr_tv" style="font-size:18px;min-width:34px;text-align:center">'+(j.time||0)+'</b><button id="jr_tp">+</button></div>'+((j.time||0)>=4?'<p class="hint" style="color:var(--hind,#b3261e);margin:4px 0 0">⚠ time-passes-4 — things turn much worse.</p>':'');
   h+='<h3 style="margin:14px 0 4px">Vignette Challenges</h3><div id="jr_vigs"></div><button class="addbtn" id="jr_addv">＋ add a vignette</button>';
-  h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button>';
+  h+='<button class="btn ghost wide" id="jr_reset" style="margin-top:14px">Reset journey</button><button class="btn wide" style="margin-top:8px" onclick="closeJourney()">Done</button>';
   w.innerHTML=h; jrReadyWire(j);
   const bx=$('jr_boxes'); bx.className='jr-trail'; Object.assign(bx.dataset,{bot:'journey',botCur:j.cur||0,botMax:max,botTime:j.time||0,botVigs:(j.vignettes||[]).length,botDone:(j.vignettes||[]).filter(v=>v.done).length});
   bx.innerHTML=journeyTrailSVG(max,cur);
@@ -3690,7 +3711,7 @@ function renderJourney(){
     const row=document.createElement('div'); row.className='tagrow';
     const inp=document.createElement('input'); inp.dataset.bot='jr-vig'; inp.dataset.botI=i; inp.type='text'; inp.placeholder='the challenge this leg (e.g. an icy ford, bandits, a sudden storm)'; inp.value=v.text||''; if(v.done) inp.style.textDecoration='line-through';
     inp.oninput=()=>{ v.text=inp.value; save(); };
-    const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=(v.text||'').trim()||'face this leg of the journey'; startAct(); setHow('quick'); };
+    const roll=document.createElement('button'); roll.className='ic'; roll.textContent='🎲'; roll.title='Resolve with a Quick action'; roll.style.flex='none'; roll.onclick=()=>{ closeJourney(); _journeyBack=true; _pendingIntent=v.ref?'face '+v.ref:(v.text||'').trim()?'face '+v.text.trim():'face this leg of the journey'; startAct(); setHow('quick'); };
     const done=document.createElement('button'); done.className='ic'; done.dataset.bot='jr-vig-done'; done.dataset.botI=i; done.dataset.botDone=v.done?'1':''; done.textContent=v.done?'↩':'✓'; done.title=v.done?'reopen':'overcome — move on a leg'; done.setAttribute('aria-label',done.title); done.style.flex='none';
     const fin=bad=>{ const was=j.cur||0; if(!v.done){ v.done=true; v.failed=bad; j.cur=Math.min(max,(j.cur||0)+1); } else { v.done=false; v.failed=false; } save(); renderJourney(); if(was<max && j.cur>=max){ celebrate($('jr_boxes')); storyAdd({kind:'milestone', icon:'flag', text:'Arrived at '+(j.dest||'the destination')}); } };
     done.onclick=()=>fin(false);
@@ -3875,7 +3896,7 @@ function drawOracle(O){
       setRes(rows+btns, 'mixed');
       oracleAdd('Consequence', out.filter(x=>!x.ins||x.also).map(x=>x.row.title+' — '+(x.also||x.sp)).join(' | ')); };
   } else if(oracleSel==='ready'){ drawReadyChallenges(b);
-  } else if(oracleSel==='revel'){ if(_or.actFor!==S.id){ _or.actFor=S.id; _or.act=actNow(); }
+  } else if(oracleSel==='revel'){ { const k=S.id+actNow(); if(_or.actFor!==k){ _or.actFor=k; _or.act=actNow(); } }
     b.innerHTML='<div class="seg sm" id="or_act"><button data-a="1"'+(_or.act===1?' class="on"':'')+'>Act I</button><button data-a="2"'+(_or.act===2?' class="on"':'')+'>Act II</button><button data-a="3"'+(_or.act===3?' class="on"':'')+'>Act III</button></div><button class="btn sm" id="or_rev" style="margin-top:8px">🎲 Reveal (d66)</button>'+res+'<div class="ch-lb" style="margin-top:14px">End the act</div><p class="plain">Act '+ROM[_or.act]+' ends when '+ACT_END[_or.act]+'. To close it, roll more dice and keep the two highest.</p><div class="or-acts"><button class="btn sm ghost" data-ea="3">🎲 3 dice</button><button class="btn sm ghost" data-ea="4">🎲 4 dice</button>'+(_or.act<3?'<button class="btn sm ghost" id="or_nextact">Start Act '+ROM[_or.act+1]+'</button>':'')+'</div>';
     if($('or_nextact')) $('or_nextact').onclick=()=>{ setAct(_or.act+1,true); if(_or.res) delete _or.res.revel; drawOracle(O); toast('Act '+ROM[S.act]+' begins'); };
     b.querySelectorAll('[data-ea]').forEach(x=>x.onclick=()=>{ const D=Array.from({length:+x.dataset.ea},d6), k=D.slice().sort((p,q)=>q-p), r=''+k[0]+k[1], txt=O.revelations[d66g9(r)]['act'+_or.act];
@@ -3894,13 +3915,13 @@ function chConsHTML(line, foe){   // a consequence line: each "name-N" in it can
   return '<div class="ch-con"><span>'+esc(line)+'</span><div class="or-acts">'
     +sts.map(t=>{ const x=chStatus(t); return '<button class="btn sm ghost" data-bot="ch-status" data-bot-foe="'+(own?'1':'')+'" onclick="chGive(\''+esc(x.name)+'\','+x.tier+',this,\''+esc(tg)+'\')">＋ '+esc(t)+(own?' (Challenge)':'')+'</button>'; }).join('')
     +'<button class="btn sm ghost" onclick="oracleWrite('+k+')">✍ Write it</button></div></div>'; }
-function chGive(name,tier,el,foe){ if(foe) giveStatusTier(name,tier,'foe',foe); else giveStatusTier(name,tier);
+function chGive(name,tier,el,foe){ nsSettle(); if(foe) giveStatusTier(name,tier,'foe',foe); else hitMe(name,tier);
   const st=S.statuses.find(x=>(x.owner||'me')===(foe?'foe':'me') && (!foe || (x.target||'')===foe) && x.name.trim().toLowerCase()===name.toLowerCase());
   const msg=(foe||(S.heroName||'Your hero').trim())+' is now '+name+'-'+(st?st.boxes.lastIndexOf(true)+1:tier)+'.'; storyAdd({kind:'conseq',text:msg});
   const row=el&&el.closest?el.closest('.or-acts'):null; if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name; foeAdd(nm,c.src,c.tags||[],c.mighty||[]);
+function chTrack(i){ const c=litmChallenges()[i]; if(!c) return; const nm=c.name; if(S.foes.some(f=>f.name===nm)){ toast(nm+' is already in the scene'); return; } foeAdd(nm,c.src,c.tags||[],c.mighty||[]);
   c.limits.forEach(l=>{ if(l.immune||!l.max) return; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===l.name)) return;
-    S.statuses.push({id:uid(),name:l.name,boxes:[false,false,false,false,false,false],limit:Math.min(6,l.max),owner:'foe',target:nm}); });
+    S.statuses.push({id:uid(),name:l.name,boxes:[false,false,false,false,false,false],limit:Math.min(6,l.max),lim:true,owner:'foe',target:nm}); });
   (c.statuses||[]).forEach(t=>{ const x=chStatus(t); if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;
     const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
   save(); renderStatuses(); if(typeof renderAll==='function') renderAll(); oracleAdd('Challenge', nm+' ('+c.roles+') enters the scene'); toast(nm+' added — its Limits and tags are on the Scene tab'); }
@@ -3962,7 +3983,7 @@ function pbAct(cmd,O){ const p=_or.pb;
       const lims=['hard','med','easy'].filter(k=>p.limits[k] && caps[k]>0);
       if(!lims.length){ toast('Roll CR and pick its Limits first'); return; }
       lims.forEach(k=>{ const t=p.limits[k]; if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===t)) return;
-        S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),owner:'foe',target:nm}); });
+        S.statuses.push({id:uid(),name:t,boxes:[false,false,false,false,false,false],limit:Math.min(6,caps[k]),lim:true,owner:'foe',target:nm}); });
       pbSts(p).forEach(x=>{ if(S.statuses.some(s=>(s.owner||'me')==='foe' && (s.target||'')===nm && s.name===x.name)) return;   // its own starting condition (not a Limit)
         const bx=[false,false,false,false,false,false]; bx[x.tier-1]=true; S.statuses.push({id:uid(),name:x.name,boxes:bx,limit:6,owner:'foe',target:nm}); });
       const tg=(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean), mm=pbMighty(p), up=mm.great; foeAdd(nm,'',tg,p.aspects.slice(0,Math.max(mm.total,0)||0).map((a,i)=>(i<up?'Greatness: ':'')+a));
@@ -4025,6 +4046,7 @@ function renderPB(O){
   const rs=b.querySelector('[data-pbrole]'); if(rs) rs.onchange=()=>{ p.role=rs.value; const sm=$('pb_sum'); if(sm) sm.textContent=pbSummary(); };
 }
 function oracleAdd(kind, result, extra){ if(!S.oracleLog) S.oracleLog=[]; S.oracleLog.unshift({id:uid(), t:Date.now(), kind, result, note:''}); S.oracleLog=S.oracleLog.slice(0,80);
+  if(kind==='Consequence') oweDone();
   if(!/roll$/i.test(kind)) storyAdd(Object.assign({kind:'oracle', okind:kind, result, text:''}, extra||{}), true);
   save(); renderOracleLog(); }
 // ----- Play-loop bridges (seamless flow) -----
@@ -4037,7 +4059,7 @@ function logRollToJournal(){                  // gap #3: log a dice roll into th
   toast('Logged to journal');
 }
 function oracleJump(sel, clickId){           // switch to a given Oracle tool (and optionally fire its roll)
-  if(ns) nsClose(); oracleSel=sel; showTab('oracle');          // showTab('oracle') re-renders the tab
+  if(ns){ if(sel==='conseq') nsSettle(); nsClose(); } oracleSel=sel; showTab('oracle');          // showTab('oracle') re-renders the tab
   if(clickId){ const el=$(clickId); if(el) el.click(); }
 }
 // Turn an Oracle line into something on the sheet: "Hero is X or Y" → a status; an instruction (Scratch…, Create…, ATTACK — …)
@@ -4059,10 +4081,10 @@ function oracleActsHTML(line){ line=String(line||'').trim(); if(!line) return ''
 function oracleGiveStatus(name, el, tier){
   const row=el && el.closest ? el.closest('.or-acts') : null; const q=String(name).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
   if(!tier){ if(!row){ tier=1; } else { row.innerHTML='<span class="or-ask">How bad? '+esc(name)+'–</span>'+[1,2,3].map(t=>'<button class="btn sm" data-bot="or-tier" data-bot-t="'+t+'" onclick="oracleGiveStatus(\''+q+'\',this,'+t+')">'+t+'</button>').join('')+'<span class="or-ask" style="opacity:.8">(the Consequence\'s tier, usually 1–3)</span>'; return; } }
-  giveStatusTier(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
+  hitMe(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
   const now=st?st.boxes.lastIndexOf(true)+1:tier, who=(S.heroName||'Your hero').trim(), msg=who+' is now '+name+'-'+now+'.';
   storyAdd({kind:'conseq',text:msg}); if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } if(ns) nsClose(); showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
+function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } if(ns){ nsSettle(); nsClose(); } showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
 function oracleApplyScene(text){             // gap #5: add a rolled Consequence as a hindering scene tag
   text=(text||'').trim(); if(!text) return;
   S.scene.push({id:uid(),text:text,type:'hindering',scratched:false}); save();
@@ -4147,17 +4169,11 @@ function renderCamp(){
     +'<p class="plain">A long stay: Reflect gives a <b>whole improvement</b>, Camp Actions get <b>+'+campCtx.soj+' Power</b>, and Rest can heal graver harm.</p>';
   // 1 expire
   h+='<h3 class="camp-h">1 · Expire story tags</h3>';
-  if(scene.length){
-    h+='<p class="hint">The scene\'s temporary tags fade as you make camp.</p><div id="camp_scene">';
-    scene.forEach((t,i)=>{ if((campCtx.placed||[]).includes(t.id)) return; h+='<label class="dv-trade"><input type="checkbox" data-ei="'+i+'" aria-label="Expire '+esc((t.text||'').trim()||'tag')+'" checked> '+esc((t.text||'').trim()||'(blank)')+'</label>'; });
-    h+='</div><button class="btn ghost sm" id="camp_expire" style="margin-top:6px">Expire checked tags</button>';
-  } else { h+='<p class="muted">No scene tags to expire.</p>'; }
-  const foeSts=S.statuses.filter(st=>(st.owner||'me')==='foe');
-  if(foeSts.length){ h+='<p class="hint" style="margin-top:8px">Foes\' statuses that no longer make sense expire too.</p><div id="camp_foes">'
-    +foeSts.map(st=>'<label class="dv-trade"><input type="checkbox" data-fx="'+esc(st.id)+'" aria-label="Expire '+esc(st.name||'status')+'" checked> 👹 '+esc((st.target?st.target+': ':'')+(st.name||'status'))+'-'+(st.boxes.lastIndexOf(true)+1)+'</label>').join('')
-    +'</div><button class="btn ghost sm" id="camp_expfoe" style="margin-top:6px">Expire checked statuses</button>'; }
-  const keepG=expirable().filter(g=>/threats|foes|backpack|storyThemes/.test(g[0]));
-  if(keepG.length) h+='<p class="hint" style="margin-top:8px">Used up, worn out or left behind?</p><div id="camp_more">'+keepG.map(g=>g[2].map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+g[0]+'" data-xi="'+esc(a[0])+'"'+(/threats|foes/.test(g[0])?' checked':'')+'> '+esc(a[1])+' <span class="muted">· '+esc(g[1].replace(/ \(.*/,''))+'</span></label>').join('')).join('')+'</div><button class="btn ghost sm" id="camp_expmore" style="margin-top:6px">Expire checked</button>';
+  const XG=campGroups();
+  if(XG.length){ h+='<p class="plain">Ticked things end as you make camp. Untick what stays.</p><div id="camp_scene">'
+    +XG.map(g=>'<div class="ch-lb">'+esc(g[1])+'</div>'+g[2].map(a=>'<label class="dv-trade"><input type="checkbox" data-xk="'+g[0]+'" data-xi="'+esc(a[0])+'" aria-label="Expire '+esc(a[1])+'"'+(campTick(g[0],a[0])?' checked':'')+'> '+esc(a[1])+'</label>').join('')).join('')
+    +'</div><button class="btn ghost sm" id="camp_expire" style="margin-top:6px">Let the ticked ones go</button>'; }
+  else h+='<p class="muted">Nothing to expire.</p>';
   // 2 establish
   h+='<h3 class="camp-h">2 · Establish the place</h3><div class="row" style="align-items:flex-end">'
     +'<label class="fld" style="flex:1;margin:0"><span>A story tag for your camp / haven</span><input id="camp_place" placeholder="e.g. sheltered hollow"></label>'
@@ -4174,7 +4190,7 @@ function renderCamp(){
     h+='<div class="camp-restpick"><p class="hint" style="margin:0 0 6px">Power tags that would naturally recover after a rest come back; most statuses (tired, hungry, bruised) are as good as gone. '+(campCtx.soj?'In a sojourn even battle wounds, ailments, starvation and unnatural afflictions can expire, depending on the place.':'Mark any that persist or only partly recover (a short rest, harsh weather).')+' Scratched story tags are gone for good.</p>';
     if(rc.tags.length) h+='<div class="camp-h2">Scratched power tags</div>'+rc.tags.map(t=>'<label class="camp-chk"><input type="checkbox" data-rtag="'+esc(t.id)+'" data-bot="camp-rest-tag" data-bot-id="'+esc(t.id)+'" aria-label="Recover '+esc(t.label)+'" checked> '+esc(t.label)+' <span class="muted">· '+esc(t.src)+'</span></label>').join('');
     if(rc.sts.length) h+='<div class="camp-h2">Statuses</div>'+rc.sts.map(st=>{ const nm=esc(st.name||'status')+'-'+(st.boxes.lastIndexOf(true)+1);
-      return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire" selected>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep">Persists</option></select></label>'; }).join('');
+      return '<label class="camp-chk camp-st"><span>'+nm+'</span><select data-rst="'+esc(st.id)+'" data-bot="camp-rest-status" data-bot-id="'+esc(st.id)+'" aria-label="After the rest, '+nm+'"><option value="expire"'+(st===waySt()?'':' selected')+'>Expires</option><option value="part">Partly recovers (−1 tier)</option><option value="keep"'+(st===waySt()?' selected':'')+'>Persists</option></select></label>'; }).join('');
     if(rc.neg.length) h+='<div class="camp-h2">Negative story tags (expire if relevant)</div>'+rc.neg.map(t=>'<label class="camp-chk"><input type="checkbox" data-rneg="'+esc(t.id)+'" aria-label="Expire '+esc(t.text)+'"> '+esc(t.text)+'</label>').join('');
     if(!rc.tags.length && !rc.sts.length && !rc.neg.length) h+='<p class="muted">Nothing scratched and no statuses — resting still uses the activity.</p>';
     h+='<div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="camp_restok">Confirm Rest</button><button class="btn ghost" id="camp_restx">Cancel</button></div></div>'; }
@@ -4206,14 +4222,8 @@ function renderCamp(){
   // wire
   body.querySelectorAll('[data-soj]').forEach(b=>b.onclick=()=>{ campCtx.soj=+b.dataset.soj; renderCamp(); });
   $('camp_conseq').onchange=e=>{ campCtx.limit=e.target.checked?3:2; if(e.target.checked) campCtx.log.push('Chose a third activity — at the expense of Consequences'); renderCamp(); };
-  if($('camp_expire')) $('camp_expire').onclick=()=>{
-    const gone=new Set(); body.querySelectorAll('#camp_scene input[type=checkbox]').forEach(cb=>{ if(cb.checked) gone.add(+cb.dataset.ei); }); const keep=scene.filter((t,i)=>!gone.has(i));
-    const removed=scene.length-keep.length; S.scene=keep; if(removed) campCtx.log.push('Expired '+removed+' scene tag(s)'); save(); renderAll(); renderCamp();
-  };
-  if($('camp_expfoe')) $('camp_expfoe').onclick=()=>{ let n=0; body.querySelectorAll('#camp_foes [data-fx]:checked').forEach(cb=>{ const i=S.statuses.findIndex(x=>x.id===cb.dataset.fx); if(i>=0){ S.statuses.splice(i,1); n++; } });
-    if(n) campCtx.log.push('Expired '+n+' foe status(es)'); save(); renderAll(); renderCamp(); };
-  if($('camp_expmore')) $('camp_expmore').onclick=()=>{ let n=0; body.querySelectorAll('#camp_more [data-xi]:checked').forEach(c=>{ const k=c.dataset.xk, i=S[k].findIndex(x=>x.id===c.dataset.xi); if(i<0) return; const g=S[k].splice(i,1)[0]; n++; if(k==='foes') S.statuses=S.statuses.filter(s=>!((s.owner||'me')==='foe'&&s.target===g.name)); });
-    if(n) campCtx.log.push('Expired '+n+' more thing'+(n>1?'s':'')); save(); renderAll(); renderCamp(); };
+  body.querySelectorAll('#camp_scene [data-xi]').forEach(c=>c.onchange=()=>{ (campCtx.tk=campCtx.tk||{})[c.dataset.xi]=c.checked; saveResume(); });
+  if($('camp_expire')) $('camp_expire').onclick=()=>{ campExpire(); renderAll(); renderCamp(); };
   $('camp_addplace').onclick=()=>{ const v=($('camp_place').value||'').trim(); if(!v){toast('Name the place tag');return;} const pt={id:uid(),text:v,type:'story',scratched:false}; S.scene.push(pt); (campCtx.placed=campCtx.placed||[]).push(pt.id); campCtx.log.push('Established the place — '+v); save(); renderAll(); renderCamp(); };
   $('camp_rest').onclick=campRest;
   if($('camp_restok')) $('camp_restok').onclick=campRestConfirm;
@@ -4771,7 +4781,7 @@ function rollDice(){
       + '<div class="sub">'+sub+'</div>'+detail+weakNote+blNote+agNote+burnNote+bridge+'</div>';
     rolls.unshift({t:Date.now(), r1, r2, power, total, big:(reaction?'🛡 ':'')+big, hero:S.heroName||'Hero'});
     const paid=wayPay(power); if(paid) $('outcomeBox').querySelector('.sub').insertAdjacentHTML('afterend','<div class="sub">✨ '+esc(paid)+'</div>');
-    const _te=storyAdd({kind:'turn', quick, magic:paid, used:_usedIds, ask:reaction?[]:S.threats.filter(t=>(t.text||'').trim()).map(t=>t.id).concat(S.statuses.filter(x=>x.grows&&(x.owner||'me')==='me'&&x.boxes.some(Boolean)).map(x=>x.id)), reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
+    const _te=storyAdd({kind:'turn', quick, magic:paid, used:_usedIds, ask:reaction?[]:S.threats.filter(t=>(t.text||'').trim()).map(t=>t.id).concat(S.statuses.filter(x=>x.grows&&(x.owner||'me')==='me'&&x.boxes.some(Boolean)).map(x=>x.id)), reaction, intent:_pendingIntent, tier, big, dice:[r1,r2], power, total, owe:!reaction&&tier!=='win', tags:_invoked, effects:[], crit:(dbl6?'win':dbl1auto?'lose':'')}, true);
     _te.text=draftProse(_te); _pendingIntent=''; if(spend) spend._entryId=_te.id; save();
     rolls=rolls.slice(0,40); saveRolls(); renderRollHist();
     if(burnNote){ save(); renderThemes(); renderFellowship(); renderRel(); renderBackpack(); renderScene(); renderNarr(); renderRoller(); }
@@ -4782,6 +4792,7 @@ function rollDice(){
     if(navigator.vibrate) navigator.vibrate(tier!=='lose'?20:[10,40,10]);
     const of=$('outcomeFlash'); if(of){ of.className='oc-flash '+cls+(crit||''); of.innerHTML='<div class="ocf-in"><div class="ocf-ic">'+icoSVG(ocIc)+'</div><div class="ocf-big">'+big+'</div><div class="ocf-sub">'+r1+' + '+r2+' '+(power>=0?'+ ':'− ')+Math.abs(power)+' = '+total+'</div></div>';
       requestAnimationFrame(()=>of.classList.add('show')); clearTimeout(of._t); of._t=setTimeout(()=>of.classList.remove('show'), document.body.classList.contains('rm')?900:1500); }
+    if(reaction) S.hits.forEach(h=>{ h.seen=true; }); else S.hits=[];
     dipped=reaction?[]:_usedIds; trade=0;
     rollMods={}; helpTags=[]; burnId=null; sit=0; might=0; mightCmp={task:null,you:null}; rollHow='detailed'; renderRoller();   // the next action starts fresh
     if(typeof tourOnRoll==='function') tourOnRoll(tier);
@@ -4886,7 +4897,7 @@ function seedEffect(e){
   const sf=$('spForm'); if(sf&&sf.scrollIntoView) sf.scrollIntoView({block:'nearest'});
 }
 function wirePushLuck(){ const b=$('pushLuck'); if(!b) return; b.onclick=()=>{ if(!spend || spend._pushed) return; spend._pushed=true; spend.total++; spend.remaining++; spend.log.push('pushed their luck (+1 Power, accepting Consequences)');
-  const e=spend._entryId && storyFind(spend._entryId); if(e){ e.pushed=true; } b.disabled=true; b.textContent='✓ Pushed — +1 Power, Consequences to come'; renderSpend(); save(); }; }
+  const e=spend._entryId && storyFind(spend._entryId); if(e){ e.pushed=true; e.owe=true; } b.disabled=true; b.textContent='✓ Pushed — +1 Power, Consequences to come'; renderSpend(); save(); }; }
 function openSpend(total,isReaction,lessenOnly){ spend={total:total,remaining:total,reaction:isReaction,lessenOnly:!!lessenOnly,log:[],_form:null}; renderSpend(); }
 function spendBoxHome(){ const b=$('spendBox'); if(b && b._home){ b._home.p.insertBefore(b,b._home.n); b._home=null; } }
 function closeSpend(){ const back=spend && spend._entryId, inCamp=spend && spend._camp; spend=null; $('spendBox').innerHTML=''; spendBoxHome(); save();
@@ -4953,14 +4964,15 @@ function drawSpForm(){
     $('sp_dtok').onclick=()=>{ const t=(f.text||'').trim(); if(!t){ $('sp_dt').focus(); return; } spend.log[f.idx]='discovered: '+t+' (−1)'; spend._form=null; renderSpend(); save(); };
     return; }
   if(f.type==='lsin'||f.type==='lskeep'){
-    const inc=f.type==='lsin';
+    const inc=f.type==='lsin', H=inc?openHits():[]; if(inc && f.name===undefined && H.length) f.name=H[H.length-1].name;
     w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>'+(inc?'Which incoming status do you avoid?':'Which status do you keep from losing?')+'</span><input id="sp_nm" placeholder="'+(inc?'e.g. wounded':'e.g. hidden')+'" value="'+esc(f.name||'')+'"></label>'
       +'<div style="flex:0 0 auto"><span style="font-size:11px;color:var(--ink-soft)">Tiers</span><div class="stepper"><button id="sp_tm">−</button><b style="min-width:22px;text-align:center">'+f.tier+'</b><button id="sp_tp">+</button></div></div></div>'
       +'<button class="btn sm" id="sp_apply" style="margin-top:8px">Apply · −'+f.tier+' Power</button>';
     $('sp_nm').oninput=e=>f.name=e.target.value;
     $('sp_tm').onclick=()=>{ f.tier=Math.max(1,f.tier-1); drawSpForm(); };
     $('sp_tp').onclick=()=>{ f.tier=Math.min(Math.max(1,r),f.tier+1); drawSpForm(); };
-    $('sp_apply').onclick=()=>{ const nm=(f.name||'').trim()||'status'; if(doSpend(f.tier,(inc?'avoided ':'kept ')+f.tier+' tier'+(f.tier>1?'s':'')+' of '+nm)){ spend._form=null; renderSpend(); } };
+    if(H.length>1){ const d=document.createElement('div'); d.className='nr-tags'; d.innerHTML=H.map(h=>'<button type="button" class="modchip'+(h.name===f.name?' help':'')+'">'+esc(h.name)+'-'+(h.tier-h.cut)+'</button>').join(''); w.prepend(d); [...d.children].forEach((b,i)=>b.onclick=()=>{ f.name=H[i].name; drawSpForm(); }); }
+    $('sp_apply').onclick=()=>{ const nm=(f.name||'').trim()||'status', h=H.filter(x=>x.name.toLowerCase()===nm.toLowerCase()).pop(); if(h) f.tier=Math.min(f.tier,h.tier-h.cut); if(doSpend(f.tier,(inc?'avoided ':'kept ')+f.tier+' tier'+(f.tier>1?'s':'')+' of '+nm,()=>{ if(h) cutHit(h,f.tier); })){ spend._form=null; renderSpend(); } };
   } else if(f.type==='status'){
     w.innerHTML='<div class="row" style="margin-top:10px;align-items:flex-end"><label class="fld" style="flex:2;margin:0"><span>Give yourself a status</span><input id="sp_nm" placeholder="e.g. focused" value="'+esc(f.name||'')+'"></label>'
       +'<div style="flex:0 0 auto"><span style="font-size:11px;color:var(--ink-soft)">Tier</span><div class="stepper"><button id="sp_tm">−</button><b style="min-width:22px;text-align:center">'+f.tier+'</b><button id="sp_tp">+</button></div></div></div>'
@@ -4982,6 +4994,9 @@ function drawSpForm(){
     $('sp_apply').onclick=()=>{ const nm=(f.name||'').trim(); if(!nm){toast('Name the status');return;} const tg=(f.target||'').trim();
       if(doSpend(f.tier,'gave foe'+(tg?' ('+tg+')':'')+' '+nm+'-'+f.tier,()=>giveStatusTier(nm,f.tier,'foe',tg))){ spend._form=null; renderSpend(); } };
     spSuggChips(w,f,'name');
+    const T=S.statuses.filter(s=>(s.owner||'me')==='foe' && S.foes.some(x=>x.name===s.target) && isLimit(s));   // a tracked Challenge: tap a Limit to fill it
+    if(T.length){ const d=document.createElement('div'); d.innerHTML='<p class="plain" style="margin:0 0 6px">Fill a Limit to overcome it:</p><div class="nr-tags">'+T.map((s,i)=>'<button type="button" class="modchip'+(f.name===s.name&&f.target===s.target?' help':'')+'" data-bot="sp-limit" data-li="'+i+'">👹 '+esc(s.target)+': '+esc(s.name)+' '+(s.boxes.lastIndexOf(true)+1)+'/'+statusLimit(s)+'</button>').join('')+'</div>'; w.prepend(d);
+      d.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{ const s=T[+b.dataset.li]; f.name=s.name; f.target=s.target; drawSpForm(); }); }
   } else if(f.type==='reduce'){
     if(!S.statuses.length){ w.innerHTML='<p class="hint" style="margin-top:8px">No statuses to reduce.</p>'; return; }
     const opts=S.statuses.map((s,i)=>{ const ti=s.boxes.lastIndexOf(true)+1; const fo=(s.owner||'me')==='foe'?('👹'+((s.target||'').trim()?' '+(s.target||'').trim()+':':'')+' '):''; return '<option value="'+i+'" data-bot-id="'+esc(s.id||'')+'"'+(f.sel===i?' selected':'')+'>'+fo+esc(s.name||'(unnamed)')+'-'+ti+'</option>'; }).join('');
@@ -5033,9 +5048,8 @@ function drawSpForm(){
   }
 }
 // ----- Action / Reaction mode toggle -----
-document.querySelectorAll('#modeSeg button').forEach(b=>{
-  b.onclick=()=>{
-    rollMode=b.dataset.mode; if(rollMode==='reaction') dipped.forEach(id=>{ rollMods[id]=undefined; if(burnId===id) burnId=null; });
+function setMode(m){
+    rollMode=m; if(rollMode==='reaction') dipped.forEach(id=>{ rollMods[id]=undefined; if(burnId===id) burnId=null; });
     document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.mode===rollMode));
     $('rollHead').textContent = rollMode==='reaction'?'🛡️ Roll a Reaction':'🎲 Roll an Action';
     $('rollBtn').textContent = rollMode==='reaction'?'🛡️ Roll Reaction':'🎲 Roll 2d6 + Power';
@@ -5043,8 +5057,8 @@ document.querySelectorAll('#modeSeg button').forEach(b=>{
       ? 'Defending: invoke only <b>reactive/passive</b> tags &amp; statuses (armour, alert, shielded, a counterspell…). <b>10+</b> spend Power+1 (min 2) on any Effect · <b>7–9</b> spend Power only to lessen (min 1) · <b>6−</b> take it as-is.'
       : 'Tap a tag to count it: helpful (+1), hindering (−1), off. Tap 🔥 to <b>burn</b> a helpful tag (+3, scratches it). Statuses: only your single highest helpful and hindering count.';
     spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; computeMightCmp(); renderRoller(); updateRollDock();
-  };
-});
+}
+document.querySelectorAll('#modeSeg button').forEach(b=>{ b.onclick=()=>setMode(b.dataset.mode); });
 
 function renderRollHist(){
   renderJournal();
@@ -5239,6 +5253,7 @@ function maybeWelcome(){
   showWelcome();
 }
 function showWelcome(){
+  if(localStorage.getItem(LS_SEEN)!=='1'){ let u={}; try{ u=JSON.parse(localStorage.getItem(LS_UI)||'{}'); }catch(e){} if(!u.mode){ u.mode='beginner'; try{ localStorage.setItem(LS_UI,JSON.stringify(u)); }catch(e){} } }   // a newcomer starts, and stays, in Beginner mode
   setTimeout(renderWcGallery,0);   // LITM_DATA is defined later in the script
   const hp=$('howtoPlay'); if(hp) hp.open=true;              // auto-expand "How to play" once
   const wc=$('wc_solo'); if(wc) wc.checked=soloOn();
@@ -5441,9 +5456,9 @@ function storyEnsure(){
 function curChapter(){ const c=storyEnsure().chapters; return c[c.length-1]; }
 function curScene(){ if(!S) return null; const ch=curChapter(); if(!ch.scenes.length) ch.scenes.push({id:uid(),title:'Scene 1',stakes:'',t:Date.now(),entries:[]}); return ch.scenes[ch.scenes.length-1]; }
 function storyFind(id){ for(const ch of storyEnsure().chapters) for(const sc of ch.scenes) for(const e of sc.entries) if(e.id===id) return e; return null; }
-function storyAdd(e, quiet){ if(!S) return e; e.id=e.id||uid(); e.t=e.t||Date.now(); curScene().entries.push(e); if(!quiet) save(); renderStory(); return e; }
+function storyAdd(e, quiet){ if(!S) return e; if(e.kind==='conseq' && !e.side) oweDone(); e.id=e.id||uid(); e.t=e.t||Date.now(); curScene().entries.push(e); if(!quiet) save(); renderStory(); return e; }
 function storyNewScene(){ const ch=curChapter(); const n=ch.scenes.length+1;
-  ch.scenes.push({id:uid(),title:'Scene '+n,stakes:'',t:Date.now(),entries:[],askExp:expirable().some(g=>/threats|foes|scene|statuses/.test(g[0]))});
+  ch.scenes.push({id:uid(),title:'Scene '+n,stakes:'',t:Date.now(),entries:[],carry:(lastTurn()||{}).owe?lastTurn().id:'',askExp:expirable().some(g=>/threats|foes|scene|statuses/.test(g[0]))});
   if(S.sceneBoard){ S.sceneBoard.stakes=''; S.sceneBoard.step=0; } save(); renderStory(); renderSceneBoard();
   setTimeout(()=>{ const h=document.querySelector('#storyFeed .sc-hd:last-of-type .sc-title'); if(h){ h.focus(); try{ document.execCommand('selectAll',false,null); }catch(e){} } },60); }
 function storyNewChapter(){ const st=storyEnsure(); const n=st.chapters.filter(c=>/^Chapter \d+$/.test(c.title)).length+1;
@@ -5460,25 +5475,25 @@ function draftProse(e){
   return act+out;
 }
 function storyNextHTML(){
-  const sc=curScene(); const ents=sc?sc.entries.filter(e=>e.kind!=='milestone'):[]; const last=ents[ents.length-1];   // milestone cards don't hide the turn's prompt
-  let h='';
-  if(last && last.kind==='turn' && (last.tier!=='win' || last.pushed) && !last.reaction){
-    h='<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
-      +((spend && spend.remaining>0 && !spend._camp)?'<button data-bot="next-spend" onclick="storyGoSpend()">✨ Spend '+spend.remaining+' Power</button>':'')
+  const sc=curScene(); const ents=sc?sc.entries.filter(e=>e.kind!=='milestone'):[]; const last=ents[ents.length-1];
+  // what still needs an answer, one card at a time: the Consequence or your Power, then what hit you, Threats, growing statuses, a full Limit
+  const e=lastTurn(), Q=[], left=!!(spend && spend.remaining>0 && !spend._camp); let h='';
+  if(e && e.owe) Q.push('<div class="nx-card lose"><div class="nx-h">⚠️ Take the Consequence</div><div class="nx-btns">'
+      +(left?'<button data-bot="next-spend" onclick="storyGoSpend()">✨ Spend '+spend.remaining+' Power first</button>':'')
       +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>'
-      +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'</div></div>';
-  } else if(last && last.kind==='turn' && spend && spend.remaining>0 && !spend._camp){
-    h='<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button></div></div>';
-  }
-  h+=askHTML();
-  if(sc && sc.askExp && !ents.length && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
+      +'<button data-bot="next-write-conseq" onclick="cmpPrime(\'conseq\')">✍️ Write it</button>'+S.foes.slice(0,3).map(f=>'<button onclick="foeStrike('+jq(f.id)+')">👹 '+esc(f.name)+' strikes</button>').join('')+'<button class="gh" data-bot="owe-done" onclick="oweDone();save();renderStory()">✓ Taken</button></div></div>');
+  else if(left) Q.push('<div class="nx-card win"><div class="nx-h">✨ '+spend.remaining+' Power to spend</div><div class="nx-btns"><button data-bot="next-spend" onclick="storyGoSpend()">Spend Power</button><button class="gh" onclick="spend=null;$(\'spendBox\').innerHTML=\'\';save();renderStory()">Skip</button></div></div>');
+  Q.push(...askCards(e));
+  if(Q.length) h=Q[0]+(Q.length>1?'<p class="nx-more" data-bot="nx-more" data-bot-n="'+(Q.length-1)+'">Then '+(Q.length-1)+' more to answer</p>':'');
+  else if(e && last===e && !e.weakHit && weakTags().length) h='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
+  if(sc && sc.askExp && !ents.some(x=>x.kind==='turn') && expirable().some(g=>!/backpack|storyThemes/.test(g[0]))) h+='<div class="nx-card"><div class="nx-h">🎬 A new scene — what has passed?</div><p class="plain" style="margin:0 0 8px">Short-lived tags and statuses end when they no longer make sense.</p><div class="nx-btns"><button data-bot="expire-open" onclick="nsOpen(\'expire\')">Clear what\'s over</button><button class="gh" onclick="expLater()">Keep it all</button></div></div>';
   if(_campConseq) h+='<div class="nx-card lose"><div class="nx-h">⚠️ Your third camp activity came at a cost — take its Consequences</div><div class="nx-btns">'
     +'<button class="solo-only" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button><button data-bot="camp-conseq-write" onclick="cmpPrime(\'conseq\')">✍️ Write it</button><button onclick="_campConseq=false;renderStory()">Done</button></div></div>';
   if(_journeyBack) h+='<div class="nx-card"><div class="nx-h">🧭 On the road</div><div class="nx-btns"><button data-bot="back-to-journey" onclick="_journeyBack=false;openJourney()">🧭 Back to the journey</button></div></div>';
   { const st=S.story, ch=st&&st.chapters&&st.chapters[st.chapters.length-1];
     if(ch && /^Chapter ([2-9]|\d\d)/.test(ch.title) && sc && !ents.length && !(sc.stakes||'').trim() && !_campPaused)
       h+='<div class="nx-card"><div class="nx-h">📖 '+esc(ch.title)+' begins — what\'s at stake now?</div><div class="nx-btns"><button data-bot="next-stakes" onclick="showTab(\'track\');focusStakes()">Set the stakes</button></div></div>'; }
-  if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button></div></div>';
+  if(_campPaused && campCtx) h+='<div class="nx-card"><div class="nx-h">🏕️ Your camp is waiting</div><div class="nx-btns"><button data-bot="back-to-camp" onclick="openCamp()">🏕️ Back to camp</button><button class="gh" onclick="campDrop()">Leave it</button></div></div>';
   return h;
 }
 function storyGoSpend(){ showTab('roll'); actGo(3); setTimeout(()=>{ const b=$('spendBox'); if(b) try{ b.scrollIntoView({block:'center'}); }catch(e){} },60); }
@@ -5521,7 +5536,7 @@ function renderStory(){
     ch.scenes.forEach(sc=>{
       h+='<div class="sc-hd"><div class="sc-title" contenteditable="true" data-scene="'+sc.id+'">'+esc(sc.title)+'</div>'
         +'<div class="sc-stakes" contenteditable="true" data-stakes="'+sc.id+'" data-ph="What\'s at stake?">'+esc(sc.stakes||'')+'</div></div>';
-      if(!sc.entries.length && ci===st.chapters.length-1) h+='<div class="se-empty">'+icoSVG('feather')+'<span>Your tale begins. Write what your hero does below, then <b>Act</b>.</span></div>';
+      if(!sc.entries.length && ci===st.chapters.length-1) h+='<div class="se-empty">'+icoSVG('feather')+'<span>'+(ci===0&&sc===ch.scenes[0]?'Your tale begins.':'A new scene.')+' Write what your hero does below, then <b>Act</b>.</span></div>';
       sc.entries.forEach(e=>{ h+=entryHTML(e); });
     });
   });
@@ -5582,42 +5597,58 @@ const jq=s=>"'"+esc(String(s)).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
 function renderNarr(){ renderThreats(); renderFoes(); renderStoryThemes(); syncMagic(); }
 
 // ----- Threats (pp.28, 34): dealt with, or they happen — even after a success -----
-function addThreat(text,from,cons){ S.threats.push({id:uid(),text:text||'',from:from||'',cons:cons||[]}); save(); renderThreats(); renderStage(); }
+function addThreat(text,from,cons,front){ S.threats.push({id:uid(),text:text||'',from:from||'',cons:cons||[],front:front||''}); save(); renderThreats(); renderStage(); }
 function newThreat(){ if(addTwice('newThreat')) return; addThreat(''); const r=$('threatList').querySelectorAll('input'); if(r.length) r[r.length-1].focus(); }
 function renderThreats(){ const w=$('threatList'); if(!w) return;
   w.innerHTML=S.threats.map(t=>'<div class="nr-item" data-bot="threat" data-bot-id="'+t.id+'" data-bot-text="'+esc(t.text)+'"><input type="text" data-thr="'+t.id+'" aria-label="Threat" placeholder="what is about to happen? (e.g. the bridge is giving way)" value="'+esc(t.text)+'">'+(t.from?'<div class="sub muted">'+esc(t.from)+'</div>':'')
     +'<div class="or-acts"><button class="btn sm ghost" data-bot="threat-done" data-bot-id="'+t.id+'" onclick="threatDone('+jq(t.id)+')">✓ Dealt with</button><button class="btn sm ghost" data-bot="threat-hit" data-bot-id="'+t.id+'" onclick="threatHit('+jq(t.id)+')">⚡ It happens</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">No Threats right now.</p>';
   w.querySelectorAll('[data-thr]').forEach(i=>i.oninput=()=>{ const t=S.threats.find(x=>x.id===i.dataset.thr); if(t){ t.text=i.value; save(); } });
   const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Threat'+(T.length>1?'s':'')+':</b> '+T.map(t=>esc(t.text)).join(' · ')+'<br>If your action doesn\'t deal with it, it happens — even if you succeed.':''; } }
-function threatDone(id){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0]; save(); renderThreats(); renderStage(); renderStory(); toastUndo('Threat dealt with'+(t.text?': “'+t.text+'”':'')+'.'); }
-function threatHit(id){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0];
-  storyAdd({kind:'conseq',text:(t.text||'A Threat')+(/[.!?…]$/.test(t.text)?'':' —')+' nobody stopped it.'}); renderStage(); nsOpen('conseq',{title:'The Threat happens',from:t.from,cons:t.cons,intro:'“'+(t.text||'The Threat')+'” What does it do?'}); }
+function threatDone(id){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0]; storyAdd({kind:'milestone',icon:'shield',text:'Threat dealt with'+(t.text?' — '+t.text:'')}); renderThreats(); renderStage(); toastUndo('Threat dealt with'+(t.text?': “'+t.text+'”':'')+'.'); }
+function threatHit(id){ const t=S.threats.find(x=>x.id===id); if(!t) return; nsOpen('conseq',{tid:id,title:'The Threat happens',from:t.from,cons:t.cons,intro:'“'+(t.text||'The Threat')+'” What does it do?'}); }
+function nsSettle(){ if(!ns || !ns.tid) return; const i=S.threats.findIndex(t=>t.id===ns.tid); ns.tid=null; if(i<0) return; const t=S.threats.splice(i,1)[0], tx=t.text||'A Threat';
+  storyAdd({kind:'conseq',side:1,text:tx+(/[.!?…]$/.test(tx)?'':' —')+' nobody stopped it.'}); renderThreats(); renderStage(); const b=$('nsLater'); if(b) b.textContent='Done'; const o=$('nsOnly'); if(o) o.style.display='none';
+  const f=S.fronts.find(x=>x.id===t.front); if(f && f.cur<f.max){ frontMove(f,1); toast((f.name||'The Front')+' moves up to tier '+f.cur); } }
 // what a Challenge can do: its own Consequences, or roll / write one
 NS_DRAW.conseq=()=>({t:ns.title, h:'<p class="plain" style="margin-top:0">'+esc(ns.intro)+'</p>'+(ns.cons||[]).map(x=>chConsHTML(x,ns.from||'')).join('')
-  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>':'')+'<button class="btn sm ghost" onclick="nsClose();showTab(\'journal\');cmpPrime(\'conseq\')">✍ Write it</button></div>'
-  +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, roll a 🛡 Reaction to lessen it.</p><button class="btn wide" style="margin-top:10px" onclick="nsClose()">Done</button>'});
+  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="oracleJump(\'conseq\',\'or_cq\')">🔮 Roll a Consequence</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();nsClose();showTab(\'journal\');cmpPrime(\'conseq\')">✍ Write it</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">It just happens</button>':'')+'</div>'
+  +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, react to lessen it.</p><button class="btn wide ghost" onclick="nsSettle();startReact()">🛡 React</button><button class="btn wide" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
 
 // after an action: what was still hanging over you?
-function lastTurn(){ const E=(curScene()||{entries:[]}).entries; for(let i=E.length-1;i>=0;i--) if(E[i].kind==='turn') return E[i].reaction?null:E[i]; return null; }
+// the last action (a reaction belongs to it); at a new scene only an untaken Consequence is carried over
+function lastTurn(){ const sc=curScene()||{entries:[]}, E=sc.entries; for(let i=E.length-1;i>=0;i--) if(E[i].kind==='turn' && !E[i].reaction) return E[i];
+  const c=sc.carry&&storyFind(sc.carry); return c&&c.owe?c:null; }
+function oweDone(){ const e=S&&S.story&&lastTurn(); if(e) e.owe=false; }
+// a status that just hit you: a reaction can still lower it (p.162)
+function hitMe(name,tier){ const f=()=>S.statuses.find(x=>(x.owner||'me')==='me' && (x.name||'').trim().toLowerCase()===name.trim().toLowerCase()), b=f(), before=b?b.boxes.slice():null; giveStatusTier(name,tier); const st=f(); if(st) S.hits.push({id:uid(),name:st.name,tier,cut:0,before,after:st.boxes.map(Number).join('')}); }
+function openHits(){ return (S.hits||[]).filter(h=>h.tier>h.cut); }
+function cutHit(h,n){ const nm=h.name.toLowerCase(), i=S.statuses.findIndex(x=>(x.owner||'me')==='me' && x.name.toLowerCase()===nm); h.cut+=n; if(i<0) return; const st=S.statuses[i], L=S.hits.filter(x=>x.name.toLowerCase()===nm), z=L[L.length-1];
+  if(st.boxes.map(Number).join('')!==z.after) reduceStatusByAmt(st,n);   // changed since: simply ease it
+  else { const bx=(L[0].before||[0,0,0,0,0,0]).map(Boolean); L.forEach(x=>{ let b=x.tier-x.cut-1; if(b<0) return; while(b<6 && bx[b]) b++; if(b<6) bx[b]=true; }); st.boxes=bx; z.after=bx.map(Number).join(''); if(!bx.some(Boolean)) S.statuses.splice(i,1); renderStatuses(); save(); } }
+function startReact(){ const H=openHits(); if(ns) nsClose(); _pendingIntent=H.length?'react to '+H.map(h=>h.name).join(' and '):''; startAct(); setMode('reaction'); }
+function hitsSeen(){ S.hits.forEach(h=>{ h.seen=true; }); save(); renderStory(); }
+function isLimit(st){ return !!st.lim || statusLimit(st)<6; }
 function askDrop(id){ const e=lastTurn(); if(e&&e.ask) e.ask=e.ask.filter(x=>x!==id); save(); renderStory(); }
 function growUp(id){ const st=S.statuses.find(x=>x.id===id); if(!st) return; const t=st.boxes.lastIndexOf(true)+1; if(t<6) st.boxes[t]=true; const n=Math.min(6,t+1);
-  storyAdd({kind:'conseq',text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>=statusLimit(st)?' — Limit reached':'')); }
-function askHTML(){ const e=lastTurn(); if(!e) return ''; let h='';
-  (e.ask||[]).forEach(id=>{ const t=S.threats.find(x=>x.id===id), st=S.statuses.find(x=>x.id===id), n=st?st.boxes.lastIndexOf(true)+1:0;
-    if(t) h+='<div class="nx-card" data-bot="ask-threat"><div class="nx-h">⚠️ Did that deal with the Threat?</div><p class="plain" style="margin:0 0 8px">“'+esc(t.text||'…')+'”'+(e.tier!=='lose'?' — a success aimed at it stops it; so does an extra feat.':'')+'</p><div class="nx-btns"><button onclick="threatDone('+jq(id)+')">✓ Yes</button><button data-bot="ask-hit" onclick="threatHit('+jq(id)+')">⚡ No, it happens</button><button class="gh" onclick="askDrop('+jq(id)+')">Not yet</button></div></div>';
-    else if(st && n) h+='<div class="nx-card" data-bot="ask-grow"><div class="nx-h">⏳ '+esc(st.name)+'-'+n+' gets worse by itself</div><div class="nx-btns"><button data-bot="grow-up" onclick="growUp('+jq(id)+')">It rises to '+Math.min(6,n+1)+'</button><button class="gh" onclick="askDrop('+jq(id)+')">I acted on it</button></div></div>'; });
-  const E=curScene().entries, last=E.filter(x=>x.kind!=='milestone').pop();
-  if(last===e && !e.weakHit && weakTags().length) h+='<div class="nx-mini adv"><button data-bot="weak-open" onclick="nsOpen(\'weak\')">⚑ A weakness gets in the way…</button></div>';
-  return h; }
+  storyAdd({kind:'conseq',side:1,text:(S.heroName||'Your Hero')+' is now '+st.name+'-'+n+'.'},true); askDrop(id); renderStatuses(); toast(st.name+'-'+n+(n>=statusLimit(st)?' — Limit reached':'')); }
+function askCards(e){ const Q=[], H=S.hits.filter(h=>!h.seen&&h.tier>h.cut);
+  if(H.length) Q.push('<div class="nx-card" data-bot="ask-react"><div class="nx-h">🛡 '+H.map(h=>esc(h.name)+'-'+(h.tier-h.cut)).join(', ')+' — can your Hero defend?</div><div class="nx-btns"><button data-bot="react" onclick="startReact()">🛡 React</button><button class="gh" onclick="hitsSeen()">Take it</button></div></div>');
+  if(e && e.id!==(curScene()||{}).carry) (e.ask||[]).forEach(id=>{ const t=S.threats.find(x=>x.id===id), st=S.statuses.find(x=>x.id===id), n=st?st.boxes.lastIndexOf(true)+1:0;
+    if(t) Q.push('<div class="nx-card" data-bot="ask-threat"><div class="nx-h">⚠️ Did that deal with the Threat?</div><p class="plain" style="margin:0 0 8px">“'+esc(t.text||'…')+'”'+(e.tier!=='lose'?' — a success aimed at it stops it; so does an extra feat.':' — your action failed, so it most likely happens.')+'</p><div class="nx-btns"><button onclick="threatDone('+jq(id)+')">✓ Yes</button><button data-bot="ask-hit" onclick="threatHit('+jq(id)+')">⚡ No, it happens</button><button class="gh" onclick="askDrop('+jq(id)+')">Not yet</button></div></div>');
+    else if(st && n) Q.push('<div class="nx-card" data-bot="ask-grow"><div class="nx-h">⏳ '+esc(st.name)+'-'+n+' gets worse by itself</div><div class="nx-btns"><button data-bot="grow-up" onclick="growUp('+jq(id)+')">'+(n<6?'It rises to '+(n+1):'It stays at 6')+'</button><button class="gh" onclick="askDrop('+jq(id)+')">I acted on it</button></div></div>'); });
+  S.statuses.filter(s=>(s.owner||'me')==='foe' && !s.kept && isLimit(s) && s.boxes.lastIndexOf(true)+1>=statusLimit(s) && S.foes.some(f=>f.name===s.target)).forEach(s=>{ const f=S.foes.find(x=>x.name===s.target), c=foeProfile(f), l=c&&c.limits.find(x=>x.name===s.name);
+    Q.push('<div class="nx-card win" data-bot="limit-full"><div class="nx-h">🎯 '+esc(f.name)+': '+esc(s.name)+' is full</div><p class="plain" style="margin:0 0 8px">'+(l&&l.then?esc(l.then):'Its Limit is reached — you have overcome it this way.')+'</p><div class="nx-btns"><button data-bot="limit-gone" onclick="foeGone('+jq(f.id)+')">✓ It is out of the scene</button><button class="gh" onclick="limitKeep('+jq(s.id)+')">It stays</button></div></div>'); });
+  return Q; }
+function limitKeep(id){ const s=S.statuses.find(x=>x.id===id); if(s) s.kept=true; save(); renderStory(); }
 
 // ----- A weakness tag invoked for Consequences (p.35) -----
 function weakTags(){ const out=[]; S.themes.concat([S.fellowship]).forEach(th=>(th.weak||[]).forEach(w=>{ if((w.text||'').trim()) out.push({id:w.id,text:w.text,th}); })); return out; }
 NS_DRAW.weak=()=>{ const e=lastTurn(), used=(e&&e.used)||[], W=weakTags();
   return {t:'A weakness gets in the way', h:'<p class="plain" style="margin-top:0">One of your weaknesses explains why things go wrong — even if you just succeeded. Pick one that fits. Its theme <b>marks Improve</b>. (An extra feat could have prevented it.)</p>'
-    +(W.length?W.map(w=>{ const u=used.indexOf(w.id)>=0; return '<button class="btn wide ghost nr-pick" data-bot="weak-pick" data-bot-id="'+w.id+'"'+(u?' disabled':'')+' onclick="weakHit('+jq(w.id)+')">▼ '+esc(w.text)+'<small>'+esc(w.th.title||w.th.type)+(u?' · already counted in that roll':'')+'</small></button>'; }).join(''):'<p class="muted">Your Hero has no weakness tags yet.</p>')
+    +(W.length?W.map(w=>{ const u=used.indexOf(w.id)>=0; return '<button class="btn wide ghost nr-pick" data-bot="weak-pick" data-bot-id="'+w.id+'"'+(u?' disabled':'')+' onclick="weakHit('+jq(w.id)+')">▼ '+esc(w.text)+'<small>'+esc(w.th.title||w.th.type)+(u?' · already used this turn':'')+'</small></button>'; }).join(''):'<p class="muted">Your Hero has no weakness tags yet.</p>')
     +'<button class="btn ghost wide" style="margin-top:10px" onclick="nsClose()">Never mind</button>'}; };
-function weakHit(id){ const w=weakTags().find(x=>x.id===id); if(!w) return; const e=lastTurn(), mk=markImprove(w.th); if(e) e.weakHit=id; if(dipped.indexOf(id)<0) dipped.push(id);
-  storyAdd({kind:'conseq',text:'▼ '+w.text+' gets in the way.'}); renderThemes(); renderFellowship();
+function weakHit(id){ const w=weakTags().find(x=>x.id===id); if(!w) return; const e=lastTurn(), mk=markImprove(w.th); if(e){ e.weakHit=id; e.owe=true; (e.used=e.used||[]).push(id); } if(dipped.indexOf(id)<0) dipped.push(id);
+  storyAdd({kind:'conseq',side:1,text:'▼ '+w.text+' gets in the way.'}); renderThemes(); renderFellowship();
   const go=()=>nsOpen('conseq',{title:'▼ '+w.text,from:'',cons:[],intro:'Improve marked on “'+(w.th.title||w.th.type)+'”. What goes wrong because of it?'});
   if(mk){ nsClose(); openDev(w.th,mk==='grow'?'grow':'improve',renderAll); } else go(); }
 
@@ -5649,10 +5680,10 @@ NS_DRAW.foethreat=()=>{ const f=S.foes.find(x=>x.id===ns.id)||{name:'',tags:[]},
     +T.map((t,i)=>'<button class="btn wide ghost nr-pick" data-bot="threat-pick" data-i="'+i+'">'+esc(t.desc)+(t.name?'<small>'+esc(t.name)+'</small>':'')+'</button>').join('')
     +(T.length>1?'<button class="btn wide" id="ns_tr">🎲 Pick one for me</button>':'')
     +'<label class="fld" style="margin-top:12px"><span>Or write your own</span><input id="ns_tt" placeholder="e.g. it lowers its horns and charges"></label><button class="btn wide ghost" id="ns_ta">Make this Threat</button>',
-    wire:w=>{ const mk=t=>{ addThreat(t.desc,f.name,t.cons); nsClose(); toast('Threat made: '+t.desc); };
+    wire:w=>{ const mk=t=>{ if(!ns) return; addThreat(t.desc,f.name,t.cons); nsClose(); toast('Threat made: '+t.desc); };
       w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>mk(T[+b.dataset.i])); if($('ns_tr')) $('ns_tr').onclick=()=>mk(T[Math.floor(Math.random()*T.length)]);
       $('ns_ta').onclick=()=>{ const v=$('ns_tt').value.trim(); if(!v){ $('ns_tt').focus(); return; } mk({desc:v,cons:[]}); }; }}; };
-function chThreat(i,j){ const c=litmChallenges()[i], t=c&&c.threats[j]; if(!t) return; addThreat(t.desc||t.name,c.name,t.cons); toast('Threat made — it is on the Scene tab and in your next action'); }
+function chThreat(i,j){ if(addTwice('chT')) return; const c=litmChallenges()[i], t=c&&c.threats[j]; if(!t) return; addThreat(t.desc||t.name,c.name,t.cons); toast('Threat made — it is on the Scene tab and in your next action'); }
 
 // ----- Story themes (Vol. I p.165, Vol. II pp.38–42): story tags kept together -----
 function renderStoryThemes(){ const w=$('stList'); if(!w) return;
@@ -5698,7 +5729,7 @@ NS_DRAW.series=()=>{ const a=actNow(), g=S.grace;
     +S.fronts.map((f,i)=>{ const m=f.max, up=f.tiers[f.cur]||{};
       return '<details class="nr-item" data-front="'+i+'" data-bot="front" data-bot-cur="'+f.cur+'" data-bot-max="'+m+'"'+(ns.open===f.id?' open':'')+'><summary><b>'+esc(f.name||'Unnamed Front')+'</b> <span class="muted">'+f.cur+' / '+m+'</span></summary>'
       +'<div class="boxes" style="margin:8px 0">'+Array.from({length:m},(_,k)=>'<span class="sbox'+(k+1===f.cur?' on tier':k<f.cur?' thru':'')+(k+1===m?' lim':'')+'">'+(k+1)+'</span>').join('')+'</div>'
-      +(f.cur<m?'<p class="plain"><b>Next Threat:</b> '+(esc(up.t||'')||'<i>write it below</i>')+'</p>':'<p class="plain"><b>It has reached its Limit.</b> Its final Consequence happens. It may set a new, bigger goal.</p>')
+      +(f.cur<m?'<p class="plain"><b>Next Threat:</b> <span data-nt>'+(esc(up.t||'')||'write it below')+'</span></p>':'<p class="plain"><b>It has reached its Limit.</b> Its final Consequence happens. It may set a new, bigger goal.</p>')
       +'<div class="or-acts"><button class="btn sm" data-bot="front-up" onclick="frontStep('+i+',1)"'+(f.cur>=m?' disabled':'')+'>▶ It moves up</button><button class="btn sm ghost" data-bot="front-down" onclick="frontStep('+i+',-1)"'+(f.cur<1?' disabled':'')+'>Pushed back one</button><button class="btn sm ghost" onclick="frontThreat('+i+')"'+(f.cur>=m?' disabled':'')+'>⚠ Make its next Threat</button></div>'
       +'<label class="fld" style="margin-top:10px"><span>Name</span><input data-ff="name" value="'+esc(f.name)+'" placeholder="e.g. The marsh sickness"></label><label class="fld"><span>What it wants, why, and how</span><textarea data-ff="goal">'+esc(f.goal)+'</textarea></label>'
       +'<label class="fld"><span>Limit (3 fast – 6 slow)</span><select data-ff="max">'+[3,4,5,6].map(n=>'<option'+(n===m?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'
@@ -5709,15 +5740,16 @@ NS_DRAW.series=()=>{ const a=actNow(), g=S.grace;
     +'<label class="fld"><span>What happened?</span><input id="ns_gn" placeholder="e.g. spared the wolf that bit them"></label><div class="or-acts"><button class="btn sm" id="ns_ga" data-bot="grace-add"'+(g.tier>=6?' disabled':'')+'>✨ Mark a moment of grace</button>'+(g.tier?'<button class="btn sm ghost" id="ns_gr">Spent as help — back to 0</button>':'')+'</div>'
     +(g.notes.length?'<ul class="camp-log">'+g.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<button class="btn wide" style="margin-top:14px" onclick="nsClose()">Done</button>',
     wire:w=>{ w.querySelectorAll('[data-front]').forEach(d=>{ const f=S.fronts[+d.dataset.front]; d.ontoggle=()=>{ if(ns) ns.open=d.open?f.id:ns.open===f.id?'':ns.open; };
-        d.querySelectorAll('[data-ff]').forEach(x=>x.onchange=x.oninput=()=>{ const k=x.dataset.ff; f[k]=k==='max'?+x.value:x.value; if(k==='max'){ f.cur=Math.min(f.cur,f.max); ns.open=f.id; nsDraw(); } save(); });
-        d.querySelectorAll('[data-ft]').forEach(x=>x.oninput=()=>{ const k=+x.dataset.ft; (f.tiers[k]=f.tiers[k]||{})[x.dataset.w]=x.value; save(); }); });
+        d.querySelectorAll('[data-ff]').forEach(x=>x.onchange=x.oninput=()=>{ const k=x.dataset.ff; f[k]=k==='max'?+x.value:x.value; if(k==='name') d.querySelector('summary b').textContent=f.name||'Unnamed Front'; if(k==='max'){ f.cur=Math.min(f.cur,f.max); ns.open=f.id; nsDraw(); } save(); });
+        d.querySelectorAll('[data-ft]').forEach(x=>x.oninput=()=>{ const k=+x.dataset.ft; (f.tiers[k]=f.tiers[k]||{})[x.dataset.w]=x.value; const nt=d.querySelector('[data-nt]'); if(nt && k===f.cur) nt.textContent=f.tiers[k].t||'write it below'; save(); }); });
       if($('ns_fr')) $('ns_fr').onclick=()=>{ const f=S.fronts[Math.floor(Math.random()*S.fronts.length)]; ns.open=f.id; nsDraw(); toast('🎲 '+(f.name||'Unnamed Front')); };
       $('ns_ga').onclick=()=>{ const v=$('ns_gn').value.trim(); if(!v){ toast('Note the moment first'); $('ns_gn').focus(); return; } g.tier=Math.min(6,g.tier+1); g.notes.push(v); save(); nsDraw(); };
       if($('ns_gr')) $('ns_gr').onclick=()=>{ g.tier=0; save(); nsDraw(); }; }}; };
 function frontAdd(){ const f={id:uid(),name:'',goal:'',max:4,cur:0,tiers:[],notes:''}; S.fronts.push(f); save(); ns.open=f.id; nsDraw(); }
-function frontStep(i,d){ const f=S.fronts[i]; if(!f) return; f.cur=Math.max(0,Math.min(f.max,f.cur+d)); const c=((f.tiers[f.cur-1]||{}).c||'').trim(); ns.open=f.id;
-  storyAdd({kind:'milestone',icon:'flag',text:(f.name||'A Front')+(d>0?(f.cur>=f.max?' reaches its Limit':' moves up to tier '+f.cur):' is pushed back to tier '+f.cur)+(d>0&&c?' — '+c:'')}); nsDraw(); }
-function frontThreat(i){ const f=S.fronts[i], t=f.tiers[f.cur]||{}; if(!(t.t||'').trim()){ toast('Write its Threat for tier '+(f.cur+1)+' first'); return; } addThreat(t.t,f.name||'Front',(t.c||'').trim()?[t.c]:[]); toast('Threat made — it is on the Scene tab'); }
+function frontMove(f,d){ f.cur=Math.max(0,Math.min(f.max,f.cur+d)); const c=((f.tiers[f.cur-1]||{}).c||'').trim();
+  storyAdd({kind:'milestone',icon:'flag',text:(f.name||'A Front')+(d>0?(f.cur>=f.max?' reaches its Limit':' moves up to tier '+f.cur):' is pushed back to tier '+f.cur)+(d>0&&c?' — '+c:'')}); }
+function frontStep(i,d){ const f=S.fronts[i]; if(!f) return; frontMove(f,d); ns.open=f.id; nsDraw(); }
+function frontThreat(i){ if(addTwice('frT')) return; const f=S.fronts[i]; if(S.threats.some(t=>t.front===f.id)){ toast('Its Threat is already hanging'); return; } const t=f.tiers[f.cur]||{}; if(!(t.t||'').trim()){ toast('Write its Threat for tier '+(f.cur+1)+' first'); return; } addThreat(t.t,f.name||'Front',(t.c||'').trim()?[t.c]:[],f.id); toast('Threat made — if it happens, the Front moves up'); }
 function frontEnd(i){ const f=S.fronts.splice(i,1)[0]; storyAdd({kind:'milestone',icon:'trophy',text:(f.name||'A Front')+' is resolved'}); nsDraw(); toastUndo('Front resolved.'); }
 
 // ----- A Way of Magic of your own (pp.82–96, optional): a price, a supply -----
@@ -5771,7 +5803,7 @@ function focusStakes(){ const i=$('sb_stakes'); if(i){ try{ i.scrollIntoView({bl
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
 function renderJournal(){ if(typeof renderStory==='function') renderStory(); }
-function startAct(){ rollHow='detailed'; if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
+function startAct(){ rollHow='detailed'; if(rollMode!=='action') setMode('action'); if(!(spend && spend._camp)){ spend=null; $('spendBox').innerHTML=''; $('outcomeBox').innerHTML=''; }   // a new action starts clean
   showTab('roll'); if(typeof actGo==='function') actGo(1); const b=$('actIntent'); if(b){ b.textContent=_pendingIntent?('“'+_pendingIntent+'”'):''; b.style.display=_pendingIntent?'':'none'; } }
 
 // ----- UI refresh R7: scratch embers, tag drag-reorder, display settings -----
@@ -5811,7 +5843,7 @@ function renderUISettings(){ const u=uiPrefs(), b=$('uiBody'); if(!b) return;
   const th=localStorage.getItem(LS_THEME)||'auto';
   const seg=(k,opts,cur)=>'<div class="seg ui-seg">'+opts.map(([v,l])=>'<button type="button" data-k="'+k+'" data-v="'+v+'"'+(String(cur)===String(v)?' class="on"':'')+'>'+l+'</button>').join('')+'</div>';
   b.innerHTML='<h3 class="ui-h">'+icoSVG('feather')+' Experience</h3>'+seg('mode',[['beginner','Beginner'],['full','Full']],u.mode)
-    +'<p class="hint" style="margin:4px 0 0">Beginner hides the Might helper, situational ±, help from other Heroes, foe statuses and progress tracks until you need them.</p>'
+    +'<p class="hint" style="margin:4px 0 0">Beginner keeps rolling simple. It hides the Might helper, situational ±, Trade Power, Quick rolls, burning a tag, help from other Heroes, weaknesses as Consequences, foe statuses and progress tracks.</p>'
     +'<h3 class="ui-h">'+icoSVG('type')+' Text size</h3>'+seg('size',[['s','S'],['m','M'],['l','L'],['xl','XL']],u.size)
     +'<h3 class="ui-h">'+icoSVG('sun-moon')+' Theme</h3>'+seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']],th)
     +'<h3 class="ui-h">'+icoSVG('sparkles')+' Motion</h3>'+seg('motion',[['auto','Follow device'],['reduce','Reduce']],u.motion)

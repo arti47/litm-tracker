@@ -491,7 +491,7 @@
       "id": "camp-expire-foes",
       "source": "Core Book Glossary p.240 — Expire",
       "summary": "Story tags and statuses that no longer make sense expire at the end of a scene or the start of a camp (foes' statuses offered for expiry in camp step 1).",
-      "marker": "camp_expfoe",
+      "marker": "function campGroups",
       "status": "implemented"
     },
     {
@@ -807,6 +807,27 @@
       "source": "Core Book Vol. II — p.82–96",
       "summary": "Optional: a Way of Magic with a price and a supply.",
       "marker": "function wayPay",
+      "status": "implemented"
+    },
+    {
+      "id": "reaction-lowers-status",
+      "source": "Core Book Vol. I — p.162",
+      "summary": "A reaction's avoided tiers come off the status that just hit you.",
+      "marker": "function cutHit",
+      "status": "implemented"
+    },
+    {
+      "id": "front-ignored-advances",
+      "source": "Core Book Vol. II — p.73",
+      "summary": "A Front whose Threat happens moves up one tier.",
+      "marker": "function frontMove",
+      "status": "implemented"
+    },
+    {
+      "id": "limit-reached-prompt",
+      "source": "Core Book Vol. II — p.106",
+      "summary": "A Challenge with a full Limit is offered as overcome (or its special outcome is shown).",
+      "marker": "function limitKeep",
       "status": "implemented"
     }
   ]

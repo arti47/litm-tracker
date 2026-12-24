@@ -104,7 +104,7 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding
   <header class="hero">
     <div class="eyebrow">Legend in the Mist · Hero Tracker</div>
     <h1>A full solo game with Gerrin the Deerstalker</h1>
-    <p class="lede">A bot plays one complete solo story in the app — from building a Hero to a Moment of Fulfillment and a night at camp — using every function and every rule at least once. Each step shows what to tap, the rule behind it with its Core Book page, and what the rules referee checked.</p>
+    <p class="lede">A bot plays one complete solo story in the app — from building a Hero to a Moment of Fulfillment, a night at camp, and a second chapter of Threats, Fronts and magic — using every function and every rule at least once. Each step shows what to tap, the rule behind it with its Core Book page, and what the rules referee checked.</p>
     <div class="stats">
       <div><b>${S.steps}</b><span>steps</span></div>
       <div><b>${parts.length}</b><span>parts</span></div>

@@ -389,7 +389,7 @@ async function main() {
   await step({ title: "End the chapter → Camp", hl: "#campOverlay .sheet",
     do: "Story → 🏕️ End chapter opens Camp. Step 1 expires scene tags and foes’ statuses that no longer make sense (the wolf is gone). Step 2 establishes the place: “sheltered hollow”.",
     why: "At the start of a camp, impermanent tags and statuses expire.", ref: "Core Book · Camping & Sojourns (p.179–180) · Glossary: Expire (p.240)" },
-    async () => { await tap('[data-bot="spend-done"]').catch(() => {}); await tap('[data-bot="tab"][data-bot-tab="journal"]'); await tap('[data-bot="story-end-chapter"]'); await tap("#camp_expire").catch(() => {}); await tap("#camp_expfoe").catch(() => {}); await fill("#camp_place", "sheltered hollow"); await tap("#camp_addplace");
+    async () => { await tap('[data-bot="spend-done"]').catch(() => {}); await tap('[data-bot="tab"][data-bot-tab="journal"]'); await tap('[data-bot="story-end-chapter"]'); await tap("#camp_expire").catch(() => {}); await fill("#camp_place", "sheltered hollow"); await tap("#camp_addplace");
       return [ok("foes’ statuses expired", !(await readAll("status")).some((s) => s.owner === "foe"))]; });
   await step({ title: "Rest", hl: ".camp-log",
     do: "Tap 💤 Rest. Scratched power tags that would naturally recover are pre-ticked; each of Gerrin’s statuses gets Expires / Partly recovers / Persists. wounded-3 → Partly recovers (a short rest), on-the-trail → Expires. Confirm Rest.",
@@ -442,8 +442,8 @@ async function main() {
     async () => { await nextStepTo(3); await stage(6, 5); await tap("#rollBtn"); const { checks } = await rollChecks(); await tap('[data-bot="spend-done"]'); await scrollTab("journal"); return [...checks, ok("asked about the Threat after a clean success", (await page.locator('[data-bot="ask-threat"]').count()) === 1)]; });
   await step({ title: "Take the Threat’s Consequences", hl: "#nsBody",
     do: "The sheet lists what the Challenge does. Give yourself the status with ＋, roll one on the Oracle, or write it.",
-    why: "Consequences follow from the Threat that was made. If your Hero could defend, roll a Reaction to lessen them.", ref: N2 + "Reactions (p.37)" },
-    async () => { await tap('[data-bot="ask-hit"]'); await sleep(300); return [ok("Consequences offered", await page.locator("#nsBody").isVisible()), ok("the Threat is spent", (await ev(() => S.threats.length)) === 0)]; });
+    why: "Consequences follow from the Threat that was made. If your Hero could defend, tap 🛡 React to lessen them: a tier you avoid really comes off.", ref: N2 + "Reactions (p.37)" },
+    async () => { await tap('[data-bot="ask-hit"]'); await sleep(300); const shown = await page.locator("#nsBody .ch-con").count(); const st = page.locator('#nsBody [data-bot="ch-status"]'); if (await st.count()) await st.first().click(); else await tap('[data-bot="conseq-only"]'); await sleep(200); return [ok("Consequences offered", shown > 0), ok("the Threat is spent once you choose", (await ev(() => S.threats.length)) === 0)]; });
   await step({ title: "A weakness gets in the way", staged: "dice staged at 5 + 5", hl: "#nsBody",
     do: "Act again and succeed. Under the turn, tap ⚑ A weakness gets in the way and pick one that fits. Its theme marks Improve, and you decide what goes wrong.",
     why: "A weakness tag you didn’t already use can bring Consequences even on a clean success. In return you grow.", ref: N2 + "Invoking a Weakness Tag for Consequences (p.35)" },
