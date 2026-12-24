@@ -21,6 +21,7 @@ what the app already ships; ask the owner first.
 | Hearts of Ravensdale | 1–419 (1–17 = opening pages, unnumbered) | 22, 23, 31, 308, 309, 376 |
 | Beaver Kin | all | — |
 | The Peddler's Cart | 5–61 (complete, `peddlers-cart`) | — |
+| Winter Creature Pack | 1, 3, 5, 6, 7 (`winter-pack`) | 2, 4 |
 | The Twilight Deck | all 40 cards (`twilight-deck`, page = card number) | — (art not saved) |
 | Action Grimoire, The Oracle, Character Pack | complete in the app (see *Supplements*) | — |
 
@@ -85,13 +86,17 @@ Three kits had one tag split in two (*Skirmisher*, *Dockmaster*, *Archfiend of B
 | **Character Pack** | 20 ready-made Heroes | `premades.json` → `premades` |
 | **Beaver Kin** (faction for Hearts of Ravensdale) | 4 theme kits · faction lore · 5 Challenges | `beaver-kin.json` |
 
+**Winter Creature Pack** — received 2026-12-24, **in the private book pack**: 5 Challenges (Ice Crossing p. 3, Mylings and Wintershade p. 5, The Gift of Painted Boulders p. 6,
+Visit of the Merry Magician p. 7), typed from page photos (obvious misprints corrected) + the introduction. Pages 2 and 4 not received. The typed text
+(`winter.py`) is in the private archive zip, not in this public repo.
+
 **The Twilight Deck** (received 2026-12-23, saved in the archive; *Harvest Hag* is in the private pack) compared with the books: only *Harvest Hag* (card 11) is a new
 Challenge. The Limits match the books except **Hexia** (book p. 292: harm 4, banish 4, dark ritual 4; card: 4, 3, 5); the ratings match except **Shrine** and
 **Waken Sentry** (book ✤✤, card ✤✤✤). About 15 cards reword some Consequences. The app keeps the book versions.
 
 **The Peddler's Cart** — complete, pp. 5–61 (8 weeks), received 2026-12-24, **in the private book pack** (tropes, kits, Challenges, Journeys, recipes, full text).
 
-**Not uploaded yet (optional):** Winter Creature Pack · any 5E crossover document · any other supplement.
+**Not uploaded yet (optional):** any 5E crossover document · any other supplement.
 
 ## Not from a book
 

@@ -1033,7 +1033,7 @@ start by `booksBoot` → `applyBooks` (adds by name + src; a Lore chapter with t
 - **Lore is lazy**: a supplement chapter's text is only drawn when opened or when the search (2+ letters) finds it (`sec._lz`, `loreText`, `loreBuild`, `loreBody`).
 - **Wizard**: tropes grouped by book with their description; a kit's Might shows in the kit list ("Greenkeeper · Origin").
 - **Rebuild the pack**: `_build/extract/mkpack.py` (with `pack.py`, `cart.py`; needs the archive's JSON). Never commit `mist-books.json` (git-ignored). A copy is in the private
-  *Mist book archive* Artifact. Totals 2026-12-24: 108 theme kits, 42 tropes, 31 Challenges, 12 Journeys, 51 Lore chapters. *Dwarf* (from the 5e crossover) is the only kit a trope names that no book has.
+  *Mist book archive* Artifact. Totals 2026-12-24: 108 theme kits, 42 tropes, 36 Challenges (incl. 5 from the Winter Creature Pack), 12 Journeys, 52 Lore chapters. *Dwarf* (from the 5e crossover) is the only kit a trope names that no book has.
 - Kit tag fixes in the public data (checked against the book): *Skirmisher*, *Dockmaster*, *Archfiend of Bedlam* each had one tag split in two.
 
 ### App-level

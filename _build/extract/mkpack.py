@@ -141,6 +141,7 @@ R=[ch('Welcome to the Dales','ravensdale',18,25),ch('Familiar Places','ravensdal
 CS='This is the Narrator’s campaign text and it contains the story’s secrets. Playing it solo or co-op, skip the parts the book marks as spoilers until a SOLO instruction sends you there.'
 R+=[ch('Wake of the Oldways — the campaign','ravensdale',310,314,CS)]+[ch(f'Wake of the Oldways {n+1}: {t}','ravensdale',a,z,CS) for n,(a,z,t) in enumerate(ADV)]+[ch('Wake of the Oldways — aftermath & Revelations','ravensdale',414,417,CS),ch('Premade Profile Oracle (the Dales)','ravensdale',418,418)]
 CL=[ch('The Peddler’s Cart (pp. %d–%d)'%(min(CA),max(CA)),'cart',min(CA),max(CA))]
+import winter; out+=winter.CH; A['winter']={p['page']:p for p in winter.pages()}; WL=[ch('Winter is Here','winter',1,7)]
 # one chapter per week
 W=[];_st=[p for p in sorted(CA) if any(re.match(r'Week \d+',i['t']) for i in CA[p]['items'])]
 for n,p in enumerate(_st):
@@ -160,7 +161,7 @@ for pre,(b,a,z) in {'Core Book':('core1',132,137),'Dales':('ravensdale',126,129)
     for k,v in storelist(b,a,z).items(): ST[f'{pre} — {k}']=v
 for k in K+M: 
     for f in('power','weak'): k[f]=[x for x in k[f] if x]
-PK=dict(_litm='books',v=1,made='2026-12-24',themekits=K+M,tropes=T,challenges=out,journeys=J,generalStore=ST,companions=COMP,lore=[dict(src=V1,chapters=L1),dict(src=V2,chapters=L2),dict(src=HR,chapters=R),dict(src=CS_,chapters=CL)])
+PK=dict(_litm='books',v=1,made='2026-12-24',themekits=K+M,tropes=T,challenges=out,journeys=J,generalStore=ST,companions=COMP,lore=[dict(src=V1,chapters=L1),dict(src=V2,chapters=L2),dict(src=HR,chapters=R),dict(src=CS_,chapters=CL),dict(src=winter.SRC,chapters=WL)])
 for c in PK['challenges']:   # long consequence = something bled in
     for t in c['threats']:
         for x in t['cons']: assert len(x)<330,(c['name'],x)
