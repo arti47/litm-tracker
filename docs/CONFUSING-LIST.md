@@ -55,3 +55,21 @@ Also verified in the app by script: g-mist, g-write, g-solo, g-guide.
 - [x] [Rough] Step 3: rolling: Say what total is good before the roll (10 or more works, 7–9 works at a cost). *(v115)*
 - [x] [Rough] This scene is over: Hide the second New scene / End chapter pair here. *(v114)*
 - [x] [Rough] Coming back another day: 'That is settled now' → 'This scene is over'. *(v114)*
+
+# Second list — two beginners start a game (2026-12-25, app v116)
+
+Both got a character, played three turns, added a danger and made a second character. New Hero and Add a danger were clear. Still open:
+
+- [ ] [Stuck] Half ready Heroes: a red warning about “adventure-Might” and “your Narrator” on themes the app chose itself; some themes have no ready-made tags without the private book file.
+- [ ] [Stuck] After a roll that failed, *What goes wrong?* can say “You get it, but not quite as you hoped” and offer “It works, but…”.
+- [ ] [Guessed] When a danger happens (“What does it do?”): five buttons, the biggest is “Not now”; the ideas may have nothing to do with that danger.
+- [ ] [Guessed] Step 1, red line: “it happens — even if you succeed”; says Threat where the page before said danger.
+- [ ] [Guessed] “Did <Hero> reach it?” is asked when the last try was about a danger, not about the goal.
+- [ ] [Bug] Half ready Heroes, Backpack: a blank button with no word (all 28 kinds of Hero have one empty item).
+- [ ] [Rough] After spending: the box above still says “You have 1 Power to spend below”.
+- [ ] [Rough] “ready-1” looks like minus one; “ready ±1” doesn’t say which way.
+- [ ] [Rough] Step 1: nothing says how many tags you may tap, or who decides.
+- [ ] [Rough] New Hero: nothing says the old Hero is kept.
+- [ ] [Rough] Ready-made preview: “Origin themes”, “Special Improvements”, “Advancement tags”.
+- [ ] [Rough] Fellowship step: shown when you play alone; names a tab that doesn’t exist.
+- [ ] [Rough] Scene page: two big buttons, *Go on with the story* and *ACT*.
