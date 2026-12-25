@@ -89,13 +89,13 @@ Neither got stuck, apart from one dead button that was fixed before release. Add
 - [x] [Rough] The next scene's ideas have nothing to do with the story so far. *(v118)*
 - [x] [Rough] *What you know so far* still lists a wound that was avoided. *(v118)*
 
-# Seen while checking v118 (open, the owner picks)
+# Seen while checking v118 (the owner said "Fix all")
 
-- [ ] [Rough] Story box: “Maybe” beside *Ask* doesn't say what it is (how likely a yes is).
-- [ ] [Rough] Story bar: the five empty stars and “No stakes set” have no words.
-- [ ] [Rough] “Touches Aspiring Local Hero” under a stakes idea: not clear that this is one of the Hero's own themes.
-- [ ] [Rough] “ready 1”, “wounded-2”: the number isn't explained everywhere.
-- [ ] [Rough] “The other side”: who that is.
-- [ ] [Rough] Defending: the grey-tags line says “something else”, but not than what.
-- [ ] [Rough] *What goes wrong?*: “shoddy” is a hard word for “only by luck”.
-- [ ] [Rough] “Yes, it is settled” also covers losing; “More to do” and *Act* look like the same thing.
+- [x] [Rough] Story box: “Maybe” beside *Ask* doesn't say what it is (how likely a yes is). *(v119)*
+- [x] [Rough] Story bar: the five empty stars and “No stakes set” have no words. *(v119)*
+- [x] [Rough] “Touches Aspiring Local Hero” under a stakes idea: not clear that this is one of the Hero's own themes. *(v119)*
+- [x] [Rough] “ready 1”, “wounded-2”: the number isn't explained everywhere. *(v119)*
+- [x] [Rough] “The other side”: who that is. *(v119)*
+- [x] [Rough] Defending: the grey-tags line says “something else”, but not than what. *(v119)*
+- [x] [Rough] *What goes wrong?*: “shoddy” is a hard word for “only by luck”. *(v119)*
+- [x] [Rough] “Yes, it is settled” also covers losing; “More to do” and *Act* look like the same thing. *(v119)*

@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7289 lines / ~2008 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7292 lines / ~2010 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v118` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v119` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1042,6 +1042,16 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Small rough spots (2026-12-25, v119) ✅ (no rule changes) — owner: "Fix all" (8 items, `docs/CONFUSING-LIST.md`)
+These notes replace older ones where they differ.
+- **Story box**: the odds (`#cmpPow`, still −3…+3 Power) sit in their own line, *How likely is a yes?* (`#cmpOdds`), shown only while the box holds a question (`isAsk`, checked in `cmpGrow`); then *Ask* is the main button.
+- **Story bar**: Promise shows only from 1 star up, with its name; statuses read "wounded 2 of 6"; no stakes = *This scene has no goal yet*.
+- **Whose status**: a status you give in the ideas panel names its owner (`tg`: the person you talked to, the beast in the story, else *the enemy* / *the other person*); `foeName` for showing it.
+- **Goal card**: *Not yet: what does <Hero> do?* / *Yes: end this scene*. Stakes ideas say *Fits <Hero>, because of “<theme>”*. Strengths read "(strength 2 of 6)" in the ideas panel.
+- **Defending**: the grey tags' reason and *Use them after all* (`#dipOk`) are folded under the tags (*Why are some of these grey?*), out of the way.
+- **Imperfect Execution** scene tags are things, not adjectives: *sloppy work · a missing part · a weak spot · little time · doubt*.
+- **Lesson:** if a control stays unclear after two wordings, move it out of the way or show it only when it matters.
+
 ### Third beginner list (2026-12-25, v118) ✅ (no rule changes) — owner: "Fix all" (10 items, `docs/CONFUSING-LIST.md`)
 These notes replace older ones where they differ.
 - **Roll page** (`renderRoller`): statuses, then scene tags, come first; bad statuses have an orange edge (`.st-minus`). With two or more, a line says only the strongest good and strongest bad one count; a tapped one that doesn't count shows **0** (`idle`) and isn't in "N counted".
@@ -1610,7 +1620,7 @@ changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* 
 
 ## Comprehension bot (`bots/comprehend/`, dev-only, 2026-12-24) — does a beginner understand it?
 Owner: the other bots check that the app works; this one checks that a person knows what to do next, which button, what to type, what not to do and where to go. Owner's choices: fixed checks + AI beginners; two of them (**careful**, **hurried**); full game + every part; wrong, unsure (<70%) or needing help = fail; **one list, the owner picks, nothing is fixed unasked**; **changed screens are read by both beginners before every release**, the whole app only when asked.
-- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (68 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix. `npm run bots:comprehend:conseq` opens *What goes wrong?* for all 504 dice results × tiers × setups (no crash, no blanks, 2+ ideas, never "it worked" after a failure): run it after touching `cqPool` / `CQ`.
+- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (70 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix. `npm run bots:comprehend:conseq` opens *What goes wrong?* for all 504 dice results × tiers × setups (no crash, no blanks, 2+ ideas, never "it worked" after a failure): run it after touching `cqPool` / `CQ`.
 - **AI beginners on screens**: `scan.js` → `pack.js <scan> <blind dir> [ids]` (numbered pictures + words, no truth) → one fresh agent per beginner with `READER.md` → `mark.js` (+ `judged.json`, rules in `MARKER.md`) → `report.js`. Never tell a reader the version, the truth or what the owner said; never let one read the repo.
 - **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
 - Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.
