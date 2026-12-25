@@ -76,15 +76,26 @@ Both got a character, played three turns, added a danger and made a second chara
 
 # Third list — two beginners play a game (2026-12-25, app v117)
 
-Neither got stuck, apart from one dead button that was fixed before release. Adding a danger, *Is this danger over?*, the results and the backpack were clear. Still open, the owner picks:
+Neither got stuck, apart from one dead button that was fixed before release. Adding a danger, *Is this danger over?*, the results and the backpack were clear. The owner said "Fix all":
 
-- [ ] [Guessed] Power doesn't seem to add up: “ready +1” and “confident +2” are both tapped, but only the best good status and the worst bad one count. Nothing says so.
-- [ ] [Guessed] Defending: “avoids wounded completely” and “Wounded is gone” sound the same and cost the same; nothing says why there is 1 extra Power after a 10 or more.
-- [ ] [Guessed] “It's a different turn” (defending page): no idea what it does.
-- [ ] [Guessed] A new scene, *What has passed?*: “short-lived tags and statuses” isn't explained.
-- [ ] [Rough] “Avoided 2 tiers of wounded”: says “tiers”.
-- [ ] [Rough] “Did <Hero> reach it?” right after a question about the danger: “it” could be the danger. Name the goal.
-- [ ] [Rough] *What goes wrong?* after a roll: the general ideas may not fit what you just did; “scene tag” isn't explained.
-- [ ] [Rough] New statuses sit at the bottom of a long list on the roll page.
-- [ ] [Rough] The next scene's ideas have nothing to do with the story so far.
-- [ ] [Rough] *What you know so far* still lists a wound that was avoided.
+- [x] [Guessed] Power doesn't seem to add up: “ready +1” and “confident +2” are both tapped, but only the best good status and the worst bad one count. Nothing says so. *(v118)*
+- [x] [Guessed] Defending: “avoids wounded completely” and “Wounded is gone” sound the same and cost the same; nothing says why there is 1 extra Power after a 10 or more. *(v118)*
+- [x] [Guessed] “It's a different turn” (defending page): no idea what it does. *(v118)*
+- [x] [Guessed] A new scene, *What has passed?*: “short-lived tags and statuses” isn't explained. *(v118)*
+- [x] [Rough] “Avoided 2 tiers of wounded”: says “tiers”. *(v118)*
+- [x] [Rough] “Did <Hero> reach it?” right after a question about the danger: “it” could be the danger. Name the goal. *(v118)*
+- [x] [Rough] *What goes wrong?* after a roll: the general ideas may not fit what you just did; “scene tag” isn't explained. *(v118)*
+- [x] [Rough] New statuses sit at the bottom of a long list on the roll page. *(v118)*
+- [x] [Rough] The next scene's ideas have nothing to do with the story so far. *(v118)*
+- [x] [Rough] *What you know so far* still lists a wound that was avoided. *(v118)*
+
+# Seen while checking v118 (open, the owner picks)
+
+- [ ] [Rough] Story box: “Maybe” beside *Ask* doesn't say what it is (how likely a yes is).
+- [ ] [Rough] Story bar: the five empty stars and “No stakes set” have no words.
+- [ ] [Rough] “Touches Aspiring Local Hero” under a stakes idea: not clear that this is one of the Hero's own themes.
+- [ ] [Rough] “ready 1”, “wounded-2”: the number isn't explained everywhere.
+- [ ] [Rough] “The other side”: who that is.
+- [ ] [Rough] Defending: the grey-tags line says “something else”, but not than what.
+- [ ] [Rough] *What goes wrong?*: “shoddy” is a hard word for “only by luck”.
+- [ ] [Rough] “Yes, it is settled” also covers losing; “More to do” and *Act* look like the same thing.
