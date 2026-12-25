@@ -1674,5 +1674,34 @@
    "surprise": 10,
    "stuck": 3
   }
+ },
+ {
+  "at": "2026-12-25T03:54:57.227Z",
+  "ease": 99,
+  "fails": 0,
+  "warns": 47,
+  "ease:newbie": 99,
+  "ease:impatient": 99,
+  "ease:rules-veteran": 99,
+  "ease:large-text": 99,
+  "taps:first-roll": 8,
+  "taps:ask-oracle": 4,
+  "taps:note": 3,
+  "taps:spend-power": 12,
+  "taps:status": 5,
+  "taps:look-up": 3,
+  "taps:camp": 6,
+  "byPersona": {
+   "newbie": 99,
+   "impatient": 99,
+   "rules-veteran": 99,
+   "large-text": 99
+  },
+  "kinds": {
+   "a11y": 20,
+   "out-of-thumb": 14,
+   "surprise": 10,
+   "stuck": 3
+  }
  }
 ]
