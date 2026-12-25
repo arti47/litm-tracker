@@ -61,7 +61,7 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7256 lines / ~1998 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7256 lines / ~1999 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
@@ -294,13 +294,13 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
            nascent?(Improve marks left that give a power tag, 2→0),grow?(power tags owed),owedImp?(improvements owed),might?(own Might, overrides the type's)}] ×4 (variable),
   fellowship:{…same shape as a theme…},
   relationships:[{name,tag,scratched}],
-  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target,polar?(name of its opposite)}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
+  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target,polar?(name of its opposite),hurt?(1 = it hit you, shown red)}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
   progress:[{name,goal,cur,max,boxes}],   // Limit 1–6 (older saves keep up to 10); boxes stack like a status, cur = highest marked; complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
   threats:[{id,text,from,cons[]}], foes:[{id,name,src,tags:[{id,text,type}],might[]}],   // open Threats; tracked Challenges (their statuses stay in `statuses`, target = name)
   storyThemes:[{id,name,used?,tags:[{id,text,type}]}], act(1–3), fronts:[{id,name,goal,max(3–6),cur,tiers:[{t,c}],notes}], grace:{tier,notes[]}, way:null|{name,rules,price,ptier,supply,scost,cap},
-  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe; journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet); Consequence rolls: picks[] (what each choice did, so it can be undone), cqSkip; conseq entries: cq (id of its roll); note entries: end (closes its scene), ans + thr (how a danger ended), fin (the last line of the story)
+  sacOwe:null|{…Sacrifice whose price is unpaid}, hits:[{id,name,tier,cut,before,opp,after,seen}] (statuses that just hit you, until the next action); also: statuses[].grows, .lim, .kept, .ack (tier at which you read the "Limit reached" card); threats[].front; scene.carry; turn entries: owe, dg (that try was about a danger); oracle entries: dgr (a danger that happened, no dice); journey.vignettes[].failed; scene.askExp; turn entries: quick, magic, used[], ask[], weakHit, left (Power not spent yet); Consequence rolls: picks[] (what each choice did, so it can be undone), cqSkip; conseq entries: cq (id of its roll); note entries: end (closes its scene), ans + thr (how a danger ended), fin (the last line of the story)
   journey:{dest, max(1–6, older up to 10), cur, time, ready?:{name,src}, vignettes:[{text,done,ref?,from?:{name,src}}]},   // Journey montage (Phase 6); ready = loaded ready-made Journey/set, ref+from = the book vignette
   oracleLog:[{id,t,kind,result,note}],   // Oracle results + journal notes (solo/co-op), cap 400
   story:{chapters:[{id,title,t,scenes:[{id,title,stakes,t,entries:[
@@ -1049,6 +1049,7 @@ These notes replace older ones where they differ.
 - **A failed roll** never says "it works": *Imperfect Execution* after a 6− uses `CQ_FAIL` (`cqKind` looks at the turn before the roll).
 - **A danger that happens** (`threatHit`): Consequences that belong to that danger, no dice (`THR_HIT`, `CQ['THE DANGER']`, story entry `dgr`), or *Nothing more. It just happens*. A Challenge's own Threat still lists its own Consequences. `lastTurn().dg` = that try was about a danger, so the Story doesn't ask *Did <Hero> reach it?*. After *Add a danger* the first three ideas are all about it (`_do.only`).
 - **Statuses on the roller** show the way they count: − when bad for your Hero (first tap −, `stHinders`), + when good. Stories say "ready (strength 1 of 6)" (`stSay`). *You have N Power to spend below* goes once you spend. Scene tab: **Go on with the story** is the one main button, *Act now* is small and no longer floats.
+- Things that belong to the other side say so (*The other side: wounded 2*, `👤 wounded (the other side)` on the roller). What two more beginners were still unsure about is the third list in `docs/CONFUSING-LIST.md` (open, the owner picks).
 
 ### No dead ends (2026-12-25, v116) ✅ (no rule changes) — from the owner's coached game
 Owner, about *＋ Add a danger*: "Doesn't work", then "I duno what to do after that. Not intuitive for a person who hasn't read the rule book". It added an empty box above the button and said nothing more.
@@ -1600,7 +1601,7 @@ changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* 
 
 ## Comprehension bot (`bots/comprehend/`, dev-only, 2026-12-24) — does a beginner understand it?
 Owner: the other bots check that the app works; this one checks that a person knows what to do next, which button, what to type, what not to do and where to go. Owner's choices: fixed checks + AI beginners; two of them (**careful**, **hurried**); full game + every part; wrong, unsure (<70%) or needing help = fail; **one list, the owner picks, nothing is fixed unasked**; **changed screens are read by both beginners before every release**, the whole app only when asked.
-- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (60 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix.
+- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (60 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix. `npm run bots:comprehend:conseq` opens *What goes wrong?* for all 504 dice results × tiers × setups (no crash, no blanks, 2+ ideas, never "it worked" after a failure): run it after touching `cqPool` / `CQ`.
 - **AI beginners on screens**: `scan.js` → `pack.js <scan> <blind dir> [ids]` (numbered pictures + words, no truth) → one fresh agent per beginner with `READER.md` → `mark.js` (+ `judged.json`, rules in `MARKER.md`) → `report.js`. Never tell a reader the version, the truth or what the owner said; never let one read the repo.
 - **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
 - Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.

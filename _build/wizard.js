@@ -233,7 +233,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     $b().innerHTML=`<h2 class="wz-h">Name your Hero</h2>
       <div class="wz-card">
         <label class="wz-fld"><span>Hero Name</span><input id="wz_hn" placeholder="e.g. Gerrin"></label>
-        <label class="wz-fld"><span>Player Name</span><input id="wz_pn"></label>
+        <label class="wz-fld"><span>Your own name (you can leave this empty)</span><input id="wz_pn"></label>
       </div>
       <p class="wz-sub">${path==='quickest'?'Next: choose a kind of Hero.':path==='detailed'?'Next: questions about your Hero.':'Next: a blank page. Fill it in on the Hero tab.'}</p>`;
     const hn=document.getElementById('wz_hn'), pn=document.getElementById('wz_pn');
@@ -244,7 +244,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   // ---------- Step: trope ----------
   function renderTrope(){
     document.getElementById('wzTitle').textContent='What kind of Hero?';
-    setFoot(true,true,'Skip / manual');
+    setFoot(true,true,'None of these');
     const tropes=D.tropes||[];
     let html=`<h2 class="wz-h">What kind of Hero?</h2><p class="wz-sub">Tap the one you like best. Next you choose what they are good at. (The rulebook calls these Tropes.)</p>`;
     let tsrc=null; const multi=tropes.some(t=>t.src);
@@ -331,7 +331,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     let html='';
     html+=`<div class="wz-card"><label class="wz-fld"><span>Its name (it is also a power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
     if(kit){
-      html+=`<div class="wz-note">Tap <b>${kit.pick||2} yellow</b> ones: what your Hero is good at. Tap <b>1 orange</b> one: what gets them into trouble. The ones with ✓ are chosen.</div>`;
+      html+=`<div class="wz-note">Tap <b>${kit.pick||2} yellow</b> ones: ${th.type==='Companion'?'what this friend can do':'what your Hero is good at'}. Tap <b>1 orange</b> one: what causes trouble. The ones with ✓ are chosen.</div>`;
       if(kit.note) html+=`<div class="wz-note">${esc(kit.note)}</div>`;
       html+=`<div class="wz-fld"><span>Good at · choose ${kit.pick||2} (${th.power.length} chosen)</span><div class="chips" id="wz_pw">`+
         kit.power.map(p=>`<button class="chip pw ${th.power.includes(p)?'sel':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
@@ -341,7 +341,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     } else {
       html+=`<div class="wz-note">Open <b>I’d rather choose another kind</b> below and pick one of the ready-made ideas, or write it later on the Hero tab.</div>`;
     }
-    html+=`<label class="wz-fld"><span>Its goal (Quest)</span><input id="wz_quest" placeholder="What your Hero wants"></label></div>`;
+    html+=`<label class="wz-fld"><span>Its goal, or a line your Hero lives by (Quest)</span><input id="wz_quest" placeholder="What your Hero wants"></label></div>`;
     box.innerHTML=html;
     const ttl=document.getElementById('wz_title'); ttl.value=th.title||''; ttl.oninput=()=>th.title=ttl.value;
     const q=document.getElementById('wz_quest'); q.value=th.quest|| (kit?kit.quest:'') ||''; if(!th.quest&&kit)th.quest=kit.quest||''; q.oninput=()=>th.quest=q.value;
@@ -434,7 +434,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     const gs=D.generalStore||{};
     let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Your Hero starts with <b>${alone()?'three things':'one thing'}</b> in the backpack. Tap ${alone()?'three':'one'} below, or write your own.</p>`;
     html+=`<div class="wz-card"><label class="wz-fld"><span>In your backpack</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
-      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} thing</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
+      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} thing</span><input data-bpm="${i}" placeholder="tap something below"></label>`).join(''):'')
       +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I play alone (then you start with three things, not one)</label></div>`;
     const sug=(draft._storeSug||[]).map(s=>s.replace(/\s*\(choose\)/,' somebody').trim()).filter(Boolean); if(sug.length){
       html+=`<div class="wz-card"><div class="wz-fld"><span>These fit your Hero</span><div class="chips" id="wz_sug">`+

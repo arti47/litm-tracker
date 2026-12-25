@@ -73,3 +73,18 @@ Both got a character, played three turns, added a danger and made a second chara
 - [x] [Rough] Ready-made preview: “Origin themes”, “Special Improvements”, “Advancement tags”. *(v117)*
 - [x] [Rough] Fellowship step: shown when you play alone; names a tab that doesn’t exist. *(v117)*
 - [x] [Rough] Scene page: two big buttons, *Go on with the story* and *ACT*. *(v117)*
+
+# Third list — two beginners play a game (2026-12-25, app v117)
+
+Neither got stuck, apart from one dead button that was fixed before release. Adding a danger, *Is this danger over?*, the results and the backpack were clear. Still open, the owner picks:
+
+- [ ] [Guessed] Power doesn't seem to add up: “ready +1” and “confident +2” are both tapped, but only the best good status and the worst bad one count. Nothing says so.
+- [ ] [Guessed] Defending: “avoids wounded completely” and “Wounded is gone” sound the same and cost the same; nothing says why there is 1 extra Power after a 10 or more.
+- [ ] [Guessed] “It's a different turn” (defending page): no idea what it does.
+- [ ] [Guessed] A new scene, *What has passed?*: “short-lived tags and statuses” isn't explained.
+- [ ] [Rough] “Avoided 2 tiers of wounded”: says “tiers”.
+- [ ] [Rough] “Did <Hero> reach it?” right after a question about the danger: “it” could be the danger. Name the goal.
+- [ ] [Rough] *What goes wrong?* after a roll: the general ideas may not fit what you just did; “scene tag” isn't explained.
+- [ ] [Rough] New statuses sit at the bottom of a long list on the roll page.
+- [ ] [Rough] The next scene's ideas have nothing to do with the story so far.
+- [ ] [Rough] *What you know so far* still lists a wound that was avoided.

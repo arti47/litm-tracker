@@ -18,6 +18,7 @@
     "bots:ui": "play-bots ui",
     "bots:trends": "play-bots trends",
     "bots:comprehend": "node bots/comprehend/scan.js",
+    "bots:comprehend:conseq": "node bots/comprehend/conseq-check.js",
     "bots:comprehend:proof": "node bots/comprehend/scan.js --was",
     "bots:understand": "play-bots understand"
   },

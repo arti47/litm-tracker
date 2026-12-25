@@ -3543,7 +3543,7 @@ function renderStatuses(){
 }
 let _popKey=null; const _stMore={};
 // red = bad for your Hero, green = good for your Hero (somebody else's trouble is good news)
-function stTone(st){ const h=SP_HURT.test(st.name||''), foe=(st.owner||'me')==='foe'; return !(st.name||'').trim()?'':foe?(h||isLimit(st)?'st-good':'st-bad'):h?'st-bad':'st-good'; }
+function stTone(st){ const h=!!st.hurt||SP_HURT.test(st.name||''), foe=(st.owner||'me')==='foe'; return !(st.name||'').trim()?'':foe?(h||isLimit(st)?'st-good':'st-bad'):h?'st-bad':'st-good'; }
 function statusCard(st){
   const wrap=document.createElement('div'); wrap.className='status-wrap'+((st.owner||'me')==='foe'?' foe':'')+' '+stTone(st);
   const lim=statusLimit(st);
@@ -4148,7 +4148,7 @@ function oracleGiveStatus(name, el, tier){
   hitMe(name,tier); const st=S.statuses.find(x=>(x.owner||'me')==='me' && x.name.trim().toLowerCase()===String(name).trim().toLowerCase());
   const now=st?st.boxes.lastIndexOf(true)+1:tier, who=(S.heroName||'Your hero').trim(), msg=who+' is now '+name+'-'+now+'.';
   storyAdd({kind:'conseq',text:msg}); if(row) row.innerHTML='<span class="or-done">✓ '+esc(msg)+'</span>'; renderAll(); toast(msg); }
-function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } if(ns){ nsSettle(); nsClose(); } showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); } }
+function oracleWrite(k){ const line=(window._orActs||[])[k]||''; const jo=$('journeyOverlay'); if(jo&&jo.classList.contains('show')){ closeJourney(); _journeyBack=true; } if(ns){ nsSettle(); nsClose(); } showTab('journal'); cmpPrime('conseq'); const t=$('cmpText'); if(t){ t.value=line; if(typeof cmpGrow==='function') cmpGrow(); t.focus(); }  toast('Tap Note to keep it in your story'); }
 function oracleApplyScene(text){             // gap #5: add a rolled Consequence as a hindering scene tag
   text=(text||'').trim(); if(!text) return;
   S.scene.push({id:uid(),text:text,type:'hindering',scratched:false}); save();
@@ -4678,7 +4678,7 @@ function renderRoller(){
     let val='';
     if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : (stHinders(t)?'−':'+')+t.tier; }
     else { val = sel==='help'?(burnId===t.id?'+3':'+1') : sel==='hind'?'−1':(t.base>0?'+1':'−1'); }
-    const lbl = (t.foe ? ('👹 '+esc(t.label)+(t.target?' <span class="foe-tgt">('+esc(t.target)+')</span>':'')) : esc(t.label)) + (t.single?' <span class="single-mk" title="Single-use: scratched once invoked">①</span>':'');
+    const lbl = (t.foe ? ('👤 '+esc(t.label)+' <span class="foe-tgt">('+esc(t.target||'the other side')+')</span>') : esc(t.label)) + (t.single?' <span class="single-mk" title="Single-use: scratched once invoked">①</span>':'');
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
     if(t.foe) chip.title='Foe status — counts only if you tap it (helpful when it works for your action, hindering when against you).';
     chip.dataset.bot='roll-tag'; chip.dataset.botId=t.id; chip.dataset.botKind=t.kind; chip.dataset.botBase=t.base||0; chip.dataset.botTier=t.tier||0;
@@ -4829,7 +4829,7 @@ function rollDice(){
       if(quick) detail='<div class="sub">Quick outcome — no Power to spend.</div>';
       else if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
         detail='<div class="sub oc-spend">You have <b>'+sp+' Power</b> to spend below'+(power-2*tr<=0?' (a success always gives at least 1: the Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
-        if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck — accept Consequences for +1 Power</button></div>';
+        if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck: 1 more Power, but one thing goes wrong</button></div>';
         openSpend(sp,false); }
     }
     if(might && tier!=='win') detail+='<div class="sub">⚖️ '+mightConseq(might)+'</div>';
@@ -4982,7 +4982,7 @@ function seedEffect(e){
   const sf=$('spForm'); if(sf&&sf.scrollIntoView) sf.scrollIntoView({block:'nearest'});
 }
 function wirePushLuck(){ const b=$('pushLuck'); if(!b) return; b.onclick=()=>{ if(!spend || spend._pushed) return; spend._pushed=true; spend.total++; spend.remaining++; spend.log.push('pushed their luck (+1 Power, accepting Consequences)');
-  const e=spend._entryId && storyFind(spend._entryId); if(e){ e.pushed=true; e.owe=true; } b.disabled=true; b.textContent='✓ Pushed — +1 Power, Consequences to come'; renderSpend(); save(); }; }
+  const e=spend._entryId && storyFind(spend._entryId); if(e){ e.pushed=true; e.owe=true; } b.disabled=true; b.textContent='✓ Pushed: 1 more Power, and one thing goes wrong'; { const o=[...document.querySelectorAll('#outcomeBox .sub')].find(x=>/nothing goes wrong/.test(x.textContent)); if(o) o.textContent='You get what you wanted, and more. But now one thing goes wrong.'; } renderSpend(); save(); }; }
 function openSpend(total,isReaction,lessenOnly){ spend={total:total,remaining:total,reaction:isReaction,lessenOnly:!!lessenOnly,log:[],_form:null}; renderSpend(); }
 function spendBoxHome(){ const b=$('spendBox'); if(b && b._home){ b._home.p.insertBefore(b,b._home.n); b._home=null; } }
 // Power you have not spent is written on its turn (e.left), so closing the app never loses it.
@@ -5159,7 +5159,7 @@ const SP_IDEAS={
   Camp:{d:['Something in the old stories fits what is happening.','From here you can see a light in the distance.','An old memory suddenly makes sense.'],m:[['rested','{n} feels strong again'],['prepared','{n} has a plan for tomorrow']],f:[],b:['a warm meal for the road','a sharpened blade','a simple charm']},
   Any:{d:['It goes just as {n} hoped.','There is a little more time now.','{n} learns something useful on the way.','The next step is clear now.'],m:[['confident','{n} feels sure now'],['ready','{n} is ready for what comes next']],f:[],b:['a useful odd-and-end','a small token of luck']} };
 const SP_WORDS=[['Talk',/^(ask|question|talk|speak|tell|call out|bargain|convince|persuade)\b/],['Magic',/\b(cast|spell|conjure|enchant|summon|ritual|pray|bless)\b/],['Shelter',/\b(shelter|out of the (wind|cold|rain|snow|storm)|warm up|get warm|light a fire|make a fire|make camp|keep warm)\b/],['Fight',/^(fight|strike|attack|hit|shoot|stab|kill|drive|set a trap|trap|swing|loose|wrestle|smash|charge|throw|punch|bash)\b|\b(attack|strike|fight|shoot|stab|kill|set a trap)\b/],['Sneak',/\b(sneak|hide|creep|slip|steal|unseen|quietly|pickpocket)/],['Help',/\b(heal|help|patch|protect|guard|save|rescue|bandage|comfort|carry|stand between|to safety|calm the|tend)/],['Talk',/\b(talk|ask|question|call|convince|persuade|calm|offer|bargain|lie to|truth|tell|speak|charm|threaten|show)\b/],['Look',/\b(look|search|find|follow|track|listen|watch|study|examine|sign|signs|read|investigate|spot)\b/],['Make',/\b(make|build|mend|repair|craft|cook|brew|forge|sew|carve|prepare|tie)\b/],['Force',/\b(lift|push|pull|break|move|open|dig|lever|smash through|clear|hold (up|back|on)|brace|bend|pry)\b/],['Go',/\b(run|cross|climb|jump|leap|go|force|ride|swim|escape|reach|race|cut|travel)\b/]];
-const SP_HURT=/wound|hurt|harm|injur|surpris|drown|suffoc|sleep|slow|confus|charm|frighten|terrif|panic|guilt|grie|sad|humiliat|hunted|restrain|bound|pinned|prone|soaked|fatigue|starv|bruis|tired|exhaust|worn|weary|scared|afraid|shaken|poison|bleed|cold|freez|weak|sick|burn|trapped|stuck|lost|angry|exposed|curse|dazed|hungry|thirst|drained|sprain|stun|blind|marked/i;
+const SP_HURT=/wound|hurt|limp|cough|knocked|short-on|low-on|dishearten|distract|wanted|dizzy|ill\b|harm|injur|surpris|drown|suffoc|sleep|slow|confus|charm|frighten|terrif|panic|guilt|grie|sad|humiliat|hunted|restrain|bound|pinned|prone|soaked|fatigue|starv|bruis|tired|exhaust|worn|weary|scared|afraid|shaken|poison|bleed|cold|freez|weak|sick|burn|trapped|stuck|lost|angry|exposed|curse|dazed|hungry|thirst|drained|sprain|stun|blind|marked/i;
 function spWho(){ return (S.heroName||'').trim().split(/\s+/)[0]||'your Hero'; }
 function spKind(){ if(spend._camp) return 'Camp'; if(spend.reaction) return 'Guard'; const e=spend._entryId&&storyFind(spend._entryId), t=((e&&e.intent)||'').toLowerCase(), w=SP_WORDS.find(x=>x[1].test(t)); return w?w[0]:'Any'; }
 // who and what this is about, by name, so a fact still makes sense when you read it again
@@ -5732,7 +5732,7 @@ function renderStoryHud(){
   const w=$('storyHud'); if(!w || !S) return;
   const sc=curScene();
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean)).map(x=>{ const t=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe';
-    return '<span class="hud-tok '+stTone(x)+'" title="'+esc(x.name)+'">'+esc((foe&&x.target?x.target+': ':'')+x.name)+'<b>'+t+'</b></span>'; }).join('');
+    return '<span class="hud-tok '+stTone(x)+'" title="'+esc(x.name)+'">'+esc((foe?(x.target||'The other side')+': ':'')+x.name)+'<b>'+t+'</b></span>'; }).join('');
   w.innerHTML='<button class="hud-crest" onclick="showTab(\'hero\')" aria-label="'+esc(heroInitials(S))+' — open Hero">'+heroCrestSVG(S,34)+'</button>'
     +'<div class="hud-mid"><div class="hud-name"><span class="hud-nm">'+(esc(S.heroName)||'Your hero')+'</span><span class="hud-stars">'+[1,2,3,4,5].map(i=>'<svg class="ico'+(i<=S.promise?' on':'')+'"><use href="#i-star"/></svg>').join('')+'</span></div>'
     +'<div class="hud-quest">'+(sc&&sc.stakes?'🎯 '+esc(sc.stakes):'<span class="muted">No stakes set</span>')+'</div>'
@@ -5823,7 +5823,7 @@ function oweDone(){ const e=S&&S.story&&lastTurn(); if(e) e.owe=false; }
 function mine(nm){ return S.statuses.find(x=>(x.owner||'me')==='me' && (x.name||'').trim().toLowerCase()===String(nm).trim().toLowerCase()); }
 function hitState(h){ return [h.name,h.opp&&h.opp.name].filter(Boolean).map(n=>{ const x=mine(n); return x?x.name+x.boxes.map(Number).join(''):'-'; }).join('|'); }
 function hitMe(name,tier){ const b=mine(name), before=b?b.boxes.slice():null, o=S.statuses.find(s=>(s.owner||'me')==='me' && s.boxes.some(Boolean) && isPolar(s,name)), opp=o?JSON.parse(JSON.stringify(o)):null;
-  giveStatusTier(name,tier); const h={id:uid(),name:(mine(name)||{name}).name,tier,cut:0,before,opp}; h.after=hitState(h); S.hits.push(h); }
+  giveStatusTier(name,tier); { const m=mine(name); if(m) m.hurt=1; } const h={id:uid(),name:(mine(name)||{name}).name,tier,cut:0,before,opp}; h.after=hitState(h); S.hits.push(h); }
 function openHits(){ return (S.hits||[]).filter(h=>h.tier>h.cut); }
 function cutHit(h,n){ const nm=h.name.toLowerCase(), L=S.hits.filter(x=>x.name.toLowerCase()===nm), z=L[L.length-1], st=mine(h.name), same=hitState(z)===z.after; h.cut+=n;
   if(!same){ if(st) reduceStatusByAmt(st,n); return; }   // changed since: simply ease it
@@ -6045,16 +6045,16 @@ const CQ_FAIL={g:'What you tried came out badly.',c:[['{n} made it worse than it
   s:[[['{n} was too hasty, and it shows.','sc:shoddy']],[['{n} missed something important.','sc:incomplete']],[['It fell apart at the worst moment.','sc:unreliable']],[['It held for a moment, then gave way.','sc:won’t last long']],[['Now {n} is less sure than before.','sc:unclear']],[]]};
 // a danger that was not stopped: Consequences that belong to that danger (the player chooses, no dice). First match wins.
 const THR_HIT=[[/stranger/i,[['The stranger blocks {n}’s way.','sc:blocked way'],['The stranger tells others where {n} is.','sc:they know where I am'],['The stranger grabs {tool} and runs.','tool'],['The stranger takes hold of {n}.','st:restrained']]],
- [/wol(f|ves)/i,[['A wolf bites {n}.','st:wounded'],['The wolves close in from every side.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['The howling is all around, and {n} is shaking.','st:scared']]],
- [/circling|beast/i,[['The beast leaps at {n}.','st:wounded'],['The beast drives {n} into a corner.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['One look at the beast, and {n} is shaking.','st:scared']]],
- [/ground|give way|giving way|bridge/i,[['{n} falls hard.','st:bruised'],['The way across is gone.','sc:the way across is gone'],['{tool} falls out of reach.','tool'],['{n} hangs on by one hand.','st:exposed']]],
+ [/wol(f|ves)/i,[['A wolf bites {n}.','st:wounded'],['The wolves close in from every side.','st:trapped'],['{n} gets away, but without {tool}.','tool'],['The howling is all around, and {n} is shaking.','st:scared']]],
+ [/circling|beast/i,[['The beast leaps at {n}.','st:wounded'],['The beast drives {n} into a corner.','st:trapped'],['{n} gets away, but without {tool}.','tool'],['One look at the beast, and {n} is shaking.','st:scared']]],
+ [/ground|give way|giving way|bridge/i,[['{n} falls hard.','st:bruised'],['The way across is gone.','sc:the way across is gone'],['{n} drops {tool}, out of reach.','tool'],['{n} hangs on by one hand.','st:exposed']]],
  [/rider/i,[['The riders knock {n} down.','st:bruised'],['The riders surround {n}.','st:trapped'],['The riders take {tool}.','tool'],['The riders have seen {n}’s face.','sc:they know my face']]],
  [/guard|alarm/i,[['Everybody is looking for {n} now.','st:wanted'],['Every gate is shut.','sc:the gates are shut'],['Guards take {tool}.','tool'],['Guards have found {n}.','sc:they know where I am']]],
- [/smoke|fire/i,[['The fire cuts off the way.','sc:spreading fire'],['{n} breathes in the smoke.','st:coughing'],['{tool} burns.','tool'],['The heat burns {n}.','st:burned']]],
- [/storm|river|rain|snow/i,[['{n} is soaked and freezing.','st:cold'],['The path is under water.','sc:flooded path'],['{tool} is swept away.','tool'],['The wind throws {n} to the ground.','st:bruised']]],
+ [/smoke|fire/i,[['The fire cuts off the way.','sc:spreading fire'],['{n} breathes in the smoke.','st:coughing'],['The flames get {tool}.','tool'],['The heat burns {n}.','st:burned']]],
+ [/storm|river|rain|snow/i,[['{n} is soaked and freezing.','st:cold'],['The path is under water.','sc:flooded path'],['The water takes {tool}.','tool'],['The wind throws {n} to the ground.','st:bruised']]],
  [/light|dark/i,[['It is pitch dark now.','sc:darkness'],['{n} loses the way.','st:lost'],['{n} walks into something hard.','st:bruised']]],
  [/getting away|ready/i,[['The trail is cold now.','sc:cold trail'],['{n} is worn out from the chase.','st:tired'],['The other side is one step ahead.','sc:they are one step ahead']]],
- [/./,[['{n} is caught off guard.','st:surprised'],['{n} gets hurt.','st:wounded'],['The way on is blocked.','sc:blocked way'],['{tool} is lost.','tool'],['It wears {n} out.','st:tired']]]];
+ [/./,[['{n} is caught off guard.','st:surprised'],['{n} gets hurt.','st:wounded'],['The way on is blocked.','sc:blocked way'],['{n} loses {tool}.','tool'],['It wears {n} out.','st:tired']]]];
 CQ['THE DANGER']={g:'It was not stopped in time.',c:[],s:[]};
 function cqKind(p,e){ if(p.t!=='IMPERFECT EXECUTION') return p.t==='THE DANGER'?{g:CQ[p.t].g,c:THR_HIT.find(x=>x[0].test((e&&e.dgr)||'.'))[1],s:[]}:CQ[p.t];
   let lt=null; for(const c of S.story.chapters) for(const z of c.scenes) for(const x of z.entries){ if(x===e) return lt&&lt.tier==='lose'?CQ_FAIL:CQ[p.t]; if(x.kind==='turn'&&!x.reaction) lt=x; } return CQ[p.t]; }
@@ -6071,7 +6071,7 @@ function cqAlly(){ return ((S.relationships||[]).find(r=>(r.name||'').trim())||{
 function cqPool(p,e){ const K=cqKind(p,e); const n=spWho(), pick=a=>a[Math.floor(Math.random()*a.length)], live=a=>a.filter(t=>(t.text||'').trim()&&!t.scratched), up=x=>x[0].toUpperCase()+x.slice(1);
   const tool=pick(live(S.backpack).filter(t=>t.type!=='hindering')), power=pick(S.themes.flatMap(t=>live(t.power))), good=pick(live(S.scene).filter(t=>t.type!=='hindering')), st=S.statuses.filter(x=>x.boxes.some(Boolean)), ease=st.find(x=>(x.owner||'me')==='me'&&!SP_HURT.test(x.name||'')&&x!==waySt()), foe=st.find(x=>x.owner==='foe'&&!isLimit(x)), al=cqAlly();
   const has={tool,power,good,ease,foe,ally:al}, mk=x=>{ const [t,f]=x, k=f.split(':')[0]; if(k in has && !has[k]) return null; const o=has[k]&&k!=='ally'?has[k]:null;
-    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?o.text.replace(/^[A-Z](?=[a-z]* [a-z]|[a-z]+[,.]?$)/,m=>m.toLowerCase()):'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
+    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?(o.text||'').replace(/^[A-Z](?=[a-z]* [a-z]|[a-z]+[,.]?$)/,m=>m.toLowerCase()):'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
   const T=((litmOracle()||{}).consequences||[]).find(r=>r.title===p.t), i=T?T.specific.indexOf(p.sp):-1, first=(p.sp==='seems-fine'?[['It looks fine, but something is wrong with it.','sc:seems-fine']]:/^A New Danger/.test(p.sp)?CQ['A NEW DANGER'].c.slice(0,3):(K.s[i]||[])).map(mk).filter(Boolean);
   return [first,K.c.map(mk).filter(Boolean)]; }
 function cqSmall(x,n){ return {st:n+' becomes “'+x.n+'”. It counts against rolls where it gets in the way',th:'A new Threat. Deal with it on your next turn, or it happens',sc:'A scene tag, “'+x.n+'”: −1 when it gets in the way',tool:'“'+x.n+'” leaves your backpack',power:'“'+x.n+'” is used up until you rest',good:'The scene tag “'+x.n+'” is gone',ease:'“'+x.n+'” drops by 1',foe:'Their “'+x.n+'” drops by 1',time:'The “time-passes” track goes up by 1',ally:'In your story. Mark it on their sheet'}[x.k]||'In your story only'; }
@@ -6263,7 +6263,7 @@ function renderStage(){
   const toks=(S.statuses||[]).filter(x=>(x.name||'').trim() && x.boxes.some(Boolean));
   $('psTokens').innerHTML=toks.map(x=>{ const tier=x.boxes.lastIndexOf(true)+1, foe=(x.owner||'me')==='foe', lim=statusLimit(x);
     return '<button class="ps-tok '+stTone(x)+(foe?' foe':'')+(tier>=lim&&waySt()!==x?' out':'')+'" onclick="focusStatus(\''+x.id+'\')" title="'+esc(x.name)+'-'+tier+(foe&&x.target?' ('+esc(x.target)+')':'')+'">'
-      +'<span class="tk-n">'+tier+'</span><span class="tk-l">'+esc((foe&&x.target?x.target+': ':'')+x.name)+'</span></button>'; }).join('');
+      +'<span class="tk-n">'+tier+'</span><span class="tk-l">'+esc((foe?(x.target||'The other side')+': ':'')+x.name)+'</span></button>'; }).join('');
 }
 function focusStatus(id){ renderStatuses(); const card=$('statusList'); if(card) try{ card.closest('.card').scrollIntoView({block:'start'}); window.scrollBy(0,-70); }catch(e){} }
 let _jrF='all';
