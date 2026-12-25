@@ -62,7 +62,7 @@ async function act(u, o = {}) {
   for (const [label, how] of o.tags || []) {
     await u.tap("roll-tag", { where: { label } });
     const t = await u.read("roll-tag", { label });
-    if (how === "hind" && t && t.sel !== "hind") await u.tap("roll-tag", { where: { label } });
+    if (t && t.sel !== (how === "hind" ? "hind" : "help")) await u.tap("roll-tag", { where: { label } });   // a hurtful status starts as −
     if (how === "burn") await u.tap("roll-burn", { where: { id: t.id } });
   }
   await u.tap("act-step", { where: { step: "2" } });

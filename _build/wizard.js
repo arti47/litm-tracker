@@ -43,6 +43,8 @@
   .chip.pw{background:var(--power);color:var(--power-ink);border-color:transparent}
   .chip.wk{background:var(--weak);color:var(--weak-ink);border-color:transparent}
   .chip.sel{box-shadow:0 0 0 2px var(--teal);}
+  .wz-ov button.chip.pw:not(.sel),.wz-ov button.chip.wk:not(.sel){background:var(--card-bg);color:var(--ink);border:1.5px solid var(--border)} .wz-ov button.chip.pw:not(.sel){border-color:#d9b43a} .wz-ov button.chip.wk:not(.sel){border-color:#e08a3c}
+  .wz-ov button.chip.sel::before{content:'✓ ';font-weight:700} .wz-more>summary{cursor:pointer;min-height:32px;font-weight:600} .wz-ov .chip small{opacity:.8}
   .chip.dim{opacity:.5}
   .wz-fld{display:block;margin:10px 0}
   .wz-fld>span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);margin-bottom:4px}
@@ -92,6 +94,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     else if(path==='simplest'){ steps=['name','store','fellowship']; }
     else if(path==='quickest'){ steps=['name','trope','t0','t1','t2','t3','store','fellowship']; }
     else { steps=['name','d0','d1','d2','d3','store','fellowship']; } // detailed
+    if(alone()) steps=steps.filter(x=>x!=='fellowship');   // a band of Heroes needs more than one
   }
 
   // ---------- Render dispatch ----------
@@ -131,7 +134,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     document.getElementById('wzTitle').textContent='New Hero';
     $b().innerHTML=`
       <h2 class="wz-h">How will you build your Hero?</h2>
-      <p class="wz-sub">Not sure? Take the first one. You can change everything later.</p>
+      <p class="wz-sub">Not sure? Take the first one. You can change everything later.${(typeof roster!=='undefined'&&typeof heroIsUntouched==='function'&&!heroIsUntouched())?' <b>'+esc((S.heroName||'Your other Hero').split(' ')[0])+' stays saved</b>, with the whole story.':''}</p>
       ${(D.premades&&D.premades.length)?`<button class="wz-pick sel" data-p="premade"><div class="nm">📦 Ready-made <span class="wz-tier">easiest</span></div><div class="fl">Pick one of ${D.premades.length} finished Heroes and play right away.</div></button>`:''}
       <button class="wz-pick" data-p="quickest"><div class="nm">⚡ Half ready — pick a kind of Hero</div><div class="fl">Choose, for example, a hunter or a healer. Then tap what they are good at. About 10 minutes.</div></button>
       <button class="wz-pick" data-p="detailed"><div class="nm">📖 Answer questions</div><div class="fl">Questions about who your Hero is, and your answers make the Hero. The most personal way, and the longest.</div></button>
@@ -154,10 +157,10 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(draft._pm==null){
       setFoot(true,false);
       const groups=[
-        ['dalesfolk','Dalesfolk Heroes','Ordinary folk of the Dales — a typical rustic-fantasy start (mostly Origin themes).'],
-        ['powerful','Uncanny & Powerful Beings','High-power options — spirits, a revenant, a dragon. Check with your Narrator before choosing one.']
+        ['dalesfolk','Dalesfolk Heroes','Ordinary village people. The easiest to play.'],
+        ['powerful','Uncanny & Powerful Beings','Spirits, a revenant, even a dragon. Very strong, and a bit harder to play.']
       ];
-      let html=`<h2 class="wz-h">Pick a ready-made Hero</h2><p class="wz-sub">A fully-built Hero — four themes with tags, Quests, Special Improvements, and a packed backpack. Tap one to preview, then create. You can edit everything afterward on the sheet.</p>`;
+      let html=`<h2 class="wz-h">Pick a ready-made Hero</h2><p class="wz-sub">Finished Heroes, ready to play. Tap one to see who it is.</p>`;
       groups.forEach(([key,label,blurb])=>{
         const items=list.map((c,i)=>[c,i]).filter(([c])=>c.tier===key);
         if(!items.length) return;
@@ -179,19 +182,19 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(c.quote) html+=`<blockquote class="wz-quote">${esc(c.quote)}</blockquote>`;
     c.themes.forEach(t=>{
       html+=`<div class="wz-card">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)">${esc(t.type)} · ${esc(mightLabel(t.type))}</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)">${esc(t.type)}</div>
         <div style="font-family:var(--font-display,Georgia),serif;font-size:17px;font-weight:700;color:var(--teal);margin:2px 0 7px">${esc(t.title)}</div>
         <div class="chips">${t.power.map(p=>`<span class="chip pw">${esc(p)}</span>`).join('')}<span class="chip wk">${esc(t.weak)}</span></div>
-        <div class="wz-note"><b>Quest:</b> ${esc(t.quest)}</div>
-        <div class="wz-note" style="margin-top:5px"><b>Special — ${esc(t.special.name)}:</b> ${esc(t.special.desc)}</div>
-        <div class="wz-note" style="margin-top:5px"><b>Advancement tags:</b> ${t.advance.map(esc).join(' · ')}</div>
+        <div class="wz-note"><b>Goal:</b> ${esc(t.quest)}</div>
+        <div class="wz-note" style="margin-top:5px"><b>Special rule, ${esc(t.special.name)}:</b> ${esc(t.special.desc)}</div>
+        <div class="wz-note" style="margin-top:5px"><b>Can learn later:</b> ${t.advance.map(esc).join(' · ')}</div>
       </div>`;
     });
     html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:4px"><span>Backpack</span></div><div class="chips">${(c.backpack||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`;
     if(c.examples&&c.examples.length){
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:4px"><span>Example actions</span></div><ul class="qlist">${c.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
     }
-    html+=`<p class="wz-note">Creating this Hero copies all of the above onto your sheet. Descriptions, advancement tags, the quote, and these example actions are saved to the Hero's notes for reference.</p>`;
+    html+=`<p class="wz-note">You don’t have to remember any of this. The app keeps it for you.</p>`;
     $b().innerHTML=html;
     document.getElementById('wz_pmback').onclick=()=>{ draft._pm=null; render(); };
   }
@@ -223,11 +226,6 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     closeWizard();
     if(typeof toast==='function') toast('Hero created — '+(hero.heroName||'unnamed'));
   }
-  function mightLabel(type){
-    const m=mightOf[type]||'';
-    return ({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any Might'})[m]||m;
-  }
-
   // ---------- Step: name ----------
   function renderName(){
     document.getElementById('wzTitle').textContent='New Hero';
@@ -254,7 +252,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
       const src=tr.src||'Core Book'; if(multi&&src!==tsrc){ tsrc=src; html+=`<div class="wz-fld" style="margin:14px 0 6px"><span>${esc(src)}</span></div>`; }
       const ic=t=>(typeof icoSVG==='function' && typeof THEME_ICON!=='undefined')?icoSVG(THEME_ICON[t]||'feather'):'';
       const ts=tr.themes.map(x=>'<span class="wz-tt">'+ic(x.type)+esc(x.type)+'</span>').join('<span class="wz-dot">·</span>');
-      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Hero '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
+      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Hero '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ one more that you choose</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
     });
     $b().innerHTML=html;
     $b().querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{
@@ -272,36 +270,57 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   }
   function themeFromKit(type,kitName){
     const t=blankT(); t.type=type; t.title=kitName||'';
-    const kit=findKit(type,kitName); t._kit=kit?kit.name:null;
+    const kit=findKit(type,kitName); t._kit=kit?kit.name:null; if(kit&&kit.title) t.title=kit.title; t._from=type;   // named by the kind of Hero: no remark about it
     return t;
   }
+  // our own ideas for the themes a kind of Hero names but this app has no kit for (the player's own books come first)
+  const own=(type,name,title,power,weak,quest)=>({type,name,title,power,weak,quest,src:'Our own ideas'});
+  const OWN=[
+    own('Magic','Witchcraft','Village witch',['brew a strong potion','read the signs','a black cat that listens','herbs for everything','a sharp evil eye','whisper to the wind'],['people fear me','needs the right herbs','iron breaks my spells'],'I will learn what the old witch never told me.'),
+    own('Prodigious Ability','Excellent Cook','Excellent cook',['make a feast from scraps','smell what is in it','a dish that opens hearts','fast with a knife','knows every spice','feed a whole village'],['can’t stand bad food','always tasting','too proud of my recipes'],'One day the king himself will ask for my soup.'),
+    own('Relic','Gauntlet','The old gauntlet',['a grip like iron','catches a blade','glows when danger is near','breaks any lock','cannot be taken off by force','fits only my hand'],['it has its own will','others want it','cold in my bones'],'I will find out who wore it before me.'),
+    own('Magic','Shapeshifting','Shapeshifter',['eyes of an owl','run as a wolf','small as a mouse','wear another face','the nose of a hound','leap like a cat'],['clothes don’t change with me','animal instincts','tired after changing'],'I must never forget who I really am.'),
+    own('Prodigious Ability','Enthralling Entertainer','Enthralling entertainer',['a voice that stops the room','make them laugh','a song for every moment','tell a gripping tale','quick with a joke','the crowd is on my side'],['can’t resist an audience','hates to be ignored','talks too much'],'They will sing my songs long after I am gone.'),
+    own('Past','Traveled','Well traveled',['knows the road ahead','a few words of every language','a friend in every town','sleeps anywhere','reads the weather','good at bargaining'],['never stays long','nowhere to call home','owes money in some towns'],'There is one place I still have to see.'),
+    own('Influence',"Deity]'s Favored Cleric",'A god’s favored cleric',['people trust my robe','a calming prayer','shelter in every temple','speak for my god','stare down evil','the faithful will help'],['must keep my vows','can’t tell a lie','other faiths dislike me'],'My god has a task for me, and I will find out what it is.'),
+    own('Prodigious Ability','Professional Burglar','Professional burglar',['silent on any floor','open any lock','climb a bare wall','spot the hidden trap','gone before they notice','a place to hide anything'],['greedy','the law knows my face','trusts nobody'],'One last big job, and then I stop.'),
+    own('Past','Forged in War','Old soldier',['stays calm in a fight','hold the line','read a battlefield','sleep with one eye open','gives clear orders','strong with sword and shield'],['bad dreams','an old wound','hard to trust strangers'],'I will not let another village burn.'),
+    own('Magic','Sorcery','Sorcerer',['throw a bolt of light','a shield of air','move things from afar','feel magic nearby','a spark for every fire','speak the old words'],['magic draws attention','needs both hands','wild when angry'],'There is a greater spell, and I will find it.'),
+    own('Possessions','Panoply','Fine arms and armor',['a well-made sword','a sturdy shield','armor that fits','a warm riding cloak','a helmet with my colors','everything well oiled'],['heavy','noisy when I move','looks expensive'],'I will earn the right to carry these.'),
+    own('Magic','Runic Invocation','Rune carver',['a rune of fire','a rune that protects','carve quickly','read old runes','a rune that opens','a rune that holds fast'],['needs time to carve','a wrong line is dangerous','needs something to carve on'],'The first rune is still out there.'),
+    own('Magic','Curse','Curse maker',['bad luck for you','make their hands shake','a word that sticks','break another’s curse','a doll and a pin','everybody fears my look'],['curses come back','needs something of theirs','no one wants me near'],'I will lift the curse that lies on my own blood.'),
+    own('Prodigious Ability','Seasoned Trader','Seasoned trader',['knows what it is worth','talk the price down','spot a fake','always has something to swap','remembers every deal','smell a lie'],['can’t pass up a bargain','hates giving things away','rivals everywhere'],'I will own a shop on the great market square.'),
+    own('Monstrosity','Spirit','A spirit of this place',['pass through walls','seen only when I want','older than the trees','a voice in every ear','the cold follows me','never sleeps'],['bound to one place','salt keeps me out','fades in bright sun'],'This place is mine to protect.'),
+    own('Magic','Landshaping','Shaper of the land',['make roots grow','raise a wall of earth','part the stream','open a path in the woods','feel every footstep','call up the mist'],['weak on stone streets','it takes time','the land feels my anger'],'The land is hurt, and I will heal it.')];
+  function ownKit(type,name){ return OWN.find(k=>k.type===type&&k.name.toLowerCase()===String(name||'').toLowerCase())||null; }
   function findKit(type,name){
     const list=(D.themekits||{})[type]||[];
-    if(!list.length) return null;
     if(name){ const m=list.find(k=>k.name.toLowerCase()===String(name).toLowerCase()); if(m) return m; }
-    return null;
+    return ownKit(type,name);
   }
 
   // ---------- Step: kit (quickest, per theme) ----------
   function renderKit(idx){
     ti=idx; const th=draft.themes[idx]||(draft.themes[idx]=blankT());
-    document.getElementById('wzTitle').textContent=`Theme ${idx+1} of 4`;
+    document.getElementById('wzTitle').textContent=`Part ${idx+1} of 4`;
     setFoot(true,true);
     const typeList=allTypes();
-    let html=`<h2 class="wz-h">Theme ${idx+1}: ${esc(th.type)}</h2>`;
-    // type selector
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Theme type</span><select id="wz_type">${typeOptions(th.type)}</select></label>`;
-    html+=mightWarn(th.type);
+    let html=`<h2 class="wz-h">Part ${idx+1} of 4: ${esc(th.title||th._kit||th.type)}</h2><p class="wz-sub">Your Hero has four parts (the rulebook calls them themes). Tap what fits, then <b>Next</b>.</p>`;
+    if(th._fourthOpts&&th._fourthOpts.length>1) html+=`<div class="wz-card"><div class="wz-fld"><span>You may choose this part</span><div class="chips">`+th._fourthOpts.map((o,i)=>`<button class="chip ${(findKit(o.type,o.tag)||{name:o.tag}).name===th._kit&&o.type===th.type?'sel':''}" data-f4="${i}">${esc((ownKit(o.type,o.tag)||{}).title||o.tag)} <small>(${esc(o.type)})</small></button>`).join('')+`</div></div></div>`;
+    html+=`<div id="wz_kitbox"></div><details class="wz-card wz-more"${th._more?' open':''}><summary>I’d rather choose another kind for this part</summary><label class="wz-fld"><span>Kind of theme</span><select id="wz_type">${typeOptions(th.type)}</select></label>`;
+    if(th._from!==th.type) html+=mightWarn(th.type);
     // kit selector for this type
-    const kits=(D.themekits||{})[th.type]||[];
+    const kits=((D.themekits||{})[th.type]||[]).concat(OWN.filter(k=>k.type===th.type&&k.name===th._kit&&!((D.themekits||{})[th.type]||[]).some(x=>x.name===k.name)));
     if(kits.length){
-      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kitOptions(kits,th._kit)}</select></label>`;
+      html+=`<label class="wz-fld"><span>Ready-made ideas</span><select id="wz_kit"><option value="">— choose a kit —</option>${kitOptions(kits,th._kit)}</select></label>`;
     }
-    html+=`</div><div id="wz_kitbox"></div>`;
+    html+=`</details>`;
     $b().innerHTML=html;
     const tsel=document.getElementById('wz_type');
     const dropQuest=()=>{ const o=findKit(th.type,th._kit); if(o&&th.quest===o.quest) th.quest=''; };   // a Quest that came with the old kit goes with it
-    tsel.onchange=()=>{ dropQuest(); th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
+    const det=$b().querySelector('.wz-more'); if(det) det.ontoggle=()=>{ th._more=det.open; };
+    $b().querySelectorAll('[data-f4]').forEach(b=>b.onclick=()=>{ const o=th._fourthOpts[+b.dataset.f4], n=themeFromKit(o.type,o.tag); n._fourthOpts=th._fourthOpts; draft.themes[idx]=n; renderKit(idx); });
+    tsel.onchange=()=>{ dropQuest(); if(draft.themes[idx]._from) th.title=''; th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
     const ksel=document.getElementById('wz_kit');
     if(ksel) ksel.onchange=()=>{ dropQuest(); th._kit=ksel.value||null; th.power=[];th.weak=[]; { const k=findKit(th.type,th._kit); th.title=(k&&k.pick)?'':(th._kit||th.title); } drawKitBox(th); };
     drawKitBox(th);
@@ -310,19 +329,19 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     const box=document.getElementById('wz_kitbox'); if(!box) return;
     const kit=findKit(th.type,th._kit);
     let html='';
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Theme title (main power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
+    html+=`<div class="wz-card"><label class="wz-fld"><span>Its name (it is also a power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
     if(kit){
-      html+=`<div class="wz-note">Pick <b>${kit.pick||2} power tags</b> and <b>1 weakness</b> from the ${esc(kit.name)} kit (tap to toggle). Edit later on the sheet.</div>`;
+      html+=`<div class="wz-note">Tap <b>${kit.pick||2} yellow</b> ones: what your Hero is good at. Tap <b>1 orange</b> one: what gets them into trouble. The ones with ✓ are chosen.</div>`;
       if(kit.note) html+=`<div class="wz-note">${esc(kit.note)}</div>`;
-      html+=`<div class="wz-fld"><span>Power tags · choose ${kit.pick||2}</span><div class="chips" id="wz_pw">`+
+      html+=`<div class="wz-fld"><span>Good at · choose ${kit.pick||2} (${th.power.length} chosen)</span><div class="chips" id="wz_pw">`+
         kit.power.map(p=>`<button class="chip pw ${th.power.includes(p)?'sel':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
-      html+=`<div class="wz-fld"><span>Weakness · choose 1</span><div class="chips" id="wz_wk">`+
+      html+=`<div class="wz-fld"><span>Weakness · choose 1 (${th.weak.length} chosen)</span><div class="chips" id="wz_wk">`+
         kit.weak.map(p=>`<button class="chip wk ${th.weak.includes(p)?'sel':''}" data-w="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
       if(kit.special) html+=`<div class="wz-note">Kit Special Improvement — <b>${esc(kit.special.name)}</b>: ${esc(kit.special.desc)} <i>(take it later, when your Improve track fills)</i></div>`;
     } else {
-      html+=`<div class="wz-note">No kit selected — you can type tags directly on the sheet after creating, or choose a kit above.</div>`;
+      html+=`<div class="wz-note">Open <b>I’d rather choose another kind</b> below and pick one of the ready-made ideas, or write it later on the Hero tab.</div>`;
     }
-    html+=`<label class="wz-fld"><span>Quest</span><input id="wz_quest" placeholder="A goal, belief, or journey…"></label></div>`;
+    html+=`<label class="wz-fld"><span>Its goal (Quest)</span><input id="wz_quest" placeholder="What your Hero wants"></label></div>`;
     box.innerHTML=html;
     const ttl=document.getElementById('wz_title'); ttl.value=th.title||''; ttl.oninput=()=>th.title=ttl.value;
     const q=document.getElementById('wz_quest'); q.value=th.quest|| (kit?kit.quest:'') ||''; if(!th.quest&&kit)th.quest=kit.quest||''; q.oninput=()=>th.quest=q.value;
@@ -341,7 +360,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     ti=idx; const th=draft.themes[idx]||(draft.themes[idx]=blankT());
     if(!th.power.length) th.power=[{id:uid(),text:'',scratched:false},{id:uid(),text:'',scratched:false}];
     if(!th.weak.length) th.weak=[{id:uid(),text:''}];
-    document.getElementById('wzTitle').textContent=`Theme ${idx+1} of 4`;
+    document.getElementById('wzTitle').textContent=`Part ${idx+1} of 4`;
     setFoot(true,true);
     const tb=(D.themebooks||{})[th.type]||{};
     let html=`<h2 class="wz-h">Theme ${idx+1} of 4: ${esc(th.type)}</h2>`;
@@ -374,7 +393,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(tb.powerQ&&tb.powerQ.length){
       html+=`<div class="wz-card"><div class="wz-fld"><span>Power tag questions — answer to make tags</span><ul class="qlist">`+
         tb.powerQ.map((q,i)=>`<li><b>${String.fromCharCode(65+i)}.</b> ${esc(q)}</li>`).join('')+`</ul></div>`;
-      html+=`<label class="wz-fld"><span>Theme title (main power tag)</span><input id="wz_title" placeholder="answer the first question"></label>`;
+      html+=`<label class="wz-fld"><span>Its name (it is also a power tag)</span><input id="wz_title" placeholder="answer the first question"></label>`;
       th.power.forEach((p,i)=>{ html+=`<label class="wz-fld"><span>Power tag ${i+1}</span><input class="wz_pw" data-i="${i}" placeholder="power tag"></label>`; });
       html+=`<button class="addbtn" id="wz_addpw">＋ another power tag</button></div>`;
     }
@@ -411,15 +430,15 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   function alone(){ if(draft._alone===undefined){ try{ draft._alone=localStorage.getItem('litm-solo')==='1'; }catch(e){ draft._alone=false; } } return !!draft._alone; }
   function renderStore(){
     document.getElementById('wzTitle').textContent='General Store';
-    setFoot(true,true);
+    setFoot(true,true,alone()?'Finish ✓':'Next');
     const gs=D.generalStore||{};
-    let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Every Hero begins with one <b>story tag</b> in their backpack — a packed item, asset, or prepared advantage. Pick or type one (add more later on the sheet).</p>`;
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Your starting tag</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
-      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} tag</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
-      +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I'm playing one Hero alone: start with three tags</label></div>`;
-    if(draft._storeSug&&draft._storeSug.length){
-      html+=`<div class="wz-card"><div class="wz-fld"><span>Suggested by your trope</span><div class="chips" id="wz_sug">`+
-        draft._storeSug.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')+`</div></div></div>`;
+    let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Your Hero starts with <b>${alone()?'three things':'one thing'}</b> in the backpack. Tap ${alone()?'three':'one'} below, or write your own.</p>`;
+    html+=`<div class="wz-card"><label class="wz-fld"><span>In your backpack</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
+      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} thing</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
+      +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I play alone (then you start with three things, not one)</label></div>`;
+    const sug=(draft._storeSug||[]).map(s=>s.replace(/\s*\(choose\)/,' somebody').trim()).filter(Boolean); if(sug.length){
+      html+=`<div class="wz-card"><div class="wz-fld"><span>These fit your Hero</span><div class="chips" id="wz_sug">`+
+        sug.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')+`</div></div></div>`;
     }
     Object.keys(gs).forEach(cat=>{
       html+=`<div class="wz-card"><div class="wz-fld"><span>${esc(cat)}</span><div class="chips wz-cat">`+
@@ -428,7 +447,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     $b().innerHTML=html;
     const bp=document.getElementById('wz_bp'); bp.value=draft._backpack||''; bp.oninput=()=>draft._backpack=bp.value;
     const more=draft._bpMore||(draft._bpMore=['','']); $b().querySelectorAll('[data-bpm]').forEach(i=>{ i.value=more[+i.dataset.bpm]||''; i.oninput=()=>more[+i.dataset.bpm]=i.value; });
-    document.getElementById('wz_alone').onchange=e=>{ draft._alone=e.target.checked; renderStore(); };
+    document.getElementById('wz_alone').onchange=e=>{ draft._alone=e.target.checked; render(); };
     $b().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const v=b.dataset.s;   // alone: a tap fills the next empty tag, the last one after that
       if(alone() && (draft._backpack||'').trim()){ const n=!(more[0]||'').trim()?0:1; more[n]=v; $b().querySelector('[data-bpm="'+n+'"]').value=v; }
       else { draft._backpack=v; bp.value=v; } });
@@ -440,7 +459,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     setFoot(true,true,'Finish ✓');
     const fk=D.fellowshipKits||[];
     let html=`<h2 class="wz-h">The Fellowship</h2><p class="wz-sub">The shared theme binding your band of Heroes. Pick a starter kit or skip (you can build it later). Power tags here are single-use.</p>`;
-    html+=`<button class="wz-pick ${draft._fellowKit==null?'sel':''}" data-k="none"><div class="nm">Skip for now</div><div class="fl">Leave the Fellowship blank — set it up later on the Fellowship tab.</div></button>`;
+    html+=`<button class="wz-pick ${draft._fellowKit==null?'sel':''}" data-k="none"><div class="nm">Skip for now</div><div class="fl">Leave the Fellowship blank — set it up later on the Hero tab.</div></button>`;
     fk.forEach((k,i)=>{
       html+=`<button class="wz-pick ${draft._fellowKit===i?'sel':''}" data-k="${i}"><div class="nm">${esc(k.name)}</div><div class="meta">${esc(k.power.slice(0,3).join(' · '))}…</div><div class="fl">${esc(k.quest||'')}</div></button>`;
     });
@@ -450,7 +469,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
       if(!draft._fellowPower) draft._fellowPower=[];
       if(!draft._fellowWeak) draft._fellowWeak=[];
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>Build the ${esc(k.name)} Fellowship</span></div>`;
-      html+=`<p class="wz-note" style="margin:0 0 6px">Choose which tags you want — tap to add/remove. (Pick ~2–3 power and 1 weakness; edit later on the Fellowship tab.)</p>`;
+      html+=`<p class="wz-note" style="margin:0 0 6px">Choose which tags you want — tap to add/remove. (Pick ~2–3 power and 1 weakness; edit later on the Hero tab.)</p>`;
       html+=`<label class="wz-fld"><span>Title</span><input id="wz_ftitle" placeholder="${esc(k.name)}"></label>`;
       html+=`<div class="wz-fld"><span>Power tags · tap to choose</span><div class="chips">`+
         k.power.map(p=>`<button class="chip pw ${draft._fellowPower.includes(p)?'sel':''}" data-fp="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
@@ -537,7 +556,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   function mightWarn(type){
     const m=mightOf[type];
     if(m==='adventure'||m==='greatness')
-      return `<div class="wz-warn">⚠ ${type} is an <b>${m}</b>-Might theme. In a typical rustic-fantasy start, Heroes begin with mostly <b>Origin</b> themes. Check with your Narrator.</div>`;
+      return `<div class="wz-note">This is a stronger kind of theme than most new Heroes have. <b>That is fine: you can keep it.</b>${alone()?'':' If somebody runs the story for you, ask if it fits.'}</div>`;
     return '';
   }
 

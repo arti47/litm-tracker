@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7215 lines / ~1987 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7256 lines / ~1998 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v116` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v117` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,14 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### Second beginner list (2026-12-25, v117) ✅ (no rule changes) — owner: "Fix all" (13 items, `docs/CONFUSING-LIST.md`)
+These notes replace older ones where they differ.
+- **Half ready Heroes** (`renderKit`): no red Might warning on themes the kind of Hero brings (`th._from`), only a plain note on ones you pick yourself; every kind of Hero now has tags to tap — `OWN` in `wizard.js` = 16 kits in **our own words** for names the public data has no kit for (the private book file wins, `findKit`). Part 4 shows the kinds you may choose (`data-f4`). Only chosen chips are coloured, with ✓. Empty backpack suggestions are skipped.
+- **Playing alone**: the wizard skips the Fellowship step (`buildSteps`, `alone()`). *New Hero* says the present Hero stays saved. The ready-made preview uses plain words.
+- **A failed roll** never says "it works": *Imperfect Execution* after a 6− uses `CQ_FAIL` (`cqKind` looks at the turn before the roll).
+- **A danger that happens** (`threatHit`): Consequences that belong to that danger, no dice (`THR_HIT`, `CQ['THE DANGER']`, story entry `dgr`), or *Nothing more. It just happens*. A Challenge's own Threat still lists its own Consequences. `lastTurn().dg` = that try was about a danger, so the Story doesn't ask *Did <Hero> reach it?*. After *Add a danger* the first three ideas are all about it (`_do.only`).
+- **Statuses on the roller** show the way they count: − when bad for your Hero (first tap −, `stHinders`), + when good. Stories say "ready (strength 1 of 6)" (`stSay`). *You have N Power to spend below* goes once you spend. Scene tab: **Go on with the story** is the one main button, *Act now* is small and no longer floats.
 
 ### No dead ends (2026-12-25, v116) ✅ (no rule changes) — from the owner's coached game
 Owner, about *＋ Add a danger*: "Doesn't work", then "I duno what to do after that. Not intuitive for a person who hasn't read the rule book". It added an empty box above the button and said nothing more.

@@ -125,9 +125,9 @@ async function main() {
   await step({ title: "General Store", hl: ".wz-body",
     do: "Next through the other three themes to the General Store: pick one starting backpack item (or type your own).",
     why: "Every Hero starts with one backpack story tag.", ref: "Core Book · General Store" },
-    async () => { for (let i = 0; i < 4; i++) await tap("#wzNext"); return [ok("General Store step", /Store|backpack/i.test(await page.locator("#wzTitle").innerText() + await page.locator(".wz-body").innerText()))]; });
+    async () => { for (let i = 0; i < 4; i++) await tap("#wzNext"); if (await page.locator("#wz_alone").isChecked()) await page.locator("#wz_alone").uncheck(); return [ok("General Store step", /Store|backpack/i.test(await page.locator("#wzTitle").innerText() + await page.locator(".wz-body").innerText()))]; });
   await step({ title: "The Fellowship", hl: ".wz-body",
-    do: "Next: choose one of 6 Fellowship kits (its power tags and weakness as chips) and write a relationship tag for each fellow Hero.",
+    do: "Next (only when you play with others): choose one of 6 Fellowship kits (its power tags and weakness as chips) and write a relationship tag for each fellow Hero.",
     why: "The Fellowship is a theme shared by the whole group; its power tags and the relationship tags are single-use.", ref: "Core Book · The Fellowship Theme (p.138–140)" },
     async () => { await tap("#wzNext"); return [ok("6 Fellowship kits", (await page.locator(".wz-body [data-k]:not([data-k=none])").count()) === 6)]; });
   await step({ title: "📖 Answer questions: a Themebook", hl: "[data-tb]",

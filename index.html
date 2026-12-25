@@ -1641,8 +1641,7 @@ body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
 /* wide reference tables scroll inside their own box */
 #panel-ref table { display: block; max-width: 100%; overflow-x: auto; }
 /* Scene: the ACT button sits in thumb reach above the tab bar */
-@media (min-height: 501px) { body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
-body[data-tab=track] #actBtn:active { transform: translateY(2px); } }
+
 @media (min-height: 501px) { body[data-tab=track] #rollFab { display: none !important; } }
 body:not(.hero-edit) .hi-edit { min-height: 44px; }
 /* AI-stranger pass: Power readout after the roll, Spend captions, Oracle layout, Welcome preview */
@@ -1784,7 +1783,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a63c33; color: #fff; }
 .ps-tok.st-bad .tk-n { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); } .ps-tok.st-good .tk-n { color: var(--status-ink); border-color: var(--status-ink); background: var(--status); }
 .se-fx { font: inherit; } .hero-go { grid-column: 1 / -1; text-align: center; margin: 4px 0 8px; } .go-story { min-height: 48px; } .hero-edit .hero-go, .no-stakes .ps-body .go-story { display: none; } .story-tools { flex-wrap: wrap; justify-content: center; } body:not(.hero-edit) .ts-cnt { display: none; } .or-main .or-tile.on, .or-main .or-tile.on .ico { background: none; border-color: transparent; color: var(--teal); box-shadow: none; } body.dark .or-main .or-tile.on { color: var(--teal-dark); } body:not(.hero-edit) #panel-hero .tagrow .ic[title^="Flip"] { display: none; }
-@media (max-width: 899px) and (min-height: 501px) { body[data-tab=track] #actBtn { padding: 11px 20px; isolation: isolate; } body[data-tab=track] #actBtn::before { content: ''; position: absolute; inset: -12px -50vw -80px; background: var(--bg); z-index: -2; } body[data-tab=track] #actBtn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--btn); z-index: -1; } } .sheet.has-x > h2:first-of-type { padding-right: 52px; min-height: 30px; }
+#actBtn { width: auto; margin: 0; padding: 10px 18px; min-height: 44px; font-size: 15px; border-radius: 12px; background: var(--card-bg); color: var(--teal); border: 1px solid var(--border); box-shadow: none; } #actBtn .ico { width: 18px; height: 18px; } body.dark #actBtn { color: var(--teal-dark); } body[data-tab=track] .go-story { font-size: 17px; padding: 13px 22px; }
 </style>
 </head>
 <body>
@@ -1932,7 +1931,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
       <button class="btn go-story" data-bot="go-story" onclick="showTab('journal')">📜 Go on with the story</button>
       <div class="ps-tags" id="psTags"></div>
       <div class="ps-tokens" id="psTokens"></div>
-      <button class="ps-act" id="actBtn" onclick="startAct()">⚔️ ACT</button>
+      <button class="ps-act" id="actBtn" onclick="startAct()">⚔️ Act now</button>
       <div class="ps-quick">
         <button data-bot="open-camp" onclick="openCamp()">🏕️<span>Camp</span></button>
         <button onclick="openJourney()">🧭<span>Journey</span></button>
@@ -2024,7 +2023,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
     </div>
     <p class="plain" id="modeTxt" style="margin:0 0 8px"></p>
     <p class="hint" id="rollHint">Tap a tag to count it: once = helpful (+1), twice = hindering (−1), again = off. Tap 🔥 on a helpful tag to <b>burn</b> it (+3 instead of +1, scratches the tag). Statuses: only your single highest helpful and highest hindering count.</p>
-    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Nothing fits? Just go on: 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.</p>
+    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Tap as many as really fit: <b>you decide</b>. Nothing fits? Just go on, 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.</p>
     <p class="plain thr-line" id="thrLine" style="display:none"></p>
     <div id="agRoll"></div>
     <div id="rollTags"></div>
@@ -4677,7 +4676,7 @@ function renderRoller(){
     const chip=document.createElement('span');
     chip.className='modchip k-'+(t.kind==='story'&&t.base<0?'storyh':t.kind)+(sel==='help'?' help':'')+(sel==='hind'?' hind':'')+(t.kind==='status'?' stat':'')+(t.foe?' foe':'')+(burnId===t.id?' burning':'')+(isDipped(t)?' dipped':'');
     let val='';
-    if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : '±'+t.tier; }
+    if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : (stHinders(t)?'−':'+')+t.tier; }
     else { val = sel==='help'?(burnId===t.id?'+3':'+1') : sel==='hind'?'−1':(t.base>0?'+1':'−1'); }
     const lbl = (t.foe ? ('👹 '+esc(t.label)+(t.target?' <span class="foe-tgt">('+esc(t.target)+')</span>':'')) : esc(t.label)) + (t.single?' <span class="single-mk" title="Single-use: scratched once invoked">①</span>':'');
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
@@ -4703,12 +4702,14 @@ function renderRoller(){
 }
 
 function isDipped(t){ return rollMode==='reaction' && t.kind!=='status' && dipped.indexOf(t.id)>=0; }
+// a status that is bad for your Hero starts as −, one that helps as +; tapping again turns it round
+function stHinders(t){ const st=S.statuses.find(x=>x.id===t.id); return !!st && stTone(st)==='st-bad'; }
 function cycleMod(t){
   if(isDipped(t)){ toast('“'+t.label+'” was used in the action just before — it can\'t help the reaction too'); return; }
   const cur=rollMods[t.id];
   if(t.kind==='weak'){ // weakness: off -> hind -> off (it's a penalty)
     rollMods[t.id] = cur==='hind' ? undefined : 'hind';
-  } else if(t.base<0){   // a tag that works against you: −1 first, then +1 when it happens to help
+  } else if(t.base<0 || (t.kind==='status' && stHinders(t))){   // a tag that works against you: −1 first, then +1 when it happens to help
     rollMods[t.id] = cur==='hind' ? 'help' : cur==='help' ? undefined : 'hind';
   } else if(t.kind==='power' && t.grp!=='rel' && !cur && powerCapHit()){
     toast('At most 3 power tags in one roll (your optional rule)'); return;
@@ -4827,7 +4828,7 @@ function rollDice(){
     } else {
       if(quick) detail='<div class="sub">Quick outcome — no Power to spend.</div>';
       else if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
-        detail='<div class="sub">You have <b>'+sp+' Power</b> to spend below'+(power-2*tr<=0?' (a success always gives at least 1: the Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
+        detail='<div class="sub oc-spend">You have <b>'+sp+' Power</b> to spend below'+(power-2*tr<=0?' (a success always gives at least 1: the Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
         if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck — accept Consequences for +1 Power</button></div>';
         openSpend(sp,false); }
     }
@@ -5012,7 +5013,7 @@ function spForm(t){ keepNote(); spend._own=true;
 function renderSpend(){ coachSync();
   const box=$('spendBox'); if(!spend){ box.innerHTML=''; return; }
   if(spend._entryId){ const e=storyFind(spend._entryId); if(e){ e.effects=spend.log.slice(); e.left=spend.remaining; } }
-  const r=spend.remaining;
+  const r=spend.remaining; { const o=document.querySelector('#outcomeBox .oc-spend'); if(o) o.style.display=spend.log.length?'none':''; }
   let h='<div class="card" style="margin-top:12px" data-bot="spend" data-bot-left="'+r+'" data-bot-total="'+spend.total+'" data-bot-reaction="'+(spend.reaction?'1':'')+'" data-bot-spent="'+spend.log.length+'" data-bot-lessen="'+(spend.lessenOnly?'1':'')+'" data-bot-camp="'+(spend._camp?'1':'')+'">';
   const n=esc(spWho()), own=spend._form||(spend._own!==undefined?spend._own:!!(agAction&&!spend.reaction)||(spend.lessenOnly&&!openHits().length));
   h+='<div class="sp-top"><div class="powerbig"><div class="n">'+r+'</div><div class="l">Power left</div></div><div><h3>'+(!r?'All your Power is used':spend.log.length&&!/^pushed/.test(spend.log[spend.log.length-1])?'What else does '+n+' get?':spend.lessenOnly?'How does '+n+' soften it?':'What does '+n+' get?')+'</h3>'
@@ -5037,7 +5038,7 @@ function renderSpend(){ coachSync();
     h+='</div>';
   }
   if(r>0||spend._form) h+='</details>';
-  if(spend.log.length) h+='<div class="sp-got"><b>So far</b><ul>'+spend.log.map(x=>'<li>'+esc(fxWord(x))+'</li>').join('')+'</ul></div>';
+  if(spend.log.length) h+='<div class="sp-got"><b>So far</b><ul>'+spend.log.map(x=>'<li>'+esc(/ is now /.test(fxWord(x))?stSay(fxWord(x)):fxWord(x))+'</li>').join('')+'</ul></div>';
   h+='<button class="btn wide'+(r>0?' ghost':'')+'" data-bot="spend-done" style="margin-top:12px" onclick="closeSpend()">'+(spend._camp?'Done':'📜 Back to the story')+'</button>'+(r>0&&spend._entryId?'<p class="plain" style="text-align:center;margin:6px 0 0">Power you don’t use waits for you there.</p>':'')+'</div>';
   box.innerHTML=h; spIdeasWire(box); if($('sp_own')) $('sp_own').ontoggle=()=>{ if(spend) spend._own=$('sp_own').open; };
   box.querySelectorAll('[data-feat]').forEach(c=>{ c.onclick=()=>{ if(doSpend(1,'extra feat — '+agAction.extraFeats[+c.dataset.feat])) renderSpend(); }; });
@@ -5656,7 +5657,7 @@ function storyNextHTML(){
 }
 // Nothing left to answer: say whose turn it is, what is still open, and the next step
 function yourTurnHTML(sc,last){ const st=((sc||{}).stakes||'').trim(), n=esc(spWho()), T=S.threats.filter(t=>(t.text||'').trim()), end=last&&last.end, open=last&&last.kind==='oracle'&&last.okind!=='Consequence'&&!(last.text||'').trim();
-  const lt=lastTurn(), won=!!(last&&lt&&/turn|conseq|note/.test(last.kind)&&!last.end&&lt.tier!=='lose'&&!lt.reaction);
+  const lt=lastTurn(), won=!!(last&&lt&&/turn|conseq|note/.test(last.kind)&&!last.end&&lt.tier!=='lose'&&!lt.reaction&&!lt.dg&&!last.ans);
   const b=(cls,tag,fn,l)=>'<button'+(cls?' class="'+cls+'"':'')+' data-bot="'+tag+'" onclick="'+fn+'">'+l+'</button>';
   if(last&&last.fin) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">📕 The story has ended</div><p class="plain">It is saved here for good. '+n+' can still have new stories.</p><div class="nx-btns">'+b('','fin-read','nsOpen(\'read\')','📖 Read the whole story')+b('gh','fin-new','storyNewChapter();nsOpen(\'stakes\')','✨ A new story with '+n)+b('gh','fin-hero','openRoster()','🧍 Play another Hero')+'</div></div>';
   if(end) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">⚑ This scene is over</div><p class="plain">Carry on, or stop here for today. Your story is saved.</p><div class="nx-btns">'+b('','turn-scene','storyNewScene(true)','🎬 Start the next scene')+b('gh','turn-camp','storyEndChapter()','🏕️ Rest and end the chapter')+b('gh','turn-fin','nsOpen(\'fin\')','📕 End the story here')+'</div></div>';
@@ -5672,7 +5673,8 @@ function storyGoSpend(){ showTab('roll'); actGo(3); const e=spend&&spend._entryI
 function botE(e){ const a={id:e.id,kind:e.kind,tier:e.tier||'',total:e.total!=null?e.total:'',power:e.power!=null?e.power:'',dice:(e.dice||[]).join(','),reaction:e.reaction?'1':'',seal:e.seal!=null?e.seal:'',result:e.result||'',okind:e.okind||'',text:e.text||''};
   return 'data-bot="story-entry" '+Object.keys(a).map(k=>'data-bot-'+k+'="'+esc(String(a[k]))+'"').join(' '); }
 function fxWord(x){ x=String(x).replace(/ \(−\d+\)$/,''); return x.replace(/^discovered: /,'Found out: ').replace(/^gave foe \((.+?)\) (.+)$/,(m,a,b)=>a[0].toUpperCase()+a.slice(1)+' is now '+b).replace(/^gave foe (.+)$/,'The other side is now $1').replace(/^gave (.+)$/,(m,a)=>spWho()+' is now '+a).replace(/^added (.+)$/,(m,a)=>spWho()+' got '+a.replace(' (single-use)',' (works once)')).replace(/^avoided (.+)$/,'Avoided $1').replace(/^reduced (.+)$/,'Eased $1'); }
-function fxLine(x){ let t=fxWord(x).replace(/^Found out: /,'').replace(/ got (?=.)/,' now has '); t=t[0].toUpperCase()+t.slice(1); return /[.!?…]$/.test(t)?t:t+'.'; }
+function stSay(t){ return t.replace(/ ([^ ]+(?: [^ ]+)*?)-([1-6])(?=$|\.| and )/,' $1 (strength $2 of 6)'); }
+function fxLine(x){ let t=fxWord(x).replace(/^Found out: /,''); if(/ is now /.test(t)) t=stSay(t); t=t.replace(/ got (?=.)/,' now has '); t=t[0].toUpperCase()+t.slice(1); return /[.!?…]$/.test(t)?t:t+'.'; }
 function entryHTML(e){
   const del='<button class="se-del" data-sdel="'+e.id+'" aria-label="Delete entry">✕</button>';
   const prose=(cls,ph)=>'<div class="se-prose '+(cls||'')+'" contenteditable="true" data-sedit="'+e.id+'" data-ph="'+esc(ph||'Add to the story…')+'">'+esc(e.text||'')+'</div>';
@@ -5783,7 +5785,7 @@ function dgDeal(){ const have=new Set(S.threats.map(t=>t.text)), all=DANGERS.map
 function newThreat(){ _dg={cards:[],seen:{},line:'',done:''}; dgDeal(); nsOpen('danger'); }
 NS_DRAW.danger=()=>{ const n=esc(spWho()), d=_dg;
   if(d.done) return {t:'⚠ A danger is coming', h:'<p class="jr-what">'+esc(d.done)+'</p><p class="plain">This will happen <b>unless '+n+' stops it</b>. So now it is '+n+'’s turn.</p><button class="btn wide" id="dg_do" data-bot="danger-act">✨ What does '+n+' do about it?</button><p class="plain" style="margin-top:12px">Next, the app gives you ideas, and then you roll the dice. After your turn, the Story asks if the danger is over.</p><button class="btn ghost wide" data-bot="danger-later" onclick="nsClose();showTab(\'journal\')">Later: just go to the story</button>',
-    wire:()=>{ $('dg_do').onclick=()=>{ nsClose(); showTab('journal'); turnDo(); }; }};
+    wire:()=>{ $('dg_do').onclick=()=>{ nsClose(); showTab('journal'); turnDo(); if(_do){ _do.only=1; _do.cards=[]; doDeal(); nsDraw(); } }; }};
   return {t:'What is about to go wrong?', h:'<p class="plain" style="margin-top:0">A danger makes the story exciting: it will happen unless '+n+' stops it. <b>Tap the one you like best.</b></p><p class="plain">You don’t have to add any. The Story brings dangers by itself.</p>'
     +'<div class="stk-cards">'+d.cards.map((x,i)=>'<button type="button" class="stk-card'+(d.line===x?' on':'')+'" aria-pressed="'+(d.line===x)+'" data-bot="danger-card" data-dg="'+i+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" id="dg_more" data-bot="danger-more">🎲 Show me three more</button>'
     +'<label class="fld" style="margin-top:14px"><span>The danger (change the words if you like)</span><textarea id="dg_line" data-bot="danger-line" rows="2" placeholder="Tap one above and it appears here">'+esc(d.line)+'</textarea></label>'+cluesHTML('','',true)+'<div class="dv-stick"><button class="btn wide" id="dg_use" data-bot="danger-use">Add this danger</button></div>',
@@ -5796,19 +5798,21 @@ function renderThreats(){ const w=$('threatList'); if(!w) return;
   w.innerHTML=S.threats.map(t=>'<div class="nr-item" data-bot="threat" data-bot-id="'+t.id+'" data-bot-text="'+esc(t.text)+'"><input type="text" data-thr="'+t.id+'" aria-label="Threat" placeholder="what is about to happen? (e.g. the bridge is giving way)" value="'+esc(t.text)+'">'+(t.from?'<div class="sub muted">'+esc(t.from)+'</div>':'')
     +'<div class="or-acts"><button class="btn sm ghost" data-bot="threat-done" data-bot-id="'+t.id+'" onclick="threatDone('+jq(t.id)+')">✓ Dealt with</button><button class="btn sm ghost" data-bot="threat-hit" data-bot-id="'+t.id+'" onclick="threatHit('+jq(t.id)+')">⚡ It happens</button><button class="btn sm ghost" data-bot="threat-cut" onclick="threatCut('+jq(t.id)+')">✕ Remove</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">No dangers right now.</p>';
   w.querySelectorAll('[data-thr]').forEach(i=>i.oninput=()=>{ const t=S.threats.find(x=>x.id===i.dataset.thr); if(t){ t.text=i.value; save(); } });
-  const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Threat'+(T.length>1?'s':'')+':</b> '+T.map(t=>esc(firstLine(t.text))).join(' · ')+'<br>If your action doesn\'t deal with it, it happens — even if you succeed.':''; } }
+  const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Danger:</b> '+T.map(t=>esc(firstLine(t.text))).join(' · ')+'<br>Trying to stop it? Good. Trying something else? Then the danger can still happen, even when your try works.':''; } }
 function threatDone(id){ if(S.threats.some(t=>t.id===id)) nsOpen('thrend',{tid2:id}); }
 // it is over: gone from the list, with the answer you gave (or none)
-function threatOver(id,line){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text); _te=null; nsClose(); _storyScrollEnd=true;
+function threatOver(id,line){ { const e=lastTurn(); if(e) e.dg=1; } const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text); _te=null; nsClose(); _storyScrollEnd=true;
   storyAdd({kind:'milestone',icon:'shield',text:'A danger is over'+(tx?' — '+tx:'')}); if(line) storyAdd({kind:'note',ans:1,thr:tx,text:line}); renderThreats(); renderStage(); toastUndo('That danger is over.'); }
-function threatHit(id){ const t=S.threats.find(x=>x.id===id); if(!t) return; nsOpen('conseq',{tid:id,title:'The Threat happens',from:t.from,cons:t.cons,intro:'“'+(firstLine(t.text)||'The Threat')+'” What does it do?'}); }
+function threatHit(id){ const t=S.threats.find(x=>x.id===id); if(!t) return; { const e=lastTurn(); if(e) e.dg=1; }
+  if(!(t.cons||[]).length){ const tx=firstLine(t.text)||'The danger'; ns={tid:id}; nsSettle(); ns=null; showTab('journal'); const e=storyAdd({kind:'oracle',okind:'Consequence',dgr:tx,result:'THE DANGER — '+tx},true); save(); nsOpen('cq',{id:e.id}); return; }   // its own Consequences to tap, no dice
+  nsOpen('conseq',{tid:id,title:'The danger happens',from:t.from,cons:t.cons,intro:'“'+(firstLine(t.text)||'The danger')+'” It happens now. What does it do? Tap one, or choose below.'}); }
 function nsSettle(){ if(!ns || !ns.tid) return; const i=S.threats.findIndex(t=>t.id===ns.tid); ns.tid=null; if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text)||'A Threat';
-  storyAdd({kind:'conseq',side:1,text:tx+(/[.!?…]$/.test(tx)?' Nobody':' — nobody')+' stopped it.'}); renderThreats(); renderStage(); const b=$('nsLater'); if(b) b.textContent='Done'; const o=$('nsOnly'); if(o) o.style.display='none';
+  storyAdd({kind:'conseq',side:1,text:tx+(/[.!?…]$/.test(tx)?' Nobody':' — nobody')+' stopped it.'}); renderThreats(); renderStage(); const b=$('nsLater'); if(b){ b.textContent='Done'; b.classList.remove('ghost'); } const o=$('nsOnly'); if(o) o.style.display='none';
   const f=S.fronts.find(x=>x.id===t.front); if(f && f.cur<f.max){ frontMove(f,1); toast((f.name||'The Front')+' moves up to tier '+f.cur); } }
 // what a Challenge can do: its own Consequences, or roll / write one
 NS_DRAW.conseq=()=>({t:ns.title, h:'<p class="plain" style="margin-top:0">'+esc(ns.intro)+'</p>'+(ns.cons||[]).map(x=>chConsHTML(x,ns.from||'')).join('')
-  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();conseqWrite()">✍ Write my own</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">It just happens</button>':'')+'</div>'
-  +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, react to lessen it.</p><button class="btn wide ghost" onclick="nsSettle();startReact()">🛡 React</button><button class="btn wide" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
+  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();conseqWrite()">✍ Write my own</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">Nothing more. It just happens</button>':'')+'</div>'
+  +'<p class="plain" style="margin-top:10px">If it hurts '+esc(spWho())+', the Story then asks if you want to defend.</p><button class="btn wide'+(ns.tid?' ghost':'')+'" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
 
 // after an action: what was still hanging over you?
 // the last action (a reaction belongs to it); at a new scene only an untaken Consequence is carried over
@@ -6007,7 +6011,7 @@ function storyClues(skip,max){ const out=[], seen={}, cut=x=>String(x).replace(/
     if(e.kind==='turn') (e.effects||[]).slice().reverse().forEach(x=>{ if(m=x.match(/^discovered: (.+?) \(−\d+\)$/)){ const t=cut(m[1]); add(t+'.',t+'.','You found this out'); }
       else if((m=x.match(/^added (.+?)(?: \(single-use\))? \(−\d+\)$/)) && S.backpack.some(b=>b.text===m[1])){ add(m[1][0].toUpperCase()+m[1].slice(1),'It is linked to '+(/^(an?|the) /i.test(m[1])?m[1].replace(/^(an?|the) /i,'the '):'“'+m[1]+'”')+'.','In your backpack'); } });
     else if(e.kind==='oracle' && e.seal!=null && (e.text||'').trim()){ const t=cut(e.text.split('\n').pop().replace(/^(Not at all|No|Partly|Yes, and more|Yes)[.,] /,'')), n=t.match(/^The answer is (near the .+)$/); if(t) add(t[0].toUpperCase()+t.slice(1)+'.',n?'It comes from '+n[1]+'.':t[0].toUpperCase()+t.slice(1)+'.','The Oracle told you'); }
-    else if(e.kind==='conseq' && (e.text||'').trim()){ const t=cut(firstLine(e.text)); add(t+'.',t+'.','This went wrong earlier'); }
+    else if(e.kind==='conseq' && (e.text||'').trim() && !(e.side && /stopped it\.$/.test(e.text))){ const t=cut(firstLine(e.text)); add(t+'.',t+'.','This went wrong earlier'); }
     else if(e.kind==='note' && !e.end && (e.text||'').trim()){ const t=cut(firstLine(e.text)); add(t+'.',t+'.',e.ans?'How a danger ended':'You wrote this'); if(e.thr) seen[cut(e.thr).toLowerCase()+'.']=1; }  }
   return out; }
 function cluesHTML(line,skip,read){ const C=storyClues(skip,read?4:3).slice(0,read?4:3); if(!C.length) return ''; if(read) return '<div class="ch-lb" style="margin-top:12px">What you know so far</div><ul class="stk-q" data-bot="clue-list">'+C.map(c=>'<li>'+esc(c.what)+'</li>').join('')+'</ul>';
@@ -6028,17 +6032,35 @@ const CQ={
   s:[[['{n} is tired now.','st:tired']],[['{tool} breaks or runs out.','tool']],[['{n} is running low on supplies.','st:low-on-supplies']],[['{n} starts to lose hope.','st:disheartened']],[['{n} feels {ease} fade a little.','ease']],[]]},
  'HARM':{g:'You get hurt.',c:[['{n} takes a nasty cut.','st:wounded'],['{n} falls hard.','st:bruised'],['{n} twists an ankle.','st:limping'],['Something heavy hits {n}.','st:dazed']],
   s:[[['{n} is wounded and bleeding.','st:wounded']],[['Everyone sees {n} make a fool of themselves.','st:humiliated']],[['Something burns or poisons {n}.','st:poisoned']],[['{n} feels sick.','st:sick']],[['{n} is knocked flat.','st:knocked-down']],[['It costs {n} dearly in coin.','st:short-on-coin']]]},
- 'IMPERFECT EXECUTION':{g:'You get it, but not quite as you hoped.',c:[['It works, but it won’t last long.','sc:won’t last long'],['It works, but it’s wobbly.','sc:shaky'],['Only half of it is done.','sc:half finished'],['It works, but noisily.','sc:noisy']],
-  s:[[['It is shoddy work.','sc:shoddy']],[['Part of it is missing.','sc:incomplete']],[['It could fail at any moment.','sc:unreliable']],[['It will be over sooner than {n} thinks.','sc:won’t last long']],[['It is hard to be sure what it means.','sc:unclear']],[]]},
+ 'IMPERFECT EXECUTION':{g:'It worked, but not quite as you hoped.',c:[['It worked, but it won’t last long.','sc:won’t last long'],['It worked, but only just: it’s wobbly.','sc:shaky'],['{n} got only half of what was needed.','sc:half finished'],['It worked, but everybody heard it.','sc:noisy']],
+  s:[[['It worked, but it was sloppy, and that shows.','sc:shoddy']],[['It worked, but an important part is missing.','sc:incomplete']],[['It worked, but it could fail again at any moment.','sc:unreliable']],[['It worked, but it will be over sooner than {n} thinks.','sc:won’t last long']],[['It worked, but {n} isn’t sure what it means.','sc:unclear']],[]]},
  'LOSS OF ADVANTAGE':{g:'You lose something that was helping you.',c:[['{n} loses the good spot.','sc:bad position'],['{tool} slips away.','tool'],['The best way in is closed now.','sc:best way blocked'],['{good} is gone.','good'],['{n} feels {ease} fade a little.','ease']],
   s:[[['{tool} is lost.','tool']],[['{n} feels {ease} fade a little.','ease']],[['{n} is pushed out of a good position.','sc:bad position']],[['The best path is blocked.','sc:best way blocked']],[['{foe} shakes some of it off.','foe']],[['{good} no longer helps.','good']]]},
  'SIDE EFFECTS':{g:'Something happens that you didn’t want.',c:[['The noise carries a long way.','sc:everyone heard that'],['Thick mist rolls in.','sc:thick mist'],['{n} can’t stop thinking about it.','st:distracted'],['Now everything is slippery.','sc:slippery ground']],
   s:[[['{n} is distracted.','st:distracted']],[['{n} is caught and can’t move freely.','st:restrained']],[['{n} looks foolish in front of others.','st:humiliated']],[['Somebody now has a reason to hunt {n}.','st:wanted']],[['Something heavy falls across the path.','sc:blocked way']],[['It takes too much out of {n}: {power} won’t help for now.','power']]]},
  'WASTED TIME':{g:'It took too long, and things got worse.',c:[['Night falls.','sc:darkness'],['The trail is going cold.','sc:cold trail'],['The weather turns.','sc:pouring rain'],['Whoever {n} is after is getting away.','th'],['Hours slip by.','time']],
   s:[[['It is too late to go the easy way.','sc:easy way is gone']],[['{n} is tired from all of it.','st:tired']],[],[['Heavy rain starts to fall.','sc:pouring rain']],[['The other side is almost ready.','th']],[['Hours slip by.','time']]]} };
+// the same result after a roll that failed: nothing worked, so nothing here says it did
+const CQ_FAIL={g:'What you tried came out badly.',c:[['{n} made it worse than it was.','sc:worse than before'],['{n} got stuck halfway.','sc:stuck halfway'],['It fell apart while {n} was doing it.','sc:broken'],['It looked right, but it was all for nothing.','']],
+  s:[[['{n} was too hasty, and it shows.','sc:shoddy']],[['{n} missed something important.','sc:incomplete']],[['It fell apart at the worst moment.','sc:unreliable']],[['It held for a moment, then gave way.','sc:won’t last long']],[['Now {n} is less sure than before.','sc:unclear']],[]]};
+// a danger that was not stopped: Consequences that belong to that danger (the player chooses, no dice). First match wins.
+const THR_HIT=[[/stranger/i,[['The stranger blocks {n}’s way.','sc:blocked way'],['The stranger tells others where {n} is.','sc:they know where I am'],['The stranger grabs {tool} and runs.','tool'],['The stranger takes hold of {n}.','st:restrained']]],
+ [/wol(f|ves)/i,[['A wolf bites {n}.','st:wounded'],['The wolves close in from every side.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['The howling is all around, and {n} is shaking.','st:scared']]],
+ [/circling|beast/i,[['The beast leaps at {n}.','st:wounded'],['The beast drives {n} into a corner.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['One look at the beast, and {n} is shaking.','st:scared']]],
+ [/ground|give way|giving way|bridge/i,[['{n} falls hard.','st:bruised'],['The way across is gone.','sc:the way across is gone'],['{tool} falls out of reach.','tool'],['{n} hangs on by one hand.','st:exposed']]],
+ [/rider/i,[['The riders knock {n} down.','st:bruised'],['The riders surround {n}.','st:trapped'],['The riders take {tool}.','tool'],['The riders have seen {n}’s face.','sc:they know my face']]],
+ [/guard|alarm/i,[['Everybody is looking for {n} now.','st:wanted'],['Every gate is shut.','sc:the gates are shut'],['Guards take {tool}.','tool'],['Guards have found {n}.','sc:they know where I am']]],
+ [/smoke|fire/i,[['The fire cuts off the way.','sc:spreading fire'],['{n} breathes in the smoke.','st:coughing'],['{tool} burns.','tool'],['The heat burns {n}.','st:burned']]],
+ [/storm|river|rain|snow/i,[['{n} is soaked and freezing.','st:cold'],['The path is under water.','sc:flooded path'],['{tool} is swept away.','tool'],['The wind throws {n} to the ground.','st:bruised']]],
+ [/light|dark/i,[['It is pitch dark now.','sc:darkness'],['{n} loses the way.','st:lost'],['{n} walks into something hard.','st:bruised']]],
+ [/getting away|ready/i,[['The trail is cold now.','sc:cold trail'],['{n} is worn out from the chase.','st:tired'],['The other side is one step ahead.','sc:they are one step ahead']]],
+ [/./,[['{n} is caught off guard.','st:surprised'],['{n} gets hurt.','st:wounded'],['The way on is blocked.','sc:blocked way'],['{tool} is lost.','tool'],['It wears {n} out.','st:tired']]]];
+CQ['THE DANGER']={g:'It was not stopped in time.',c:[],s:[]};
+function cqKind(p,e){ if(p.t!=='IMPERFECT EXECUTION') return p.t==='THE DANGER'?{g:CQ[p.t].g,c:THR_HIT.find(x=>x[0].test((e&&e.dgr)||'.'))[1],s:[]}:CQ[p.t];
+  let lt=null; for(const c of S.story.chapters) for(const z of c.scenes) for(const x of z.entries){ if(x===e) return lt&&lt.tier==='lose'?CQ_FAIL:CQ[p.t]; if(x.kind==='turn'&&!x.reaction) lt=x; } return CQ[p.t]; }
 const CQ_TIERS=['','a little','quite','badly'];
 function cqParts(e){ return String((e&&e.result)||'').split(' | ').map(x=>{ const i=x.indexOf(' — '); return {t:x.slice(0,i<0?x.length:i).trim(),sp:i<0?'':x.slice(i+3).trim()}; }).filter(x=>CQ[x.t]); }
-function cqHead(e){ return cqParts(e).map(p=>'<b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b><div class="sub">'+esc(CQ[p.t].g)+'</div>').join(''); }
+function cqHead(e){ return cqParts(e).map(p=>'<b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b><div class="sub">'+esc(cqKind(p,e).g)+'</div>').join(''); }
 // a Consequence you typed yourself right after the roll
 function cqHand(e){ for(const c of S.story.chapters) for(const z of c.scenes){ const i=z.entries.indexOf(e); if(i>=0){ const x=z.entries[i+1]; return x&&x.kind==='conseq'&&!x.side&&!x.cq&&!/ is now .+-\d\.$/.test(x.text||'')?x:null; } } return null; }
 function cqNext(e){ for(const c of S.story.chapters) for(const z of c.scenes){ const i=z.entries.indexOf(e); if(i>=0) return (z.entries[i+1]||{}).kind==='conseq'; } return false; }
@@ -6046,24 +6068,24 @@ function cqDone(e){ return !!e.cqSkip || cqNext(e) || (!!(e.picks||[]).length &&
 function cqSkip(id){ const e=storyFind(id); if(e) e.cqSkip=1; save(); renderStory(); }
 function cqAlly(){ return ((S.relationships||[]).find(r=>(r.name||'').trim())||{}).name||''; }
 // the ideas for one rolled part; an idea whose tag, ally or foe you don't have is left out
-function cqPool(p){ const n=spWho(), pick=a=>a[Math.floor(Math.random()*a.length)], live=a=>a.filter(t=>(t.text||'').trim()&&!t.scratched), up=x=>x[0].toUpperCase()+x.slice(1);
+function cqPool(p,e){ const K=cqKind(p,e); const n=spWho(), pick=a=>a[Math.floor(Math.random()*a.length)], live=a=>a.filter(t=>(t.text||'').trim()&&!t.scratched), up=x=>x[0].toUpperCase()+x.slice(1);
   const tool=pick(live(S.backpack).filter(t=>t.type!=='hindering')), power=pick(S.themes.flatMap(t=>live(t.power))), good=pick(live(S.scene).filter(t=>t.type!=='hindering')), st=S.statuses.filter(x=>x.boxes.some(Boolean)), ease=st.find(x=>(x.owner||'me')==='me'&&!SP_HURT.test(x.name||'')&&x!==waySt()), foe=st.find(x=>x.owner==='foe'&&!isLimit(x)), al=cqAlly();
   const has={tool,power,good,ease,foe,ally:al}, mk=x=>{ const [t,f]=x, k=f.split(':')[0]; if(k in has && !has[k]) return null; const o=has[k]&&k!=='ally'?has[k]:null;
-    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?o.text:'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
-  const T=litmOracle().consequences.find(r=>r.title===p.t), i=T?T.specific.indexOf(p.sp):-1, first=(p.sp==='seems-fine'?[['It looks fine, but something is wrong with it.','sc:seems-fine']]:/^A New Danger/.test(p.sp)?CQ['A NEW DANGER'].c.slice(0,3):(CQ[p.t].s[i]||[])).map(mk).filter(Boolean);
-  return [first,CQ[p.t].c.map(mk).filter(Boolean)]; }
+    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?o.text.replace(/^[A-Z](?=[a-z]* [a-z]|[a-z]+[,.]?$)/,m=>m.toLowerCase()):'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
+  const T=((litmOracle()||{}).consequences||[]).find(r=>r.title===p.t), i=T?T.specific.indexOf(p.sp):-1, first=(p.sp==='seems-fine'?[['It looks fine, but something is wrong with it.','sc:seems-fine']]:/^A New Danger/.test(p.sp)?CQ['A NEW DANGER'].c.slice(0,3):(K.s[i]||[])).map(mk).filter(Boolean);
+  return [first,K.c.map(mk).filter(Boolean)]; }
 function cqSmall(x,n){ return {st:n+' becomes “'+x.n+'”. It counts against rolls where it gets in the way',th:'A new Threat. Deal with it on your next turn, or it happens',sc:'A scene tag, “'+x.n+'”: −1 when it gets in the way',tool:'“'+x.n+'” leaves your backpack',power:'“'+x.n+'” is used up until you rest',good:'The scene tag “'+x.n+'” is gone',ease:'“'+x.n+'” drops by 1',foe:'Their “'+x.n+'” drops by 1',time:'The “time-passes” track goes up by 1',ally:'In your story. Mark it on their sheet'}[x.k]||'In your story only'; }
 let _cq=null;
 function cqDeal(){ const c=_cq, [a,b]=c.pool, mix=x=>x.map(y=>[Math.random(),y]).sort((p,q)=>p[0]-q[0]).map(y=>y[1]), all=a.concat(b.filter(x=>!a.some(y=>y.t===x.t))), left=()=>all.filter(x=>!c.seen[x.t]&&x!==c.sel); if(left().length<(c.sel?2:3)) c.seen={};
   const L=left(), F=mix(L.filter(x=>a.includes(x))).concat(mix(L.filter(x=>!a.includes(x)))); c.cards=(c.sel?[c.sel]:[]).concat(F).slice(0,3); c.cards.forEach(x=>{ c.seen[x.t]=1; }); }
 NS_DRAW.cq=()=>{ const e=storyFind(ns.id)||{result:''}, P=cqParts(e), i=Math.max(0,ns.part!==undefined?ns.part:P.findIndex((p,j)=>!(e.picks||[])[j])), p=P[i], n=spWho(); if(!p) return {t:'What goes wrong?',h:'<p class="plain">Write it in your own words in the Story.</p>'};
-  if(!_cq||_cq.id!==e.id||_cq.part!==i){ _cq={id:e.id,part:i,pool:cqPool(p),seen:{},cards:[],sel:null,line:'',tier:2}; cqDeal(); } const c=_cq, old=(e.picks||[])[i], oe=old&&storyFind(old.eid), hand=P.length===1&&!old&&cqHand(e), was=oe||hand;
-  return {t:'What goes wrong?', h:'<p class="plain" style="margin-top:0">'+(P.length>1?(i+1)+' of '+P.length+'. ':'')+'The dice chose: <b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b>. '+esc(CQ[p.t].g)+' <b>Tap the one you like best.</b></p>'
+  if(!_cq||_cq.id!==e.id||_cq.part!==i){ _cq={id:e.id,part:i,pool:cqPool(p,e),seen:{},cards:[],sel:null,line:'',tier:2}; cqDeal(); } const c=_cq, old=(e.picks||[])[i], oe=old&&storyFind(old.eid), hand=P.length===1&&!old&&cqHand(e), was=oe||hand;
+  return {t:'What goes wrong?', h:'<p class="plain" style="margin-top:0">'+(P.length>1?(i+1)+' of '+P.length+'. ':'')+(e.dgr?'<b>“'+esc(e.dgr)+'”</b> It happens now. What does it do?':'The dice chose: <b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b>. '+esc(cqKind(p,e).g))+' <b>Tap the one you like best.</b></p>'
     +(was?'<p class="plain">Now in your story: “'+esc(was.text)+'” What you choose here takes its place'+(old&&old.k&&old.k!=='ally'?', and what it did to your sheet is undone':'')+'.</p>':'')
     +'<div class="stk-cards">'+c.cards.map((x,j)=>'<button type="button" class="stk-card'+(c.sel===x?' on':'')+'" aria-pressed="'+(c.sel===x)+'" data-bot="cq-card" data-bot-k="'+x.k+'" data-cq="'+j+'"><b>'+esc(x.t)+'</b><small>'+esc(cqSmall(x,n))+'</small></button>').join('')+'</div>'
     +'<button class="btn ghost wide" data-bot="cq-more" id="cq_more">🎲 Show me three more</button>'
     +(c.sel&&c.sel.k==='st'?'<div class="ch-lb" style="margin-top:12px">How bad is it?</div><div class="seg">'+[1,2,3].map(t=>'<button type="button" data-ct="'+t+'" aria-pressed="'+(c.tier===t)+'"'+(c.tier===t?' class="on"':'')+'>'+t+' · '+CQ_TIERS[t]+'</button>').join('')+'</div>':'')
-    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label>'+cluesHTML(c.line,e.id)+'<button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>',
+    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label>'+cluesHTML(c.line,e.id)+'<button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>'+(e.dgr&&!old&&!hand?'<button class="btn ghost wide" style="margin-top:8px" data-bot="conseq-only" onclick="cqSkip('+jq(e.id)+');nsClose()">Nothing more. It just happens</button>':''),
   wire:b=>{ const L=$('cq_line'); L.oninput=()=>{ c.line=L.value; }; cluesWire(b,e.id,()=>c.line,v=>{ c.line=v; nsDraw(); }); $('cq_more').onclick=()=>{ cqDeal(); nsDraw(); };
     b.querySelectorAll('[data-cq]').forEach(x=>x.onclick=()=>{ c.sel=c.cards[+x.dataset.cq]; c.line=cluesKeep(c.line,c.sel.t,e.id); nsDraw(); $('cq_use').scrollIntoView({block:'nearest'}); });
     b.querySelectorAll('[data-ct]').forEach(x=>x.onclick=()=>{ c.tier=+x.dataset.ct; nsDraw(); });
@@ -6097,7 +6119,7 @@ const DO_KINDS={"Look":["search {at} for signs","climb somewhere high and look a
 const DO_ASK=["Is somebody else here?","Is there another way in?","Is it getting closer?","Did someone plan this?","Is there something useful nearby?","Has anyone seen it tonight?","Is it afraid of something?","Is someone in danger right now?","Are we too late?","Does someone here know more than they say?","Is it bigger than we thought?","Is it alone?"];
 const DO_CONSEQ=['{n} gets hurt.','{n} is worn out and slows down.','Something important breaks or gets lost.','Someone sees {n} and raises the alarm.','What {n} is after gets further away.','Time runs out faster than expected.','Someone innocent is now in danger.','The way back is blocked.','Somebody is angry with {n} now.','There are more enemies than {n} thought.'];
 // ways to answer an open danger: known ones by their words, any other by the last three
-const DO_THREAT=[[/stranger/i,['walk up to the stranger and ask what they want','slip out of sight and follow the stranger','call the stranger out into the open']],[/circling|beast/i,['climb out of reach and watch it','set a trap on its path','stand still and let it come closer']],[/ground|give way/i,['scramble to solid ground','test every step with a long stick','throw a rope to the nearest tree']],[/rider/i,['hide and watch who the riders are','stand in the road and ask the riders to stop','get off the road before the riders arrive']],[/smoke|fire/i,['creep towards the smoke and see who lit the fire','put the fire out before it spreads','ask whoever lit the fire what they are doing']],[/getting away/i,['run after them','cut them off by a shorter way','follow their trail quietly']],
+const DO_THREAT=[[/bridge/i,['run across before it breaks','tie a rope to hold the bridge','step back and look for another way']],[/stranger/i,['walk up to the stranger and ask what they want','slip out of sight and follow the stranger','call the stranger out into the open']],[/circling|beast/i,['climb out of reach and watch it','set a trap on its path','stand still and let it come closer']],[/ground|give way/i,['scramble to solid ground','test every step with a long stick','throw a rope to the nearest tree']],[/rider/i,['hide and watch who the riders are','stand in the road and ask the riders to stop','get off the road before the riders arrive']],[/smoke|fire/i,['creep towards the smoke and see who lit the fire','put the fire out before it spreads','ask whoever lit the fire what they are doing']],[/storm|river/i,['find shelter before it hits','get to higher ground','tie everything down and hold on']],[/guard|alarm/i,['hide until the guards have passed','talk the guards into looking the other way','slip out before the gates close']],[/wolves/i,['climb a tree and wait','light a torch and drive the wolves back','throw the wolves something to eat']],[/light/i,['shield the light with both hands','find something else that burns','remember the way and walk on in the dark']],[/getting away/i,['run after them','cut them off by a shorter way','follow their trail quietly']],
  [/./,['get a closer look at the danger','warn everyone nearby about the danger','stand firm and face the danger']]];
 let _do=null;
 function doOpen(){ const c=$('cmpText').dataset.kind==='conseq', R=((curScene()||{}).entries||[]).slice(-1)[0]; if(c && R && R.okind==='Consequence' && !cqDone(R)){ cmpClear(); nsOpen('cq',{id:R.id}); return; } _do={tab:c?'conseq':'act',kind:'',seen:{},cards:[],line:cmpText()}; doDeal(); nsOpen('do'); }
@@ -6117,9 +6139,9 @@ function doPool(){ const C=doClues(), n=(S.heroName||'').trim().split(/\s+/)[0]|
 const DO_ALONE=[[/calm everyone down and make a plan/i,'sit down, breathe and make a plan'],[/get everyone to safety first/i,'get to a safer place first'],[/stand between the danger and the others/i,'stand firm in the way of the danger'],[/patch up whoever is hurt/i,'take care of the wound'],[/from us\?/i,'from {n}?'],[/somebody we already met/i,'somebody {n} already met'],[/^Are we too late\?/i,'Is it too late?'],[/bigger than we thought/i,'bigger than it looked']];
 function doAlone(a){ return soloOn()?a.map(x=>{ const m=DO_ALONE.find(y=>y[0].test(x)); if(!m) return x; const z=x.replace(m[0],m[1]).replace('{n}',spWho()), W=_do.why||{}; if(W[x.toLowerCase()]) W[z.toLowerCase()]=W[x.toLowerCase()]; return z; }):a; }
 function doDone(){ return new Set(S.story.chapters.flatMap(c=>c.scenes.flatMap(z=>z.entries)).map(e=>e.kind==='turn'?e.intent:e.kind==='oracle'&&e.seal!=null?String(e.result||'').split(' → ')[0]:'').filter(Boolean).map(x=>x.toLowerCase().trim())); }
-function doDeal(){ const T0=doDone(), P=doPool().map(doAlone).map((a,i,A)=>_do.tab==='conseq'?a:(b=>b.length||i<A.length-1?b:a)(a.filter(x=>!T0.has(x.toLowerCase())))), mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]), pick=[]; const fresh=a=>mix(a.filter(x=>!_do.seen[x]&&!pick.includes(x)));
+function doDeal(){ const T0=doDone(), P=doPool().map(doAlone).map((a,i,A)=>_do.tab==='conseq'?a:(b=>b.length||i<A.length-1?b:a)(a.filter(x=>!T0.has(x.toLowerCase())))).filter((a,i)=>!_do.only||i===0||!a.length), mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]), pick=[]; const fresh=a=>mix(a.filter(x=>!_do.seen[x]&&!pick.includes(x)));
   for(let r=0;r<3&&pick.length<3;r++) P.forEach(a=>{ if(pick.length<3){ const x=fresh(a)[0]; if(x) pick.push(x); } }); if(pick.length<3){ _do.seen={}; mix(P.flat()).forEach(x=>{ if(pick.length<3&&!pick.includes(x)) pick.push(x); }); }
-  _do.cards=keepPick(_do.cards.find(x=>x===_do.line),pick.map(x=>x[0].toUpperCase()+x.slice(1))); pick.forEach(x=>{ if(_do.cards.some(c=>c.toLowerCase()===x.toLowerCase())) _do.seen[x]=1; }); }
+  _do.cards=keepPick(_do.cards.find(x=>x===_do.line),pick.map(x=>x[0].toUpperCase()+x.slice(1))); pick.forEach(x=>{ if(_do.cards.some(c=>c.toLowerCase()===x.toLowerCase())) _do.seen[x]=1; }); _do.only=0; }
 NS_DRAW.do=()=>{ const d=_do, n=esc((S.heroName||'').trim().split(/\s+/)[0]||'your Hero'), st=((curScene()||{}).stakes||'').trim(), T={act:'What does '+n+' try?',ask:'What do you want to know?',conseq:'What goes wrong?'}[d.tab];
   return {t:d.tab==='conseq'?'What is the Consequence?':'What do you do?', h:(st&&d.tab!=='conseq'?'<p class="plain" style="margin-top:0">🎯 '+esc(st)+'</p>':'')
     +(d.tab!=='conseq'&&soloOn()?'<div class="seg" style="margin:0 0 10px"><button data-dt="act" data-bot="do-tab-act"'+(d.tab==='act'?' class="on"':'')+'>⚔ Try something</button><button data-dt="ask" data-bot="do-tab-ask"'+(d.tab==='ask'?' class="on"':'')+'>🔮 Ask a question</button></div>':'')
@@ -6480,7 +6502,7 @@ function startRollDock(){
 }
 
 // ================= PROBLEM REPORT + "Record my taps" (☰ → Settings). Nothing is ever sent anywhere. =================
-const APP_VERSION='v116';   // inject.py fills this from sw.js
+const APP_VERSION='v117';   // inject.py fills this from sw.js
 const LS_TAPS='litm-taps', TAPS_MAX=500;   // kept apart from the game save; [{t,k,x,id?,h}]
 let _taps=null;
 function tapsLoad(){ if(!_taps){ try{ _taps=JSON.parse(localStorage.getItem(LS_TAPS)||'null'); }catch(e){} if(!_taps||!Array.isArray(_taps.log)) _taps={on:false,log:[]}; } return _taps; }
@@ -6628,6 +6650,8 @@ const LITM_DATA = {"themebooks":{"Circumstance":{"powerQ":["What Circumstance do
   .chip.pw{background:var(--power);color:var(--power-ink);border-color:transparent}
   .chip.wk{background:var(--weak);color:var(--weak-ink);border-color:transparent}
   .chip.sel{box-shadow:0 0 0 2px var(--teal);}
+  .wz-ov button.chip.pw:not(.sel),.wz-ov button.chip.wk:not(.sel){background:var(--card-bg);color:var(--ink);border:1.5px solid var(--border)} .wz-ov button.chip.pw:not(.sel){border-color:#d9b43a} .wz-ov button.chip.wk:not(.sel){border-color:#e08a3c}
+  .wz-ov button.chip.sel::before{content:'✓ ';font-weight:700} .wz-more>summary{cursor:pointer;min-height:32px;font-weight:600} .wz-ov .chip small{opacity:.8}
   .chip.dim{opacity:.5}
   .wz-fld{display:block;margin:10px 0}
   .wz-fld>span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);margin-bottom:4px}
@@ -6677,6 +6701,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     else if(path==='simplest'){ steps=['name','store','fellowship']; }
     else if(path==='quickest'){ steps=['name','trope','t0','t1','t2','t3','store','fellowship']; }
     else { steps=['name','d0','d1','d2','d3','store','fellowship']; } // detailed
+    if(alone()) steps=steps.filter(x=>x!=='fellowship');   // a band of Heroes needs more than one
   }
 
   // ---------- Render dispatch ----------
@@ -6716,7 +6741,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     document.getElementById('wzTitle').textContent='New Hero';
     $b().innerHTML=`
       <h2 class="wz-h">How will you build your Hero?</h2>
-      <p class="wz-sub">Not sure? Take the first one. You can change everything later.</p>
+      <p class="wz-sub">Not sure? Take the first one. You can change everything later.${(typeof roster!=='undefined'&&typeof heroIsUntouched==='function'&&!heroIsUntouched())?' <b>'+esc((S.heroName||'Your other Hero').split(' ')[0])+' stays saved</b>, with the whole story.':''}</p>
       ${(D.premades&&D.premades.length)?`<button class="wz-pick sel" data-p="premade"><div class="nm">📦 Ready-made <span class="wz-tier">easiest</span></div><div class="fl">Pick one of ${D.premades.length} finished Heroes and play right away.</div></button>`:''}
       <button class="wz-pick" data-p="quickest"><div class="nm">⚡ Half ready — pick a kind of Hero</div><div class="fl">Choose, for example, a hunter or a healer. Then tap what they are good at. About 10 minutes.</div></button>
       <button class="wz-pick" data-p="detailed"><div class="nm">📖 Answer questions</div><div class="fl">Questions about who your Hero is, and your answers make the Hero. The most personal way, and the longest.</div></button>
@@ -6739,10 +6764,10 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(draft._pm==null){
       setFoot(true,false);
       const groups=[
-        ['dalesfolk','Dalesfolk Heroes','Ordinary folk of the Dales — a typical rustic-fantasy start (mostly Origin themes).'],
-        ['powerful','Uncanny & Powerful Beings','High-power options — spirits, a revenant, a dragon. Check with your Narrator before choosing one.']
+        ['dalesfolk','Dalesfolk Heroes','Ordinary village people. The easiest to play.'],
+        ['powerful','Uncanny & Powerful Beings','Spirits, a revenant, even a dragon. Very strong, and a bit harder to play.']
       ];
-      let html=`<h2 class="wz-h">Pick a ready-made Hero</h2><p class="wz-sub">A fully-built Hero — four themes with tags, Quests, Special Improvements, and a packed backpack. Tap one to preview, then create. You can edit everything afterward on the sheet.</p>`;
+      let html=`<h2 class="wz-h">Pick a ready-made Hero</h2><p class="wz-sub">Finished Heroes, ready to play. Tap one to see who it is.</p>`;
       groups.forEach(([key,label,blurb])=>{
         const items=list.map((c,i)=>[c,i]).filter(([c])=>c.tier===key);
         if(!items.length) return;
@@ -6764,19 +6789,19 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(c.quote) html+=`<blockquote class="wz-quote">${esc(c.quote)}</blockquote>`;
     c.themes.forEach(t=>{
       html+=`<div class="wz-card">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)">${esc(t.type)} · ${esc(mightLabel(t.type))}</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft)">${esc(t.type)}</div>
         <div style="font-family:var(--font-display,Georgia),serif;font-size:17px;font-weight:700;color:var(--teal);margin:2px 0 7px">${esc(t.title)}</div>
         <div class="chips">${t.power.map(p=>`<span class="chip pw">${esc(p)}</span>`).join('')}<span class="chip wk">${esc(t.weak)}</span></div>
-        <div class="wz-note"><b>Quest:</b> ${esc(t.quest)}</div>
-        <div class="wz-note" style="margin-top:5px"><b>Special — ${esc(t.special.name)}:</b> ${esc(t.special.desc)}</div>
-        <div class="wz-note" style="margin-top:5px"><b>Advancement tags:</b> ${t.advance.map(esc).join(' · ')}</div>
+        <div class="wz-note"><b>Goal:</b> ${esc(t.quest)}</div>
+        <div class="wz-note" style="margin-top:5px"><b>Special rule, ${esc(t.special.name)}:</b> ${esc(t.special.desc)}</div>
+        <div class="wz-note" style="margin-top:5px"><b>Can learn later:</b> ${t.advance.map(esc).join(' · ')}</div>
       </div>`;
     });
     html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:4px"><span>Backpack</span></div><div class="chips">${(c.backpack||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`;
     if(c.examples&&c.examples.length){
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:4px"><span>Example actions</span></div><ul class="qlist">${c.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
     }
-    html+=`<p class="wz-note">Creating this Hero copies all of the above onto your sheet. Descriptions, advancement tags, the quote, and these example actions are saved to the Hero's notes for reference.</p>`;
+    html+=`<p class="wz-note">You don’t have to remember any of this. The app keeps it for you.</p>`;
     $b().innerHTML=html;
     document.getElementById('wz_pmback').onclick=()=>{ draft._pm=null; render(); };
   }
@@ -6808,11 +6833,6 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     closeWizard();
     if(typeof toast==='function') toast('Hero created — '+(hero.heroName||'unnamed'));
   }
-  function mightLabel(type){
-    const m=mightOf[type]||'';
-    return ({origin:'Origin',adventure:'Adventure',greatness:'Greatness',any:'Any Might'})[m]||m;
-  }
-
   // ---------- Step: name ----------
   function renderName(){
     document.getElementById('wzTitle').textContent='New Hero';
@@ -6839,7 +6859,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
       const src=tr.src||'Core Book'; if(multi&&src!==tsrc){ tsrc=src; html+=`<div class="wz-fld" style="margin:14px 0 6px"><span>${esc(src)}</span></div>`; }
       const ic=t=>(typeof icoSVG==='function' && typeof THEME_ICON!=='undefined')?icoSVG(THEME_ICON[t]||'feather'):'';
       const ts=tr.themes.map(x=>'<span class="wz-tt">'+ic(x.type)+esc(x.type)+'</span>').join('<span class="wz-dot">·</span>');
-      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Hero '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ choose one: ${esc(tr.fourth.map(x=>x.type).join(' / '))}</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
+      html+=`<button class="wz-pick ${draft._trope===i?'sel':''}" data-i="${i}"><div class="nm">${esc(tr.name||'Hero '+(i+1))}</div><div class="meta">${ts} <span class="wz-plus">&nbsp;+ one more that you choose</span></div>${tr.desc?`<div class="fl">${esc(tr.desc)}</div>`:''}</button>`;
     });
     $b().innerHTML=html;
     $b().querySelectorAll('[data-i]').forEach(btn=>btn.onclick=()=>{
@@ -6857,36 +6877,57 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   }
   function themeFromKit(type,kitName){
     const t=blankT(); t.type=type; t.title=kitName||'';
-    const kit=findKit(type,kitName); t._kit=kit?kit.name:null;
+    const kit=findKit(type,kitName); t._kit=kit?kit.name:null; if(kit&&kit.title) t.title=kit.title; t._from=type;   // named by the kind of Hero: no remark about it
     return t;
   }
+  // our own ideas for the themes a kind of Hero names but this app has no kit for (the player's own books come first)
+  const own=(type,name,title,power,weak,quest)=>({type,name,title,power,weak,quest,src:'Our own ideas'});
+  const OWN=[
+    own('Magic','Witchcraft','Village witch',['brew a strong potion','read the signs','a black cat that listens','herbs for everything','a sharp evil eye','whisper to the wind'],['people fear me','needs the right herbs','iron breaks my spells'],'I will learn what the old witch never told me.'),
+    own('Prodigious Ability','Excellent Cook','Excellent cook',['make a feast from scraps','smell what is in it','a dish that opens hearts','fast with a knife','knows every spice','feed a whole village'],['can’t stand bad food','always tasting','too proud of my recipes'],'One day the king himself will ask for my soup.'),
+    own('Relic','Gauntlet','The old gauntlet',['a grip like iron','catches a blade','glows when danger is near','breaks any lock','cannot be taken off by force','fits only my hand'],['it has its own will','others want it','cold in my bones'],'I will find out who wore it before me.'),
+    own('Magic','Shapeshifting','Shapeshifter',['eyes of an owl','run as a wolf','small as a mouse','wear another face','the nose of a hound','leap like a cat'],['clothes don’t change with me','animal instincts','tired after changing'],'I must never forget who I really am.'),
+    own('Prodigious Ability','Enthralling Entertainer','Enthralling entertainer',['a voice that stops the room','make them laugh','a song for every moment','tell a gripping tale','quick with a joke','the crowd is on my side'],['can’t resist an audience','hates to be ignored','talks too much'],'They will sing my songs long after I am gone.'),
+    own('Past','Traveled','Well traveled',['knows the road ahead','a few words of every language','a friend in every town','sleeps anywhere','reads the weather','good at bargaining'],['never stays long','nowhere to call home','owes money in some towns'],'There is one place I still have to see.'),
+    own('Influence',"Deity]'s Favored Cleric",'A god’s favored cleric',['people trust my robe','a calming prayer','shelter in every temple','speak for my god','stare down evil','the faithful will help'],['must keep my vows','can’t tell a lie','other faiths dislike me'],'My god has a task for me, and I will find out what it is.'),
+    own('Prodigious Ability','Professional Burglar','Professional burglar',['silent on any floor','open any lock','climb a bare wall','spot the hidden trap','gone before they notice','a place to hide anything'],['greedy','the law knows my face','trusts nobody'],'One last big job, and then I stop.'),
+    own('Past','Forged in War','Old soldier',['stays calm in a fight','hold the line','read a battlefield','sleep with one eye open','gives clear orders','strong with sword and shield'],['bad dreams','an old wound','hard to trust strangers'],'I will not let another village burn.'),
+    own('Magic','Sorcery','Sorcerer',['throw a bolt of light','a shield of air','move things from afar','feel magic nearby','a spark for every fire','speak the old words'],['magic draws attention','needs both hands','wild when angry'],'There is a greater spell, and I will find it.'),
+    own('Possessions','Panoply','Fine arms and armor',['a well-made sword','a sturdy shield','armor that fits','a warm riding cloak','a helmet with my colors','everything well oiled'],['heavy','noisy when I move','looks expensive'],'I will earn the right to carry these.'),
+    own('Magic','Runic Invocation','Rune carver',['a rune of fire','a rune that protects','carve quickly','read old runes','a rune that opens','a rune that holds fast'],['needs time to carve','a wrong line is dangerous','needs something to carve on'],'The first rune is still out there.'),
+    own('Magic','Curse','Curse maker',['bad luck for you','make their hands shake','a word that sticks','break another’s curse','a doll and a pin','everybody fears my look'],['curses come back','needs something of theirs','no one wants me near'],'I will lift the curse that lies on my own blood.'),
+    own('Prodigious Ability','Seasoned Trader','Seasoned trader',['knows what it is worth','talk the price down','spot a fake','always has something to swap','remembers every deal','smell a lie'],['can’t pass up a bargain','hates giving things away','rivals everywhere'],'I will own a shop on the great market square.'),
+    own('Monstrosity','Spirit','A spirit of this place',['pass through walls','seen only when I want','older than the trees','a voice in every ear','the cold follows me','never sleeps'],['bound to one place','salt keeps me out','fades in bright sun'],'This place is mine to protect.'),
+    own('Magic','Landshaping','Shaper of the land',['make roots grow','raise a wall of earth','part the stream','open a path in the woods','feel every footstep','call up the mist'],['weak on stone streets','it takes time','the land feels my anger'],'The land is hurt, and I will heal it.')];
+  function ownKit(type,name){ return OWN.find(k=>k.type===type&&k.name.toLowerCase()===String(name||'').toLowerCase())||null; }
   function findKit(type,name){
     const list=(D.themekits||{})[type]||[];
-    if(!list.length) return null;
     if(name){ const m=list.find(k=>k.name.toLowerCase()===String(name).toLowerCase()); if(m) return m; }
-    return null;
+    return ownKit(type,name);
   }
 
   // ---------- Step: kit (quickest, per theme) ----------
   function renderKit(idx){
     ti=idx; const th=draft.themes[idx]||(draft.themes[idx]=blankT());
-    document.getElementById('wzTitle').textContent=`Theme ${idx+1} of 4`;
+    document.getElementById('wzTitle').textContent=`Part ${idx+1} of 4`;
     setFoot(true,true);
     const typeList=allTypes();
-    let html=`<h2 class="wz-h">Theme ${idx+1}: ${esc(th.type)}</h2>`;
-    // type selector
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Theme type</span><select id="wz_type">${typeOptions(th.type)}</select></label>`;
-    html+=mightWarn(th.type);
+    let html=`<h2 class="wz-h">Part ${idx+1} of 4: ${esc(th.title||th._kit||th.type)}</h2><p class="wz-sub">Your Hero has four parts (the rulebook calls them themes). Tap what fits, then <b>Next</b>.</p>`;
+    if(th._fourthOpts&&th._fourthOpts.length>1) html+=`<div class="wz-card"><div class="wz-fld"><span>You may choose this part</span><div class="chips">`+th._fourthOpts.map((o,i)=>`<button class="chip ${(findKit(o.type,o.tag)||{name:o.tag}).name===th._kit&&o.type===th.type?'sel':''}" data-f4="${i}">${esc((ownKit(o.type,o.tag)||{}).title||o.tag)} <small>(${esc(o.type)})</small></button>`).join('')+`</div></div></div>`;
+    html+=`<div id="wz_kitbox"></div><details class="wz-card wz-more"${th._more?' open':''}><summary>I’d rather choose another kind for this part</summary><label class="wz-fld"><span>Kind of theme</span><select id="wz_type">${typeOptions(th.type)}</select></label>`;
+    if(th._from!==th.type) html+=mightWarn(th.type);
     // kit selector for this type
-    const kits=(D.themekits||{})[th.type]||[];
+    const kits=((D.themekits||{})[th.type]||[]).concat(OWN.filter(k=>k.type===th.type&&k.name===th._kit&&!((D.themekits||{})[th.type]||[]).some(x=>x.name===k.name)));
     if(kits.length){
-      html+=`<label class="wz-fld"><span>Theme kit</span><select id="wz_kit"><option value="">— choose a kit —</option>${kitOptions(kits,th._kit)}</select></label>`;
+      html+=`<label class="wz-fld"><span>Ready-made ideas</span><select id="wz_kit"><option value="">— choose a kit —</option>${kitOptions(kits,th._kit)}</select></label>`;
     }
-    html+=`</div><div id="wz_kitbox"></div>`;
+    html+=`</details>`;
     $b().innerHTML=html;
     const tsel=document.getElementById('wz_type');
     const dropQuest=()=>{ const o=findKit(th.type,th._kit); if(o&&th.quest===o.quest) th.quest=''; };   // a Quest that came with the old kit goes with it
-    tsel.onchange=()=>{ dropQuest(); th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
+    const det=$b().querySelector('.wz-more'); if(det) det.ontoggle=()=>{ th._more=det.open; };
+    $b().querySelectorAll('[data-f4]').forEach(b=>b.onclick=()=>{ const o=th._fourthOpts[+b.dataset.f4], n=themeFromKit(o.type,o.tag); n._fourthOpts=th._fourthOpts; draft.themes[idx]=n; renderKit(idx); });
+    tsel.onchange=()=>{ dropQuest(); if(draft.themes[idx]._from) th.title=''; th.type=tsel.value; th._kit=null; th.power=[];th.weak=[]; renderKit(idx); };
     const ksel=document.getElementById('wz_kit');
     if(ksel) ksel.onchange=()=>{ dropQuest(); th._kit=ksel.value||null; th.power=[];th.weak=[]; { const k=findKit(th.type,th._kit); th.title=(k&&k.pick)?'':(th._kit||th.title); } drawKitBox(th); };
     drawKitBox(th);
@@ -6895,19 +6936,19 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     const box=document.getElementById('wz_kitbox'); if(!box) return;
     const kit=findKit(th.type,th._kit);
     let html='';
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Theme title (main power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
+    html+=`<div class="wz-card"><label class="wz-fld"><span>Its name (it is also a power tag)</span><input id="wz_title" placeholder="e.g. Skilled with a Bow"></label>`;
     if(kit){
-      html+=`<div class="wz-note">Pick <b>${kit.pick||2} power tags</b> and <b>1 weakness</b> from the ${esc(kit.name)} kit (tap to toggle). Edit later on the sheet.</div>`;
+      html+=`<div class="wz-note">Tap <b>${kit.pick||2} yellow</b> ones: what your Hero is good at. Tap <b>1 orange</b> one: what gets them into trouble. The ones with ✓ are chosen.</div>`;
       if(kit.note) html+=`<div class="wz-note">${esc(kit.note)}</div>`;
-      html+=`<div class="wz-fld"><span>Power tags · choose ${kit.pick||2}</span><div class="chips" id="wz_pw">`+
+      html+=`<div class="wz-fld"><span>Good at · choose ${kit.pick||2} (${th.power.length} chosen)</span><div class="chips" id="wz_pw">`+
         kit.power.map(p=>`<button class="chip pw ${th.power.includes(p)?'sel':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
-      html+=`<div class="wz-fld"><span>Weakness · choose 1</span><div class="chips" id="wz_wk">`+
+      html+=`<div class="wz-fld"><span>Weakness · choose 1 (${th.weak.length} chosen)</span><div class="chips" id="wz_wk">`+
         kit.weak.map(p=>`<button class="chip wk ${th.weak.includes(p)?'sel':''}" data-w="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
       if(kit.special) html+=`<div class="wz-note">Kit Special Improvement — <b>${esc(kit.special.name)}</b>: ${esc(kit.special.desc)} <i>(take it later, when your Improve track fills)</i></div>`;
     } else {
-      html+=`<div class="wz-note">No kit selected — you can type tags directly on the sheet after creating, or choose a kit above.</div>`;
+      html+=`<div class="wz-note">Open <b>I’d rather choose another kind</b> below and pick one of the ready-made ideas, or write it later on the Hero tab.</div>`;
     }
-    html+=`<label class="wz-fld"><span>Quest</span><input id="wz_quest" placeholder="A goal, belief, or journey…"></label></div>`;
+    html+=`<label class="wz-fld"><span>Its goal (Quest)</span><input id="wz_quest" placeholder="What your Hero wants"></label></div>`;
     box.innerHTML=html;
     const ttl=document.getElementById('wz_title'); ttl.value=th.title||''; ttl.oninput=()=>th.title=ttl.value;
     const q=document.getElementById('wz_quest'); q.value=th.quest|| (kit?kit.quest:'') ||''; if(!th.quest&&kit)th.quest=kit.quest||''; q.oninput=()=>th.quest=q.value;
@@ -6926,7 +6967,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     ti=idx; const th=draft.themes[idx]||(draft.themes[idx]=blankT());
     if(!th.power.length) th.power=[{id:uid(),text:'',scratched:false},{id:uid(),text:'',scratched:false}];
     if(!th.weak.length) th.weak=[{id:uid(),text:''}];
-    document.getElementById('wzTitle').textContent=`Theme ${idx+1} of 4`;
+    document.getElementById('wzTitle').textContent=`Part ${idx+1} of 4`;
     setFoot(true,true);
     const tb=(D.themebooks||{})[th.type]||{};
     let html=`<h2 class="wz-h">Theme ${idx+1} of 4: ${esc(th.type)}</h2>`;
@@ -6959,7 +7000,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     if(tb.powerQ&&tb.powerQ.length){
       html+=`<div class="wz-card"><div class="wz-fld"><span>Power tag questions — answer to make tags</span><ul class="qlist">`+
         tb.powerQ.map((q,i)=>`<li><b>${String.fromCharCode(65+i)}.</b> ${esc(q)}</li>`).join('')+`</ul></div>`;
-      html+=`<label class="wz-fld"><span>Theme title (main power tag)</span><input id="wz_title" placeholder="answer the first question"></label>`;
+      html+=`<label class="wz-fld"><span>Its name (it is also a power tag)</span><input id="wz_title" placeholder="answer the first question"></label>`;
       th.power.forEach((p,i)=>{ html+=`<label class="wz-fld"><span>Power tag ${i+1}</span><input class="wz_pw" data-i="${i}" placeholder="power tag"></label>`; });
       html+=`<button class="addbtn" id="wz_addpw">＋ another power tag</button></div>`;
     }
@@ -6996,15 +7037,15 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   function alone(){ if(draft._alone===undefined){ try{ draft._alone=localStorage.getItem('litm-solo')==='1'; }catch(e){ draft._alone=false; } } return !!draft._alone; }
   function renderStore(){
     document.getElementById('wzTitle').textContent='General Store';
-    setFoot(true,true);
+    setFoot(true,true,alone()?'Finish ✓':'Next');
     const gs=D.generalStore||{};
-    let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Every Hero begins with one <b>story tag</b> in their backpack — a packed item, asset, or prepared advantage. Pick or type one (add more later on the sheet).</p>`;
-    html+=`<div class="wz-card"><label class="wz-fld"><span>Your starting tag</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
-      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} tag</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
-      +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I'm playing one Hero alone: start with three tags</label></div>`;
-    if(draft._storeSug&&draft._storeSug.length){
-      html+=`<div class="wz-card"><div class="wz-fld"><span>Suggested by your trope</span><div class="chips" id="wz_sug">`+
-        draft._storeSug.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')+`</div></div></div>`;
+    let html=`<h2 class="wz-h">Backpack</h2><p class="wz-sub">Your Hero starts with <b>${alone()?'three things':'one thing'}</b> in the backpack. Tap ${alone()?'three':'one'} below, or write your own.</p>`;
+    html+=`<div class="wz-card"><label class="wz-fld"><span>In your backpack</span><input id="wz_bp" placeholder="e.g. hunting bow"></label>`
+      +(alone()?[0,1].map(i=>`<label class="wz-fld"><span>${['Second','Third'][i]} thing</span><input data-bpm="${i}" placeholder="optional"></label>`).join(''):'')
+      +`<label class="wz-fld" style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="wz_alone" style="width:auto"${alone()?' checked':''}> I play alone (then you start with three things, not one)</label></div>`;
+    const sug=(draft._storeSug||[]).map(s=>s.replace(/\s*\(choose\)/,' somebody').trim()).filter(Boolean); if(sug.length){
+      html+=`<div class="wz-card"><div class="wz-fld"><span>These fit your Hero</span><div class="chips" id="wz_sug">`+
+        sug.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')+`</div></div></div>`;
     }
     Object.keys(gs).forEach(cat=>{
       html+=`<div class="wz-card"><div class="wz-fld"><span>${esc(cat)}</span><div class="chips wz-cat">`+
@@ -7013,7 +7054,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     $b().innerHTML=html;
     const bp=document.getElementById('wz_bp'); bp.value=draft._backpack||''; bp.oninput=()=>draft._backpack=bp.value;
     const more=draft._bpMore||(draft._bpMore=['','']); $b().querySelectorAll('[data-bpm]').forEach(i=>{ i.value=more[+i.dataset.bpm]||''; i.oninput=()=>more[+i.dataset.bpm]=i.value; });
-    document.getElementById('wz_alone').onchange=e=>{ draft._alone=e.target.checked; renderStore(); };
+    document.getElementById('wz_alone').onchange=e=>{ draft._alone=e.target.checked; render(); };
     $b().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const v=b.dataset.s;   // alone: a tap fills the next empty tag, the last one after that
       if(alone() && (draft._backpack||'').trim()){ const n=!(more[0]||'').trim()?0:1; more[n]=v; $b().querySelector('[data-bpm="'+n+'"]').value=v; }
       else { draft._backpack=v; bp.value=v; } });
@@ -7025,7 +7066,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     setFoot(true,true,'Finish ✓');
     const fk=D.fellowshipKits||[];
     let html=`<h2 class="wz-h">The Fellowship</h2><p class="wz-sub">The shared theme binding your band of Heroes. Pick a starter kit or skip (you can build it later). Power tags here are single-use.</p>`;
-    html+=`<button class="wz-pick ${draft._fellowKit==null?'sel':''}" data-k="none"><div class="nm">Skip for now</div><div class="fl">Leave the Fellowship blank — set it up later on the Fellowship tab.</div></button>`;
+    html+=`<button class="wz-pick ${draft._fellowKit==null?'sel':''}" data-k="none"><div class="nm">Skip for now</div><div class="fl">Leave the Fellowship blank — set it up later on the Hero tab.</div></button>`;
     fk.forEach((k,i)=>{
       html+=`<button class="wz-pick ${draft._fellowKit===i?'sel':''}" data-k="${i}"><div class="nm">${esc(k.name)}</div><div class="meta">${esc(k.power.slice(0,3).join(' · '))}…</div><div class="fl">${esc(k.quest||'')}</div></button>`;
     });
@@ -7035,7 +7076,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
       if(!draft._fellowPower) draft._fellowPower=[];
       if(!draft._fellowWeak) draft._fellowWeak=[];
       html+=`<div class="wz-card"><div class="wz-fld" style="margin-bottom:2px"><span>Build the ${esc(k.name)} Fellowship</span></div>`;
-      html+=`<p class="wz-note" style="margin:0 0 6px">Choose which tags you want — tap to add/remove. (Pick ~2–3 power and 1 weakness; edit later on the Fellowship tab.)</p>`;
+      html+=`<p class="wz-note" style="margin:0 0 6px">Choose which tags you want — tap to add/remove. (Pick ~2–3 power and 1 weakness; edit later on the Hero tab.)</p>`;
       html+=`<label class="wz-fld"><span>Title</span><input id="wz_ftitle" placeholder="${esc(k.name)}"></label>`;
       html+=`<div class="wz-fld"><span>Power tags · tap to choose</span><div class="chips">`+
         k.power.map(p=>`<button class="chip pw ${draft._fellowPower.includes(p)?'sel':''}" data-fp="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div>`;
@@ -7122,7 +7163,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   function mightWarn(type){
     const m=mightOf[type];
     if(m==='adventure'||m==='greatness')
-      return `<div class="wz-warn">⚠ ${type} is an <b>${m}</b>-Might theme. In a typical rustic-fantasy start, Heroes begin with mostly <b>Origin</b> themes. Check with your Narrator.</div>`;
+      return `<div class="wz-note">This is a stronger kind of theme than most new Heroes have. <b>That is fine: you can keep it.</b>${alone()?'':' If somebody runs the story for you, ask if it fits.'}</div>`;
     return '';
   }
 

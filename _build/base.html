@@ -1641,8 +1641,7 @@ body.dark { --mixed: #e7bd66; } body.dark .yn-3 { color: var(--good); }
 /* wide reference tables scroll inside their own box */
 #panel-ref table { display: block; max-width: 100%; overflow-x: auto; }
 /* Scene: the ACT button sits in thumb reach above the tab bar */
-@media (min-height: 501px) { body[data-tab=track] #actBtn { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--safe-bot) + var(--nav-h) + 12px); z-index: 57; }
-body[data-tab=track] #actBtn:active { transform: translateY(2px); } }
+
 @media (min-height: 501px) { body[data-tab=track] #rollFab { display: none !important; } }
 body:not(.hero-edit) .hi-edit { min-height: 44px; }
 /* AI-stranger pass: Power readout after the roll, Spend captions, Oracle layout, Welcome preview */
@@ -1784,7 +1783,7 @@ body:not(.hero-edit) #panel-hero .card.theme .tagrow .ic { width: 44px; height: 
 body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a63c33; color: #fff; }
 .ps-tok.st-bad .tk-n { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); } .ps-tok.st-good .tk-n { color: var(--status-ink); border-color: var(--status-ink); background: var(--status); }
 .se-fx { font: inherit; } .hero-go { grid-column: 1 / -1; text-align: center; margin: 4px 0 8px; } .go-story { min-height: 48px; } .hero-edit .hero-go, .no-stakes .ps-body .go-story { display: none; } .story-tools { flex-wrap: wrap; justify-content: center; } body:not(.hero-edit) .ts-cnt { display: none; } .or-main .or-tile.on, .or-main .or-tile.on .ico { background: none; border-color: transparent; color: var(--teal); box-shadow: none; } body.dark .or-main .or-tile.on { color: var(--teal-dark); } body:not(.hero-edit) #panel-hero .tagrow .ic[title^="Flip"] { display: none; }
-@media (max-width: 899px) and (min-height: 501px) { body[data-tab=track] #actBtn { padding: 11px 20px; isolation: isolate; } body[data-tab=track] #actBtn::before { content: ''; position: absolute; inset: -12px -50vw -80px; background: var(--bg); z-index: -2; } body[data-tab=track] #actBtn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--btn); z-index: -1; } } .sheet.has-x > h2:first-of-type { padding-right: 52px; min-height: 30px; }
+#actBtn { width: auto; margin: 0; padding: 10px 18px; min-height: 44px; font-size: 15px; border-radius: 12px; background: var(--card-bg); color: var(--teal); border: 1px solid var(--border); box-shadow: none; } #actBtn .ico { width: 18px; height: 18px; } body.dark #actBtn { color: var(--teal-dark); } body[data-tab=track] .go-story { font-size: 17px; padding: 13px 22px; }
 </style>
 </head>
 <body>
@@ -1932,7 +1931,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
       <button class="btn go-story" data-bot="go-story" onclick="showTab('journal')">📜 Go on with the story</button>
       <div class="ps-tags" id="psTags"></div>
       <div class="ps-tokens" id="psTokens"></div>
-      <button class="ps-act" id="actBtn" onclick="startAct()">⚔️ ACT</button>
+      <button class="ps-act" id="actBtn" onclick="startAct()">⚔️ Act now</button>
       <div class="ps-quick">
         <button data-bot="open-camp" onclick="openCamp()">🏕️<span>Camp</span></button>
         <button onclick="openJourney()">🧭<span>Journey</span></button>
@@ -2024,7 +2023,7 @@ body.dark .st-bad .sbox.on, body.dark .st-bad .sbox.on[data-t] { background: #a6
     </div>
     <p class="plain" id="modeTxt" style="margin:0 0 8px"></p>
     <p class="hint" id="rollHint">Tap a tag to count it: once = helpful (+1), twice = hindering (−1), again = off. Tap 🔥 on a helpful tag to <b>burn</b> it (+3 instead of +1, scratches the tag). Statuses: only your single highest helpful and highest hindering count.</p>
-    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Nothing fits? Just go on: 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.</p>
+    <p class="plain act-how"><b>Tap what helps.</b> Each one adds 1 to your <b>Power</b><span class="ph-only"> (bottom left)</span>, and your Power is added to your dice. Tap as many as really fit: <b>you decide</b>. Nothing fits? Just go on, 0 is fine.</p><p class="plain act-how"><b>Orange</b> ones take 1 away. Tap one only if it gets in the way. A weakness then helps your Hero grow. Tap again to change or clear.</p>
     <p class="plain thr-line" id="thrLine" style="display:none"></p>
     <div id="agRoll"></div>
     <div id="rollTags"></div>
@@ -4677,7 +4676,7 @@ function renderRoller(){
     const chip=document.createElement('span');
     chip.className='modchip k-'+(t.kind==='story'&&t.base<0?'storyh':t.kind)+(sel==='help'?' help':'')+(sel==='hind'?' hind':'')+(t.kind==='status'?' stat':'')+(t.foe?' foe':'')+(burnId===t.id?' burning':'')+(isDipped(t)?' dipped':'');
     let val='';
-    if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : '±'+t.tier; }
+    if(t.kind==='status'){ val = sel==='help'?'+'+t.tier : sel==='hind'?'−'+t.tier : (stHinders(t)?'−':'+')+t.tier; }
     else { val = sel==='help'?(burnId===t.id?'+3':'+1') : sel==='hind'?'−1':(t.base>0?'+1':'−1'); }
     const lbl = (t.foe ? ('👹 '+esc(t.label)+(t.target?' <span class="foe-tgt">('+esc(t.target)+')</span>':'')) : esc(t.label)) + (t.single?' <span class="single-mk" title="Single-use: scratched once invoked">①</span>':'');
     chip.innerHTML = '<span>'+lbl+'</span> <span class="v">'+val+'</span>';
@@ -4703,12 +4702,14 @@ function renderRoller(){
 }
 
 function isDipped(t){ return rollMode==='reaction' && t.kind!=='status' && dipped.indexOf(t.id)>=0; }
+// a status that is bad for your Hero starts as −, one that helps as +; tapping again turns it round
+function stHinders(t){ const st=S.statuses.find(x=>x.id===t.id); return !!st && stTone(st)==='st-bad'; }
 function cycleMod(t){
   if(isDipped(t)){ toast('“'+t.label+'” was used in the action just before — it can\'t help the reaction too'); return; }
   const cur=rollMods[t.id];
   if(t.kind==='weak'){ // weakness: off -> hind -> off (it's a penalty)
     rollMods[t.id] = cur==='hind' ? undefined : 'hind';
-  } else if(t.base<0){   // a tag that works against you: −1 first, then +1 when it happens to help
+  } else if(t.base<0 || (t.kind==='status' && stHinders(t))){   // a tag that works against you: −1 first, then +1 when it happens to help
     rollMods[t.id] = cur==='hind' ? 'help' : cur==='help' ? undefined : 'hind';
   } else if(t.kind==='power' && t.grp!=='rel' && !cur && powerCapHit()){
     toast('At most 3 power tags in one roll (your optional rule)'); return;
@@ -4827,7 +4828,7 @@ function rollDice(){
     } else {
       if(quick) detail='<div class="sub">Quick outcome — no Power to spend.</div>';
       else if(tier!=='lose'){ const sp=Math.max(1,power-2*tr);
-        detail='<div class="sub">You have <b>'+sp+' Power</b> to spend below'+(power-2*tr<=0?' (a success always gives at least 1: the Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
+        detail='<div class="sub oc-spend">You have <b>'+sp+' Power</b> to spend below'+(power-2*tr<=0?' (a success always gives at least 1: the Rule of Minimum One)':'')+(tr?' ('+(tr<0?'threw caution to the wind':'hedged the risks')+')':'')+'.</div>';
         if((total>=10||dbl6) && !dbl1auto) detail+='<div class="row" style="justify-content:center;margin-top:6px"><button class="btn sm ghost" data-bot="push-luck" id="pushLuck">🎲 Push your luck — accept Consequences for +1 Power</button></div>';
         openSpend(sp,false); }
     }
@@ -5012,7 +5013,7 @@ function spForm(t){ keepNote(); spend._own=true;
 function renderSpend(){ coachSync();
   const box=$('spendBox'); if(!spend){ box.innerHTML=''; return; }
   if(spend._entryId){ const e=storyFind(spend._entryId); if(e){ e.effects=spend.log.slice(); e.left=spend.remaining; } }
-  const r=spend.remaining;
+  const r=spend.remaining; { const o=document.querySelector('#outcomeBox .oc-spend'); if(o) o.style.display=spend.log.length?'none':''; }
   let h='<div class="card" style="margin-top:12px" data-bot="spend" data-bot-left="'+r+'" data-bot-total="'+spend.total+'" data-bot-reaction="'+(spend.reaction?'1':'')+'" data-bot-spent="'+spend.log.length+'" data-bot-lessen="'+(spend.lessenOnly?'1':'')+'" data-bot-camp="'+(spend._camp?'1':'')+'">';
   const n=esc(spWho()), own=spend._form||(spend._own!==undefined?spend._own:!!(agAction&&!spend.reaction)||(spend.lessenOnly&&!openHits().length));
   h+='<div class="sp-top"><div class="powerbig"><div class="n">'+r+'</div><div class="l">Power left</div></div><div><h3>'+(!r?'All your Power is used':spend.log.length&&!/^pushed/.test(spend.log[spend.log.length-1])?'What else does '+n+' get?':spend.lessenOnly?'How does '+n+' soften it?':'What does '+n+' get?')+'</h3>'
@@ -5037,7 +5038,7 @@ function renderSpend(){ coachSync();
     h+='</div>';
   }
   if(r>0||spend._form) h+='</details>';
-  if(spend.log.length) h+='<div class="sp-got"><b>So far</b><ul>'+spend.log.map(x=>'<li>'+esc(fxWord(x))+'</li>').join('')+'</ul></div>';
+  if(spend.log.length) h+='<div class="sp-got"><b>So far</b><ul>'+spend.log.map(x=>'<li>'+esc(/ is now /.test(fxWord(x))?stSay(fxWord(x)):fxWord(x))+'</li>').join('')+'</ul></div>';
   h+='<button class="btn wide'+(r>0?' ghost':'')+'" data-bot="spend-done" style="margin-top:12px" onclick="closeSpend()">'+(spend._camp?'Done':'📜 Back to the story')+'</button>'+(r>0&&spend._entryId?'<p class="plain" style="text-align:center;margin:6px 0 0">Power you don’t use waits for you there.</p>':'')+'</div>';
   box.innerHTML=h; spIdeasWire(box); if($('sp_own')) $('sp_own').ontoggle=()=>{ if(spend) spend._own=$('sp_own').open; };
   box.querySelectorAll('[data-feat]').forEach(c=>{ c.onclick=()=>{ if(doSpend(1,'extra feat — '+agAction.extraFeats[+c.dataset.feat])) renderSpend(); }; });
@@ -5656,7 +5657,7 @@ function storyNextHTML(){
 }
 // Nothing left to answer: say whose turn it is, what is still open, and the next step
 function yourTurnHTML(sc,last){ const st=((sc||{}).stakes||'').trim(), n=esc(spWho()), T=S.threats.filter(t=>(t.text||'').trim()), end=last&&last.end, open=last&&last.kind==='oracle'&&last.okind!=='Consequence'&&!(last.text||'').trim();
-  const lt=lastTurn(), won=!!(last&&lt&&/turn|conseq|note/.test(last.kind)&&!last.end&&lt.tier!=='lose'&&!lt.reaction);
+  const lt=lastTurn(), won=!!(last&&lt&&/turn|conseq|note/.test(last.kind)&&!last.end&&lt.tier!=='lose'&&!lt.reaction&&!lt.dg&&!last.ans);
   const b=(cls,tag,fn,l)=>'<button'+(cls?' class="'+cls+'"':'')+' data-bot="'+tag+'" onclick="'+fn+'">'+l+'</button>';
   if(last&&last.fin) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">📕 The story has ended</div><p class="plain">It is saved here for good. '+n+' can still have new stories.</p><div class="nx-btns">'+b('','fin-read','nsOpen(\'read\')','📖 Read the whole story')+b('gh','fin-new','storyNewChapter();nsOpen(\'stakes\')','✨ A new story with '+n)+b('gh','fin-hero','openRoster()','🧍 Play another Hero')+'</div></div>';
   if(end) return '<div class="nx-card nx-turn" data-bot="your-turn"><div class="nx-h">⚑ This scene is over</div><p class="plain">Carry on, or stop here for today. Your story is saved.</p><div class="nx-btns">'+b('','turn-scene','storyNewScene(true)','🎬 Start the next scene')+b('gh','turn-camp','storyEndChapter()','🏕️ Rest and end the chapter')+b('gh','turn-fin','nsOpen(\'fin\')','📕 End the story here')+'</div></div>';
@@ -5672,7 +5673,8 @@ function storyGoSpend(){ showTab('roll'); actGo(3); const e=spend&&spend._entryI
 function botE(e){ const a={id:e.id,kind:e.kind,tier:e.tier||'',total:e.total!=null?e.total:'',power:e.power!=null?e.power:'',dice:(e.dice||[]).join(','),reaction:e.reaction?'1':'',seal:e.seal!=null?e.seal:'',result:e.result||'',okind:e.okind||'',text:e.text||''};
   return 'data-bot="story-entry" '+Object.keys(a).map(k=>'data-bot-'+k+'="'+esc(String(a[k]))+'"').join(' '); }
 function fxWord(x){ x=String(x).replace(/ \(−\d+\)$/,''); return x.replace(/^discovered: /,'Found out: ').replace(/^gave foe \((.+?)\) (.+)$/,(m,a,b)=>a[0].toUpperCase()+a.slice(1)+' is now '+b).replace(/^gave foe (.+)$/,'The other side is now $1').replace(/^gave (.+)$/,(m,a)=>spWho()+' is now '+a).replace(/^added (.+)$/,(m,a)=>spWho()+' got '+a.replace(' (single-use)',' (works once)')).replace(/^avoided (.+)$/,'Avoided $1').replace(/^reduced (.+)$/,'Eased $1'); }
-function fxLine(x){ let t=fxWord(x).replace(/^Found out: /,'').replace(/ got (?=.)/,' now has '); t=t[0].toUpperCase()+t.slice(1); return /[.!?…]$/.test(t)?t:t+'.'; }
+function stSay(t){ return t.replace(/ ([^ ]+(?: [^ ]+)*?)-([1-6])(?=$|\.| and )/,' $1 (strength $2 of 6)'); }
+function fxLine(x){ let t=fxWord(x).replace(/^Found out: /,''); if(/ is now /.test(t)) t=stSay(t); t=t.replace(/ got (?=.)/,' now has '); t=t[0].toUpperCase()+t.slice(1); return /[.!?…]$/.test(t)?t:t+'.'; }
 function entryHTML(e){
   const del='<button class="se-del" data-sdel="'+e.id+'" aria-label="Delete entry">✕</button>';
   const prose=(cls,ph)=>'<div class="se-prose '+(cls||'')+'" contenteditable="true" data-sedit="'+e.id+'" data-ph="'+esc(ph||'Add to the story…')+'">'+esc(e.text||'')+'</div>';
@@ -5783,7 +5785,7 @@ function dgDeal(){ const have=new Set(S.threats.map(t=>t.text)), all=DANGERS.map
 function newThreat(){ _dg={cards:[],seen:{},line:'',done:''}; dgDeal(); nsOpen('danger'); }
 NS_DRAW.danger=()=>{ const n=esc(spWho()), d=_dg;
   if(d.done) return {t:'⚠ A danger is coming', h:'<p class="jr-what">'+esc(d.done)+'</p><p class="plain">This will happen <b>unless '+n+' stops it</b>. So now it is '+n+'’s turn.</p><button class="btn wide" id="dg_do" data-bot="danger-act">✨ What does '+n+' do about it?</button><p class="plain" style="margin-top:12px">Next, the app gives you ideas, and then you roll the dice. After your turn, the Story asks if the danger is over.</p><button class="btn ghost wide" data-bot="danger-later" onclick="nsClose();showTab(\'journal\')">Later: just go to the story</button>',
-    wire:()=>{ $('dg_do').onclick=()=>{ nsClose(); showTab('journal'); turnDo(); }; }};
+    wire:()=>{ $('dg_do').onclick=()=>{ nsClose(); showTab('journal'); turnDo(); if(_do){ _do.only=1; _do.cards=[]; doDeal(); nsDraw(); } }; }};
   return {t:'What is about to go wrong?', h:'<p class="plain" style="margin-top:0">A danger makes the story exciting: it will happen unless '+n+' stops it. <b>Tap the one you like best.</b></p><p class="plain">You don’t have to add any. The Story brings dangers by itself.</p>'
     +'<div class="stk-cards">'+d.cards.map((x,i)=>'<button type="button" class="stk-card'+(d.line===x?' on':'')+'" aria-pressed="'+(d.line===x)+'" data-bot="danger-card" data-dg="'+i+'"><b>'+esc(x)+'</b></button>').join('')+'</div><button class="btn ghost wide" id="dg_more" data-bot="danger-more">🎲 Show me three more</button>'
     +'<label class="fld" style="margin-top:14px"><span>The danger (change the words if you like)</span><textarea id="dg_line" data-bot="danger-line" rows="2" placeholder="Tap one above and it appears here">'+esc(d.line)+'</textarea></label>'+cluesHTML('','',true)+'<div class="dv-stick"><button class="btn wide" id="dg_use" data-bot="danger-use">Add this danger</button></div>',
@@ -5796,19 +5798,21 @@ function renderThreats(){ const w=$('threatList'); if(!w) return;
   w.innerHTML=S.threats.map(t=>'<div class="nr-item" data-bot="threat" data-bot-id="'+t.id+'" data-bot-text="'+esc(t.text)+'"><input type="text" data-thr="'+t.id+'" aria-label="Threat" placeholder="what is about to happen? (e.g. the bridge is giving way)" value="'+esc(t.text)+'">'+(t.from?'<div class="sub muted">'+esc(t.from)+'</div>':'')
     +'<div class="or-acts"><button class="btn sm ghost" data-bot="threat-done" data-bot-id="'+t.id+'" onclick="threatDone('+jq(t.id)+')">✓ Dealt with</button><button class="btn sm ghost" data-bot="threat-hit" data-bot-id="'+t.id+'" onclick="threatHit('+jq(t.id)+')">⚡ It happens</button><button class="btn sm ghost" data-bot="threat-cut" onclick="threatCut('+jq(t.id)+')">✕ Remove</button></div></div>').join('')||'<p class="muted" style="margin:0 0 6px">No dangers right now.</p>';
   w.querySelectorAll('[data-thr]').forEach(i=>i.oninput=()=>{ const t=S.threats.find(x=>x.id===i.dataset.thr); if(t){ t.text=i.value; save(); } });
-  const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Threat'+(T.length>1?'s':'')+':</b> '+T.map(t=>esc(firstLine(t.text))).join(' · ')+'<br>If your action doesn\'t deal with it, it happens — even if you succeed.':''; } }
+  const l=$('thrLine'), T=S.threats.filter(t=>t.text.trim()); if(l){ l.style.display=T.length?'':'none'; l.innerHTML=T.length?'⚠ <b>Danger:</b> '+T.map(t=>esc(firstLine(t.text))).join(' · ')+'<br>Trying to stop it? Good. Trying something else? Then the danger can still happen, even when your try works.':''; } }
 function threatDone(id){ if(S.threats.some(t=>t.id===id)) nsOpen('thrend',{tid2:id}); }
 // it is over: gone from the list, with the answer you gave (or none)
-function threatOver(id,line){ const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text); _te=null; nsClose(); _storyScrollEnd=true;
+function threatOver(id,line){ { const e=lastTurn(); if(e) e.dg=1; } const i=S.threats.findIndex(t=>t.id===id); if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text); _te=null; nsClose(); _storyScrollEnd=true;
   storyAdd({kind:'milestone',icon:'shield',text:'A danger is over'+(tx?' — '+tx:'')}); if(line) storyAdd({kind:'note',ans:1,thr:tx,text:line}); renderThreats(); renderStage(); toastUndo('That danger is over.'); }
-function threatHit(id){ const t=S.threats.find(x=>x.id===id); if(!t) return; nsOpen('conseq',{tid:id,title:'The Threat happens',from:t.from,cons:t.cons,intro:'“'+(firstLine(t.text)||'The Threat')+'” What does it do?'}); }
+function threatHit(id){ const t=S.threats.find(x=>x.id===id); if(!t) return; { const e=lastTurn(); if(e) e.dg=1; }
+  if(!(t.cons||[]).length){ const tx=firstLine(t.text)||'The danger'; ns={tid:id}; nsSettle(); ns=null; showTab('journal'); const e=storyAdd({kind:'oracle',okind:'Consequence',dgr:tx,result:'THE DANGER — '+tx},true); save(); nsOpen('cq',{id:e.id}); return; }   // its own Consequences to tap, no dice
+  nsOpen('conseq',{tid:id,title:'The danger happens',from:t.from,cons:t.cons,intro:'“'+(firstLine(t.text)||'The danger')+'” It happens now. What does it do? Tap one, or choose below.'}); }
 function nsSettle(){ if(!ns || !ns.tid) return; const i=S.threats.findIndex(t=>t.id===ns.tid); ns.tid=null; if(i<0) return; const t=S.threats.splice(i,1)[0], tx=firstLine(t.text)||'A Threat';
-  storyAdd({kind:'conseq',side:1,text:tx+(/[.!?…]$/.test(tx)?' Nobody':' — nobody')+' stopped it.'}); renderThreats(); renderStage(); const b=$('nsLater'); if(b) b.textContent='Done'; const o=$('nsOnly'); if(o) o.style.display='none';
+  storyAdd({kind:'conseq',side:1,text:tx+(/[.!?…]$/.test(tx)?' Nobody':' — nobody')+' stopped it.'}); renderThreats(); renderStage(); const b=$('nsLater'); if(b){ b.textContent='Done'; b.classList.remove('ghost'); } const o=$('nsOnly'); if(o) o.style.display='none';
   const f=S.fronts.find(x=>x.id===t.front); if(f && f.cur<f.max){ frontMove(f,1); toast((f.name||'The Front')+' moves up to tier '+f.cur); } }
 // what a Challenge can do: its own Consequences, or roll / write one
 NS_DRAW.conseq=()=>({t:ns.title, h:'<p class="plain" style="margin-top:0">'+esc(ns.intro)+'</p>'+(ns.cons||[]).map(x=>chConsHTML(x,ns.from||'')).join('')
-  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();conseqWrite()">✍ Write my own</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">It just happens</button>':'')+'</div>'
-  +'<p class="hint" style="margin-top:10px">If it gives a status or takes a tag and your Hero could defend, react to lessen it.</p><button class="btn wide ghost" onclick="nsSettle();startReact()">🛡 React</button><button class="btn wide" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
+  +'<div class="or-acts" style="margin-top:12px">'+(soloOn()?'<button class="btn sm" onclick="conseqNow()">✨ Choose what goes wrong</button>':'')+'<button class="btn sm ghost" onclick="nsSettle();conseqWrite()">✍ Write my own</button>'+(ns.tid?'<button class="btn sm ghost" id="nsOnly" data-bot="conseq-only" onclick="nsSettle();oweDone();nsClose()">Nothing more. It just happens</button>':'')+'</div>'
+  +'<p class="plain" style="margin-top:10px">If it hurts '+esc(spWho())+', the Story then asks if you want to defend.</p><button class="btn wide'+(ns.tid?' ghost':'')+'" id="nsLater" style="margin-top:8px" onclick="nsClose()">'+(ns.tid?'Not now':'Done')+'</button>'});
 
 // after an action: what was still hanging over you?
 // the last action (a reaction belongs to it); at a new scene only an untaken Consequence is carried over
@@ -6007,7 +6011,7 @@ function storyClues(skip,max){ const out=[], seen={}, cut=x=>String(x).replace(/
     if(e.kind==='turn') (e.effects||[]).slice().reverse().forEach(x=>{ if(m=x.match(/^discovered: (.+?) \(−\d+\)$/)){ const t=cut(m[1]); add(t+'.',t+'.','You found this out'); }
       else if((m=x.match(/^added (.+?)(?: \(single-use\))? \(−\d+\)$/)) && S.backpack.some(b=>b.text===m[1])){ add(m[1][0].toUpperCase()+m[1].slice(1),'It is linked to '+(/^(an?|the) /i.test(m[1])?m[1].replace(/^(an?|the) /i,'the '):'“'+m[1]+'”')+'.','In your backpack'); } });
     else if(e.kind==='oracle' && e.seal!=null && (e.text||'').trim()){ const t=cut(e.text.split('\n').pop().replace(/^(Not at all|No|Partly|Yes, and more|Yes)[.,] /,'')), n=t.match(/^The answer is (near the .+)$/); if(t) add(t[0].toUpperCase()+t.slice(1)+'.',n?'It comes from '+n[1]+'.':t[0].toUpperCase()+t.slice(1)+'.','The Oracle told you'); }
-    else if(e.kind==='conseq' && (e.text||'').trim()){ const t=cut(firstLine(e.text)); add(t+'.',t+'.','This went wrong earlier'); }
+    else if(e.kind==='conseq' && (e.text||'').trim() && !(e.side && /stopped it\.$/.test(e.text))){ const t=cut(firstLine(e.text)); add(t+'.',t+'.','This went wrong earlier'); }
     else if(e.kind==='note' && !e.end && (e.text||'').trim()){ const t=cut(firstLine(e.text)); add(t+'.',t+'.',e.ans?'How a danger ended':'You wrote this'); if(e.thr) seen[cut(e.thr).toLowerCase()+'.']=1; }  }
   return out; }
 function cluesHTML(line,skip,read){ const C=storyClues(skip,read?4:3).slice(0,read?4:3); if(!C.length) return ''; if(read) return '<div class="ch-lb" style="margin-top:12px">What you know so far</div><ul class="stk-q" data-bot="clue-list">'+C.map(c=>'<li>'+esc(c.what)+'</li>').join('')+'</ul>';
@@ -6028,17 +6032,35 @@ const CQ={
   s:[[['{n} is tired now.','st:tired']],[['{tool} breaks or runs out.','tool']],[['{n} is running low on supplies.','st:low-on-supplies']],[['{n} starts to lose hope.','st:disheartened']],[['{n} feels {ease} fade a little.','ease']],[]]},
  'HARM':{g:'You get hurt.',c:[['{n} takes a nasty cut.','st:wounded'],['{n} falls hard.','st:bruised'],['{n} twists an ankle.','st:limping'],['Something heavy hits {n}.','st:dazed']],
   s:[[['{n} is wounded and bleeding.','st:wounded']],[['Everyone sees {n} make a fool of themselves.','st:humiliated']],[['Something burns or poisons {n}.','st:poisoned']],[['{n} feels sick.','st:sick']],[['{n} is knocked flat.','st:knocked-down']],[['It costs {n} dearly in coin.','st:short-on-coin']]]},
- 'IMPERFECT EXECUTION':{g:'You get it, but not quite as you hoped.',c:[['It works, but it won’t last long.','sc:won’t last long'],['It works, but it’s wobbly.','sc:shaky'],['Only half of it is done.','sc:half finished'],['It works, but noisily.','sc:noisy']],
-  s:[[['It is shoddy work.','sc:shoddy']],[['Part of it is missing.','sc:incomplete']],[['It could fail at any moment.','sc:unreliable']],[['It will be over sooner than {n} thinks.','sc:won’t last long']],[['It is hard to be sure what it means.','sc:unclear']],[]]},
+ 'IMPERFECT EXECUTION':{g:'It worked, but not quite as you hoped.',c:[['It worked, but it won’t last long.','sc:won’t last long'],['It worked, but only just: it’s wobbly.','sc:shaky'],['{n} got only half of what was needed.','sc:half finished'],['It worked, but everybody heard it.','sc:noisy']],
+  s:[[['It worked, but it was sloppy, and that shows.','sc:shoddy']],[['It worked, but an important part is missing.','sc:incomplete']],[['It worked, but it could fail again at any moment.','sc:unreliable']],[['It worked, but it will be over sooner than {n} thinks.','sc:won’t last long']],[['It worked, but {n} isn’t sure what it means.','sc:unclear']],[]]},
  'LOSS OF ADVANTAGE':{g:'You lose something that was helping you.',c:[['{n} loses the good spot.','sc:bad position'],['{tool} slips away.','tool'],['The best way in is closed now.','sc:best way blocked'],['{good} is gone.','good'],['{n} feels {ease} fade a little.','ease']],
   s:[[['{tool} is lost.','tool']],[['{n} feels {ease} fade a little.','ease']],[['{n} is pushed out of a good position.','sc:bad position']],[['The best path is blocked.','sc:best way blocked']],[['{foe} shakes some of it off.','foe']],[['{good} no longer helps.','good']]]},
  'SIDE EFFECTS':{g:'Something happens that you didn’t want.',c:[['The noise carries a long way.','sc:everyone heard that'],['Thick mist rolls in.','sc:thick mist'],['{n} can’t stop thinking about it.','st:distracted'],['Now everything is slippery.','sc:slippery ground']],
   s:[[['{n} is distracted.','st:distracted']],[['{n} is caught and can’t move freely.','st:restrained']],[['{n} looks foolish in front of others.','st:humiliated']],[['Somebody now has a reason to hunt {n}.','st:wanted']],[['Something heavy falls across the path.','sc:blocked way']],[['It takes too much out of {n}: {power} won’t help for now.','power']]]},
  'WASTED TIME':{g:'It took too long, and things got worse.',c:[['Night falls.','sc:darkness'],['The trail is going cold.','sc:cold trail'],['The weather turns.','sc:pouring rain'],['Whoever {n} is after is getting away.','th'],['Hours slip by.','time']],
   s:[[['It is too late to go the easy way.','sc:easy way is gone']],[['{n} is tired from all of it.','st:tired']],[],[['Heavy rain starts to fall.','sc:pouring rain']],[['The other side is almost ready.','th']],[['Hours slip by.','time']]]} };
+// the same result after a roll that failed: nothing worked, so nothing here says it did
+const CQ_FAIL={g:'What you tried came out badly.',c:[['{n} made it worse than it was.','sc:worse than before'],['{n} got stuck halfway.','sc:stuck halfway'],['It fell apart while {n} was doing it.','sc:broken'],['It looked right, but it was all for nothing.','']],
+  s:[[['{n} was too hasty, and it shows.','sc:shoddy']],[['{n} missed something important.','sc:incomplete']],[['It fell apart at the worst moment.','sc:unreliable']],[['It held for a moment, then gave way.','sc:won’t last long']],[['Now {n} is less sure than before.','sc:unclear']],[]]};
+// a danger that was not stopped: Consequences that belong to that danger (the player chooses, no dice). First match wins.
+const THR_HIT=[[/stranger/i,[['The stranger blocks {n}’s way.','sc:blocked way'],['The stranger tells others where {n} is.','sc:they know where I am'],['The stranger grabs {tool} and runs.','tool'],['The stranger takes hold of {n}.','st:restrained']]],
+ [/wol(f|ves)/i,[['A wolf bites {n}.','st:wounded'],['The wolves close in from every side.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['The howling is all around, and {n} is shaking.','st:scared']]],
+ [/circling|beast/i,[['The beast leaps at {n}.','st:wounded'],['The beast drives {n} into a corner.','st:trapped'],['{n} gets away, but {tool} stays behind.','tool'],['One look at the beast, and {n} is shaking.','st:scared']]],
+ [/ground|give way|giving way|bridge/i,[['{n} falls hard.','st:bruised'],['The way across is gone.','sc:the way across is gone'],['{tool} falls out of reach.','tool'],['{n} hangs on by one hand.','st:exposed']]],
+ [/rider/i,[['The riders knock {n} down.','st:bruised'],['The riders surround {n}.','st:trapped'],['The riders take {tool}.','tool'],['The riders have seen {n}’s face.','sc:they know my face']]],
+ [/guard|alarm/i,[['Everybody is looking for {n} now.','st:wanted'],['Every gate is shut.','sc:the gates are shut'],['Guards take {tool}.','tool'],['Guards have found {n}.','sc:they know where I am']]],
+ [/smoke|fire/i,[['The fire cuts off the way.','sc:spreading fire'],['{n} breathes in the smoke.','st:coughing'],['{tool} burns.','tool'],['The heat burns {n}.','st:burned']]],
+ [/storm|river|rain|snow/i,[['{n} is soaked and freezing.','st:cold'],['The path is under water.','sc:flooded path'],['{tool} is swept away.','tool'],['The wind throws {n} to the ground.','st:bruised']]],
+ [/light|dark/i,[['It is pitch dark now.','sc:darkness'],['{n} loses the way.','st:lost'],['{n} walks into something hard.','st:bruised']]],
+ [/getting away|ready/i,[['The trail is cold now.','sc:cold trail'],['{n} is worn out from the chase.','st:tired'],['The other side is one step ahead.','sc:they are one step ahead']]],
+ [/./,[['{n} is caught off guard.','st:surprised'],['{n} gets hurt.','st:wounded'],['The way on is blocked.','sc:blocked way'],['{tool} is lost.','tool'],['It wears {n} out.','st:tired']]]];
+CQ['THE DANGER']={g:'It was not stopped in time.',c:[],s:[]};
+function cqKind(p,e){ if(p.t!=='IMPERFECT EXECUTION') return p.t==='THE DANGER'?{g:CQ[p.t].g,c:THR_HIT.find(x=>x[0].test((e&&e.dgr)||'.'))[1],s:[]}:CQ[p.t];
+  let lt=null; for(const c of S.story.chapters) for(const z of c.scenes) for(const x of z.entries){ if(x===e) return lt&&lt.tier==='lose'?CQ_FAIL:CQ[p.t]; if(x.kind==='turn'&&!x.reaction) lt=x; } return CQ[p.t]; }
 const CQ_TIERS=['','a little','quite','badly'];
 function cqParts(e){ return String((e&&e.result)||'').split(' | ').map(x=>{ const i=x.indexOf(' — '); return {t:x.slice(0,i<0?x.length:i).trim(),sp:i<0?'':x.slice(i+3).trim()}; }).filter(x=>CQ[x.t]); }
-function cqHead(e){ return cqParts(e).map(p=>'<b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b><div class="sub">'+esc(CQ[p.t].g)+'</div>').join(''); }
+function cqHead(e){ return cqParts(e).map(p=>'<b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b><div class="sub">'+esc(cqKind(p,e).g)+'</div>').join(''); }
 // a Consequence you typed yourself right after the roll
 function cqHand(e){ for(const c of S.story.chapters) for(const z of c.scenes){ const i=z.entries.indexOf(e); if(i>=0){ const x=z.entries[i+1]; return x&&x.kind==='conseq'&&!x.side&&!x.cq&&!/ is now .+-\d\.$/.test(x.text||'')?x:null; } } return null; }
 function cqNext(e){ for(const c of S.story.chapters) for(const z of c.scenes){ const i=z.entries.indexOf(e); if(i>=0) return (z.entries[i+1]||{}).kind==='conseq'; } return false; }
@@ -6046,24 +6068,24 @@ function cqDone(e){ return !!e.cqSkip || cqNext(e) || (!!(e.picks||[]).length &&
 function cqSkip(id){ const e=storyFind(id); if(e) e.cqSkip=1; save(); renderStory(); }
 function cqAlly(){ return ((S.relationships||[]).find(r=>(r.name||'').trim())||{}).name||''; }
 // the ideas for one rolled part; an idea whose tag, ally or foe you don't have is left out
-function cqPool(p){ const n=spWho(), pick=a=>a[Math.floor(Math.random()*a.length)], live=a=>a.filter(t=>(t.text||'').trim()&&!t.scratched), up=x=>x[0].toUpperCase()+x.slice(1);
+function cqPool(p,e){ const K=cqKind(p,e); const n=spWho(), pick=a=>a[Math.floor(Math.random()*a.length)], live=a=>a.filter(t=>(t.text||'').trim()&&!t.scratched), up=x=>x[0].toUpperCase()+x.slice(1);
   const tool=pick(live(S.backpack).filter(t=>t.type!=='hindering')), power=pick(S.themes.flatMap(t=>live(t.power))), good=pick(live(S.scene).filter(t=>t.type!=='hindering')), st=S.statuses.filter(x=>x.boxes.some(Boolean)), ease=st.find(x=>(x.owner||'me')==='me'&&!SP_HURT.test(x.name||'')&&x!==waySt()), foe=st.find(x=>x.owner==='foe'&&!isLimit(x)), al=cqAlly();
   const has={tool,power,good,ease,foe,ally:al}, mk=x=>{ const [t,f]=x, k=f.split(':')[0]; if(k in has && !has[k]) return null; const o=has[k]&&k!=='ally'?has[k]:null;
-    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?o.text:'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
-  const T=litmOracle().consequences.find(r=>r.title===p.t), i=T?T.specific.indexOf(p.sp):-1, first=(p.sp==='seems-fine'?[['It looks fine, but something is wrong with it.','sc:seems-fine']]:/^A New Danger/.test(p.sp)?CQ['A NEW DANGER'].c.slice(0,3):(CQ[p.t].s[i]||[])).map(mk).filter(Boolean);
-  return [first,CQ[p.t].c.map(mk).filter(Boolean)]; }
+    return {k,n:f.split(':')[1]||(o?o.text||o.name:''),id:o?o.id:'',t:up(t.replace(/\{n\}/g,n).replace('{a}',al).replace('{tool}',o?o.text.replace(/^[A-Z](?=[a-z]* [a-z]|[a-z]+[,.]?$)/,m=>m.toLowerCase()):'').replace('{power}',o?'“'+o.text+'”':'').replace('{good}',o?o.text:'').replace('{ease}',o?'“'+o.name+'”':'').replace('{foe}',o?(o.target||'The foe'):''))}; };
+  const T=((litmOracle()||{}).consequences||[]).find(r=>r.title===p.t), i=T?T.specific.indexOf(p.sp):-1, first=(p.sp==='seems-fine'?[['It looks fine, but something is wrong with it.','sc:seems-fine']]:/^A New Danger/.test(p.sp)?CQ['A NEW DANGER'].c.slice(0,3):(K.s[i]||[])).map(mk).filter(Boolean);
+  return [first,K.c.map(mk).filter(Boolean)]; }
 function cqSmall(x,n){ return {st:n+' becomes “'+x.n+'”. It counts against rolls where it gets in the way',th:'A new Threat. Deal with it on your next turn, or it happens',sc:'A scene tag, “'+x.n+'”: −1 when it gets in the way',tool:'“'+x.n+'” leaves your backpack',power:'“'+x.n+'” is used up until you rest',good:'The scene tag “'+x.n+'” is gone',ease:'“'+x.n+'” drops by 1',foe:'Their “'+x.n+'” drops by 1',time:'The “time-passes” track goes up by 1',ally:'In your story. Mark it on their sheet'}[x.k]||'In your story only'; }
 let _cq=null;
 function cqDeal(){ const c=_cq, [a,b]=c.pool, mix=x=>x.map(y=>[Math.random(),y]).sort((p,q)=>p[0]-q[0]).map(y=>y[1]), all=a.concat(b.filter(x=>!a.some(y=>y.t===x.t))), left=()=>all.filter(x=>!c.seen[x.t]&&x!==c.sel); if(left().length<(c.sel?2:3)) c.seen={};
   const L=left(), F=mix(L.filter(x=>a.includes(x))).concat(mix(L.filter(x=>!a.includes(x)))); c.cards=(c.sel?[c.sel]:[]).concat(F).slice(0,3); c.cards.forEach(x=>{ c.seen[x.t]=1; }); }
 NS_DRAW.cq=()=>{ const e=storyFind(ns.id)||{result:''}, P=cqParts(e), i=Math.max(0,ns.part!==undefined?ns.part:P.findIndex((p,j)=>!(e.picks||[])[j])), p=P[i], n=spWho(); if(!p) return {t:'What goes wrong?',h:'<p class="plain">Write it in your own words in the Story.</p>'};
-  if(!_cq||_cq.id!==e.id||_cq.part!==i){ _cq={id:e.id,part:i,pool:cqPool(p),seen:{},cards:[],sel:null,line:'',tier:2}; cqDeal(); } const c=_cq, old=(e.picks||[])[i], oe=old&&storyFind(old.eid), hand=P.length===1&&!old&&cqHand(e), was=oe||hand;
-  return {t:'What goes wrong?', h:'<p class="plain" style="margin-top:0">'+(P.length>1?(i+1)+' of '+P.length+'. ':'')+'The dice chose: <b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b>. '+esc(CQ[p.t].g)+' <b>Tap the one you like best.</b></p>'
+  if(!_cq||_cq.id!==e.id||_cq.part!==i){ _cq={id:e.id,part:i,pool:cqPool(p,e),seen:{},cards:[],sel:null,line:'',tier:2}; cqDeal(); } const c=_cq, old=(e.picks||[])[i], oe=old&&storyFind(old.eid), hand=P.length===1&&!old&&cqHand(e), was=oe||hand;
+  return {t:'What goes wrong?', h:'<p class="plain" style="margin-top:0">'+(P.length>1?(i+1)+' of '+P.length+'. ':'')+(e.dgr?'<b>“'+esc(e.dgr)+'”</b> It happens now. What does it do?':'The dice chose: <b>'+esc(p.t[0]+p.t.slice(1).toLowerCase())+'</b>. '+esc(cqKind(p,e).g))+' <b>Tap the one you like best.</b></p>'
     +(was?'<p class="plain">Now in your story: “'+esc(was.text)+'” What you choose here takes its place'+(old&&old.k&&old.k!=='ally'?', and what it did to your sheet is undone':'')+'.</p>':'')
     +'<div class="stk-cards">'+c.cards.map((x,j)=>'<button type="button" class="stk-card'+(c.sel===x?' on':'')+'" aria-pressed="'+(c.sel===x)+'" data-bot="cq-card" data-bot-k="'+x.k+'" data-cq="'+j+'"><b>'+esc(x.t)+'</b><small>'+esc(cqSmall(x,n))+'</small></button>').join('')+'</div>'
     +'<button class="btn ghost wide" data-bot="cq-more" id="cq_more">🎲 Show me three more</button>'
     +(c.sel&&c.sel.k==='st'?'<div class="ch-lb" style="margin-top:12px">How bad is it?</div><div class="seg">'+[1,2,3].map(t=>'<button type="button" data-ct="'+t+'" aria-pressed="'+(c.tier===t)+'"'+(c.tier===t?' class="on"':'')+'>'+t+' · '+CQ_TIERS[t]+'</button>').join('')+'</div>':'')
-    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label>'+cluesHTML(c.line,e.id)+'<button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>',
+    +'<label class="fld" style="margin-top:14px"><span>In your story (change the words if you like)</span><textarea id="cq_line" data-bot="cq-line" rows="2" placeholder="Tap one above, or write your own">'+esc(c.line)+'</textarea></label>'+cluesHTML(c.line,e.id)+'<button class="btn wide" id="cq_use" data-bot="cq-use">This happens</button>'+(e.dgr&&!old&&!hand?'<button class="btn ghost wide" style="margin-top:8px" data-bot="conseq-only" onclick="cqSkip('+jq(e.id)+');nsClose()">Nothing more. It just happens</button>':''),
   wire:b=>{ const L=$('cq_line'); L.oninput=()=>{ c.line=L.value; }; cluesWire(b,e.id,()=>c.line,v=>{ c.line=v; nsDraw(); }); $('cq_more').onclick=()=>{ cqDeal(); nsDraw(); };
     b.querySelectorAll('[data-cq]').forEach(x=>x.onclick=()=>{ c.sel=c.cards[+x.dataset.cq]; c.line=cluesKeep(c.line,c.sel.t,e.id); nsDraw(); $('cq_use').scrollIntoView({block:'nearest'}); });
     b.querySelectorAll('[data-ct]').forEach(x=>x.onclick=()=>{ c.tier=+x.dataset.ct; nsDraw(); });
@@ -6097,7 +6119,7 @@ const DO_KINDS={"Look":["search {at} for signs","climb somewhere high and look a
 const DO_ASK=["Is somebody else here?","Is there another way in?","Is it getting closer?","Did someone plan this?","Is there something useful nearby?","Has anyone seen it tonight?","Is it afraid of something?","Is someone in danger right now?","Are we too late?","Does someone here know more than they say?","Is it bigger than we thought?","Is it alone?"];
 const DO_CONSEQ=['{n} gets hurt.','{n} is worn out and slows down.','Something important breaks or gets lost.','Someone sees {n} and raises the alarm.','What {n} is after gets further away.','Time runs out faster than expected.','Someone innocent is now in danger.','The way back is blocked.','Somebody is angry with {n} now.','There are more enemies than {n} thought.'];
 // ways to answer an open danger: known ones by their words, any other by the last three
-const DO_THREAT=[[/stranger/i,['walk up to the stranger and ask what they want','slip out of sight and follow the stranger','call the stranger out into the open']],[/circling|beast/i,['climb out of reach and watch it','set a trap on its path','stand still and let it come closer']],[/ground|give way/i,['scramble to solid ground','test every step with a long stick','throw a rope to the nearest tree']],[/rider/i,['hide and watch who the riders are','stand in the road and ask the riders to stop','get off the road before the riders arrive']],[/smoke|fire/i,['creep towards the smoke and see who lit the fire','put the fire out before it spreads','ask whoever lit the fire what they are doing']],[/getting away/i,['run after them','cut them off by a shorter way','follow their trail quietly']],
+const DO_THREAT=[[/bridge/i,['run across before it breaks','tie a rope to hold the bridge','step back and look for another way']],[/stranger/i,['walk up to the stranger and ask what they want','slip out of sight and follow the stranger','call the stranger out into the open']],[/circling|beast/i,['climb out of reach and watch it','set a trap on its path','stand still and let it come closer']],[/ground|give way/i,['scramble to solid ground','test every step with a long stick','throw a rope to the nearest tree']],[/rider/i,['hide and watch who the riders are','stand in the road and ask the riders to stop','get off the road before the riders arrive']],[/smoke|fire/i,['creep towards the smoke and see who lit the fire','put the fire out before it spreads','ask whoever lit the fire what they are doing']],[/storm|river/i,['find shelter before it hits','get to higher ground','tie everything down and hold on']],[/guard|alarm/i,['hide until the guards have passed','talk the guards into looking the other way','slip out before the gates close']],[/wolves/i,['climb a tree and wait','light a torch and drive the wolves back','throw the wolves something to eat']],[/light/i,['shield the light with both hands','find something else that burns','remember the way and walk on in the dark']],[/getting away/i,['run after them','cut them off by a shorter way','follow their trail quietly']],
  [/./,['get a closer look at the danger','warn everyone nearby about the danger','stand firm and face the danger']]];
 let _do=null;
 function doOpen(){ const c=$('cmpText').dataset.kind==='conseq', R=((curScene()||{}).entries||[]).slice(-1)[0]; if(c && R && R.okind==='Consequence' && !cqDone(R)){ cmpClear(); nsOpen('cq',{id:R.id}); return; } _do={tab:c?'conseq':'act',kind:'',seen:{},cards:[],line:cmpText()}; doDeal(); nsOpen('do'); }
@@ -6117,9 +6139,9 @@ function doPool(){ const C=doClues(), n=(S.heroName||'').trim().split(/\s+/)[0]|
 const DO_ALONE=[[/calm everyone down and make a plan/i,'sit down, breathe and make a plan'],[/get everyone to safety first/i,'get to a safer place first'],[/stand between the danger and the others/i,'stand firm in the way of the danger'],[/patch up whoever is hurt/i,'take care of the wound'],[/from us\?/i,'from {n}?'],[/somebody we already met/i,'somebody {n} already met'],[/^Are we too late\?/i,'Is it too late?'],[/bigger than we thought/i,'bigger than it looked']];
 function doAlone(a){ return soloOn()?a.map(x=>{ const m=DO_ALONE.find(y=>y[0].test(x)); if(!m) return x; const z=x.replace(m[0],m[1]).replace('{n}',spWho()), W=_do.why||{}; if(W[x.toLowerCase()]) W[z.toLowerCase()]=W[x.toLowerCase()]; return z; }):a; }
 function doDone(){ return new Set(S.story.chapters.flatMap(c=>c.scenes.flatMap(z=>z.entries)).map(e=>e.kind==='turn'?e.intent:e.kind==='oracle'&&e.seal!=null?String(e.result||'').split(' → ')[0]:'').filter(Boolean).map(x=>x.toLowerCase().trim())); }
-function doDeal(){ const T0=doDone(), P=doPool().map(doAlone).map((a,i,A)=>_do.tab==='conseq'?a:(b=>b.length||i<A.length-1?b:a)(a.filter(x=>!T0.has(x.toLowerCase())))), mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]), pick=[]; const fresh=a=>mix(a.filter(x=>!_do.seen[x]&&!pick.includes(x)));
+function doDeal(){ const T0=doDone(), P=doPool().map(doAlone).map((a,i,A)=>_do.tab==='conseq'?a:(b=>b.length||i<A.length-1?b:a)(a.filter(x=>!T0.has(x.toLowerCase())))).filter((a,i)=>!_do.only||i===0||!a.length), mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]), pick=[]; const fresh=a=>mix(a.filter(x=>!_do.seen[x]&&!pick.includes(x)));
   for(let r=0;r<3&&pick.length<3;r++) P.forEach(a=>{ if(pick.length<3){ const x=fresh(a)[0]; if(x) pick.push(x); } }); if(pick.length<3){ _do.seen={}; mix(P.flat()).forEach(x=>{ if(pick.length<3&&!pick.includes(x)) pick.push(x); }); }
-  _do.cards=keepPick(_do.cards.find(x=>x===_do.line),pick.map(x=>x[0].toUpperCase()+x.slice(1))); pick.forEach(x=>{ if(_do.cards.some(c=>c.toLowerCase()===x.toLowerCase())) _do.seen[x]=1; }); }
+  _do.cards=keepPick(_do.cards.find(x=>x===_do.line),pick.map(x=>x[0].toUpperCase()+x.slice(1))); pick.forEach(x=>{ if(_do.cards.some(c=>c.toLowerCase()===x.toLowerCase())) _do.seen[x]=1; }); _do.only=0; }
 NS_DRAW.do=()=>{ const d=_do, n=esc((S.heroName||'').trim().split(/\s+/)[0]||'your Hero'), st=((curScene()||{}).stakes||'').trim(), T={act:'What does '+n+' try?',ask:'What do you want to know?',conseq:'What goes wrong?'}[d.tab];
   return {t:d.tab==='conseq'?'What is the Consequence?':'What do you do?', h:(st&&d.tab!=='conseq'?'<p class="plain" style="margin-top:0">🎯 '+esc(st)+'</p>':'')
     +(d.tab!=='conseq'&&soloOn()?'<div class="seg" style="margin:0 0 10px"><button data-dt="act" data-bot="do-tab-act"'+(d.tab==='act'?' class="on"':'')+'>⚔ Try something</button><button data-dt="ask" data-bot="do-tab-ask"'+(d.tab==='ask'?' class="on"':'')+'>🔮 Ask a question</button></div>':'')
