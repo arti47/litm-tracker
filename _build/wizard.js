@@ -219,7 +219,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     roster.push(hero); activeId=hero.id; S=hero;
     if(typeof save==='function') save();
     if(typeof renderAll==='function') renderAll();
-    if(typeof showTab==='function') showTab('hero');
+    if(typeof showTab==='function') showTab('journal');
     closeWizard();
     if(typeof toast==='function') toast('Hero created — '+(hero.heroName||'unnamed'));
   }
@@ -569,7 +569,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     roster.push(hero); activeId=hero.id; S=hero;
     if(typeof save==='function') save();
     if(typeof renderAll==='function') renderAll();
-    if(typeof showTab==='function') showTab('hero');
+    if(typeof showTab==='function') showTab(path==='simplest'?'hero':'journal');
     closeWizard();
     if(typeof toast==='function') toast('Hero created — '+(hero.heroName||'unnamed'));
   }

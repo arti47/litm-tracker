@@ -61,13 +61,13 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7197 lines / ~1983 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7215 lines / ~1987 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v115` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v116` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
 - **localStorage keys (9)**:
@@ -1041,6 +1041,12 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
 - **Camp** (p.180): Rest and Reflect once each (`campCtx.rested`/`reflected`). **Fellowship**: no Promise from its improvements (p.187) and its own five Special
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
+
+### No dead ends (2026-12-25, v116) ✅ (no rule changes) — from the owner's coached game
+Owner, about *＋ Add a danger*: "Doesn't work", then "I duno what to do after that. Not intuitive for a person who hasn't read the rule book". It added an empty box above the button and said nothing more.
+- **Add a danger** (`newThreat`, `NS_DRAW.danger`, `DANGERS`, `_dg`): three finished dangers, *Show me three more*, one editable line; nothing is added until you choose. Then *A danger is coming*: it happens unless <Hero> stops it → **What does <Hero> do about it?** (opens Ideas). *✕ Remove* (`threatCut`, Undo). Empty boxes left by older versions disappear.
+- A **new Hero**, a **switched Hero** and **stakes set on the Scene tab** all land on the **Story**, where the first step waits (*<Hero>'s story starts here*); only the blank-page Hero opens the Hero tab. Hero and Scene tabs have **Go on with the story** (`.go-story`).
+- **Lesson:** every page and every finished step must say what to do next; "Nothing to do here" needs a way on.
 
 ### Confusing list, the rest (2026-12-24, v115) ✅ (no rule changes) — owner: "Fix all"; the whole list is now done
 These notes replace older ones where they differ. Two fresh AI beginners read 32 changed screens: nobody stuck; the two they were unsure about (theme card, Display settings) were fixed after that.
