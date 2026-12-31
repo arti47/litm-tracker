@@ -69,7 +69,7 @@
     <div class="wz-foot"><button class="btn ghost" id="wzBack">Back</button><button class="btn" id="wzNext">Next</button></div>`;
   document.body.appendChild(ov);
   const $b=()=>document.getElementById('wzBody');
-  document.getElementById('wzClose').onclick=()=>{ if(confirm('Discard this new Hero?')) closeWizard(); };
+  document.getElementById('wzClose').onclick=()=>path?discard():(closeWizard(),typeof heroIsUntouched==='function'&&heroIsUntouched()&&showWelcome());
 
   // ---------- Wizard state ----------
   let draft=null, path=null, ti=0, steps=[], stepIdx=0;
@@ -87,7 +87,14 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
     ov.classList.add('show'); render();
   }
   window.startCreator=startCreator;
-  function closeWizard(){ ov.classList.remove('show'); draft=null; }
+  function closeWizard(){ ov.classList.remove('show'); draft=null; try{ localStorage.removeItem(LS_MAKING); }catch(e){} }
+  // a Hero being made is kept until it is finished or thrown away, so a reload loses nothing
+  const LS_MAKING='litm-making';
+  function keep(){ if(!draft || !path || !ov.classList.contains('show')) return; try{ localStorage.setItem(LS_MAKING,JSON.stringify({draft,path,stepIdx})); }catch(e){} }
+  ['click','input','change'].forEach(k=>ov.addEventListener(k,()=>setTimeout(keep,0)));
+  function discard(){ if(!confirm('Throw away this new Hero?')) return; closeWizard(); if(typeof heroIsUntouched==='function' && heroIsUntouched() && typeof showWelcome==='function') showWelcome(); }
+  setTimeout(()=>{ let m=null; try{ m=JSON.parse(localStorage.getItem(LS_MAKING)||'null'); }catch(e){} if(!m || !m.draft || !m.path || ov.classList.contains('show')) return;
+    draft=m.draft; path=m.path; stepIdx=m.stepIdx||0; ov.classList.add('show'); render(); if(typeof toast==='function') toast('Carry on: your new Hero is still here'); },0);
 
   function buildSteps(){
     if(path==='premade'){ steps=['premade']; }
@@ -121,7 +128,7 @@ function blank(){ return (typeof blankHero==='function')?blankHero():{themes:[]}
   }
   document.getElementById('wzBack').onclick=()=>{
     if(path==='premade' && draft && draft._pm!=null){ draft._pm=null; render(); return; }
-    if(stepIdx>0){ stepIdx--; render(); } else { if(confirm('Discard this new Hero?')) closeWizard(); }
+    if(stepIdx>0){ stepIdx--; render(); } else discard();
   };
   document.getElementById('wzNext').onclick=()=>nextStep();
   function nextStep(){

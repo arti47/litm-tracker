@@ -61,16 +61,16 @@ grep -o "litm-[a-z0-9-]*" character-tracker.html | sort -u   # localStorage keys
 ```
 
 As of last verification:
-- **`character-tracker.html`**: ~7292 lines / ~2010 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
+- **`character-tracker.html`**: ~7353 lines / ~2023 KB (includes the embedded Cinzel font + SVG icon sprite + UI-refresh CSS/JS, the embedded Phase-2 dataset +
   Quintessence list + Might table + Core-Book Action-Grimoire examples + the Gerrin tutorial +
   the Action Grimoire supplement catalog + the Oracle tables + the Character-Pack ready-made
   Heroes + the inline per-tab How-to-use help + the solo play-loop bridges + the interactive
   Profile Builder + the first-run Welcome onboarding + the Run-a-game guide + the "Play with me"
   coach, ~1142 KB of it `LITM_DATA`, incl. the 151 ready-made Challenges, 32 Journeys / vignette sets, 59 Hearts of Ravensdale theme kits and ~250 KB of its rules & lore chapters).
-- **`sw.js` `CACHE_VERSION`**: `litm-v119` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
+- **`sw.js` `CACHE_VERSION`**: `litm-v120` (bump on every deploy; `inject.py` copies the number into `APP_VERSION`)
 - **SW strategy**: HTML/navigations **network-first** (fresh deploy on next online load),
   static assets cache-first. Mirrors the TOR2E Tracker SW pattern.
-- **localStorage keys (9)**:
+- **localStorage keys (11)**:
   - `litm-roster-v1` — array of all heroes (written through `putLS`: if storage is full, the tap recording is dropped first) (each hero is the full state object)
   - `litm-active-v1` — id of the currently open hero
   - `litm-rolls-v1` — last 400 dice rolls (`hid` = the Hero who rolled)
@@ -80,9 +80,11 @@ As of last verification:
   - `litm-ui` — Display settings JSON `{size:'s'|'m'|'l'|'xl', motion:'auto'|'reduce', haptics:bool}`; app-level
   - `litm-lore` — where you stopped reading in Lore `{src,title,y}`; app-level
   - `litm-taps` — *Record my taps* `{on, log:[{t,k,x,id?,h}]}`, last 500; absent until switched on
+  - `litm-making` — the Hero being made in the wizard `{draft,path,stepIdx}`; removed when finished or thrown away
+  - `litm-resume` — where you were (see below), with the time; older than 12 hours: only your typed words count
   - (`litm-hero` appears only as the default export filename stem, not a storage key)
   - **sessionStorage** `litm-splashed` — `'1'` once the launch splash has shown this browser session (UI only)
-  - **sessionStorage** `litm-resume` — `{hero, tab, act, intent, camp, spend, out, draft, wc}`: where you were (open camp, a roll outcome still being
+  - `litm-resume` (localStorage since v120) — `{hero, t, tab, act, intent, mods, burn, camp, spend, out, draft, wc, ns, nd}`: where you were (open camp, a roll outcome still being
     spent, the tab) so a reload in the same browser tab puts you back (`saveResume`/`restoreResume`); UI only
 
 ### Stack
@@ -294,7 +296,7 @@ The PWA `start_url` is `./index.html`; the dev/preview entry is also `index.html
            nascent?(Improve marks left that give a power tag, 2→0),grow?(power tags owed),owedImp?(improvements owed),might?(own Might, overrides the type's)}] ×4 (variable),
   fellowship:{…same shape as a theme…},
   relationships:[{name,tag,scratched}],
-  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target,polar?(name of its opposite),hurt?(1 = it hit you, shown red)}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
+  statuses:[{name,boxes:[6×bool],limit:1–6,owner:'me'|'foe',target,polar?(name of its opposite),hurt?(1 = it hit you, shown red),deep?(1 = past the Limit, and you chose how it changed your Hero for good)}],   // limit defaults 5 (Hero)/4 (foe); legacy/unset → 5; owner defaults 'me'
   progress:[{name,goal,cur,max,boxes}],   // Limit 1–6 (older saves keep up to 10); boxes stack like a status, cur = highest marked; complete at cur≥max
   scene:[{text,type,scratched}],
   sceneBoard:{step:-1|0|1|2, stakes, threats},
@@ -1042,6 +1044,16 @@ picker and *Finish camp* (`kbFocusIn`); Story crest named "<initials> — open H
   Improvements (p.141, `LITM_DATA.specials.Fellowship`). **Scratched story tags** leave the backpack, with Undo (p.76).
 - These replace older descriptions elsewhere in this file. Bots: 2 new reaction cases, 2 new mutants (`might-in-reactions`, `nascent-ignored`), 8 coverage entries.
 
+### Quick-test fixes (2026-12-31, v120) ✅ (no rule changes) — owner: "Fix all" (T1–T17, `docs/TEST-REPORT-2026-12-31.md`)
+These notes replace older ones where they differ.
+- **Nothing typed is lost**: the wizard keeps its draft (`litm-making`, `keep`/`discard` in `wizard.js`) and reopens where you were; ✕ asks, then shows the Welcome if there is no Hero. An open sheet (`restoreSheet`: stakes, ideas, what goes wrong, meaning, endings, danger) reopens with its words, the roll page with its tapped tags. `litm-resume` is now in localStorage, because phones close apps. *What do you do?* and *Add a danger* keep words after ✕ (`doAt`: until the story moves on).
+- **Hits add up**: the card after a hit, the ideas and the story lines show the total after stacking (`stackTo`), and what it was before.
+- **Story box**: an empty box never keeps waiting for a Consequence (`cmpIdle`). *Act* is plain until something is typed (`.has-text`).
+- **What goes wrong?** stays until answered, also when a danger happens in between (`cqNext` counts only its own lines); a danger has its own words, no dice.
+- **At the Limit** (`limitMine`, `limitLine`): a reminder on *Your turn* and on the roll page, *Rest and heal*, small ideas first. **Past it**: *lives, but is changed for good* (`NS_DRAW.deep`, `st.deep`) · *The story ends here* · *Decide later*. One night's sleep no longer presets it to *Gone* (p. 181: a sojourn can).
+- **A finished story is closed** (`storyOver`, `overStop`, `body.story-over`): only reading it or a new story.
+- **Words**: `heroFirst` (Old Man Carlo → Carlo; always a capital); "the torch"; "defends against". Boxes are 16px. Escape does what ✕ does. Long names wrap. One line before the first button, the rest behind *Why?* (`why`). The Scene page no longer repeats the *Oracle* and *Story* tabs.
+
 ### Small rough spots (2026-12-25, v119) ✅ (no rule changes) — owner: "Fix all" (8 items, `docs/CONFUSING-LIST.md`)
 These notes replace older ones where they differ.
 - **Story box**: the odds (`#cmpPow`, still −3…+3 Power) sit in their own line, *How likely is a yes?* (`#cmpOdds`), shown only while the box holds a question (`isAsk`, checked in `cmpGrow`); then *Ask* is the main button.
@@ -1620,14 +1632,14 @@ changes, verified). Adapter lessons: on ≥900px the ACT flow has no *Next ›* 
 
 ## Comprehension bot (`bots/comprehend/`, dev-only, 2026-12-24) — does a beginner understand it?
 Owner: the other bots check that the app works; this one checks that a person knows what to do next, which button, what to type, what not to do and where to go. Owner's choices: fixed checks + AI beginners; two of them (**careful**, **hurried**); full game + every part; wrong, unsure (<70%) or needing help = fail; **one list, the owner picks, nothing is fixed unasked**; **changed screens are read by both beginners before every release**, the whole app only when asked.
-- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (70 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix. `npm run bots:comprehend:conseq` opens *What goes wrong?* for all 504 dice results × tiers × setups (no crash, no blanks, 2+ ideas, never "it worked" after a failure): run it after touching `cqPool` / `CQ`.
+- **Fixed checks** (`checks.js`, run on every change): `npm run bots:comprehend` (80 screens in `scenes.js`, ~15 s) · `npm run bots:comprehend:proof` = the 15 screens that confused the owner, on the versions before each fix. `npm run bots:comprehend:conseq` opens *What goes wrong?* for all 504 dice results × tiers × setups (no crash, no blanks, 2+ ideas, never "it worked" after a failure): run it after touching `cqPool` / `CQ`.
 - **AI beginners on screens**: `scan.js` → `pack.js <scan> <blind dir> [ids]` (numbered pictures + words, no truth) → one fresh agent per beginner with `READER.md` → `mark.js` (+ `judged.json`, rules in `MARKER.md`) → `report.js`. Never tell a reader the version, the truth or what the owner said; never let one read the repo.
 - **AI beginners in a game**: `play.js` (a phone that refuses a tap until the questions are answered; proof words are checked against the screen; staged mix of dice), instructions in `PLAY.md`.
 - Proof run: confusion found on all 15 old screens (one by the fixed checks only). First full list: `docs/CONFUSING-LIST.md` (62 looked at, 31 to fix). A new screen: add it to `scenes.js` with its `truth`.
 
 **Since 2026-12-24 the engine is in play-bots 1.8.0** (`npm run bots:understand`, adapter block `bots/adapters/litm/understand.js`, agents `comprehension-beginner` / `comprehension-marker`); `bots/comprehend/scenes.js` stays the list of screens. When npm keeps an old play-bots after `init --update`: `npm install --save-dev github:arti47/play-bots#vX.Y.Z`.
 
-**play-bots 1.9.0 (2026-12-31)** adds the **game tester**; the engine (`core/`, `bin/`) is the same as 1.8.0. Say **"quick test"** (~45 min) or **"full test"** (hours): the `game-tester` skill runs every check in order and writes `docs/TEST-REPORT-<date>.md`; it never changes app code, approves pictures or pushes to `main`. `game-tester-checker` rejects findings without evidence. Its memory: `.claude/game-tester/`. Shared guides: `docs/LESSONS-FOR-OTHER-APPS.md` (patterns from other apps, each with a check question), `docs/game-app-testing-guide.md`, `docs/play-together-prompt.md`. **First quick test (2026-12-31, v119)**: `docs/TEST-REPORT-2026-12-31.md` — 17 findings (2 critical, 6 major, 9 minor), all open; the owner picks.
+**play-bots 1.9.0 (2026-12-31)** adds the **game tester**; the engine (`core/`, `bin/`) is the same as 1.8.0. Say **"quick test"** (~45 min) or **"full test"** (hours): the `game-tester` skill runs every check in order and writes `docs/TEST-REPORT-<date>.md`; it never changes app code, approves pictures or pushes to `main`. `game-tester-checker` rejects findings without evidence. Its memory: `.claude/game-tester/`. Shared guides: `docs/LESSONS-FOR-OTHER-APPS.md` (patterns from other apps, each with a check question), `docs/game-app-testing-guide.md`, `docs/play-together-prompt.md`. **First quick test (2026-12-31, v119)**: `docs/TEST-REPORT-2026-12-31.md` — 17 findings (2 critical, 6 major, 9 minor), all fixed in v120.
 
 ## Walkthrough generator (`npm run walkthrough`) — `bots/walkthrough/`
 A scripted bot plays one **full solo game with Gerrin the Deerstalker** and records it as a step-by-step web page for

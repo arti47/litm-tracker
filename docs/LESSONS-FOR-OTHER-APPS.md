@@ -146,19 +146,19 @@ First quick test, app v119: `docs/TEST-REPORT-2026-12-31.md`. Earlier problems f
 
 | # | Problem | Proposed solution | Status |
 |---|---|---|---|
-| 1 | Reload while making a Hero loses the Hero (same as Dragonbane 12) | save the draft, *Carry on / Start again* | ⏳ |
-| 2 | Reload with a sheet open loses the typed words (same as 38) | keep each sheet's draft | ⏳ |
-| 3 | The card after a hit shows the size of the hit, not the new total | show the total | ⏳ |
-| 4 | A leftover box mode: the next action is written as a Consequence, without a roll | clear the mode when the sheet closes | ⏳ |
-| 5 | One night's sleep is preset to remove a permanent wound | preset *Still there* | ⏳ |
-| 6 | An overcome or dead Hero acts on without a reminder (same as 47) | reminder; choices at the end state | ⏳ |
-| 7 | A finished story can be added to from another tab | only *A new story* there | ⏳ |
-| 8 | A rolled trouble is forgotten when a danger happens first | count only its own lines | ⏳ |
-| 9 | Several bright buttons at once (same as 22) | *Act* plain until something is typed | ⏳ |
-| 10 | Text boxes under 16 px (same as 1) | 16 px | ⏳ |
-| 11 | Too many words before the first button (same as 25) | one line + *Why?* | ⏳ |
-| 12 | Tiles repeat the tabs (same as 24) | drop the tiles | ⏳ |
-| 13 | A Hero called *Old Man Carlo* becomes *Old* | a short name per Hero | ⏳ |
+| 1 | Reload while making a Hero loses the Hero (same as Dragonbane 12) | save the draft, *Carry on / Start again* | ✅ v120 |
+| 2 | Reload with a sheet open loses the typed words (same as 38) | keep each sheet's draft | ✅ v120 |
+| 3 | The card after a hit shows the size of the hit, not the new total | show the total | ✅ v120 |
+| 4 | A leftover box mode: the next action is written as a Consequence, without a roll | clear the mode when the sheet closes | ✅ v120 |
+| 5 | One night's sleep is preset to remove a permanent wound | preset *Still there* | ✅ v120 |
+| 6 | An overcome or dead Hero acts on without a reminder (same as 47) | reminder; choices at the end state | ✅ v120 |
+| 7 | A finished story can be added to from another tab | only *A new story* there | ✅ v120 |
+| 8 | A rolled trouble is forgotten when a danger happens first | count only its own lines | ✅ v120 |
+| 9 | Several bright buttons at once (same as 22) | *Act* plain until something is typed | ✅ v120 |
+| 10 | Text boxes under 16 px (same as 1) | 16 px | ✅ v120 |
+| 11 | Too many words before the first button (same as 25) | one line + *Why?* | ✅ v120 |
+| 12 | Tiles repeat the tabs (same as 24) | drop the tiles | ✅ v120 |
+| 13 | A Hero called *Old Man Carlo* becomes *Old* | a short name per Hero | ✅ v120 |
 
 ---
 

@@ -29,6 +29,8 @@ A whole game can be played from first launch to reading the story back, with no 
 
 ## Findings
 
+**Fixed 2026-12-31 in v120: all 17** (owner: "Fix all"). The text below is what the test found in v119.
+
 **[T1] [Critical] A reload while making a Hero loses the Hero**
 Pass: play, lessons | Build: v119 | Confidence: observed (AI player, twice); simulated (tester)
 Steps: first launch → *Build my own* → *Half ready* → name, kind, some tags → reload.
