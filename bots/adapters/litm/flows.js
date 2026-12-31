@@ -219,6 +219,10 @@ async function spendPower(ctx, bot) {
   if (sp && ref.num(sp.left) < 0) { await bad(ctx, bot, "power-never-negative", "rules", `Power left went negative (${sp.left})`, ""); } else await ok(ctx, bot, "power-never-negative");
   await ctx.need(bot, "spend-done", null, "Spend: done");
   await wait(ctx, 150);
+  if (await ctx.screen.has("dv-growpt")) {   // a new theme grows after its weakness was invoked (p.192): take the power tag
+    await ctx.screen.type("dv-pt", r.pick(["steady hands", "a quiet word", "know the paths"]));
+    await ctx.need(bot, "dv-growpt", null, "New theme: gain its power tag"); await wait(ctx, 150);
+  }
   if (!(await ctx.screen.has("cmp-text"))) await ctx.find("stall", "Done spending, but the story is not back on screen", "", bot);
 }
 
