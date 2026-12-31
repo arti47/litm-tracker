@@ -1,0 +1,12 @@
+  ! Many text sizes — all screens: 15 text sizes: 10px (3), 11px (174), 12px (162), 13px (332), 14px (104), 15px (129), 16px (92), 17px (4), 18px (6), 19px (26), 20px (5), 22px (3), 23p
+  ! The main button changes its look from screen to screen — main buttons: #2e5d52 · round 9 — First run · Welcome ("Play with me — I pick a Hero and guide you"), First run · Hero preview ("Play as Gerrin"), Scene ("Go on wit
+  · The same button looks different on different screens — "GD Gerrin The Deerstalker": #fffcf5 · text #1f2a26 · 11px · round 12 · about 87px tall — First run · Welcome, First run · Hero preview  |  #e1e7da · text #1f2a26 · 15px · round 1
+  · The same button looks different on different screens — "Ask": #e1e7da · text #2e5d52 · 14px · round 12 · about 39px tall — Story, Story · Oracle answer, Story · after a 7–9  |  #2e5d52 · text #ffffff · 14px · rou
+  · The same button looks different on different screens — "Switch Hero": no fill · text #f3f7f2 · 15px · round 0 · about 39px tall — First run · Build my own  |  #e1e7da · text #1f2a26 · 15px · round 11 · about 51px tall — 
+  · The same button looks different on different screens — "✕": #ffffff/0.16 · text #ffffff · 18px · round 9 · about 39px tall — First run · Build my own  |  #e1e7da · text #1f2a26 · 13px · round 10 · about 39px ta
+  · The same button looks different on different screens — "Go on with the story": #2e5d52 · text #ffffff · 17px · round 9 · about 51px tall — Scene  |  #2e5d52 · text #ffffff · 14px · round 9 · about 51px tall — Hero
+  · The same button looks different on different screens — "What's this?": no fill · text #2e5d52 · 14px · round 0 · about 18px tall — Scene, Hero, Hero · Edit sheet, Act · 2 Might  |  no fill · text #2e5d52 · 14px · round 0 
+  · The same button looks different on different screens — "3": #fffcf5 · text #4a5b54 · 11px · round 7 · about 39px tall — Scene  |  #fffcf5 · text #1f2a26 · 13px · round 8 · about 39px tall — Display settings
+  · The same button looks different on different screens — "4": #fffcf5 · text #4a5b54 · 11px · round 7 · about 39px tall — Scene  |  #fffcf5 · text #1f2a26 · 13px · round 8 · about 39px tall — Display settings
+Report: bots/reports/ui/index.html
+exit 1

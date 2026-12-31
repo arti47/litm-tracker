@@ -1,5 +1,5 @@
 # STATE
 Current task: none
-Done: —
-Next: first quick test (say "quick test")
+Done: quick test 2026-12-31 (app v119), report delivered
+Next: the owner picks the fixes
 Blockers: —

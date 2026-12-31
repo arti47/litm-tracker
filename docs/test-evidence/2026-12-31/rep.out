@@ -1,0 +1,18 @@
+B1 bar: wounded / 4 of 6
+B1 card:  Something goes wrong now / It worked, but it has a cost. You choose what happens. / Choose what goes wrong / Write my own / It is already in my story / After this, there is one more thing to decide
+B2 card:  Something goes wrong now / It didn’t work, so there is trouble. You choose what happens. / Choose what goes wrong / Write my own / It is already in my story
+B2 last entry: conseq · row across in the old boat
+B2 placeholder after settling: What is the Consequence?
+B2 placeholder: What is the Consequence?
+B2 tab after Act: journal
+B4 defaults: ["wounded-6 → Gone","tired-3 → Gone"," → ＋ Somebody new…"]
+B5 card after:  Something goes wrong now / It worked, but it has a cost. First, take what Finn won. / Spend 1 Power first / Choose what g
+B5 card: 📕 The story has ended / It is saved here for good. Finn can still have new stories. / Read
+B5 entries: ["note · And that is how it ended.","turn · Finn takes action — it works, but at a cost."]
+B5 story box shown: true
+B6 card after: Your turn / Still open: Find the lair of the marsh beast, or more cattle vanish by morning / What does Finn do? / Shows you ideas. Or type your own below and tap Act / Ask a question first / When you don’t 
+B6 card before:  What goes wrong? / The dice chose the kind of trouble. You choose what it looks like. / Choose what happens / ✓ Already se
+B6 first roll: {"done":true,"picks":null,"nextKind":"conseq"}
+C1 card:  Old’s story starts here / First, what could Old win or lose here? That gives you something to play for. / What’s at stake?
+C2 ideas words after closing: 
+C5 widths: {"page":390,"sheetScroll":535,"sheetWidth":390}

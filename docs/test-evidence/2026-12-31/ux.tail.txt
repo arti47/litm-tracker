@@ -1,0 +1,12 @@
+✓ Rules veteran · End the chapter and make camp: rest, then finish camp: 6 taps, 4.7s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · Open the app for the first time, pick a ready-made Hero, act once and get back to the story: 8 taps, 7.4s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · Play solo: ask the Oracle a yes/no question: 4 taps, 2.9s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · Write a line in your story: 3 taps, 2.2s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · Act, then spend the Power you rolled on an effect: 12 taps, 10.5s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · Give your Hero a status (hurt-2) on the Scene screen: 5 taps, 4s, ease 96, 0 fail / 3 warn
+✓ Large text (200%) · Look up what Might means in the rules: 3 taps, 2.2s, ease 100, 0 fail / 0 warn
+✓ Large text (200%) · End the chapter and make camp: rest, then finish camp: 6 taps, 4.7s, ease 100, 0 fail / 0 warn
+
+Ease 99/100 · 0 fail · 34 warn · 0 budget(s) broken
+Report: bots/reports/ux/index.html
+exit 0

@@ -1,0 +1,12 @@
+  … solo: pass (16.3s)
+  … table: pass (23.8s)
+[bots:solo] ✓ pass — 20 actions, 16.3s, seed 1000 — clean
+[bots:table] ✓ pass — 16 actions, 23.8s, seed 8919 — clean
+
+BOTS PASSED — 2/2 modes clean (Legend in the Mist — Hero Tracker) · fixed seeds
+Rules coverage: 32 of 46 rules checked in this run (70%) · 6 checked but not exercised · 5 manual · 3 gaps
+    not exercised: dice-2d6, hero-creation, feat-after-main, status-zero-removed, rest-recovers-tags, improve-options
+    gaps: push-your-luck, status-limit, journey-time
+    18 rules cite no page number
+Report: bots/reports/latest/index.html
+exit 0

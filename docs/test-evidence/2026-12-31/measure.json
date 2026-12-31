@@ -1,0 +1,1265 @@
+[
+ {
+  "id": "oracle-answer",
+  "bright": [
+   "Act",
+   "What does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "stakes-sheet",
+  "bright": [
+   "Use this"
+  ],
+  "twins": [],
+  "small": [
+   "stk_want 15px",
+   "stk_lose 15px",
+   "stk_line 15px"
+  ],
+  "hid": [],
+  "words": 19,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "stakes-box",
+  "bright": [
+   "What’s at stake?"
+  ],
+  "twins": [
+   "Oracle ×2",
+   "Story ×2"
+  ],
+  "small": [
+   "sb_stakes 15px",
+   "sb_threats 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "story-box",
+  "bright": [
+   "Act",
+   "What does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "tags-power",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "consequence",
+  "bright": [
+   "Act",
+   "Choose what happens"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "result-7-9",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "after-consequence",
+  "bright": [
+   "Act",
+   "Not yet: what does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "spend",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "consequence-words",
+  "bright": [
+   "This happens"
+  ],
+  "twins": [],
+  "small": [
+   "cq_line 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "ideas-why",
+  "bright": [
+   "Act on this"
+  ],
+  "twins": [],
+  "small": [
+   "do_line 15px"
+  ],
+  "hid": [],
+  "words": 18,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "danger",
+  "bright": [
+   "Act",
+   "✓ Yes, it’s over",
+   "No, it happens now"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "might",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "welcome",
+  "bright": [
+   "Play with me — I pick a Hero and guide y"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 7,
+  "x": 0,
+  "close": false,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "added-fact",
+  "bright": [
+   "This happens"
+  ],
+  "twins": [],
+  "small": [
+   "cq_line 15px"
+  ],
+  "hid": [],
+  "words": 21,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "danger-yes",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "te_line 15px"
+  ],
+  "hid": [],
+  "words": 35,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "wizard",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 26,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "story-first",
+  "bright": [
+   "Act",
+   "What’s at stake?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene",
+  "bright": [
+   "Go on with the story"
+  ],
+  "twins": [
+   "Oracle ×2",
+   "Story ×2"
+  ],
+  "small": [
+   "sb_stakes 15px",
+   "what is about to happen? (e.g. the bridge is giving way) 15px",
+   "sb_threats 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-empty",
+  "bright": [
+   "What’s at stake?"
+  ],
+  "twins": [
+   "Oracle ×2",
+   "Story ×2"
+  ],
+  "small": [
+   "sb_stakes 15px",
+   "sb_threats 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-lower",
+  "bright": [
+   "2"
+  ],
+  "twins": [],
+  "small": [
+   "sb_stakes 15px",
+   "sb_threats 15px",
+   "status name 15px",
+   "SELECT 12px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "hero",
+  "bright": [
+   "",
+   "Go on with the story"
+  ],
+  "twins": [],
+  "small": [
+   "story tag… 14px",
+   "power tag… 14px",
+   "weakness tag… 14px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "hero-tracks",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "story tag… 14px",
+   "power tag… 14px",
+   "weakness tag… 14px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "roll-ready",
+  "bright": [
+   "Roll 2d6 + Power"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "reaction",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "react-card",
+  "bright": [
+   "Act",
+   "Try to defend (React)"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-end",
+  "bright": [
+   "End this scene"
+  ],
+  "twins": [
+   "Finn managed to find the lair of the mar ×2"
+  ],
+  "small": [
+   "se_line 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-over",
+  "bright": [
+   "Act",
+   "Start the next scene"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "come-back",
+  "bright": [
+   "Act",
+   "Not yet: what does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "camp",
+  "bright": [
+   "",
+   "Finish camp"
+  ],
+  "twins": [],
+  "small": [
+   "camp_relwho 15px",
+   "camp_relname 15px",
+   "camp_reltag 15px",
+   "camp_place 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "camp-activities",
+  "bright": [
+   "",
+   "Finish camp"
+  ],
+  "twins": [],
+  "small": [
+   "camp_relwho 15px",
+   "camp_relname 15px",
+   "camp_reltag 15px",
+   "camp_place 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "camp-sleep",
+  "bright": [
+   "Sleep"
+  ],
+  "twins": [],
+  "small": [
+   "SELECT 15px",
+   "camp_relwho 15px",
+   "camp_relname 15px",
+   "camp_reltag 15px",
+   "camp_place 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "camp-useful",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "camp_atext 15px",
+   "camp_relwho 15px",
+   "camp_relname 15px",
+   "camp_reltag 15px",
+   "camp_place 15px"
+  ],
+  "hid": [],
+  "words": 22,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "welcome-hero",
+  "bright": [
+   "Play as Finn"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 7,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "owe",
+  "bright": [
+   "Act",
+   "Choose what goes wrong"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "write-own",
+  "bright": [
+   "Write this"
+  ],
+  "twins": [],
+  "small": [
+   "do_line 15px"
+  ],
+  "hid": [],
+  "words": 14,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "mist-tag",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "end-story",
+  "bright": [
+   "📕 The end"
+  ],
+  "twins": [],
+  "small": [
+   "fin_line 15px"
+  ],
+  "hid": [],
+  "words": 30,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "story-ended",
+  "bright": [
+   "Act",
+   "Read the whole story"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "spend-shelter",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "read-story",
+  "bright": [
+   "Done"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 102,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "guide",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 227,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "journey-meet",
+  "err": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'trim')\n    at eval (e"
+ },
+ {
+  "id": "journey",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "jr_dest 15px",
+   "jr_sel 15px"
+  ],
+  "hid": [],
+  "words": 24,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "journey-now",
+  "err": "Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'trim')\n    at eval (e"
+ },
+ {
+  "id": "oracle",
+  "bright": [
+   "Ask"
+  ],
+  "twins": [],
+  "small": [
+   "or_q 15px",
+   "or_pow 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "oracle-tools",
+  "bright": [
+   "Ask"
+  ],
+  "twins": [],
+  "small": [
+   "or_q 15px",
+   "or_pow 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "oracle-builder",
+  "bright": [
+   "Make an opponent"
+  ],
+  "twins": [],
+  "small": [
+   "pb_name 15px",
+   "SELECT 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "improve",
+  "bright": [
+   "＋ Take this power tag"
+  ],
+  "twins": [],
+  "small": [
+   "dv_pt 15px",
+   "dv_wk 15px",
+   "dv_rmwk 15px"
+  ],
+  "hid": [],
+  "words": 51,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "milestone",
+  "bright": [
+   "Change it, and mark one Promise"
+  ],
+  "twins": [],
+  "small": [
+   "dv_type 15px",
+   "dv_might 15px",
+   "dv_title 15px",
+   "dv_quest 15px"
+  ],
+  "hid": [],
+  "words": 51,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "fulfillment",
+  "bright": [
+   "Take this gift"
+  ],
+  "twins": [],
+  "small": [
+   "dv_q 15px"
+  ],
+  "hid": [],
+  "words": 31,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "weakness",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 48,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "series",
+  "bright": [
+   "＋ New Front",
+   "Mark a moment of grace",
+   "Done"
+  ],
+  "twins": [],
+  "small": [
+   "ns_gn 15px"
+  ],
+  "hid": [],
+  "words": 27,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "way",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "e.g. Hedge magic 15px",
+   "e.g. fatigued 15px",
+   "SELECT 15px",
+   "e.g. mana 15px",
+   "TEXTAREA 15px"
+  ],
+  "hid": [],
+  "words": 65,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "sacrifice",
+  "bright": [
+   "Make the Sacrifice"
+  ],
+  "twins": [],
+  "small": [
+   "sac_what 15px",
+   "sac_th 15px"
+  ],
+  "hid": [],
+  "words": 34,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "passed",
+  "bright": [
+   "Let the ticked ones go"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 52,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "lore",
+  "bright": [
+   "Quick rules"
+  ],
+  "twins": [],
+  "small": [
+   "refSearch 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [
+    "Ravensdale"
+   ],
+   "x": 0
+  }
+ },
+ {
+  "id": "lore-search",
+  "bright": [],
+  "twins": [],
+  "small": [
+   "refSearch 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "menu",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 3,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "display",
+  "bright": [
+   "Done"
+  ],
+  "twins": [
+   "Off ×2"
+  ],
+  "small": [],
+  "hid": [],
+  "words": 4,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "report",
+  "bright": [
+   "Save as a file"
+  ],
+  "twins": [],
+  "small": [
+   "repText 15px"
+  ],
+  "hid": [],
+  "words": 42,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "statuses-count",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "defend-tags",
+  "bright": [
+   "Next ›"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-new",
+  "bright": [
+   "Act",
+   "Clear what's over"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "scene-over-list",
+  "bright": [
+   "Let the ticked ones go"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 49,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "defend-won",
+  "bright": [],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "goal-asked",
+  "bright": [
+   "Act",
+   "Not yet: what does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "stakes-next",
+  "bright": [
+   "Use this"
+  ],
+  "twins": [],
+  "small": [
+   "stk_want 15px",
+   "stk_lose 15px",
+   "stk_line 15px"
+  ],
+  "hid": [],
+  "words": 19,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "story-bar",
+  "bright": [
+   "Act",
+   "What does Finn do?"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "story-question",
+  "bright": [
+   "Ask",
+   "What does Finn do?"
+  ],
+  "twins": [],
+  "small": [
+   "cmpPow 15px"
+  ],
+  "hid": [],
+  "words": null,
+  "x": 0,
+  "close": null,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "imperfect-fight",
+  "bright": [
+   "This happens"
+  ],
+  "twins": [],
+  "small": [
+   "cq_line 15px"
+  ],
+  "hid": [],
+  "words": 23,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "roster",
+  "bright": [
+   "New Hero"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 16,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ },
+ {
+  "id": "help",
+  "bright": [
+   "Got it"
+  ],
+  "twins": [],
+  "small": [],
+  "hid": [],
+  "words": 120,
+  "x": 0,
+  "close": true,
+  "n": {
+   "broken": [],
+   "x": 0
+  }
+ }
+]

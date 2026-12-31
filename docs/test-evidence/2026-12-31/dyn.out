@@ -1,0 +1,38 @@
+E1 act opens: roll · warned: false
+E1 story card at tier 6:  wounded-6 — past your Limit /  / This is lasting or permanent: death, or a deep change. Decide what it means for your Hero. /  / I understand
+E2 buttons: ["I understand"]
+E2 card at tier 5:  wounded-5 — Limit reached /  / Your Hero is overcome by it, and can't act where it matters until it eases. /  / I understand
+E3 act after the end: roll
+N0 Joruna "Skinflint" O'Rourke: {"prose":"Joruna tries to follow the tracks — it works, but at a cost.","ideas":["Something important was dropped here. — A true fact in your story · costs 1 Power","Joruna is on guard now — Joruna is now alert (strength 1 of 6). Later, it adds 1 to a roll it helps · costs 1 Power","Joruna gets a torn scrap of cloth — A tag in your backpack, +1 when it helps, once · costs 1 Power"],"card":" Joruna is now wounded (strength 1 of 6) /  / That is mild: 1 out of 6. Keep it, or try to make it smaller? /  /  Try to defend (React) / You roll once. If it f"}
+N0 endings: ["Joruna managed to follow the hooded messenger.\nIt ended well","Joruna managed to follow the hooded messenger, but it cost something.\nIt ended well, at a price","It went wrong: the letter reaches the wrong hands.\nIt ended badly"]
+N0 goal: Did Joruna manage to follow the hooded messenger? /  / What Joruna wanted: Follow the hooded messenger, or the letter reache
+N0 sideways: 0
+N1 d'artagnan: {"prose":"d'artagnan tries to follow the tracks — it works, but at a cost.","ideas":["Something important was dropped here. — A true fact in your story · costs 1 Power","D'artagnan is on guard now — d'artagnan is now alert (strength 1 of 6). Later, it adds 1 to a roll it helps · costs 1 Power","d'artagnan gets a torn scrap of cloth — A tag in your backpack, +1 when it helps, once · costs 1 Power"],"card":" d'artagnan is now wounded (strength 1 of 6) /  / That is mild: 1 out of 6. Keep it, or try to make it smaller? /  /  Try to defend (React) / You roll once. If "}
+N1 endings: ["D'artagnan managed to follow the hooded messenger.\nIt ended well","D'artagnan managed to follow the hooded messenger, but it cost something.\nIt ended well, at a price","It went wrong: the letter reaches the wrong hands.\nIt ended badly"]
+N1 goal: Did d'artagnan manage to follow the hooded messenger? /  / What d'artagnan wanted: Follow the hooded messenger, or the lette
+N1 sideways: 0
+N2 Wolfeschlegelsteinhausenbergerdorff: {"prose":"Wolfeschlegelsteinhausenbergerdorff tries to follow the tracks — it works, but at a cost.","ideas":["Something important was dropped here. — A true fact in your story · costs 1 Power","Wolfeschlegelsteinhausenbergerdorff is on guard now — Wolfeschlegelsteinhausenbergerdorff is now alert (strength 1 of 6). Later, it adds 1 to a roll it helps · costs 1 Power","Wolfeschlegelsteinhausenbergerdorff gets a torn scrap of cloth — A tag in your backpack, +1 when it helps, once · costs 1 Power"],"card":" Wolfeschlegelsteinhausenbergerdorff is now wounded (strength 1 of 6) /  / That is mild: 1 out of 6. Keep it, or try to make it smaller? /  /  Try to defend (Re"}
+N2 endings: ["Wolfeschlegelsteinhausenbergerdorff managed to follow the hooded messenger.\nIt ended well","Wolfeschlegelsteinhausenbergerdorff managed to follow the hooded messenger, but it cost something.\nIt ended well, at a price","It went wrong: the letter reaches the wrong hands.\nIt ended badly"]
+N2 goal: Did Wolfeschlegelsteinhausenbergerdorff manage to follow the hooded messenger? /  / What Wolfeschlegelsteinhausenbergerdorff
+N2 sideways: 0
+N3 endings: ["James managed to follow the hooded messenger.\nIt ended well","James managed to follow the hooded messenger, but it cost something.\nIt ended well, at a price","It went wrong: the letter reaches the wrong hands.\nIt ended badly"]
+N3 goal: Did james manage to follow the hooded messenger? /  / What james wanted: Follow the hooded messenger, or the letter reaches 
+N3 james: {"prose":"james tries to follow the tracks — it works, but at a cost.","ideas":["Something important was dropped here. — A true fact in your story · costs 1 Power","James is on guard now — james is now alert (strength 1 of 6). Later, it adds 1 to a roll it helps · costs 1 Power","james gets a torn scrap of cloth — A tag in your backpack, +1 when it helps, once · costs 1 Power"],"card":" james is now wounded (strength 1 of 6) /  / That is mild: 1 out of 6. Keep it, or try to make it smaller? /  /  Try to defend (React) / You roll once. If it fa"}
+N3 sideways: 0
+N4 Silas: {"prose":"Silas tries to follow the tracks — it works, but at a cost.","ideas":["Something important was dropped here. — A true fact in your story · costs 1 Power","Silas is on guard now — Silas is now alert (strength 1 of 6). Later, it adds 1 to a roll it helps · costs 1 Power","Silas gets a torn scrap of cloth — A tag in your backpack, +1 when it helps, once · costs 1 Power"],"card":" Silas is now wounded (strength 1 of 6) /  / That is mild: 1 out of 6. Keep it, or try to make it smaller? /  /  Try to defend (React) / You roll once. If it fa"}
+N4 endings: ["Silas managed to follow the hooded messenger.\nIt ended well","Silas managed to follow the hooded messenger, but it cost something.\nIt ended well, at a price","It went wrong: the letter reaches the wrong hands.\nIt ended badly"]
+N4 goal: Did Silas manage to follow the hooded messenger? /  / What Silas wanted: Follow the hooded messenger, or the letter reaches 
+N4 sideways: 0
+R1 story box after reload: My own half typed words
+R2 stakes sheet after reload: (no sheet) tab journal
+R2 words: 
+R3 ideas sheet after reload: (no sheet) tab journal
+R3 story box holds: 
+R4 what goes wrong after reload: (no sheet) tab journal
+R4 words: 
+R5 creator again: How will you build your Hero?  Not sure? Take the first one. You can change everything lat
+R5 roster before/after: [1,1]
+R5 wizard after reload: (no sheet) tab journal
+X1 Escape: What goes wrong? ✕  The dice chose: A new danger. Something 
+X1 save unchanged: true
+X1 words after closing: My own half typed words

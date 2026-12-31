@@ -1,0 +1,12 @@
+… 25 worked examples and edge cases
+… random states
+… planted changes to the game's numbers
+
+0 fail · 0 warn
+
+Rules coverage: 7 of 46 rules checked in this run (15%) · 31 checked but not exercised · 5 manual · 3 gaps
+    not exercised: burn-one, single-use-no-burn, single-use-scratches, power-never-negative, effect-costs, feat-after-main, status-stacking, status-reduce, status-zero-removed, camp-activity-limit, rest-statuses, rest-recovers-tags … +19
+    gaps: push-your-luck, status-limit, journey-time
+    18 rules cite no page number
+Report: bots/reports/rules/index.html
+exit 0

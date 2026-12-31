@@ -583,5 +583,14 @@
   "fresh": 0,
   "fails": 0,
   "warns": 2
+ },
+ {
+  "at": "2026-12-31T15:09:39.883Z",
+  "pictures": 112,
+  "same": 108,
+  "changed": 4,
+  "fresh": 0,
+  "fails": 4,
+  "warns": 2
  }
 ]
