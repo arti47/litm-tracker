@@ -1627,6 +1627,8 @@ Owner: the other bots check that the app works; this one checks that a person kn
 
 **Since 2026-12-24 the engine is in play-bots 1.8.0** (`npm run bots:understand`, adapter block `bots/adapters/litm/understand.js`, agents `comprehension-beginner` / `comprehension-marker`); `bots/comprehend/scenes.js` stays the list of screens. When npm keeps an old play-bots after `init --update`: `npm install --save-dev github:arti47/play-bots#vX.Y.Z`.
 
+**play-bots 1.9.0 (2026-12-31)** adds the **game tester**; the engine (`core/`, `bin/`) is the same as 1.8.0. Say **"quick test"** (~45 min) or **"full test"** (hours): the `game-tester` skill runs every check in order and writes `docs/TEST-REPORT-<date>.md`; it never changes app code, approves pictures or pushes to `main`. `game-tester-checker` rejects findings without evidence. Its memory: `.claude/game-tester/`. Shared guides: `docs/LESSONS-FOR-OTHER-APPS.md` (patterns from other apps, each with a check question), `docs/game-app-testing-guide.md`, `docs/play-together-prompt.md`. Not run on this app yet.
+
 ## Walkthrough generator (`npm run walkthrough`) — `bots/walkthrough/`
 A scripted bot plays one **full solo game with Gerrin the Deerstalker** and records it as a step-by-step web page for
 newcomers (published as a claude.ai Artifact). `run.js` (Playwright via `play-bots/core/env`) drives the real UI —
